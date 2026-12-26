@@ -1,0 +1,3661 @@
+{
+  "expression-b04/lit-non-int-tiny": {
+    "note": "packages/domain-harness/src/standard-expression.ts:49-54,92 validNumber(1e-7): finite, not -0, Number.isInteger false -> accepted -> literal returns it.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3e7ad7f29abcaf48"
+    }
+  },
+  "expression-b04/lit-1e300-integer-unsafe": {
+    "note": "packages/domain-harness/src/standard-expression.ts:50 Number.isInteger(1e300) is true (binary64 exponent >= 52) and Number.isSafeInteger(1e300) is false -> validNumber false -> scalar L54/L59 fails with EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/lit-max-safe": {
+    "note": "packages/domain-harness/src/standard-expression.ts:50 Number.MAX_SAFE_INTEGER (2^53-1) passes isSafeInteger and finite -> scalar L54 returns it.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "433fffffffffffff"
+    }
+  },
+  "expression-b04/lit-min-safe": {
+    "note": "packages/domain-harness/src/standard-expression.ts:50 -(2^53-1) passes Number.isSafeInteger -> literal returns it.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "c33fffffffffffff"
+    }
+  },
+  "expression-b04/lit-two53": {
+    "note": "packages/domain-harness/src/standard-expression.ts:50,92,59 2^53 fails Number.isSafeInteger -> validNumber false -> scalar fails with literal code EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/lit-underflow-pos-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:50,54 ECMAScript JSON.parse('1e-400') underflows to +0 (not -0 per Object.is), isInteger(0) and isSafeInteger(0) true -> validNumber true -> returns +0 (TV bits 0000000000000000).",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "0000000000000000"
+    }
+  },
+  "expression-b04/lit-underflow-neg-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:50,59 JSON.parse('-1e-400') underflows to -0; Object.is(value,-0) true makes validNumber false -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/lit-str-nul-escape": {
+    "note": "packages/domain-harness/src/standard-expression.ts:55-57 \\u0000 escape in JSON string decodes to U+0000; Buffer.byteLength is 3 <= maxStringBytes 4096 -> returns string.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "a\u0000b"
+    }
+  },
+  "expression-b04/lit-str-escapes-all": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,55-57 valid JSON escapes \\b\\f\\n\\r\\t\\/\\\\\\\" decode to 8 chars (8 UTF-8 bytes <= 4096) -> returns unchanged.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "\b\f\n\r\t/\\\""
+    }
+  },
+  "expression-b04/lit-str-lone-high-surrogate": {
+    "note": "packages/domain-harness/src/standard-expression.ts:55-57 JSON.parse('\\ud800') produces lone surrogate; Node Buffer.byteLength uses UTF-8 replacement (3 bytes) <= 4096 -> returns string.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "\ud800"
+    }
+  },
+  "expression-b04/lit-str-lone-surrogate-max2": {
+    "note": "packages/domain-harness/src/standard-expression.ts:55-56 Buffer.byteLength(lone surrogate,'utf8') is 3 (U+FFFD), 3 > maxStringBytes 2 -> scalar throws EXPRESSION_LIMIT even though code param was EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/lit-str-emoji-max3": {
+    "note": "packages/domain-harness/src/standard-expression.ts:56 U+1F600 UTF-8 is 4 bytes > maxStringBytes 3 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/lit-str-emoji-max4": {
+    "note": "packages/domain-harness/src/standard-expression.ts:56,57 U+1F600 UTF-8 is 4 bytes; 4 > 4 is false -> returns string.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "\ud83d\ude00"
+    }
+  },
+  "expression-b04/lit-str-escape-pair-eq": {
+    "note": "packages/domain-harness/src/standard-expression.ts:92,123-125 Both '\\ud83d\\ude00' escape pair and raw U+1F600 parse to the same JS string -> typeof string equal, non-null, a === b true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/lit-str-lone-vs-pair-ne": {
+    "note": "packages/domain-harness/src/standard-expression.ts:123-125 '\\ud800\\udc00' is a valid surrogate pair (U+10000), '\\udc00\\ud800' is two unpaired surrogates -> strings differ, both typeof 'string' -> ne returns true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/nest-add-mul-div": {
+    "note": "packages/domain-harness/src/standard-expression.ts:133-136 add(mul(2,3),div(10,4)): mul=6, div=2.5, add=8.5 -> validNumber(8.5) true (non-integer float).",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "4021000000000000"
+    }
+  },
+  "expression-b04/assoc-sub-left": {
+    "note": "packages/domain-harness/src/standard-expression.ts:134 sub(sub(10,3),2) = sub(7,2) = 5 -> validNumber true.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "4014000000000000"
+    }
+  },
+  "expression-b04/assoc-sub-right": {
+    "note": "packages/domain-harness/src/standard-expression.ts:134 sub(10,sub(3,2)) = sub(10,1) = 9 -> explicit AST nesting fixes grouping.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "4022000000000000"
+    }
+  },
+  "expression-b04/assoc-div-left": {
+    "note": "packages/domain-harness/src/standard-expression.ts:136 div(div(8,4),2) = div(2,2) = 1 -> validNumber(1) true.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/assoc-div-right": {
+    "note": "packages/domain-harness/src/standard-expression.ts:136 div(8,div(4,2)) = div(8,2) = 4 -> validNumber(4) true.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "4010000000000000"
+    }
+  },
+  "expression-b04/eq-null-null": {
+    "note": "packages/domain-harness/src/standard-expression.ts:123-125 typeof null === 'object' equal and both a===null and b===null -> check passes, null === null is true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/ne-null-null": {
+    "note": "packages/domain-harness/src/standard-expression.ts:123-125 same null/type check passes -> null !== null is false.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": false
+    }
+  },
+  "expression-b04/eq-bool-true-true": {
+    "note": "packages/domain-harness/src/standard-expression.ts:123-125 both typeof 'boolean', non-null, true === true -> true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/eq-str-cjk": {
+    "note": "packages/domain-harness/src/standard-expression.ts:123-125 both strings '\u6587', a === b true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/eq-str-different": {
+    "note": "packages/domain-harness/src/standard-expression.ts:123-125 both strings, '\u6587' !== '\u5b57' -> eq returns false.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": false
+    }
+  },
+  "expression-b04/eq-num-tokens-1.0-1": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,123-125 JSON.parse('1.0') and JSON.parse('1') both yield JS number 1 -> typeof number equal, 1 === 1 true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/eq-true-one": {
+    "note": "packages/domain-harness/src/standard-expression.ts:124 typeof true ('boolean') !== typeof 1 ('number') -> EXPRESSION_EVALUATION (no coercion).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/eq-null-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:124 typeof null ('object') !== typeof 0 ('number') -> EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/eq-zero-null": {
+    "note": "packages/domain-harness/src/standard-expression.ts:124 typeof 0 !== typeof null -> EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/eq-null-empty-str": {
+    "note": "packages/domain-harness/src/standard-expression.ts:124 typeof null ('object') !== typeof '' ('string') -> EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ne-one-str-one": {
+    "note": "packages/domain-harness/src/standard-expression.ts:123-124 ne shares eq's strict typeof/nullness guard -> number vs string throws EXPRESSION_EVALUATION rather than returning true.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ne-true-one": {
+    "note": "packages/domain-harness/src/standard-expression.ts:123-124 boolean vs number rejected before !== -> EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ne-null-false": {
+    "note": "packages/domain-harness/src/standard-expression.ts:124 typeof null !== typeof false -> EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/eq-big-int-token-rounding": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,50,92,54,59 JSON.parse('9007199254740993') rounds to binary64 2^53 = 9007199254740992 -> validateAst literal scalar rejects unsafe integer with EXPRESSION_INVALID before eq runs.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/lt-strings-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:127 relational ops require typeof number before switch -> 'a'/'b' strings throw EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/le-bools-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:127 booleans are not numbers -> le throws EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/gt-null-number-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:127 null is not number -> gt throws EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ge-number-bool-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:127 second operand boolean not number -> ge throws EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/sub-bool-number": {
+    "note": "packages/domain-harness/src/standard-expression.ts:127 sub rejects boolean operand -> EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/mul-null-number": {
+    "note": "packages/domain-harness/src/standard-expression.ts:127 mul rejects null operand -> EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/div-str-number": {
+    "note": "packages/domain-harness/src/standard-expression.ts:127 div rejects string operand -> EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/float-point-one-plus-two": {
+    "note": "packages/domain-harness/src/standard-expression.ts:133 IEEE-754 binary64 0.1+0.2 = 0.30000000000000004 (non-integer, finite) -> numericResult returns it unchanged.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3fd3333333333334"
+    }
+  },
+  "expression-b04/div-overflow-inf": {
+    "note": "packages/domain-harness/src/standard-expression.ts:136,140,50 1 / Number.MIN_VALUE(5e-324) overflows binary64 to +Infinity -> validNumber false -> numericResult EXPRESSION_EVALUATION. Input 5e-324 is non-integer so passes validateInput.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/div-overflow-maxsafe-by-minsub": {
+    "note": "packages/domain-harness/src/standard-expression.ts:136,140,50 MAX_SAFE_INTEGER / 5e-324 overflows to +Infinity -> numericResult fails EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/div-underflow-neg-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:136,140,50 -1e-320 / 1e10 underflows binary64 to -0; Object.is(-0,-0) makes validNumber false -> EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/div-underflow-pos-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:136,140,50 1e-320 / 1e10 underflows binary64 to +0; Object.is(+0,-0) false and +0 is safe integer -> validNumber true -> returns +0.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "0000000000000000"
+    }
+  },
+  "expression-b04/mul-underflow-pos-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:135,140,50 1e-300 * 1e-300 underflows to +0; validNumber(+0) true -> returns +0.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "0000000000000000"
+    }
+  },
+  "expression-b04/add-unsafe-int-result": {
+    "note": "packages/domain-harness/src/standard-expression.ts:133,140,50 9007199254740991 + 2 rounds to 9007199254740992 (2^53, unsafe integer) -> numericResult fails validNumber -> EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/sub-safe-boundary-ok": {
+    "note": "packages/domain-harness/src/standard-expression.ts:134,140 -9007199254740991 - 0 = -9007199254740991 (MIN_SAFE_INTEGER) -> validNumber true -> returns it.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "c33fffffffffffff"
+    }
+  },
+  "expression-b04/div-by-neg-zero-divisor": {
+    "note": "packages/domain-harness/src/standard-expression.ts:92,50,59 validateAst visits literal -0 before evaluation -> scalar rejects -0 with EXPRESSION_INVALID; binary b===0 check L136 is never reached.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/and-zero-first": {
+    "note": "packages/domain-harness/src/standard-expression.ts:119,169 and loop applies boolean(run(arg)); boolean(0) fails typeof !== 'boolean' -> EXPRESSION_EVALUATION (no truthiness coercion).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/or-zero-first": {
+    "note": "packages/domain-harness/src/standard-expression.ts:119,170 or loop applies boolean(run(arg)); boolean(0) throws EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/and-true-then-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:169 first arg true keeps and loop; second arg lit(0) fails boolean() -> EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/or-false-then-empty-str": {
+    "note": "packages/domain-harness/src/standard-expression.ts:170 first arg false keeps or loop; second arg '' fails boolean() -> EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/not-null": {
+    "note": "packages/domain-harness/src/standard-expression.ts:119,168 not applies boolean(null) -> typeof null !== 'boolean' -> EXPRESSION_EVALUATION.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/and-nonbool-first-skips-missing-lookup": {
+    "note": "packages/domain-harness/src/standard-expression.ts:168-169 boolean() on first arg runs inside loop condition before advancing to next arg -> boolean(1) throws EXPRESSION_EVALUATION before get('missing') can throw EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ops-and-two-args-exact-3": {
+    "note": "packages/domain-harness/src/standard-expression.ts:154,169 maxOperations=3: root and charge 0->1, arg0 charge 1->2 (returns true), arg1 charge 2->3 (2>=3 false) returns true -> loop ends -> returns true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/ops-and-two-args-below-2": {
+    "note": "packages/domain-harness/src/standard-expression.ts:154,169 maxOperations=2: root 0->1, arg0 1->2, arg1 charge sees operations(2) >= maxOperations(2) -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ops-or-false-true-below-2": {
+    "note": "packages/domain-harness/src/standard-expression.ts:154,170 maxOperations=2: root or 0->1, arg0 false 1->2, arg1 charge 2>=2 -> EXPRESSION_LIMIT (or short-circuits only on true).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ops-or-true-then-big-skip": {
+    "note": "packages/domain-harness/src/standard-expression.ts:154,170 root or charge 0->1, arg0 lit(true) charge 1->2, boolean(true) true -> returns true immediately; add subtree never charged/evaluated -> returns true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/ops-not-chain-exact-3": {
+    "note": "packages/domain-harness/src/standard-expression.ts:154,168 not(not(false)) needs 3 charges (two not nodes + one literal) = maxOperations 3 -> boolean(false)->!false=true then !true -> returns false (double negation).",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": false
+    }
+  },
+  "expression-b04/ops-not-chain-below-2": {
+    "note": "packages/domain-harness/src/standard-expression.ts:154,168 maxOperations=2: outer not 0->1, inner not 1->2, inner literal charge 2>=2 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ops-get-seg2-charge-before-hasown-missing": {
+    "note": "packages/domain-harness/src/standard-expression.ts:154,160-163 get('a','b') on {a:{}} maxOperations=2: root charge 0->1, seg 'a' charge 1->2 then value=input.a={}; seg 'b' charge runs L162 before hasOwn L163 -> 2>=2 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ops-get-seg2-charge-before-record-check": {
+    "note": "packages/domain-harness/src/standard-expression.ts:154,162-163 same charge trace with {a:1}: seg 'b' charge L162 precedes record(value) check L163 -> EXPRESSION_LIMIT (not INPUT).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ops-get-seg2-enough-then-hasown-missing": {
+    "note": "packages/domain-harness/src/standard-expression.ts:162-163 maxOperations=3: seg 'b' charge 2->3 passes, then Object.hasOwn({},'b') false -> fail('EXPRESSION_INPUT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ops-get-seg2-enough-then-record-fails": {
+    "note": "packages/domain-harness/src/standard-expression.ts:162-163 maxOperations=3: seg 'b' charge passes, value is 1 so record(1) false -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ops-binary-eval-order-charge-limit-before-right": {
+    "note": "packages/domain-harness/src/standard-expression.ts:154,160-162,171 add(lit(1),get('missing')) maxOperations=3: root add 0->1, lit(1) 1->2, right get node charge 2->3, get path segment charge sees 3>=3 -> EXPRESSION_LIMIT before lookup.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/order-binary-left-missing-before-right-divzero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:163,171 JS evaluates function args left-to-right: run(args[0]) get('missingLeft') throws EXPRESSION_INPUT before run(args[1]) div(1,0) executes.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/order-binary-left-divzero-before-right-missing": {
+    "note": "packages/domain-harness/src/standard-expression.ts:136,171 left operand div(1,0) evaluates first -> b===0 -> EXPRESSION_EVALUATION before right get('missing').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-root-number-one": {
+    "note": "packages/domain-harness/src/standard-expression.ts:88-89 depth=1 <=16 and nodes=1 <=128 pass; record(1) false -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-root-number-depth0-limit-first": {
+    "note": "packages/domain-harness/src/standard-expression.ts:88 depth check L88 precedes record check L89 -> maxAstDepth 0 with root depth 1 -> EXPRESSION_LIMIT even though root is number 1.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-root-number-nodes0-limit-first": {
+    "note": "packages/domain-harness/src/standard-expression.ts:88 ++nodes=1 > maxAstNodes 0 checked before record(1) -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-bad-json-nodes0-parse-first": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,150 evaluate L150 calls parse(astJson,...) before validateAst; JSON.parse('not json') throws SyntaxError -> parse L44 fails with code EXPRESSION_INVALID regardless of maxAstNodes 0.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-bad-json-max-input-bytes-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43,150 AST parse is given hard.maxInputBytes (32768) not limits.maxInputBytes (L150); 'not json' is 8 bytes <=32768 so JSON.parse runs and fails -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-depth-limit0-valid-literal": {
+    "note": "packages/domain-harness/src/standard-expression.ts:88,116 visit(root,1) with maxAstDepth=0 -> 1 > 0 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-depth-16-exact-15-nots": {
+    "note": "packages/domain-harness/src/standard-expression.ts:88,104,116,168 depthTree(15) has 15 'not' wrappers: outermost depth 1, leaf depth 16 <= maxAstDepth 16; 16 nodes <=128; odd number (15) of boolean negations on true yields false.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": false
+    }
+  },
+  "expression-b04/ast-depth-17-over-16-nots": {
+    "note": "packages/domain-harness/src/standard-expression.ts:88,116 depthTree(16) puts innermost literal at depth 17 > maxAstDepth 16 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-nodes-exact-count": {
+    "note": "packages/domain-harness/src/standard-expression.ts:87-88,133 add(lit(1),lit(2)) has exactly 3 AST nodes; maxAstNodes=3 allows all 3 -> evaluates add(1,2)=5. CORRECTION: initial draft mis-added 1+2 as 5 (hex 4014000000000000); per standard-expression.ts:133 binary 'add' computes a+b = 1+2 = 3 (safe integer), so correct value is binary64 3 (bits 4008000000000000) matching the unchanged TS reference expected value.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "4008000000000000"
+    }
+  },
+  "expression-b04/ast-nodes-below-count": {
+    "note": "packages/domain-harness/src/standard-expression.ts:88,111 visiting second child literal (3rd node) increments nodes to 3 > maxAstNodes 2 -> EXPRESSION_LIMIT during validateAst.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-short-circuit-subtree-7-nodes-max7-ok": {
+    "note": "packages/domain-harness/src/standard-expression.ts:88,169 AST has 7 nodes total (1 and + 1 false + 1 add + 1 lit1 + 1 add + 2 literals = 7); maxAstNodes=7 passes validateAst; eval with maxOperations=2: root and 0->1, lit(false) 1->2 -> short-circuit returns false.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": false
+    }
+  },
+  "expression-b04/ast-short-circuit-subtree-7-nodes-max6-limit": {
+    "note": "packages/domain-harness/src/standard-expression.ts:88,169 whole AST (7 nodes) is validated before evaluation even though and short-circuits: maxAstNodes=6 fails at 7th node -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-short-circuit-branch-depth16-ok": {
+    "note": "packages/domain-harness/src/standard-expression.ts:88,104,169 and(lit(false), depthTree(14)): depthTree(14) root not at depth 2, leaf at depth 16 <=16 -> AST valid; eval root and charge 1, lit(false) charge 2 -> returns false via short-circuit.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": false
+    }
+  },
+  "expression-b04/ast-short-circuit-branch-depth17-limit": {
+    "note": "packages/domain-harness/src/standard-expression.ts:88,104,169 and(lit(false), depthTree(15)): innermost leaf is at depth 2+15=17 >16 -> validateAst fails EXPRESSION_LIMIT even though first arg would short-circuit.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/not-extra-key": {
+    "note": "packages/domain-harness/src/standard-expression.ts:82-83,104 exact(value,'arg') requires Object.keys(value).length === 2 -> 3 keys fails EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/not-missing-arg": {
+    "note": "packages/domain-harness/src/standard-expression.ts:82-83,104 Object.keys length 1 != 2 (and missing 'arg') -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/get-missing-path": {
+    "note": "packages/domain-harness/src/standard-expression.ts:82-83,94 exact(value,'path') fails on 1-key object -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/get-string-path": {
+    "note": "packages/domain-harness/src/standard-expression.ts:95 path is string 'a' so !Array.isArray(path) true -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/and-args-object": {
+    "note": "packages/domain-harness/src/standard-expression.ts:108 args is plain object not Array -> !Array.isArray true -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/add-args-null": {
+    "note": "packages/domain-harness/src/standard-expression.ts:108 args null -> !Array.isArray(null) true -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/add-three-args": {
+    "note": "packages/domain-harness/src/standard-expression.ts:110 binary op 'add' requires args.length === 2; 3 != 2 -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/op-non-string-number": {
+    "note": "packages/domain-harness/src/standard-expression.ts:90-91,113 op is number 1 -> switch matches no string case -> default fail('EXPRESSION_INVALID').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/op-non-string-array": {
+    "note": "packages/domain-harness/src/standard-expression.ts:91,113 switch uses strict case equality: array ['literal'] !== string 'literal' -> default EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/get-length-over-before-forbidden-segment": {
+    "note": "packages/domain-harness/src/standard-expression.ts:95-98 path length is 9 (> maxPathSegments 8) -> L96 throws EXPRESSION_LIMIT before segment loop L98 checks forbidden('__proto__').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/get-length-0-with-maxPath-0-invalid": {
+    "note": "packages/domain-harness/src/standard-expression.ts:95 L95 checks path.length === 0 before L96 length > maxPathSegments(0) -> empty path throws EXPRESSION_INVALID even when maxPathSegments is 0.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/get-length-1-with-maxPath-0-limit": {
+    "note": "packages/domain-harness/src/standard-expression.ts:95-96 path length 1 !=0 passes L95, then 1 > maxPathSegments 0 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/get-forbidden-seg-before-key-size": {
+    "note": "packages/domain-harness/src/standard-expression.ts:98-99 get path segment check tests typeof/forbidden at L98 BEFORE scalar(key) byte length at L99 -> 'constructor' with maxStringBytes 10 fails EXPRESSION_INVALID (forbidden checked first).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/get-long-segment-over-maxStringBytes": {
+    "note": "packages/domain-harness/src/standard-expression.ts:99,56 'abcdefghij' is not forbidden (L98 ok); scalar string byte length 10 > maxStringBytes 5 -> fail('EXPRESSION_LIMIT') at L56.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/get-path-max8-exact": {
+    "note": "packages/domain-harness/src/standard-expression.ts:96,154,162-166 path of 8 segments <= maxPathSegments 8; charges: 1 node + 8 segments = 9 <= maxOperations 9; input nested records lead to scalar 'deep-ok' -> returns it.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "deep-ok"
+    }
+  },
+  "expression-b04/get-empty-string-key-present": {
+    "note": "packages/domain-harness/src/standard-expression.ts:95,98-99,163-166 path [''] has length 1 (non-empty); segment '' is a non-forbidden string (0 UTF-8 bytes <=4096); input has own key '' -> returns its string value.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "empty-key-value"
+    }
+  },
+  "expression-b04/get-empty-string-key-missing": {
+    "note": "packages/domain-harness/src/standard-expression.ts:163 path [''] is valid AST but Object.hasOwn({},'') is false -> fail('EXPRESSION_INPUT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/get-own-tostring-shadows-proto": {
+    "note": "packages/domain-harness/src/standard-expression.ts:62,98,163-164 'toString' is not in forbidden() (only __proto__/prototype/constructor); input JSON has own key 'toString' so Object.hasOwn true -> reads own JSON value.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "own-tostring"
+    }
+  },
+  "expression-b04/get-inherited-valueOf-missing": {
+    "note": "packages/domain-harness/src/standard-expression.ts:163 Object.hasOwn({},'valueOf') is false (inherited Object.prototype.valueOf is not own) -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/host-like-key-__class__-absent": {
+    "note": "packages/domain-harness/src/standard-expression.ts:62,98,163 '__class__' is not in JS forbidden list so AST is valid, but input {} lacks own '__class__' -> EXPRESSION_INPUT; never reads host attributes.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/host-like-key-__globals__-absent": {
+    "note": "packages/domain-harness/src/standard-expression.ts:62,163 '__globals__' not forbidden in AST; missing own key on parsed input {} -> Object.hasOwn false -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/host-like-key-__class__-present-in-json": {
+    "note": "packages/domain-harness/src/standard-expression.ts:163-166 input JSON own key '__class__' with string value 'data-only' -> get reads only parsed JSON document property -> returns 'data-only'.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "data-only"
+    }
+  },
+  "expression-b04/host-like-key-__globals__-present-in-json": {
+    "note": "packages/domain-harness/src/standard-expression.ts:164-166 own JSON key '__globals__' value 123 is a valid safe integer scalar -> get returns 123 from parsed JSON.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "405ec00000000000"
+    }
+  },
+  "expression-b04/get-intermediate-array-numeric-key-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:46-48,163 record(v) excludes Array (!Array.isArray); after key 'a' value is array -> next segment fails record -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/get-intermediate-object-numeric-key-ok": {
+    "note": "packages/domain-harness/src/standard-expression.ts:46-48,163-164 input {a:{'0':'obj-zero'}}: inner value is plain object (record true), own key '0' exists -> returns 'obj-zero'.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "obj-zero"
+    }
+  },
+  "expression-b04/get-array-length-prop-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:46-48,163 after 'a' value is [1,2] (Array); next segment 'length' sees !record(value) -> EXPRESSION_INPUT (array length never read).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/get-on-scalar-input-root-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:76,160,163 input '\"hello\"' parses to string 'hello' which passes validateInput scalar, but get starts value=input and first segment !record('hello') -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/lit-on-array-input-root-ok": {
+    "note": "packages/domain-harness/src/standard-expression.ts:65-78 validateInput accepts arrays and pushes elements; [1,{a:true}] contains only valid scalars/keys -> input valid; lit(1) returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/get-on-array-input-root-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:46-48,160,163 input root is Array [7] -> record(input) false on first segment of get('0') -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-nested-forbidden-constructor-deep-raw": {
+    "note": "packages/domain-harness/src/standard-expression.ts:70-73,152 validateInput iteratively visits all input objects even when AST is lit(1): nested key 'constructor' is forbidden -> EXPRESSION_INPUT before evaluation.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-nested-forbidden-prototype-in-array": {
+    "note": "packages/domain-harness/src/standard-expression.ts:69-73 input object nested inside arrays with key 'prototype' -> forbidden -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-proto-key-null-value-still-forbidden": {
+    "note": "packages/domain-harness/src/standard-expression.ts:70-73 JSON.parse creates own enumerable data key '__proto__' even with null value; Object.entries yields key '__proto__' -> forbidden -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-unsafe-int-in-unvisited-branch": {
+    "note": "packages/domain-harness/src/standard-expression.ts:76,59 input is fully validated before run: unvisited deep value 9007199254740992 (=2^53) fails validNumber -> scalar fails with EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-neg-zero-in-unvisited-branch": {
+    "note": "packages/domain-harness/src/standard-expression.ts:76,50 unvisited input number -0 fails Object.is(value,-0) check -> scalar code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-inf-from-1e999": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,50,76 JSON.parse('1e999') yields Infinity without SyntaxError; validateInput scalar rejects non-finite number with EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-pos-underflow-zero-valid": {
+    "note": "packages/domain-harness/src/standard-expression.ts:50,76 JSON.parse('1e-400') gives +0 which passes validNumber -> input valid -> lit(1) returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/input-neg-underflow-neg-zero-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:50,76 JSON.parse('-1e-400') gives -0 which fails validNumber -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-key-over-maxStringBytes-code-limit": {
+    "note": "packages/domain-harness/src/standard-expression.ts:72,56 key 'a' is 1 UTF-8 byte > maxStringBytes 0 -> scalar(key,...) L56 fails with EXPRESSION_LIMIT (byte check code overrides INPUT param).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-empty-key-with-maxStringBytes-0-ok": {
+    "note": "packages/domain-harness/src/standard-expression.ts:56,72 empty key '' has 0 UTF-8 bytes (0 > 0 false) and value 1 is valid number -> input passes; lit(1) returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/input-constructor-key-longer-than-maxString": {
+    "note": "packages/domain-harness/src/standard-expression.ts:56,72-73 validateInput runs scalar(key) BEFORE forbidden(key): 'constructor' is 11 UTF-8 bytes > maxStringBytes 10 -> L56 throws EXPRESSION_LIMIT before forbidden check.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-constructor-key-with-default-maxString": {
+    "note": "packages/domain-harness/src/standard-expression.ts:56,72-73 maxStringBytes=11: 'constructor' is 11 bytes so scalar(key) passes (11 > 11 false), then forbidden('constructor') -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-index-key-order-vs-insertion-order": {
+    "note": "packages/domain-harness/src/standard-expression.ts:56,71 ECMAScript Object.entries orders integer-index keys ascending first: '10' (2 bytes > maxStringBytes 1) is visited before 'constructor' -> scalar('10') throws EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-lifo-array-longstr-then-unsafe": {
+    "note": "packages/domain-harness/src/standard-expression.ts:69,67 array branch pushes children in index order [longstr, 9007199254740992] then pops LIFO -> pops unsafe 2^53 first -> scalar fails validNumber -> EXPRESSION_INPUT before popping long string.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-lifo-array-unsafe-then-longstr": {
+    "note": "packages/domain-harness/src/standard-expression.ts:69,67,56 array [9007199254740992, '<5000 x>'] pushes 2^53 then long string; LIFO pop takes long string first -> scalar string bytes 5000 > 4096 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-object-entries-js-key-order-lifo-1": {
+    "note": "packages/domain-harness/src/standard-expression.ts:70-74,67,56 ECMAScript Object.entries orders integer-index keys ascending: '2' before '10' regardless of JSON text order '{\"10\":..., \"2\":...}'. Children pushed [val('2'), val('10')] -> LIFO pops '10's 5000-char string first -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-object-entries-js-key-order-lifo-2": {
+    "note": "packages/domain-harness/src/standard-expression.ts:70-74,67 Object.entries order '2' then '10' -> pushes 2^53 then long string -> LIFO pops long string first -> 5000 > 4096 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-object-entries-js-key-order-lifo-3": {
+    "note": "packages/domain-harness/src/standard-expression.ts:70-74,67,59 text '{\"10\":9007199254740992,\"2\":\"<long>\"}' has JS Object.entries order '2' then '10' -> pushes longstr then 2^53 -> LIFO pops 2^53 first -> validNumber fails -> EXPRESSION_INPUT (differs from naive text-insertion order which would give LIMIT).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-dup-forbidden-key-still-present": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,71-73 JSON.parse duplicate keys keep one own property '__proto__' (last value 2) -> Object.entries includes '__proto__' -> forbidden -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-maxInputBytes-exact-7": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43,151 input '{\"a\":1}' is 7 UTF-16 units and 7 UTF-8 bytes, maxInputBytes=7 -> neither > 7 -> JSON.parse succeeds, keys/values valid -> lit(1) returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/input-maxInputBytes-below-6": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43 input length/bytes 7 > maxInputBytes 6 -> fail('EXPRESSION_LIMIT') (L43 code is always EXPRESSION_LIMIT, not INPUT param).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-cjk-textlen3-bytes5-max3": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43 '\"\u6587\"' has text.length (UTF-16) 3 (not > 3) but Buffer.byteLength utf8 is 5 (> maxInputBytes 3) -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-cjk-textlen3-bytes5-max4": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43 '\"\u6587\"' UTF-8 byte length 5 > maxInputBytes 4 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-astral-textlen4-bytes6-max4": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43 '\"\ud835\udc9c\"' UTF-16 length is 4 (quote + surrogate pair + quote) and UTF-8 bytes is 6 > maxInputBytes 4 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-astral-textlen4-bytes6-max5": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43 UTF-16 length 4 <= maxInputBytes 5 passes first disjunct, but UTF-8 bytes 6 > 5 -> EXPRESSION_LIMIT (both length and byte checks must pass).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-astral-textlen4-bytes6-max6": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43,56 input raw text UTF-8 bytes 6 <= maxInputBytes 6; decoded string U+1D49C is 4 UTF-8 bytes <= maxStringBytes 4096 -> input valid -> lit(1) returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/input-raw-lone-surrogate-bytes5-max4": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43 raw input string '\"' + lone surrogate + '\"' has UTF-16 length 3 but Buffer.byteLength utf8 = 1 + 3 + 1 = 5 > maxInputBytes 4 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-raw-lone-surrogate-bytes5-max5-str2": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43,56 raw input text UTF-8 bytes 5 <= 5 passes parse; JSON.parse gives string containing lone surrogate (3 UTF-8 bytes as U+FFFD) > maxStringBytes 2 -> validateInput scalar L56 EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/lone-surrogate-raw-input-and-literal-roundtrip": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43,56,92 both input string and AST literal string hold lone surrogate (3 UTF-8 bytes <= maxStringBytes 3); raw input bytes 5 <= 5 -> literal returns lone surrogate unchanged.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "\ud800"
+    }
+  },
+  "expression-b04/get-lone-surrogate-from-escaped-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:166,55-57 input key 'x' value is lone surrogate (3 UTF-8 bytes <= maxStringBytes 3) and get('x') final scalar L166 also 3 bytes <= 3 -> returns lone surrogate string.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "\ud800"
+    }
+  },
+  "expression-b04/input-deep-nested-arrays-16384-exact-32768-bytes": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43,65-69,76 input of 16384 '[' and 16384 ']' is exactly 32768 UTF-16 units and 32768 UTF-8 bytes (<=32768); JSON.parse succeeds; validateInput is iterative LIFO stack (no recursion) over nested arrays -> valid; lit(1) returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/input-deep-nested-arrays-with-scalar-leaf": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43,65-69,76 16000 nested arrays around scalar 0 is 32001 bytes <= 32768 -> JSON.parse and iterative validateInput succeed -> lit(1) returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/input-deep-nested-arrays-over-32768-bytes": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43 17000 '[' and 17000 ']' = 34000 UTF-16 units/bytes > hard 32768 -> fail('EXPRESSION_LIMIT') before JSON.parse.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-valid-whitespace-around-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 JSON.parse accepts U+0020/U+0009/U+000A/U+000D whitespace around tokens; literal 42 -> returns 42.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "4045000000000000"
+    }
+  },
+  "expression-b04/json-nbsp-before-ast-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON.parse rejects U+00A0 NBSP (not JSONWhiteSpace) -> SyntaxError caught -> fail('EXPRESSION_INVALID').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bom-before-ast-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 JSON.parse does not strip U+FEFF BOM (unlike fs/text decoders) -> SyntaxError -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-vtab-before-ast-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 vertical tab U+000B is not JSON whitespace -> JSON.parse SyntaxError -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-formfeed-after-ast-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 form feed U+000C after JSON value is not JSON whitespace -> SyntaxError -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-nbsp-input-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,151 input JSON with leading U+00A0 fails JSON.parse -> parse fails with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-leading-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'leading-zero' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-neg-leading-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'neg-leading-zero' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-plus-sign": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'plus-sign' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-leading-dot": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'leading-dot' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-trailing-dot": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'trailing-dot' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-dot-exp": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'dot-exp' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-hex": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'hex' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-nan-literal": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'nan-literal' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-inf-literal": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'inf-literal' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-neg-inf-literal": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'neg-inf-literal' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-separator": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'separator' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-minus-only": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'minus-only' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-exp-empty": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'exp-empty' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-exp-sign-only": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'exp-sign-only' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-number-token-undefined-token": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 ECMAScript JSON number grammar (JSON.parse) rejects token 'undefined-token' -> SyntaxError caught -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-input-bad-number-leading-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,151 input JSON number token 'leading-zero' violates JSON grammar -> JSON.parse throws -> fail('EXPRESSION_INPUT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-input-bad-number-nan-literal": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,151 input JSON number token 'nan-literal' violates JSON grammar -> JSON.parse throws -> fail('EXPRESSION_INPUT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-input-bad-number-inf-literal": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,151 input JSON number token 'inf-literal' violates JSON grammar -> JSON.parse throws -> fail('EXPRESSION_INPUT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-input-bad-number-plus-sign": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,151 input JSON number token 'plus-sign' violates JSON grammar -> JSON.parse throws -> fail('EXPRESSION_INPUT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-input-bad-number-trailing-dot": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,151 input JSON number token 'trailing-dot' violates JSON grammar -> JSON.parse throws -> fail('EXPRESSION_INPUT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-raw-tab-in-string-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 raw unescaped U+0009 control char inside JSON string is < 0x20 -> JSON.parse SyntaxError -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-raw-newline-in-string-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 raw newline inside string literal -> JSON.parse SyntaxError -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-escape-x": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 \\x is not a valid JSON string escape -> SyntaxError -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-bad-unicode-hex": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 \\u must be followed by 4 hex digits ('12g4' invalid) -> SyntaxError -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-short-unicode-escape": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 '\\u123\"' has fewer than 4 hex digits before closing quote -> JSON.parse SyntaxError -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-unterminated-string": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 unterminated string -> JSON.parse SyntaxError -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-single-quoted-string": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 JSON strings require double quotes -> single quotes fail JSON.parse -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-trailing-comma-object": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 trailing comma in JSON object is syntax error -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-trailing-comma-input-array": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,151 trailing comma in input array -> JSON.parse SyntaxError -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-missing-colon": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 missing ':' between object key and value -> JSON.parse SyntaxError -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-single-quoted-keys": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 single-quoted object keys invalid in JSON -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-unquoted-keys": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 unquoted object keys invalid in JSON -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-comment-line": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 JSON has no line comments -> SyntaxError -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-comment-block": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 JSON has no block comments -> SyntaxError -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-trailing-garbage-after-valid": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 extra non-whitespace tokens after top-level value -> JSON.parse SyntaxError -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-trailing-comma-input-object": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44 trailing comma in input object -> JSON.parse SyntaxError -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-dup-value-key-last-wins-two-keys": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,82-83 ECMAScript JSON.parse creates own properties via CreateDataProperty so later 'value':2 overwrites earlier value keeping first position; Object.keys is ['op','value'] length 2 -> exact passes, returns 2.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "4000000000000000"
+    }
+  },
+  "expression-b04/json-dup-op-key-changes-kind-exact": {
+    "note": "packages/domain-harness/src/standard-expression.ts:44,94,125 JSON.parse overwrites 'op' to 'get' keeping position; keys ['op','path'] length 2 match exact('path'); get('a') on {a:'from-dup'} returns 'from-dup'.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "from-dup"
+    }
+  },
+  "expression-b04/json-dup-op-key-three-unique-keys-invalid": {
+    "note": "packages/domain-harness/src/standard-expression.ts:82-83 after JSON.parse object has 3 own keys ('op','value','args'); exact('value') requires length 2 -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/json-duplicate-keys-with-proto-and-normal": {
+    "note": "packages/domain-harness/src/standard-expression.ts:71-73 input has '__proto__' among keys even when duplicated and overwritten -> Object.entries yields '__proto__' -> forbidden -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-limit-not-options-maxInputBytes": {
+    "note": "packages/domain-harness/src/standard-expression.ts:150 AST parse uses hard.maxInputBytes=32768 not options.maxInputBytes: LIT_ONE (27 bytes) > options.maxInputBytes 5 still passes AST parse; input '{}' is 2 bytes <=5 -> returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/input-limit-uses-options-maxInputBytes": {
+    "note": "packages/domain-harness/src/standard-expression.ts:151,43 input parse uses limits.maxInputBytes: '{}' length 2 > maxInputBytes 1 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/input-json-invalid-but-byte-limit-first": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43 L43 checks text.length/byteLength before JSON.parse L44: 101 bytes > maxInputBytes 100 -> EXPRESSION_LIMIT (not INPUT syntax code).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-json-invalid-but-byte-limit-first": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43 AST text 32769 bytes > hard 32768 -> L43 EXPRESSION_LIMIT before JSON.parse (even for AST).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-valid-json-padded-to-32768-exact": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43,44 padding valid AST JSON with 32768-27 leading spaces gives text.length=32768 and bytes=32768 (not >32768) -> JSON.parse ignores whitespace -> returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/ast-valid-json-padded-to-32769-over": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43 padded AST text length 32769 > 32768 -> EXPRESSION_LIMIT before JSON.parse despite being valid JSON with whitespace.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/ast-valid-json-padded-cjk-byte-boundary": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43 AST literal string of 100 '\u6587' (300 UTF-8 bytes <= maxStringBytes 4096) plus trailing JSON whitespace to exactly 32768 UTF-8 bytes (UTF-16 length 32568 <=32768) -> parses and returns the 100-'\u6587' string.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587\u6587"
+    }
+  },
+  "expression-b04/ast-cjk-over-utf8-but-under-32768-u16": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43 AST with 11000 '\u6587' inside literal string has UTF-16 length ~11025 <=32768 but UTF-8 bytes 33025 >32768 -> L43 second disjunct triggers EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-omitted-two-args": {
+    "note": "packages/domain-harness/src/standard-expression.ts:148 default parameter options = {} applies when omitted -> limitsOf({}) returns hard defaults -> lit(1) returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/options-explicit-null-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:25 default param only applies to undefined; explicit null fails !options at L25 -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-explicit-false-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:25 !false is true -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-explicit-zero-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:25 !0 is true -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-explicit-empty-string-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:25 !'' is true -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-explicit-number-42-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:25 typeof 42 !== 'object' -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-explicit-string-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:25 typeof 'limits' !== 'object' -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-array-rejected": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-27 typeof [] is 'object' but Object.getPrototypeOf([]) is Array.prototype (neither Object.prototype nor null) -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-maxOperations-bool-true-limit-code": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 read('maxOperations') finds data descriptor value true; typeof true !== 'number' -> fail('EXPRESSION_LIMIT') (not INPUT).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-maxOperations-null-limit-code": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 value null has typeof 'object' !== 'number' -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-maxOperations-NaN": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 Number.isSafeInteger(NaN) is false -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-maxOperations-Infinity": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 Number.isSafeInteger(Infinity) is false -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-maxOperations-neg-infinity": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 Number.isSafeInteger(-Infinity) is false -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-maxOperations-2pow53-unsafe": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 Number.isSafeInteger(2^53) is false -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-maxOperations-neg-zero-accepted-as-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33,154 limitsOf accepts -0 (isSafeInteger(-0) true, -0 < 0 false) and returns it as maxOperations; run charge checks operations(0) >= -0 which is true -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-maxOperations-float-2-dot-0": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 2.0 is an integer value (Number.isSafeInteger(2.0) true), within [0,256]; lit(1) charges once (0>=2 false -> 1) and returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/options-maxInputBytes-zero-limit-on-input-parse": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33,151,43 maxInputBytes=0 passes limitsOf (>=0, <=32768); input '{}' is 2 bytes > 0 -> parse L43 EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/options-maxStringBytes-zero-with-empty-string-literal": {
+    "note": "packages/domain-harness/src/standard-expression.ts:56 empty string '' has 0 UTF-8 bytes, 0 > maxStringBytes 0 is false -> literal '' passes scalar and returns ''.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": ""
+    }
+  },
+  "expression-b04/options-maxStringBytes-zero-with-nonempty-string-literal": {
+    "note": "packages/domain-harness/src/standard-expression.ts:56 'a' is 1 UTF-8 byte > maxStringBytes 0 -> scalar throws EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/option-maxAstNodes-hard-exact": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33,88,116,154 option maxAstNodes=128 equals hard[maxAstNodes] (value > hard is false) so limitsOf accepts it; lit(1) within all default/other hard bounds returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/option-maxAstNodes-one-over-hard": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 option maxAstNodes=129 > hard.maxAstNodes (128) -> read() fails EXPRESSION_LIMIT before AST parsing.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/option-maxAstDepth-hard-exact": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33,88,116,154 option maxAstDepth=16 equals hard[maxAstDepth] (value > hard is false) so limitsOf accepts it; lit(1) within all default/other hard bounds returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/option-maxAstDepth-one-over-hard": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 option maxAstDepth=17 > hard.maxAstDepth (16) -> read() fails EXPRESSION_LIMIT before AST parsing.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/option-maxInputBytes-hard-exact": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33,88,116,154 option maxInputBytes=32768 equals hard[maxInputBytes] (value > hard is false) so limitsOf accepts it; lit(1) within all default/other hard bounds returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/option-maxInputBytes-one-over-hard": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 option maxInputBytes=32769 > hard.maxInputBytes (32768) -> read() fails EXPRESSION_LIMIT before AST parsing.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/option-maxOperations-hard-exact": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33,88,116,154 option maxOperations=256 equals hard[maxOperations] (value > hard is false) so limitsOf accepts it; lit(1) within all default/other hard bounds returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/option-maxOperations-one-over-hard": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 option maxOperations=257 > hard.maxOperations (256) -> read() fails EXPRESSION_LIMIT before AST parsing.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/option-maxPathSegments-hard-exact": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33,88,116,154 option maxPathSegments=8 equals hard[maxPathSegments] (value > hard is false) so limitsOf accepts it; lit(1) within all default/other hard bounds returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/option-maxPathSegments-one-over-hard": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 option maxPathSegments=9 > hard.maxPathSegments (8) -> read() fails EXPRESSION_LIMIT before AST parsing.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/option-maxStringBytes-hard-exact": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33,88,116,154 option maxStringBytes=4096 equals hard[maxStringBytes] (value > hard is false) so limitsOf accepts it; lit(1) within all default/other hard bounds returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/option-maxStringBytes-one-over-hard": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 option maxStringBytes=4097 > hard.maxStringBytes (4096) -> read() fails EXPRESSION_LIMIT before AST parsing.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/option-maxAstNodes-zero-value": {
+    "note": "packages/domain-harness/src/standard-expression.ts:88 maxAstNodes=0 allowed by limitsOf (0>=0), but validateAst ++nodes=1 > 0 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/option-maxAstDepth-zero-value": {
+    "note": "packages/domain-harness/src/standard-expression.ts:88 maxAstDepth=0 allowed by limitsOf, root visit depth 1 > 0 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/option-maxInputBytes-zero-value": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33,43 maxInputBytes=0 allowed by limitsOf; input '{}' length 2 > 0 at input parse L43 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/option-maxOperations-zero-value": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33,154 maxOperations=0 allowed by limitsOf; root charge sees 0>=0 -> EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/option-maxPathSegments-zero-value": {
+    "note": "packages/domain-harness/src/standard-expression.ts:95-96 maxPathSegments=0 only bounds get path length; lit(1) is literal node with no path and input '{}' has no keys -> unaffected -> returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/option-maxStringBytes-zero-value": {
+    "note": "packages/domain-harness/src/standard-expression.ts:56 maxStringBytes=0 bounds only strings; lit(1) is number and input '{}' has no string keys or values -> returns 1.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression-b04/phase-options-before-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:149-150 evaluate calls limitsOf(options) first at L149 -> maxOperations -1 throws EXPRESSION_LIMIT before AST text parse.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/phase-ast-bytes-before-ast-json": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43,150 '!'*40000 has 40000 > hard.maxInputBytes 32768 -> L43 EXPRESSION_LIMIT before JSON.parse.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/phase-ast-invalid-json-before-input-invalid-json": {
+    "note": "packages/domain-harness/src/standard-expression.ts:150-151 L150 parses/validates AST before L151 parses input -> bad AST JSON gives EXPRESSION_INVALID before input syntax would give INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/phase-ast-invalid-shape-before-input-invalid-json": {
+    "note": "packages/domain-harness/src/standard-expression.ts:150-151,113 validateAst runs inside L150 before input parse L151 -> unknown op throws EXPRESSION_INVALID before bad input JSON (which would be INPUT).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/phase-ast-invalid-shape-before-input-over-bytes": {
+    "note": "packages/domain-harness/src/standard-expression.ts:150-151 AST validateAst fails unknown op with EXPRESSION_INVALID before L151 input byte limit (LIMIT) is checked.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/phase-ast-string-limit-before-input-invalid-json": {
+    "note": "packages/domain-harness/src/standard-expression.ts:92,56,151 AST literal '\u6587' exceeds maxStringBytes 2 during validateAst L150 -> EXPRESSION_LIMIT before input JSON syntax check at L151.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/phase-input-bytes-before-input-json": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43,151 'bad input long' is 14 bytes > maxInputBytes 5 -> L43 EXPRESSION_LIMIT before JSON.parse L44 (which would give INPUT).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/phase-input-validate-before-eval-budget": {
+    "note": "packages/domain-harness/src/standard-expression.ts:152-154,174 evaluate calls validateInput (L152) before run/charge (L154) -> unsafe input integer throws EXPRESSION_INPUT before maxOperations 0 charge (LIMIT).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/phase-validate-whole-ast-before-input-parse": {
+    "note": "packages/domain-harness/src/standard-expression.ts:82-83,150 literal with extra key 'x' has 3 keys -> exact fails EXPRESSION_INVALID before input JSON parsing.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/phase-budget-before-get-missing": {
+    "note": "packages/domain-harness/src/standard-expression.ts:154,156,163 run(get) executes charge() at L156 before path loop and hasOwn L163 -> maxOperations 0 fails EXPRESSION_LIMIT before missing-key INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/phase-eval-div0-vs-input-missing": {
+    "note": "packages/domain-harness/src/standard-expression.ts:136,163,171 div(lit(1), get('missing')): run evaluates args[1] get('missing') before calling binary(); get throws EXPRESSION_INPUT before binary div checks b===0.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/phase-ast-forbidden-path-vs-input-forbidden-key": {
+    "note": "packages/domain-harness/src/standard-expression.ts:98,150-152 validateAst L150 checks get path segment 'constructor'/'__proto__' forbidden -> EXPRESSION_INVALID before input L151/L152 (which would throw INPUT).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-arguments-object-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'arguments-object' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-arguments-object-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'arguments-object' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-boxed-number-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'boxed-number' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-boxed-number-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'boxed-number' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-class-instance-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'class-instance' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-class-instance-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'class-instance' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-cyclic-object-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'cyclic-object' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-cyclic-object-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'cyclic-object' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-date-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'date' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-date-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'date' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-function-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'function' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-function-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'function' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-frozen-object-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'frozen-object' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-frozen-object-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'frozen-object' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-getter-limits-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'getter-limits' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-getter-limits-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'getter-limits' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-getter-object-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'getter-object' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-getter-object-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'getter-object' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-map-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'map' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-map-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'map' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-non-enumerable-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'non-enumerable' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-non-enumerable-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'non-enumerable' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-promise-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'promise' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-promise-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'promise' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-proxy-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'proxy' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-proxy-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'proxy' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-regexp-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'regexp' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-regexp-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'regexp' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-set-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'set' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-set-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'set' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-symbol-key-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 special 'symbol-key' is not a JS string -> parse L42 typeof text !== 'string' -> fail('EXPRESSION_INVALID') without touching properties/traps.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-symbol-key-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42,151 AST LIT_TRUE parses/validates first; special 'symbol-key' as inputJson fails typeof !== 'string' at L42 with code EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-function-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:25 function options: typeof options !== 'object' (typeof is 'function') -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-promise-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-27 Promise options prototype is Promise.prototype (not Object.prototype/null) -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-date-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-27 Date prototype is Date.prototype -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-map-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-27 Map prototype is Map.prototype -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-set-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-27 Set prototype is Set.prototype -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-class-instance-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-27 class Widget instance prototype is Widget.prototype, not Object.prototype/null -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-boxed-number-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-27 Object(1) prototype is Number.prototype -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-regexp-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-27 RegExp prototype is RegExp.prototype -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-cyclic-object-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-38 cyclic {self:...} has proto Object.prototype and none of the 6 limit own keys -> defaults; limitsOf never iterates keys -> lit(true) returns true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/special-getter-object-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-38 {get op(){...}} has proto Object.prototype; limitsOf only reads descriptors of the 6 limit keys (not 'op') -> all default -> lit(true) returns true (getter never called).",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/special-getter-limits-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:29-31 getOwnPropertyDescriptor(options,'maxOperations') finds accessor descriptor without 'value' -> Object.hasOwn(descriptor,'value') false -> EXPRESSION_INPUT before getter runs.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-proxy-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:25 types.isProxy(options) detects Proxy without invoking traps -> EXPRESSION_INPUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-frozen-object-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-38 Object.freeze({a:1}) still has Object.prototype proto; 'a' is not a limit key -> defaults -> lit(true) returns true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/special-non-enumerable-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:28-38 non-enumerable 'hidden' key is ignored; 'a' is not a limit key; proto Object.prototype -> defaults -> returns true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/special-symbol-key-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:29-35 symbol keys are not among the 6 string limit keys queried by getOwnPropertyDescriptor; 'a' not a limit key -> defaults -> true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/special-arguments-object-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-38 ECMAScript arguments exotic object [[Prototype]] is %Object.prototype% and own keys ('0','1','length','callee') are none of the 6 limit keys -> defaults -> true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/special-null-proto-options-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-27 Object.create(null) proto is null which passes L27 (proto === null); own data maxOperations=1 valid -> lit(true) charges once (0>=1 false) -> returns true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/special-non-enum-limit-zero-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:29-30,154 Object.getOwnPropertyDescriptor finds non-enumerable own data property maxOperations=0 (enumerability irrelevant) -> limits.maxOperations=0 -> charge 0>=0 fails EXPRESSION_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression-b04/special-own-proto-key-options-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:26-35 ECMAScript JSON.parse defines '__proto__' as own data property via CreateDataProperty without changing [[Prototype]] (stays Object.prototype); limitsOf reads only maxOperations own data value 1 and ignores '__proto__' -> lit(true) returns true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression-b04/err-shape-EXPRESSION_INVALID": {
+    "note": "packages/domain-harness/src/standard-expression.ts:23 fail throws new TypeError('EXPRESSION_INVALID'): native TypeError instance (proto === TypeError.prototype, instanceof TypeError true), name 'TypeError', message is code, Object.keys(err) empty because Error name/message are non-enumerable and fail adds no properties.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "threw",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "name",
+          {
+            "t": "str",
+            "v": "TypeError"
+          }
+        ],
+        [
+          "message",
+          {
+            "t": "str",
+            "v": "EXPRESSION_INVALID"
+          }
+        ],
+        [
+          "ownKeys",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "isTypeError",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "protoIsTypeError",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "expression-b04/err-shape-EXPRESSION_LIMIT": {
+    "note": "packages/domain-harness/src/standard-expression.ts:23 fail throws new TypeError('EXPRESSION_LIMIT'): native TypeError instance (proto === TypeError.prototype, instanceof TypeError true), name 'TypeError', message is code, Object.keys(err) empty because Error name/message are non-enumerable and fail adds no properties.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "threw",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "name",
+          {
+            "t": "str",
+            "v": "TypeError"
+          }
+        ],
+        [
+          "message",
+          {
+            "t": "str",
+            "v": "EXPRESSION_LIMIT"
+          }
+        ],
+        [
+          "ownKeys",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "isTypeError",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "protoIsTypeError",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "expression-b04/err-shape-EXPRESSION_INPUT": {
+    "note": "packages/domain-harness/src/standard-expression.ts:23 fail throws new TypeError('EXPRESSION_INPUT'): native TypeError instance (proto === TypeError.prototype, instanceof TypeError true), name 'TypeError', message is code, Object.keys(err) empty because Error name/message are non-enumerable and fail adds no properties.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "threw",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "name",
+          {
+            "t": "str",
+            "v": "TypeError"
+          }
+        ],
+        [
+          "message",
+          {
+            "t": "str",
+            "v": "EXPRESSION_INPUT"
+          }
+        ],
+        [
+          "ownKeys",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "isTypeError",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "protoIsTypeError",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "expression-b04/err-shape-EXPRESSION_EVALUATION": {
+    "note": "packages/domain-harness/src/standard-expression.ts:23 fail throws new TypeError('EXPRESSION_EVALUATION'): native TypeError instance (proto === TypeError.prototype, instanceof TypeError true), name 'TypeError', message is code, Object.keys(err) empty because Error name/message are non-enumerable and fail adds no properties.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "threw",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "name",
+          {
+            "t": "str",
+            "v": "TypeError"
+          }
+        ],
+        [
+          "message",
+          {
+            "t": "str",
+            "v": "EXPRESSION_EVALUATION"
+          }
+        ],
+        [
+          "ownKeys",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "isTypeError",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "protoIsTypeError",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "expression-b04/multi-call-stateless-after-limits-and-errors": {
+    "note": "packages/domain-harness/src/standard-expression.ts:149-174 each evaluate call creates fresh local limits, ast, input, operations counter; a maxOperations=0 LIMIT, forbidden input key INPUT, and div-by-zero EVALUATION throw do not leak state into subsequent lit calls (return 7 then 1).",
+    "kind": "return",
+    "value": {
+      "t": "arr",
+      "v": {
+        "n": 5,
+        "items": [
+          [
+            0,
+            {
+              "t": "obj",
+              "v": [
+                [
+                  "ok",
+                  {
+                    "t": "bool",
+                    "v": false
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "t": "str",
+                    "v": "TypeError"
+                  }
+                ],
+                [
+                  "message",
+                  {
+                    "t": "str",
+                    "v": "EXPRESSION_LIMIT"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            1,
+            {
+              "t": "obj",
+              "v": [
+                [
+                  "ok",
+                  {
+                    "t": "bool",
+                    "v": false
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "t": "str",
+                    "v": "TypeError"
+                  }
+                ],
+                [
+                  "message",
+                  {
+                    "t": "str",
+                    "v": "EXPRESSION_INPUT"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            2,
+            {
+              "t": "obj",
+              "v": [
+                [
+                  "ok",
+                  {
+                    "t": "bool",
+                    "v": true
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "num",
+                    "v": "401c000000000000"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            3,
+            {
+              "t": "obj",
+              "v": [
+                [
+                  "ok",
+                  {
+                    "t": "bool",
+                    "v": false
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "t": "str",
+                    "v": "TypeError"
+                  }
+                ],
+                [
+                  "message",
+                  {
+                    "t": "str",
+                    "v": "EXPRESSION_EVALUATION"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            4,
+            {
+              "t": "obj",
+              "v": [
+                [
+                  "ok",
+                  {
+                    "t": "bool",
+                    "v": true
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "num",
+                    "v": "3ff0000000000000"
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    }
+  }
+}
