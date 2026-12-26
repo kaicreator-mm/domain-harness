@@ -58,7 +58,7 @@ class WorkflowElement(abc.ABC, Generic[InputT, OutputT]):
     @abc.abstractmethod
     async def run(self, input: InputT) -> StandardWorkflowOutcome[OutputT]:
         """执行业务逻辑并 resolve 出六态结果。"""
-        raise NotImplementedError
+        ...
 
 
 def _is_async_fn(fn: Any) -> bool:

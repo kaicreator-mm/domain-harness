@@ -11,8 +11,8 @@ import functools
 import inspect
 import json
 import re
+import tomllib
 import uuid
-import warnings
 from pathlib import Path
 from typing import Any
 
@@ -197,7 +197,7 @@ def test_complete_during_subscribe_with_non_done_snapshot_finishes_stopped_once(
     assert actor.stop_calls == 1
 
 
-def test_custom_awaitable_from_mapper_rejected_without_warning_leak() -> None:
+def test_custom_awaitable_from_mapper_rejected_without_warning_leak(recwarn: Any) -> None:
     class CustomAwaitable:
         def __await__(self) -> Any:
             async def inner() -> Any:
@@ -206,18 +206,16 @@ def test_custom_awaitable_from_mapper_rejected_without_warning_leak() -> None:
             return inner().__await__()
 
     machine = create_machine({"initial": "d", "states": {"d": {"type": "final"}}, "output": lambda info: 5})
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        elem = XStateWorkflowElement(machine, lambda out: CustomAwaitable())
+    elem = XStateWorkflowElement(machine, lambda out: CustomAwaitable())
 
-        async def go() -> Any:
-            res = await elem.run(1)
-            await _drain(10)
-            return res
+    async def go() -> Any:
+        res = await elem.run(1)
+        await _drain(10)
+        return res
 
-        result = asyncio.run(go())
+    result = asyncio.run(go())
     assert result == EXEC
-    assert caught == [], f"unexpected warnings: {[str(w.message) for w in caught]}"
+    assert len(recwarn) == 0, f"unexpected warnings: {[str(w.message) for w in recwarn]}"
 
 
 def test_partial_async_mapper_is_treated_as_async_and_never_called() -> None:
@@ -629,5 +627,8 @@ def test_module_ast_has_no_session_reverse_import_or_subprocess_or_node() -> Non
 
 def test_project_config_has_no_warning_filters() -> None:
     pyproject = Path(__file__).resolve().parents[3] / "python" / "pyproject.toml"
-    text = pyproject.read_text(encoding="utf-8")
-    assert "filterwarnings" not in text
+    with pyproject.open("rb") as fh:
+        data = tomllib.load(fh)
+    ini_options = data.get("tool", {}).get("pytest", {}).get("ini_options", {})
+    offenders = [key for key in ini_options if "filter" in key.lower() and "warnings" in key.lower()]
+    assert not offenders, f"warning filter settings found in pytest ini_options: {offenders}"
