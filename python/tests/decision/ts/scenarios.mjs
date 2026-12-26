@@ -30,11 +30,11 @@ function buildCallback(spec, ctx) {
     case 'equal-json':
       return (_key, left, right) => { hit(); return JSON.stringify(left) === JSON.stringify(right); };
     case 'equal-async':
-      return async (_key, _left, _right) => { hit(); throw new Error('PRIVATE'); };
+      return async () => { hit(); throw new Error('PRIVATE'); };
     case 'equal-return':
-      return (_key, left, right) => { hit(); return materialize(spec.value, ctx); };
+      return () => { hit(); return materialize(spec.value, ctx); };
     case 'equal-throw':
-      return (_key, _left, _right) => { hit(); throw new Error(spec.message); };
+      return () => { hit(); throw new Error(spec.message); };
     case 'rank-const':
       return () => { hit(); return spec.value; };
     case 'rank-by-source-id':
@@ -105,7 +105,7 @@ function buildCallback(spec, ctx) {
 
 const SPECIALS = {
   'async-fn': () => async () => true,
-  'promise-reject': (_marker, _ctx) => Promise.reject(new Error(_marker.message)),
+  'promise-reject': _marker => Promise.reject(new Error(_marker.message)),
   'promise-resolve': (marker, ctx) => Promise.resolve(materialize(marker.value, ctx)),
 };
 
@@ -145,10 +145,8 @@ const DEC_LIMITS = { maxItems: 32, maxDependencies: 64 };
 const INV_LIMITS = { maxItems: 32, maxDependencies: 64 };
 
 const req = (key, accepts = ['authority']) => ({ key, accepts });
-const obs = (key, extra = {}) => ({ key, origin: 'authority', state: 'known', value: 1, source: SRC, ...extra });
 const known = (key, value, extra = {}) => ({ key, origin: 'authority', state: 'known', value, source: SRC, ...extra });
 const stateObs = (key, state) => ({ key, origin: 'authority', state, source: SRC });
-const withSource = (source, extra = {}) => ({ ...extra, source });
 const sparse = (length, pairs) => {
   const a = new Array(length);
   for (const [index, item] of pairs) a[index] = item;
