@@ -26,27 +26,27 @@ function makeCore(id, order, { start, exit, ctorError, noInit } = {}) {
     constructor() {
       if (ctorError) throw ctorError();
     }
-    start(ctx) {
-      this._ctx = ctx;
-      return start ? start(ctx) : undefined;
+    start(initCtx) {
+      this._initCtx = initCtx;
+      return start ? start(initCtx) : undefined;
     }
   }
   if (exit !== undefined) {
-    Init.prototype[Symbol.asyncDispose] = function () { return exit(this._ctx); };
+    Init.prototype[Symbol.asyncDispose] = function () { return exit(this._initCtx); };
   }
   return { packageMeta, Init };
 }
 
-function tracedCore(id, order, opts = {}) {
+function tracedCore(dc, id, order, opts = {}) {
   const label = opts.label ?? id;
-  const start = opts.start ?? ((ctx) => {
-    trace(ctx, 'start:' + label);
-    fx(ctx, label + ':start');
+  const start = opts.start ?? ((initCtx) => {
+    trace(dc, 'start:' + label);
+    fx(dc, label + ':start');
     if (opts.failInit) throw new Error(opts.initMessage ?? ('Init failure: ' + label));
   });
-  const exit = opts.noExit ? undefined : (opts.exit ?? ((ctx) => {
-    trace(ctx, 'exit:' + label);
-    fx(ctx, label + ':exit');
+  const exit = opts.noExit ? undefined : (opts.exit ?? (() => {
+    trace(dc, 'exit:' + label);
+    fx(dc, label + ':exit');
     if (opts.failExit) throw new Error(opts.exitMessage ?? ('Exit failure: ' + label));
   }));
   return makeCore(opts.metaId ?? id, order, { start, exit, ctorError: opts.ctorError, noInit: opts.noInit });
@@ -70,10 +70,10 @@ const cases = [
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
       const cores = [
-        tracedCore('business', 6),
-        tracedCore('no-init', 3, { noInit: true }),
-        tracedCore('kdp', 0),
-        tracedCore('sdk', 4, { failExit: true, exitMessage: 'sensitive-sdk-exit-token' }),
+        tracedCore(ctx, 'business', 6),
+        tracedCore(ctx, 'no-init', 3, { noInit: true }),
+        tracedCore(ctx, 'kdp', 0),
+        tracedCore(ctx, 'sdk', 4, { failExit: true, exitMessage: 'sensitive-sdk-exit-token' }),
       ];
       const kernel = new api.KernelLifecycle(cores, defLogger(ctx));
       const result = await kernel.run({ appId: 'reference-app' }, () => {
@@ -90,7 +90,7 @@ const cases = [
     input: [],
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
-      const cores = [tracedCore('b', 1), tracedCore('a', 1), tracedCore('z', 0)];
+      const cores = [tracedCore(ctx, 'b', 1), tracedCore(ctx, 'a', 1), tracedCore(ctx, 'z', 0)];
       const kernel = new api.KernelLifecycle(cores, defLogger(ctx));
       await kernel.start({ appId: 'ties' });
       const value = await kernel.execute(() => ({ total: 3, label: 'ok' }));
@@ -113,7 +113,7 @@ const cases = [
     input: [],
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
-      const cores = [tracedCore('c1', 1, { noInit: true }), tracedCore('c2', 0, { noInit: true })];
+      const cores = [tracedCore(ctx, 'c1', 1, { noInit: true }), tracedCore(ctx, 'c2', 0, { noInit: true })];
       const kernel = new api.KernelLifecycle(cores, defLogger(ctx));
       const value = await kernel.run({ appId: 'no-init' }, () => 'done');
       return value;
@@ -187,9 +187,9 @@ const cases = [
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
       const cores = [
-        tracedCore('first', 1),
-        tracedCore('second', 2, { failInit: true, initMessage: 'SECRET_TOKEN_INIT_42' }),
-        tracedCore('third', 3),
+        tracedCore(ctx, 'first', 1),
+        tracedCore(ctx, 'second', 2, { failInit: true, initMessage: 'SECRET_TOKEN_INIT_42' }),
+        tracedCore(ctx, 'third', 3),
       ];
       const kernel = new api.KernelLifecycle(cores, defLogger(ctx));
       let failure;
@@ -208,9 +208,9 @@ const cases = [
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
       const cores = [
-        tracedCore('a', 1),
-        tracedCore('b', 2, { ctorError: () => new Error('ctor boom secret 999') }),
-        tracedCore('c', 3),
+        tracedCore(ctx, 'a', 1),
+        tracedCore(ctx, 'b', 2, { ctorError: () => new Error('ctor boom secret 999') }),
+        tracedCore(ctx, 'c', 3),
       ];
       const kernel = new api.KernelLifecycle(cores, defLogger(ctx));
       return await kernel.start({ appId: 'ctor-fail' });
@@ -229,8 +229,8 @@ const cases = [
     doubles: lfDoubles(),
     run: async (api, [rootError], ctx) => {
       const cores = [
-        tracedCore('a', 0),
-        tracedCore('b', 1, {
+        tracedCore(ctx, 'a', 0),
+        tracedCore(ctx, 'b', 1, {
           start: async (c) => {
             trace(ctx, 'start:b');
             fx(ctx, 'b:start');
@@ -273,8 +273,8 @@ const cases = [
       const gateA = gate();
       const enteredB = gate();
       const cores = [
-        tracedCore('A', 0),
-        tracedCore('B', 1, {
+        tracedCore(ctx, 'A', 0),
+        tracedCore(ctx, 'B', 1, {
           start: async (c) => {
             trace(ctx, 'start:B');
             fx(ctx, 'B:start');
@@ -283,7 +283,7 @@ const cases = [
             trace(ctx, 'finish:B');
           },
         }),
-        tracedCore('C', 2),
+        tracedCore(ctx, 'C', 2),
       ];
       const kernel = new api.KernelLifecycle(cores, defLogger(ctx));
       const startOutcome = kernel.start({ appId: 'conc' }).then(
@@ -308,8 +308,8 @@ const cases = [
       const enteredB = gate();
       const logs = [];
       const cores = [
-        tracedCore('p1', 1),
-        tracedCore('p2', 2, {
+        tracedCore(ctx, 'p1', 1),
+        tracedCore(ctx, 'p2', 2, {
           start: async () => {
             trace(ctx, 'start:p2');
             fx(ctx, 'p2:start');
@@ -318,7 +318,7 @@ const cases = [
             throw rootCause;
           },
         }),
-        tracedCore('p3', 3),
+        tracedCore(ctx, 'p3', 3),
       ];
       const kernel = new api.KernelLifecycle(cores, {
         error: (r) => { logs.push(r); fx(ctx, 'logger:' + r.event); },
@@ -353,7 +353,7 @@ const cases = [
       }
       const kernel = new api.KernelLifecycle([
         { packageMeta: { id: 'kdp', role: 'core', order: 0 }, Init: SuspendedInit },
-        tracedCore('B', 1),
+        tracedCore(ctx, 'B', 1),
       ], defLogger(ctx));
       const running = kernel.run({ appId: 'block' }, () => { trace(ctx, 'business'); });
       const failure = running.then(() => null, (error) => error);
@@ -481,7 +481,7 @@ const cases = [
       const gateP = gate();
       const logs = [];
       const kernel = new api.KernelLifecycle([
-        tracedCore('resource', 0, { label: 'resource' }),
+        tracedCore(ctx, 'resource', 0, { label: 'resource' }),
       ], { error: (log) => { logs.push(log); } });
       const running = kernel.run({ appId: 'biz-close' }, async () => {
         trace(ctx, 'business:started');
@@ -505,9 +505,9 @@ const cases = [
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
       const kernel = new api.KernelLifecycle([
-        tracedCore('kdp', 0, { failExit: true, exitMessage: 'sensitive kdp password=abc' }),
-        tracedCore('sdk', 1, { failExit: true, exitMessage: 'sensitive sdk token=def' }),
-        tracedCore('biz', 2, { failExit: true, exitMessage: 'sensitive biz key=ghi' }),
+        tracedCore(ctx, 'kdp', 0, { failExit: true, exitMessage: 'sensitive kdp password=abc' }),
+        tracedCore(ctx, 'sdk', 1, { failExit: true, exitMessage: 'sensitive sdk token=def' }),
+        tracedCore(ctx, 'biz', 2, { failExit: true, exitMessage: 'sensitive biz key=ghi' }),
       ], defLogger(ctx));
       return await kernel.run({ appId: 'exit-fail' }, () => 'biz-value');
     },
@@ -570,9 +570,9 @@ const cases = [
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
       const cores = [
-        tracedCore('plain1', 0, { noExit: true }),
-        tracedCore('withExit', 1),
-        tracedCore('plain2', 2, { noExit: true }),
+        tracedCore(ctx, 'plain1', 0, { noExit: true }),
+        tracedCore(ctx, 'withExit', 1),
+        tracedCore(ctx, 'plain2', 2, { noExit: true }),
       ];
       const kernel = new api.KernelLifecycle(cores, defLogger(ctx));
       const value = await kernel.run({ appId: 'opt-exit' }, () => 'ok');
@@ -585,7 +585,7 @@ const cases = [
     input: [],
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
-      const kernel = new api.KernelLifecycle([tracedCore('kdp', 0)], defLogger(ctx));
+      const kernel = new api.KernelLifecycle([tracedCore(ctx, 'kdp', 0)], defLogger(ctx));
       await kernel.start({ appId: 'first' });
       try {
         await kernel.start({ appId: 'second' });
@@ -601,7 +601,7 @@ const cases = [
     input: [],
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
-      const kernel = new api.KernelLifecycle([tracedCore('kdp', 0)], defLogger(ctx));
+      const kernel = new api.KernelLifecycle([tracedCore(ctx, 'kdp', 0)], defLogger(ctx));
       await kernel[Symbol.asyncDispose]();
       const s = await kernel.start({ appId: 'late' }).then(() => null, (e) => e);
       const x = await kernel.execute(() => 1).then(() => null, (e) => e);
@@ -615,7 +615,7 @@ const cases = [
     run: async (api, _args, ctx) => {
       let bizCalls = 0;
       const business = () => { bizCalls += 1; trace(ctx, 'must-not-run'); return 0; };
-      const kernel = new api.KernelLifecycle([tracedCore('kdp', 0)], defLogger(ctx));
+      const kernel = new api.KernelLifecycle([tracedCore(ctx, 'kdp', 0)], defLogger(ctx));
       const before = await kernel.execute(business).then(() => null, (e) => ({ name: e.name, message: e.message }));
       await kernel.start({ appId: 'ok' });
       const during = await kernel.execute(() => 5);
@@ -636,7 +636,7 @@ const cases = [
     }],
     doubles: lfDoubles(),
     run: async (api, [context, rootError], ctx) => {
-      const kernel = new api.KernelLifecycle([tracedCore('kdp', 0)], defLogger(ctx));
+      const kernel = new api.KernelLifecycle([tracedCore(ctx, 'kdp', 0)], defLogger(ctx));
       await kernel.start(context);
       return await kernel.execute(() => { throw rootError; });
     },
@@ -646,7 +646,7 @@ const cases = [
     input: [],
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
-      const kernel = new api.KernelLifecycle([tracedCore('kdp', 0)], defLogger(ctx));
+      const kernel = new api.KernelLifecycle([tracedCore(ctx, 'kdp', 0)], defLogger(ctx));
       await kernel.start({ appId: 'vals' });
       const r1 = await kernel.execute(() => undefined);
       const r2 = await kernel.execute(() => null);
@@ -664,7 +664,7 @@ const cases = [
       const err2 = new Error('second secret B');
       const g1 = gate();
       const g2 = gate();
-      const kernel = new api.KernelLifecycle([tracedCore('kdp', 0)], defLogger(ctx));
+      const kernel = new api.KernelLifecycle([tracedCore(ctx, 'kdp', 0)], defLogger(ctx));
       await kernel.start({ appId: 'multi' });
       const b1 = () => {
         trace(ctx, 'b1:start');
@@ -693,9 +693,9 @@ const cases = [
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
       const cores = [
-        tracedCore('third', 3),
-        tracedCore('none', 2, { noInit: true }),
-        tracedCore('first', 1),
+        tracedCore(ctx, 'third', 3),
+        tracedCore(ctx, 'none', 2, { noInit: true }),
+        tracedCore(ctx, 'first', 1),
       ];
       const kernel = new api.KernelLifecycle(cores, defLogger(ctx));
       return await kernel.run({ appId: 'happy' }, async () => {
@@ -711,8 +711,8 @@ const cases = [
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
       const cores = [
-        tracedCore('ok', 0),
-        tracedCore('bad', 1, { failInit: true, initMessage: 'run init secret' }),
+        tracedCore(ctx, 'ok', 0),
+        tracedCore(ctx, 'bad', 1, { failInit: true, initMessage: 'run init secret' }),
       ];
       const kernel = new api.KernelLifecycle(cores, defLogger(ctx));
       return await kernel.run({ appId: 'run-fail' }, () => {
@@ -729,8 +729,8 @@ const cases = [
     run: async (api, _args, ctx) => {
       const primary = new Error('primary');
       const kernel = new api.KernelLifecycle([
-        tracedCore('kdp', 0),
-        tracedCore('sdk', 1, { failExit: true, exitMessage: 'exit secret' }),
+        tracedCore(ctx, 'kdp', 0),
+        tracedCore(ctx, 'sdk', 1, { failExit: true, exitMessage: 'exit secret' }),
       ], {
         error: () => { fx(ctx, 'logger-attempt'); throw new Error('logger secret failure'); },
       });
@@ -757,8 +757,8 @@ const cases = [
         },
       };
       const kernel = new api.KernelLifecycle([
-        tracedCore('kdp', 0),
-        tracedCore('sdk', 1, { failExit: true, exitMessage: 'exit secret' }),
+        tracedCore(ctx, 'kdp', 0),
+        tracedCore(ctx, 'sdk', 1, { failExit: true, exitMessage: 'exit secret' }),
       ], logger);
       let caught;
       try {
@@ -776,8 +776,8 @@ const cases = [
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
       const kernel = new api.KernelLifecycle([
-        tracedCore('kdp', 0),
-        tracedCore('bad', 1, { failInit: true, initMessage: 'Init failure: bad' }),
+        tracedCore(ctx, 'kdp', 0),
+        tracedCore(ctx, 'bad', 1, { failInit: true, initMessage: 'Init failure: bad' }),
       ], {
         error: () => {
           fx(ctx, 'logger-called');
@@ -820,9 +820,9 @@ const cases = [
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
       const cores = [
-        tracedCore('p0', 0, { metaId: 'bad id/密钥\n', failExit: true, exitMessage: 'e0 secret' }),
-        tracedCore('p1', 1, { metaId: 'x'.repeat(101), failExit: true, exitMessage: 'e1 secret' }),
-        tracedCore('p2', 2, { metaId: 'ok-id_2', failExit: true, exitMessage: 'e2 secret' }),
+        tracedCore(ctx, 'p0', 0, { metaId: 'bad id/密钥\n', failExit: true, exitMessage: 'e0 secret' }),
+        tracedCore(ctx, 'p1', 1, { metaId: 'x'.repeat(101), failExit: true, exitMessage: 'e1 secret' }),
+        tracedCore(ctx, 'p2', 2, { metaId: 'ok-id_2', failExit: true, exitMessage: 'e2 secret' }),
       ];
       const kernel = new api.KernelLifecycle(cores, defLogger(ctx));
       return await kernel.run({ appId: 'pkg-id' }, () => 'done');
@@ -834,11 +834,11 @@ const cases = [
     doubles: lfDoubles(),
     run: async (api, _args, ctx) => {
       const cores = [
-        tracedCore('b', 0.5),
-        tracedCore('a', 2.5),
-        tracedCore('z', -10),
-        tracedCore('m', -2.5),
-        tracedCore('y', 0),
+        tracedCore(ctx, 'b', 0.5),
+        tracedCore(ctx, 'a', 2.5),
+        tracedCore(ctx, 'z', -10),
+        tracedCore(ctx, 'm', -2.5),
+        tracedCore(ctx, 'y', 0),
       ];
       const kernel = new api.KernelLifecycle(cores, defLogger(ctx));
       await kernel.start({ appId: 'num-order' });

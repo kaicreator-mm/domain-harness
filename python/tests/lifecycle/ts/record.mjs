@@ -58,7 +58,19 @@ export async function main(argv = process.argv) {
     for (const scenarioCase of family.cases) {
       if (seen.has(scenarioCase.case)) throw new Error(`DUPLICATE_CASE ${scenarioCase.case}`);
       seen.add(scenarioCase.case);
-      const expected = await observe(scenarioCase, api, {});
+      const timeoutMs = 15000;
+      let timer;
+      let expected;
+      try {
+        expected = await Promise.race([
+          observe(scenarioCase, api, {}),
+          new Promise((_, reject) => {
+            timer = setTimeout(() => reject(new Error(`SCENARIO_TIMEOUT ${scenarioCase.case}`)), timeoutMs);
+          }),
+        ]);
+      } finally {
+        clearTimeout(timer);
+      }
       const record = buildRecord(
         scenarioCase,
         family.name,
