@@ -1,4 +1,4 @@
-"""B02 TS 参照逐条对照测试：1,784 条双录参照 + 手工期望 + A01 json-stringify 校准。"""
+"""B02 TS 参照逐条对照测试：1,828 条双录参照 + 手工期望 + A01 json-stringify 校准。"""
 from __future__ import annotations
 
 import hashlib
@@ -61,7 +61,7 @@ def test_dual_recordings_byte_identical_and_manifest_valid() -> None:
 
 
 def test_reference_counts_and_outcome_coverage() -> None:
-    assert len(RECORDS) == 1784
+    assert len(RECORDS) == 1828
     assert len({r.case for r in RECORDS}) == len(RECORDS)
     assert {r.scenario for r in RECORDS} == EXPECTED_FAMILIES
     for r in RECORDS:
