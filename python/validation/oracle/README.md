@@ -142,5 +142,5 @@ diffs = compare_case(record, obs)             # diff_observation(record.expected
 2. **双录不一致（`manifest.equal` 非 `True`）**：说明参照不可复现或存在未控制非确定性。必须排查根因；禁止挑选其中一份当作“真值”覆盖另一份。
 3. **`manifest.manual_mismatch` 非空**：
    - **保留两者**：不改写 TS 参照记录来迎合期望，也不为了清零而删期望。`test_reference.py` 与 `verify_manifest` 会复核 `manifest.json` 中的 `manual_mismatch` 与逐条重算结果完全一致。
-   - **若是人工推理错误**：在**单独的后续 git 提交**中修正该条期望，并在其 `note` 末尾追加 `CORRECTION: <错误原因与正确依据>`（git 历史保留初稿原值，禁止 amend 掉首次提交）。由于记录内嵌了录制时的 `manual` 字段，同一修正提交内须同步更新记录内嵌的 `manual` 与 `digest`（重跑录制器嵌入新 `manual` 即可），但 **`expected`（TS 实际观察）绝不允许改变**；本任务首录 87 条全部命中，`manual_mismatch` 为 0。
+   - **若是人工推理错误**：在**单独的后续 git 提交**中修正该条期望，并在其 `note` 末尾追加 `CORRECTION: <错误原因与正确依据>`（git 历史保留初稿原值，禁止 amend 掉首次提交）。由于记录内嵌了录制时的 `manual` 字段，同一修正提交内须同步更新记录内嵌的 `manual` 与 `digest`（重跑录制器嵌入新 `manual` 即可），但 **`expected`（TS 实际观察）绝不允许改变**；本任务首录 87 条全部命中；随后为 `doubles` 自检族追加 7 条（共 94 条），亦全部命中，`manual_mismatch` 为 0。
    - **若认为 TS 参照本身有矛盾**：**不要修改期望**，在汇报中单独列出（case、期望 TV、TS 实际 TV、依据文件:行），按 L2/L3 异常处理升级裁定。

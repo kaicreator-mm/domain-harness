@@ -25,7 +25,7 @@ def test_manifest_sha_consistent_and_verified(reference_dir: Path):
     for label in ("a", "b"):
         raw = (reference_dir / m["records"][label]["file"]).read_bytes()
         assert m["records"][label]["sha256"] == sha256_hex(raw)
-        assert m["records"][label]["cases"] == 1257
+        assert m["records"][label]["cases"] == 1267
     assert m["inventory_sha256"] == sha256_hex((reference_dir / "inventory.json").read_bytes())
     verified = manifest.verify_manifest(reference_dir)
     assert verified == m
@@ -34,8 +34,8 @@ def test_manifest_sha_consistent_and_verified(reference_dir: Path):
 def test_all_records_loadable_with_whitelist(reference_dir: Path, whitelist):
     recs_a = records.load_records(reference_dir / "ts-record-a.jsonl", whitelist=whitelist)
     recs_b = records.load_records(reference_dir / "ts-record-b.jsonl", whitelist=whitelist)
-    assert len(recs_a) == 1257 and len(recs_b) == 1257
-    assert len({r.case for r in recs_a}) == 1257
+    assert len(recs_a) == 1267 and len(recs_b) == 1267
+    assert len({r.case for r in recs_a}) == 1267
     assert [r.case for r in recs_a] == [r.case for r in recs_b]
     assert all(r.ts_sha == "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5" for r in recs_a)
 
@@ -50,7 +50,7 @@ def test_roundtrip_inputs_and_expected_zero_mismatches(records_a):
             restored = tagged.encode(tagged.decode(tv))
             if restored != tv:
                 mismatches.append((r.case, tv, restored))
-    assert checked >= 1257 * 2
+    assert checked >= 1267 * 2
     assert mismatches == [] and len(mismatches) == 0
 
 
