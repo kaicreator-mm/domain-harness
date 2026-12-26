@@ -37,10 +37,13 @@
 2. **方法形态与返回 awaitable**：为同时满足「同步阶段屏障」与「Promise → 可等待对象」，四个方法都是普通 `def`，返回内部 `_Flight`（实现 `collections.abc.Coroutine` ABC，包装共享 `asyncio.Task`/`Future`）。它支持 `await`、`asyncio.run(...)`（包括同一对象连续多次 `asyncio.run`）、`asyncio.create_task`、`asyncio.gather`，也可被重复 `await` 而不重复执行底层任务。`aclose()` 缓存并返回同一 `_Flight` 实例；`start`/`execute`/`aclose` 的阶段检查与同步前缀在方法调用当下同步执行，对齐 TS 非 async 的 `start`/`[Symbol.asyncDispose]` 以及 `async execute` 的同步前缀。若静态代码注解检查，方法返回类型标注为 `Coroutine[Any, Any, ...]`（本身是 `Awaitable`）。
 3. **JS `Symbol.asyncDispose` 映射**：`aclose()` + `__aenter__`/`__aexit__`（`__aexit__` 等待 `aclose()` 且不抑制上下文体内异常，对齐 TS `await using`/finally dispose 后重抛语义）。`PackageInitElement.aclose` 在 Protocol 注解中列出签名，但运行时按可选成员处理。
 4. **可选字段「缺键」与「值为 None」区分**：日志记录 dict 只放实际存在的字段。`DH_KDP_UNHANDLED` 只有 `event/stage/message` 三键；`DH_KDP_EXIT_FAILED` 有六个键。测试与比较器均显式验证了多一个 `componentId: None` 键会被判为 `extra` 差异。
-5. **异步调度与取消模型**：JS Promise 无取消语义，Python `await` 默认会把外层取消传播给被等 Task。本实现 `aclose()` 返回同一个 `_Flight`，由它实现的 `send`/`throw` 隔离确保某个等待者被取消时不会取消共享的启动/关闭 Task；同时所有内部 Task 都挂了异常检索回调（`task.exception()`），即使调用方放弃返回的 awaitable 也不会触发事件循环未检索异常报告。异步业务钩子（`async def start`）在 Python 中首次调度时开始执行函数体（JS 在调用时同步执行到首个 `await`），所有参照场景与单测都通过显式 gate/事件 `await` 同步因果点，从而消除任何跨端微任务调度差异（36 条记录连续 10 轮重放 + 36 条独立参数化测试全部 `diffs == []` 且零警告）。
+5. **异步调度与取消模型（每等待者代理隔离取消）**：JS Promise 无取消语义，Python `await` 默认会把外层取消沿 `_fut_waiter` 链传播给被等 Task。本实现四个方法返回的 `_Flight`（`_kernel.py:116-142`）在共享 Task/Future 尚未收敛时，把每个等待者（每次 `await` 迭代或每个 `send`/`throw` 驱动 Task）挂在一个**私有代理 Future** 上；共享 Task 收敛后由 `_mirror` 回调把结果/异常**单向**搬运到所有仍存活的代理（异常原对象逐字透传，代理自身也挂异常检索回调）。因此某个等待者被取消（`asyncio.Task.cancel()`、`asyncio.wait_for` 超时）只取消自己的代理，共享的启动/关闭/业务 Task 继续跑到自然结束，阶段照常走到 `running`/`stopped`，Exit 顺序与未取消时一致；同一 `_Flight` 可被重复/并发 `await`、传给 `asyncio.run`/`asyncio.create_task`/`asyncio.gather`，多个等待者拿到同一结果/同一异常原对象。`aclose()` 仍返回同一个 `_Flight`。所有内部 Task 与代理都挂了异常检索回调（`task.exception()`），即使调用方完全放弃返回的 awaitable 也不会触发事件循环未检索异常报告。显式取消隔离用例见 `python/tests/lifecycle/test_cancellation.py`（8 项，含 `wait_for` 超时后内核仍可用的场景）。异步业务钩子（`async def start`）在 Python 中首次调度时开始执行函数体（JS 在调用时同步执行到首个 `await`），所有参照场景与单测都通过显式 gate/事件 `await` 同步因果点，从而消除任何跨端微任务调度差异（36 条记录连续 10 轮重放 + 36 条独立参数化测试全部 `diffs == []` 且零警告）。
 6. **日志 logger 的 Promise 检测**：TS 用 `util.types.isPromise` 识别原生 Promise 并用 `.then` 挂拒绝吞没回调；Python 用 `inspect.isawaitable` 覆盖协程、`Future` 及通用 awaitable，达到同样的「不等待、不阻断、拒绝不逃逸」效果。对挂起的 logger `Future` 只挂回调而不创建额外后台 Task。
 7. **`LifecycleClosingError` 的 `err` TV `fields` 编码桥接（已解释、参照零改动）**：TS 构造函数写 `this.name = 'LifecycleClosingError'`，按 ECMAScript 规范产生**自有可枚举**的 `name` 属性，因此 `tagged.mjs` 的 `Object.keys(value)` 把 `name` 同时放进 envelope 和 `fields`（`fields` 为 `[['name', TV('LifecycleClosingError')]]`）。Python `tagged.py` 对普通异常固定从 `vars(exc)` 排除 `name`（正常自定义异常 `name` 在类属性上）。库内 `LifecycleClosingError` 保持正确的 `name` 与 message（`vars(exc)` 为空）；在测试驱动层 `helpers.py` 中，仅在逃逸出场景的 `LifecycleClosingError` 交给 `observe` 编码前桥接为 `TsError(exc.name, str(exc), {"name": exc.name})`，使其 TV 编码与 TS 逐字段一致。`reference/` 与 `dh_oracle` 完全未改；`LifecycleClosingError` 本身的行为断言（`name`、`str()`、类型、`isinstance`）在直接单测里独立验证。
 8. **抛出值域与 `err` 线码往返**：JS 可抛出字符串/数字等非 Error 原始值，Python 只能 `raise BaseException`。本任务的场景输入错误统一用线码 `err` TV（经 `dh_oracle.decode` 得到 `TsError`），业务或 Init 直接 `raise args[i]` 即可把自定义 `name`（如 `TypeError`）及自有 `fields`（如 `code`）原样透传并完整还原为同一 `err` TV，零差异。场景内构造的普通 JS `Error(msg)` 在 Python 侧用 `JsError`（`name='Error'`、空实例 `__dict__`）产生同样的 `err` TV（`fields=[]`）。
+9. **`packageMeta.order` 缺失时 Python 以 `TypeError` 拒绝（RV-B01-2）**：`CorePackageMetadata.order` 在 TS interface（`kernel-lifecycle.ts:7-10`）与 Python `TypedDict`（`_types.py`）里都是必填定型字段。TS `kernel-lifecycle.ts:140` 的比较器 `a.packageMeta.order - b.packageMeta.order` 在 `order` 缺失时得到 `NaN`，JS `Array.prototype.sort` 把 NaN 视为 0，**保持输入原序且不抛错**（隐式吞掉类型违约）；Python `_kernel.py:314` `sorted(list(self._cores), key=_core_order)` 对缺失键取到 `None`，`None` 与数值比较即抛 `TypeError`。按 L2 §1「应拒绝的调用」口径：缺失 `order` 属于类型违约，Python 以 `TypeError` 拒绝而不是静默按原序启动。
+10. **非字符串 `componentId` 时 Python 记 `unknown-component`（RV-B01-3）**：`enter` 的 `componentId` 合同类型是 `string | undefined`（`kernel-lifecycle.ts:156`）。JS `kernel-lifecycle.ts:162,165` 经 `RegExp.prototype.test` 的 ToString 强转把非字符串（如数字 `123` 变 `"123"`）隐式参与匹配，类型违约被宽松吞掉；Python `_kernel.py:340-341` 用 `isinstance(raw_id, str)` 显式定型，非字符串（`None`/`UNDEFINED` 按 TS `??` 语义先回退类名，不属于违约）一律记 `'unknown-component'`（只影响日志标识，不阻止进入）。与 B06 对非 str 参数的按类型拒绝处理同一口径。
+11. **`execute` 无运行中事件循环时同步抛 `RuntimeError`（RV-B01-4）**：TS `execute` 是 `async` 方法（`kernel-lifecycle.ts:190`），函数体在**调用当下**同步执行到第一个 `await`，其中同步调用了 `business()`（`kernel-lifecycle.ts:194` `flight = Promise.resolve(business())`）。Python 为保持「业务体在调用当下同步执行」这一 TS 对齐语义，必须在调用时就有运行中的事件循环来创建承载业务结果的 Task/Future，因此 `execute`（`_kernel.py:369`）在无运行中循环时同步抛 `RuntimeError`——这是 Python 特有的调用前置条件，而不是与 `_start_on_loop` 延迟绑定的不一致：`start`/`aclose`/`run` 不在调用时同步执行用户代码（业务/关闭体都封装后交给 Task），才能经 `_Flight(factory)` 延迟到首次 `await` 时再绑定事件循环。
 
 ## 4. TS 疑点与上游观察（不阻塞本任务，均已保留证据）
 
@@ -61,50 +64,51 @@
 - 手工期望与场景/录制器先提交，再录制参照：
   1. `f5b06243`：`manual.json`（33 条手工期望）、`scenarios.mjs`、薄 `record.mjs`、`doubles.json`、`__init__.py`、`.gitattributes`。
   2. `cf68ece5`：修复场景夹具中 `initContext` 形参遮蔽外层 double `ctx` 的问题（在任何正式参照录制之前）。
-  3. `552aaa54`：正式 TS 参照首录（Node `v22.23.3`，两个独立进程 `--label a` / `--label b`，`--sdk /d/xDev/_tmp/dh-py010-tsref/src`）写入 `reference/` 并提交。首录即双录逐字节一致（`cmp` 退出码 0，`manifest.equal == true`），`manual_total=33`、`manual_mismatch=1`（`lifecycle/same-element-twice-disposed-once`）。当时尚无任何 Python 实现。
+  3. `552aaa54`：正式 TS 参照首录（Node `v22.23.3`，两个独立进程 `--label a` / `--label b`，`--sdk <录制时本机的 TS 基线 sdk 临时目录>`）写入 `reference/` 并提交。首录即双录逐字节一致（`cmp` 退出码 0，`manifest.equal == true`），`manual_total=33`、`manual_mismatch=1`（`lifecycle/same-element-twice-disposed-once`）。当时尚无任何 Python 实现。
   4. `0925c3c3`：按 `README.md` §7 / `PROTOCOL.md` §7.3 协议，在单独提交中修正该条手工期望并在 `note` 末尾追加 `CORRECTION:`（说明初稿漏算第二次 `ctx.enter` 仍会在 `kernel-lifecycle.ts:172` 执行 `start`），重录仅更新内嵌 `manual` 与 `digest`。已用脚本逐条比较重录前后全部 36 条 `expected`：**`expected` 与 `552aaa54` 完全一致（True）**。最终 `manifest` 经 `dh_oracle.manifest.verify_manifest` 校验通过：`equal=True`、`manual_total=33`、`manual_mismatch=0`。
   5. `3a14df58`：提交 `python/src/domain_harness/lifecycle/` 实现（先于测试里程碑提交）。
   6. `2f48805a`：提交全部 pytest 测试与类型样例（随后文档提交在分支末端）。
 - 36 条记录中 `kind == 'return'` 25 条、`kind == 'throw'` 11 条（含二次 `start` 的普通 `Error`、透传业务 `Error`/`TypeError` 富字段、Init 根因等）；33 条带 `manual` 的记录全部与 TS 观察及 Python 候选观察一致（`diff_manual` 与 `diff_observation` 均 0 diff）。
-- 测试驱动方式：不依赖 `testkit.py`（本工位基线早于 PR #1985），也不从 `conftest` 导入任何名字；路径常量与 `decode → Context(record.doubles) → observe → diff_observation` 四步驱动写在 `python/tests/lifecycle/helpers.py`，辅助导入全部用包内相对导入。
+- 测试驱动方式：不依赖 `testkit.py`（本模块自带 `helpers.py`，沿用裸名/相对导入约定），也不从 `conftest` 导入任何名字；路径常量与 `decode → Context(record.doubles) → observe → diff_observation` 四步驱动写在 `python/tests/lifecycle/helpers.py`，辅助导入全部用包内相对导入。
 
 ## 6. 测试覆盖与变异自检
 
-验证入口 `python -m pytest -q python/tests/lifecycle/` 共 **80** 项测试（默认运行零警告）：
+验证入口 `python -m pytest -q python/tests/lifecycle/` 共 **88** 项测试（默认运行零警告）：
 
 | 测试文件 | 用例数 | 覆盖重点 |
 |---|---:|---|
 | `test_reference.py` | 43 | 36 条 TS 参照逐字段驱动（每条同时断言 `diff_observation == []`、`diff_manual == []` 与 `recwarn` 为空、无 `asyncio` 错误日志），外加 7 项账本/manifest/双录一致/白名单/域不变量/8 类篡改定位测试 |
 | `test_lifecycle.py` | 19 | 手工期望行为测试（L3 三包并发关闭、同步阶段屏障与同一 close 对象、二次启动三阶段拒绝、构造失败 vs `start` 失败、Exit 日志精确键集合与无凭据、`__eq__` 相同但不同实例均释放而同一实例只释放一次、可选/非可调用 Exit、迟到/退出中 `enter` 拒绝、未 `await` 子 `enter` 由 `pending` 屏障抽干、多并发业务错误与 `0`/`False`/`""` 透传、六态与独立通道原对象返回、`run` 清理后才传播、异步上下文释放与异常传播、四种 logger 故障不掩盖不阻塞且零未检索异常、dataclass/`init_factory` 包形态与顺序、ID 边界与回退、多业务一失败时关闭等待其余业务、context 浅拷贝与伪造 `enter` 覆盖） |
+| `test_cancellation.py` | 8 | README §3.5 取消隔离承诺（`start`/`aclose`/`execute`/`run` 四个 flight 各一条：等待者被 `Task.cancel()` 只取消自己的代理，共享 Task 未取消、阶段走到 `running`/`stopped`、Exit 顺序不变、同步阶段前缀保持；`asyncio.wait_for(k.start(...))` 超时后内核仍可 `execute`/`aclose`；多等待者一个取消其余拿到同一结果对象/同一异常原对象且日志只记一次；完全放弃返回的 awaitable 六种形态零未检索异常报告，敏感性自证见下） |
 | `test_surface.py` | 12 | API.tsv 8 行 `api_members` 与 `inventory.json` 成员/可选性/源码行号核对、`get_type_hints` 与 `__annotations__` 类型成员、`Literal`/`NotRequired`/`__required_keys__`/`__optional_keys__`、awaitable 实际调用、`async with`、隔离子进程（`-I -B` + `PYTHONDONTWRITEBYTECODE=1`）导入审计无网络/子进程/写文件副作用及独立运行 |
 | `test_guards.py` | 4 | 本模块两目录占位/警告过滤记号零命中自检（自检文件内记号用拼接片段构造，文件本身也不含字面记号）、无 `conftest`/`testkit` 导入与裸名辅助导入、`__init__.py`/`.gitattributes`、运行源码无 `dh_oracle`/第三方导入 |
 | `test_typing_assertions.py` | 1 | 执行 `typing_assertions.py`（`assert_type` ≥ 15 处、8 个公开名全引用）并 AST 核对 |
 | `test_wheel_lifecycle.py` | 1 | 离线 `--no-isolation` 构建 wheel，检查含全部 lifecycle 文件与 `py.typed`、不含 `dh_oracle` 或测试文件，解压到独立目录在 `-I -B` 子进程中脱离源码树运行生命周期 |
-| **合计** | **80** | |
+| **合计** | **88** | |
 
-此外在仓库外的临时目录对 `_kernel.py` 做了 11 个故障变异自检（取消同步 `stopping` 置位、正向而非逆序 Exit、把 `LifecycleClosingError` 也记为 `UNHANDLED`、业务日志塞 `None` 可选键、把错误原文写进 init 日志 message、去掉 `disposed` 去重、不等待 `business_flights`、降序排序、`enter` 失败不压栈、二次 `start` 抛 `LifecycleClosingError`、按 `hash` 而非身份去重）：**11/11 全部被现有测试杀死**（每个变异除触发自拷贝环境缺文件的账本路径外，均至少使 1 个以上行为或参照用例失败）。
+此外在仓库外的临时目录对 `_kernel.py` 做了 11 个故障变异自检（取消同步 `stopping` 置位、正向而非逆序 Exit、把 `LifecycleClosingError` 也记为 `UNHANDLED`、业务日志塞 `None` 可选键、把错误原文写进 init 日志 message、去掉 `disposed` 去重、不等待 `business_flights`、降序排序、`enter` 失败不压栈、二次 `start` 抛 `LifecycleClosingError`、按 `hash` 而非身份去重）：**11/11 全部被现有测试杀死**（每个变异除触发自拷贝环境缺文件的账本路径外，均至少使 1 个以上行为或参照用例失败）。B01-r2 另对 `_Flight.__await__` 做了第 12 个变异自证——还原为修复前的直接委托 `return self._ensure().__await__()`（等待者取消经 `_fut_waiter` 链传染共享 Task）：`test_cancellation.py` 8 项中 7 项失败、全部命中「共享 Task 未取消/其余等待者拿到同一结果/同一异常原对象」的隔离断言（唯一通过的 abandoned 用例不含取消路径，符合预期），其余 81 项不受影响；验证后已还原，工作树无残留。
 
 ## 7. 复现命令
 
-在工位根目录（`/d/xDev/domain-harness/dh-i1961-builder`）执行；解释器 `PY=/d/xDev/_tmp/dh-py010-b01/venv313/Scripts/python.exe`，回归需 `uv` 在 `PATH` 上。本工位基线早于 PR #1985，两棵既有测试树须分两次跑，不跑整树 `python`：
+在工位根目录（仓库工作树的根目录）执行；`PY` 为装有 `pytest`、`PyYAML`、`build`、`hatchling` 的 Python 3.13 解释器，wheel 相关测试需要 `uv` 在 `PATH` 上。测试临时产物默认写在系统临时目录的 `dh-py010-b01/` 下，可用环境变量 `DH_B01_TMP_DIR` 覆盖（指向仓库树内时测试会显式失败）。整树一次运行（基线已并入 PR #1985 的测试布局修复，不再分开跑）：
 
 ```bash
 export PYTHONDONTWRITEBYTECODE=1
-PY=/d/xDev/_tmp/dh-py010-b01/venv313/Scripts/python.exe
-$PY -B -m pytest -q -p no:cacheprovider python/tests/lifecycle/
-$PY -B -m pytest -q -p no:cacheprovider python/validation/oracle/
-$PY -B -m pytest -q -p no:cacheprovider python/tests/base/
+PY=<python-3.13-venv-解释器路径>
+$PY -B -m pytest -q -p no:cacheprovider python                    # 整树一次收集（当前 979 passed）
+$PY -B -m pytest -q -p no:cacheprovider python/tests/lifecycle/   # 任务入口（当前 88 passed）
+$PY -B -m pytest -q -p no:cacheprovider python/validation/oracle/ # oracle 单独入口（当前 238 passed）
 ```
 
-重录 TS 参照（仅在显式复核时；正式参照已提交，日常验证不需要 Node）：
+重录 TS 参照（仅在显式复核时；正式参照已提交，日常验证不需要 Node；`<临时目录>` 换成仓库外的任一空目录）：
 
 ```bash
 eval "$(fnm env)" && fnm use 22.23.3
-node python/tests/lifecycle/ts/record.mjs --sdk D:/xDev/_tmp/dh-py010-tsref/src \
-  --out D:/xDev/_tmp/dh-py010-b01/recheck-a --label a
-node python/tests/lifecycle/ts/record.mjs --sdk D:/xDev/_tmp/dh-py010-tsref/src \
-  --out D:/xDev/_tmp/dh-py010-b01/recheck-a --label b
-cmp /d/xDev/_tmp/dh-py010-b01/recheck-a/ts-record-a.jsonl /d/xDev/_tmp/dh-py010-b01/recheck-a/ts-record-b.jsonl
+node python/tests/lifecycle/ts/record.mjs --sdk <TS 基线 sdk 目录> \
+  --out <临时目录>/recheck-a --label a
+node python/tests/lifecycle/ts/record.mjs --sdk <TS 基线 sdk 目录> \
+  --out <临时目录>/recheck-a --label b
+cmp <临时目录>/recheck-a/ts-record-a.jsonl <临时目录>/recheck-a/ts-record-b.jsonl
 PYTHONPATH=python/validation/oracle $PY -B -m dh_oracle.manifest \
-  --reference D:/xDev/_tmp/dh-py010-b01/recheck-a --whitelist python/tests/lifecycle/ts/doubles.json
+  --reference <临时目录>/recheck-a --whitelist python/tests/lifecycle/ts/doubles.json
 ```

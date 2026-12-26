@@ -30,7 +30,14 @@ from domain_harness.lifecycle import (
     StaticCorePackage,
 )
 
-from .helpers import API_TSV_PATH, ORACLE_INVENTORY_PATH, REPO_ROOT, SRC_DIR
+from .helpers import (
+    API_TSV_PATH,
+    ORACLE_INVENTORY_PATH,
+    REPO_ROOT,
+    SRC_DIR,
+    TMP_BASE_DIR,
+    assert_outside_repo,
+)
 
 API_ROWS = [r for r in load_api_tsv(API_TSV_PATH) if r["task"] == "B01"]
 INVENTORY = load_inventory(ORACLE_INVENTORY_PATH)
@@ -58,7 +65,8 @@ TYPEDICT_NAMES = {
 
 PY_NAME_TO_MEMBER = {"[Symbol.asyncDispose]": "aclose"}
 
-TMP_ROOT = Path("/d/xDev/_tmp/dh-py010-b01/surface-subprocess")
+# 跨平台默认临时目录（DH_B01_TMP_DIR 或系统临时目录下 dh-py010-b01/surface-subprocess）；绝不写仓库树内。
+TMP_ROOT = TMP_BASE_DIR / "surface-subprocess"
 
 
 def _py_member(ts_member: str) -> str:
@@ -322,6 +330,7 @@ print("LIFECYCLE_RUN_OK")
 
 
 def test_subprocess_isolated_offline_import_and_async_context_no_side_effects() -> None:
+    assert_outside_repo(TMP_ROOT)
     TMP_ROOT.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="b01-sub-", dir=str(TMP_ROOT)))
     try:

@@ -10,9 +10,10 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from .helpers import PYTHON_DIR, SRC_DIR
+from .helpers import PYTHON_DIR, SRC_DIR, TMP_BASE_DIR, assert_outside_repo
 
-TMP_WHEEL_PARENT = Path("/d/xDev/_tmp/dh-py010-b01/wheel-tests")
+# 跨平台默认临时目录（DH_B01_TMP_DIR 或系统临时目录下 dh-py010-b01/wheel-tests）；绝不写仓库树内。
+TMP_WHEEL_PARENT = TMP_BASE_DIR / "wheel-tests"
 
 WHEEL_SNIPPET = r"""
 import asyncio
@@ -70,6 +71,7 @@ def _clean_env() -> dict[str, str]:
 
 
 def test_wheel_ships_lifecycle_modules_and_runs_without_source_tree(recwarn) -> None:
+    assert_outside_repo(TMP_WHEEL_PARENT)
     TMP_WHEEL_PARENT.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="b01-whl-", dir=str(TMP_WHEEL_PARENT)))
     try:

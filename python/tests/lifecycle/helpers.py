@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import os
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +39,19 @@ MANUAL_PATH = LIFECYCLE_TESTS_DIR / "ts" / "manual.json"
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
 SCENARIO_NAME = "lifecycle"
 EXPECTED_RECORD_COUNT = 36
+
+# 跨平台默认临时目录（系统临时目录下 dh-py010-b01，可用 DH_B01_TMP_DIR 覆盖）；绝不写仓库树内。
+TMP_BASE_DIR = Path(os.environ.get("DH_B01_TMP_DIR") or str(Path(tempfile.gettempdir()) / "dh-py010-b01"))
+
+
+def assert_outside_repo(path: Path) -> Path:
+    """生命周期测试的临时产物必须位于仓库树之外；把 ``DH_B01_TMP_DIR`` 指向仓库内时直接失败。"""
+    resolved = path.resolve()
+    assert resolved != REPO_ROOT and REPO_ROOT not in resolved.parents, (
+        f"lifecycle 测试临时产物必须位于仓库树之外（仓库根 {REPO_ROOT}，当前路径 {resolved}）；"
+        "请勿把 DH_B01_TMP_DIR 指向仓库目录。"
+    )
+    return resolved
 
 _LOG_BRIDGE_FIELDS = ("name",)
 
