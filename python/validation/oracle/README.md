@@ -99,6 +99,7 @@ PYTHONPATH=$O $PY -m dh_oracle.manifest --reference $O/reference --whitelist $O/
 ```
 
 说明：
+- 记录内嵌 `env {node, platform, arch}`（仅作环境说明，不参与摘要）。同一环境的双录必须逐字节相同；在**另一平台/Node 版本**重放时用 `dh_oracle.manifest.compare_record_files(a, b)`：`env_only=True` 表示除 `env` 外全部输入、期望与手工期望逐条一致（行为已跨平台复现），`diff_cases` 非空才是行为差异。
 - `--label a` 与 `--label b` 必须在两个独立 Node 进程中录制；`manifest.json` 的 `equal` 字段表示两份 JSONL 是否**逐字节相同**（双录一致性）。
 - `dh_oracle.manifest`（也可 `PYTHONPATH=$O $PY -m dh_oracle ...`）核对 `manifest.json` 记录的 `records.<label>.sha256`、`inventory_sha256` 与实际文件一致（不一致抛 `ProtocolError`），重算并写入：
   - `equal: bool`：a/b 文件逐字节是否相同；

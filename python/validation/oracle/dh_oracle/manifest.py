@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from . import compare, records
-from .tagged import ProtocolError, loads_strict, sha256_hex
+from .tagged import ProtocolError, canonical_json, loads_strict, sha256_hex
 
 MANIFEST_PROTOCOL = "dh-oracle/manifest/v1"
 DEFAULT_WHITELIST = Path(__file__).resolve().parent.parent / "scenarios" / "doubles.json"
@@ -134,6 +134,35 @@ def verify_manifest(directory: str | Path, whitelist: Any = None) -> dict[str, A
             raise ProtocolError("MANIFEST_SUMMARY_MISMATCH", f"/manifest/{key}",
                                 f"stored {manifest.get(key)!r} recomputed {summary[key]!r}")
     return dict(manifest)
+
+
+def compare_record_files(path_a: str | Path, path_b: str | Path) -> dict[str, Any]:
+    """Compare two record files the way qualification needs (PROTOCOL.md §7).
+
+    ``equal``: byte-identical (the same-environment double-record rule). ``env_only``: the files differ
+    only in each record's informational ``env`` object, i.e. a replay on another platform/Node
+    reproduced every input, expectation and manual expectation. Anything else lists ``diff_cases``.
+    """
+    def lines(path: str | Path) -> list[str]:
+        data = Path(path).read_bytes().decode("utf-8")
+        return [line for line in data.split("\n") if line]
+
+    def without_env(line: str) -> str:
+        node = loads_strict(line, "/line")
+        if not isinstance(node, dict) or "env" not in node:
+            raise ProtocolError("BAD_RECORD", "/line", "record without env")
+        node.pop("env")
+        return canonical_json(node)
+
+    left, right = lines(path_a), lines(path_b)
+    if left == right:
+        return {"equal": True, "env_only": False, "diff_cases": []}
+    diff_cases = []
+    if len(left) == len(right):
+        diff_cases = [json.loads(a)["case"] for a, b in zip(left, right) if without_env(a) != without_env(b)]
+    else:
+        diff_cases = ["<record count differs>"]
+    return {"equal": False, "env_only": not diff_cases, "diff_cases": diff_cases}
 
 
 def main(argv: list[str] | None = None) -> int:

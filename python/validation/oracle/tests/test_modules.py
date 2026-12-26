@@ -176,6 +176,28 @@ def test_compare_case_end_to_end_identical_and_diff():
     assert {"/actual/value/v", "/actual/effects/x"} <= {d.path for d in diffs}
 
 
+def test_compare_record_files_distinguishes_env_only_replay(reference_dir, tmp_path):
+    import json as _json
+    from dh_oracle import manifest as _m
+    src = reference_dir / "ts-record-a.jsonl"
+    assert _m.compare_record_files(src, reference_dir / "ts-record-b.jsonl") == {"equal": True, "env_only": False, "diff_cases": []}
+    replay = tmp_path / "replay.jsonl"
+    out = []
+    for line in src.read_text(encoding="ascii").splitlines():
+        node = _json.loads(line)
+        node["env"] = {"node": "v22.23.3", "platform": "linux", "arch": "x64"}
+        out.append(_json.dumps(node, ensure_ascii=True, separators=(",", ":")))
+    replay.write_text("\n".join(out) + "\n", encoding="ascii", newline="\n")
+    assert _m.compare_record_files(src, replay) == {"equal": False, "env_only": True, "diff_cases": []}
+    lines = out
+    first = _json.loads(lines[0])
+    first["expected"]["value"]["v"] = "tampered"
+    lines[0] = _json.dumps(first, ensure_ascii=True, separators=(",", ":"))
+    replay.write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
+    result = _m.compare_record_files(src, replay)
+    assert result["equal"] is False and result["env_only"] is False and result["diff_cases"] == [_json.loads(lines[0])["case"]]
+
+
 # ------------------------------------------------------------------ specials
 
 
@@ -184,7 +206,7 @@ def test_specials_keys_match_ts_scenarios_and_have_docstrings():
     start = text.index("export const SPECIALS = {")
     end = text.index("\n};", start)
     js_keys = re.findall(r"^\s*'([a-z-]+)':", text[start:end], flags=re.M)
-    assert len(js_keys) == 15 and len(set(js_keys)) == 15
+    assert len(js_keys) == 16 and len(set(js_keys)) == 16
     assert set(specials.SPECIALS) == set(js_keys)
     for key in js_keys:
         factory = specials.SPECIALS[key]

@@ -13,7 +13,7 @@ import json
 import math
 import re
 import struct
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 PROTOCOL = "dh-oracle/tagged/v1"
@@ -23,6 +23,7 @@ _INT_TEXT = re.compile(r"^-?(0|[1-9][0-9]*)$")
 _MS_TEXT = re.compile(r"^-?(0|[1-9][0-9]*)$")
 #: JS TimeClip limit: |ms| beyond this is an invalid Date (NaN) on the JS side.
 MAX_TIME_CLIP_MS = 8_640_000_000_000_000
+_EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 #: Canonical quiet NaN bit pattern. NaN sign/payload carry no API semantics and differ by
 #: CPU architecture, so both ends canonicalize NaN at encode time. ±0 and ±Infinity stay distinct.
 NAN_BITS = "7ff8000000000000"
@@ -149,6 +150,7 @@ def encode(value: Any, path: str = "/", depth: int = 0) -> dict[str, Any]:
     """Python value -> tagged wire object. Raises ``ProtocolError`` for unsupported values."""
     if depth > MAX_DEPTH:
         raise ProtocolError("DEPTH_EXCEEDED", path)
+    path = path.rstrip("/")          # the root "/" yields child paths like /v/items/0/v, never //v
     if value is UNDEFINED:
         return {"t": "undef", "v": None}
     if value is INVALID_DATE:
@@ -238,6 +240,7 @@ def decode(tv: Any, path: str = "/", depth: int = 0) -> Any:
     duplicate object keys, unsorted/duplicate array indexes and excessive depth."""
     if depth > MAX_DEPTH:
         raise ProtocolError("DEPTH_EXCEEDED", path)
+    path = path.rstrip("/")          # the root "/" yields leaf paths like /v, never //v
     tag, payload = _need_wire(tv, path)
     if tag == "undef":
         _check_payload_leaf(payload, tag, path)
@@ -282,7 +285,8 @@ def decode(tv: Any, path: str = "/", depth: int = 0) -> Any:
         if abs(ms) > MAX_TIME_CLIP_MS:
             return INVALID_DATE          # same outcome as JS new Date(ms) beyond TimeClip
         try:
-            return datetime.fromtimestamp(ms / 1000, tz=timezone.utc)
+            # Arithmetic, not fromtimestamp(): the C library behind it refuses far-future values on Windows.
+            return _EPOCH + timedelta(milliseconds=ms)
         except (OverflowError, OSError, ValueError) as exc:
             # Inside the JS range but outside Python's datetime (year > 9999): fail closed, located.
             raise ProtocolError("DATE_OUT_OF_RANGE", path + "/v", f"{ms} ms: {exc}") from None

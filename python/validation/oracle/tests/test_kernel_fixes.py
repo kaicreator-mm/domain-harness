@@ -6,6 +6,7 @@ convention, canonical base64, ASCII-only decimal payloads, overflow to ``NOT_A_J
 the distinction between duplicate keys and non-finite literals in strict JSON.
 """
 import copy
+from datetime import datetime, timezone
 
 import pytest
 
@@ -104,6 +105,20 @@ def test_date_payload_is_decimal_epoch_milliseconds(payload):
     for good in ("0", "-1", "1700000000123"):
         assert tagged.encode(tagged.decode({"t": "date", "v": good})) == {"t": "date", "v": good}
     assert tagged.encode(tagged.decode({"t": "date", "v": None})) == {"t": "date", "v": None}
+
+
+def test_date_payload_range_matches_js_time_clip_and_fails_closed_beyond_datetime():
+    """|ms| beyond the JS TimeClip limit is an invalid Date on both ends; inside the JS range but
+    outside Python's datetime (year > 9999) the Python decoder fails closed with a located error."""
+    limit = tagged.MAX_TIME_CLIP_MS
+    assert tagged.decode({"t": "date", "v": str(limit + 1)}) is tagged.INVALID_DATE
+    assert tagged.decode({"t": "date", "v": str(-limit - 1)}) is tagged.INVALID_DATE
+    assert tagged.encode(tagged.decode({"t": "date", "v": str(limit + 1)})) == {"t": "date", "v": None}
+    with pytest.raises(ProtocolError) as info:
+        tagged.decode({"t": "date", "v": "253402300800000"}, "/")   # year 10000: a valid JS Date, not a Python one
+    assert (info.value.code, info.value.path) == ("DATE_OUT_OF_RANGE", "/v")
+    last = datetime(9999, 12, 31, 23, 59, 59, 999000, tzinfo=timezone.utc)   # datetime.MAXYEAR
+    assert tagged.encode(tagged.decode(tagged.encode(last))) == {"t": "date", "v": "253402300799999"}
 
 
 def test_observation_wire_copy_is_detached():
