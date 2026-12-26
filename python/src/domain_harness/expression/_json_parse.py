@@ -12,8 +12,8 @@
 - 数字严格按 JSON 文法扫描后用 ``float(token)`` 转为 IEEE-754 binary64（与 JS ``JSON.parse``
   同为 round-to-nearest-even）：大整数令牌按 binary64 舍入，溢出得 ``±inf``，下溢得 ``±0``，
   ``-0`` 保留负号，全部由后续 ``validNumber``/``scalar`` 判定。不接受 ``NaN``/``Infinity``。
-- 字符串拒绝未转义的 ``< 0x20`` 控制字符，只接受 ``" \\ / b f n r t uXXXX`` 转义；合法高+低代理项
-  合并为单个 Unicode 码点（等价于 JS UTF-16 字符串），孤立代理项保留。
+- 字符串拒绝未转义的 ``< 0x20`` 控制字符，只接受双引号、反斜杠、正斜杠与 b/f/n/r/t/u（后接 4 位十六进制）
+  转义；合法高+低代理项合并为单个 Unicode 码点（等价于 JS UTF-16 字符串），孤立代理项保留。
 - 对象重复键按 ``CreateDataProperty`` 规则后者覆盖前者、保留首次插入位置（键先规范化代理对再入库）；
   关闭对象时按键的 JS 迭代序排列（规范数组索引键 ``0..2^32-2`` 数值升序在前，其余键按插入序），
   与 ``Object.entries`` / ``Object.keys`` 完全一致。
