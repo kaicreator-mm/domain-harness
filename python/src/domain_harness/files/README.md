@@ -178,7 +178,7 @@ TS `standard-files.ts:115` 使用 `stringify(safe, { schema: 'core', version: '1
 
 - **代码依据**：
   - `standard-files.ts:96-100` 传 `logLevel: 'silent'`，且只检查返回的第一个 `document` 的 `errors`/`warnings`；
-  - `node_modules/yaml/dist/public-api.js:65-77` `parseDocument` 中：
+  - `node_modules/yaml/dist/public-api.js:40-59` `parseDocument`（多文档分支在 `:46-52`，`silent` 时多文档不报错、只取首文档，`:58` 返回首个 `doc`）中：
     `else if (doc.options.logLevel !== 'silent') { doc.errors.push(new YAMLParseError(..., 'MULTIPLE_DOCS', ...)); break; }`
     因为 `logLevel === 'silent'`，多文档分支**既不 push `MULTIPLE_DOCS` 错误也不 `break`**，继续消费完流并只返回第一个 `doc`；后续文档的 errors/warnings 挂在后续各自的 `Document` 对象上，不影响第一个 `doc`；
   - `composer.js` 在 `doc-end`/`document` 切换与 `forceDoc` 下的行为还导致前导裸 `...` 产生首个空文档（`contents = null`）。
