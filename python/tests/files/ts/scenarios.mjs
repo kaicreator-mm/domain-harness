@@ -845,4 +845,73 @@ const addFamily = (name, cases) => families.push({ name, cases });
   addFamily('files-read-yaml', cases);
 }
 
+// round 5 追加（B02-r5）：文档根第 0 列行首 tab + props（anchor/tag，含带参数 verbatim tag）+ 流集合
+// 的 doc-start 豁免（关闭 round 4 遗留的最后一处已知合法输入窄差异）。
+// 手工期望先于参照录制提交；本块追加在 scenarios 末尾，既有 1,784 条记录的顺序与内容保持不变。
+// 每条期望的值均由 npm yaml@2.9.1 源码规则推导（compose-doc.js:18-25 / resolve-props.js / lexer.js），
+// 并与 TS 实际观察逐条核对一致。
+{
+  const note = (detail) => `standard-files.ts:96-104 ${detail}`;
+  // 成功侧规则前缀：文档级 resolveProps 的豁免链。
+  const ok = `compose-doc.js:18-25 文档级 resolveProps 的 next 为 flow-collection token，resolve-props.js:37-39 豁免 doc-start+flow-collection（space token 含 '\\t' 也不记录 tab），:26-31 与 :129-133 的 TAB_AS_INDENT 均不触发；lexer.js:319-345 parseDocument 以 pushSpaces(true)（:701-713，' ' 与 '\\t' 合并为单个 space token）收集行首空白后，pushIndicators（:635-663）按 '&'（pushUntil(isNotAnchorChar)，:87-88 invalidAnchorChars=' ,[]{}\\n\\r\\t'）与 '!'（pushTag :667-685，tagChars :85）交错 pushSpaces(true) 消费 props token，随后 switch（:332-345）命中 '['/'{' 即文档值 token；prop 后 space 满足 reqSpace（resolve-props.js:19-25 in-loop、:121-128 尾查）`;
+  const fail = `tab 被记录（resolve-props.js:37-39 豁免要求 indicator==='doc-start' 且 next?.type==='flow-collection'）后触发 TAB_AS_INDENT（:26-31 start tokens 内 tab space 之后首个 token 为 anchor/tag 且 atNewline，或 :129-133 尾查）→ standard-files.ts:100 Unsafe YAML -> FAILED DH_STD_FILE_INVALID`;
+  const rows = [
+    // ---------- 成功侧：tab + props + 流集合，豁免成立 ----------
+    ['r5-tabprops-anchor-flow-seq', '\t&x [1]', okVal([1]), `${ok}；anchor '&x' 挂到节点（compose-node.js:36 node.anchor = anchor.source.substring(1)）不影响 toJS -> SUCCEEDED [1]。`],
+    ['r5-tabprops-anchor-flow-map', '\t&x {a: 1}', okVal({ a: 1 }), `${ok} -> SUCCEEDED {"a":1}。`],
+    ['r5-tabprops-tag-flow-seq', '\t!!seq [1]', okVal([1]), `${ok}；'!!seq' 经 directives.js:104-142 tagName（'!!' 前缀 -> tag:yaml.org,2002:seq）与流序列类型匹配，走 compose-collection.js:26-31 快捷分支 -> SUCCEEDED [1]。`],
+    ['r5-tabprops-tag-flow-map', '\t!!map {a: 1}', okVal({ a: 1 }), `${ok}；同上（tag:yaml.org,2002:map）-> SUCCEEDED {"a":1}。`],
+    ['r5-tabprops-anchor-tag-order-a', '\t&x !!seq [1]', okVal([1]), `${ok}；anchor 与 tag 各至多一个（resolve-props.js:71-73 MULTIPLE_ANCHORS、:82-84 MULTIPLE_TAGS 均不触发），prop 间 space 满足 reqSpace（:19-25、:121-128）-> SUCCEEDED [1]。`],
+    ['r5-tabprops-anchor-tag-order-b', '\t!!seq &x [1]', okVal([1]), `${ok}；tag 与 anchor 顺序无关（pushIndicators :635-663 按 '&'/'!' 交错消费）-> SUCCEEDED [1]。`],
+    ['r5-tabprops-ws-around-props', '\t  &x  [1]', okVal([1]), `${ok}（'\\t  ' 与 '  ' 各合并为单个 space token，含 '\\t' 的命中豁免）-> SUCCEEDED [1]。`],
+    ['r5-tabprops-tab-between-props-flow', '\t&x\t[1]', okVal([1]), `${ok}；anchor 后的 '\\t' 由 pushIndicators 的 pushSpaces(true)（:640-663）并入单个 space token，仍命中 :37-39 豁免 -> SUCCEEDED [1]。`],
+    ['r5-tabprops-flow-two-items', '\t&x [a, b]', okVal(['a', 'b']), `${ok} -> SUCCEEDED ["a","b"]。`],
+    ['r5-tabprops-flow-multiline', '\t&x [a,\n b]', okVal(['a', 'b']), `首行 tab+props 同 ${ok}（豁免只看 next?.type==='flow-collection'，与换行无关）；流内第二行由 parseFlowCollection（lexer.js:355-383）处理，flow 上下文 tab 永不记录（resolve-props.js:35-36 flow 参数为真）-> SUCCEEDED ["a","b"]。`],
+    ['r5-tabprops-after-comment-line', '\t#\n\t&x [1]', okVal([1]), `首行 '\\t#' 为 space+comment（lexer.js:164-174 atLineEnd、parseDocument switch '#' :326-330 pushCount）+ newline；第 2 行 start=[space('\\t'),anchor,space] 同 ${ok} -> SUCCEEDED [1]。`],
+    ['r5-tabprops-after-docstart', '---\n\t&x [1]', okVal([1]), `doc-start 与其后的 newline、space('\\t')、anchor、space 全部入 doc.start（parser.js:400-419 document() 的 start case 列表）；:37-39 豁免仍成立（next=flow-collection），compose-doc.js:28-31 的 MISSING_CHAR 仅限 value 为 block-map/block-seq 且无换行 -> SUCCEEDED [1]。`],
+    ['r5-tabprops-same-line-docstart', '--- \t&x [1]', okVal([1]), `tab 在 '---' 同行（parseDocument pushSpaces(true) 将 ' \t' 合并为单个 space token 入 start，仍为 doc-start+flow-collection 豁免）-> SUCCEEDED [1]。`],
+    ['r5-tabprops-directive-docstart', '%YAML 1.2\n---\n\t&x [1]', okVal([1]), `指令行 + 显式 doc-start 后同 'r5-tabprops-after-docstart' 条规则 -> SUCCEEDED [1]。`],
+    ['r5-tabprops-space-tab-prefix', ' \t&x [1]', okVal([1]), `parseLineStart 的 pushSpaces(false)（lexer.js:301-308）先产出 space(' ')，parseDocument 的 pushSpaces(true) 再产出 space('\\t')；豁免不看 space token 个数 -> SUCCEEDED [1]。`],
+    ['r5-tabprops-cross-line-flow', '\t&x\n[1]', okVal([1]), `${ok}：props 后换行仍豁免——doc.start=[space('\\t'),anchor('&x'),newline]（parser.js:400-419 把 newline 入 start），reqSpace 由 newline token 满足（resolve-props.js:20-22 'newline' 在列），flow-seq-start 经 startBlockValue（parser.js:421-441）成为文档值，:37-39 只看 next?.type -> SUCCEEDED [1]。`],
+    // ---------- TS 实际 FAILED 的成功侧候选（任务书成功侧清单中两端一致为 FAILED 的三条） ----------
+    ['r5-tabprops-seq-item-tab-props-fail', '- \t&x [1]', FAIL_INVALID, `块序列 item（resolve-block-seq.js:17-23，indicator='seq-item-ind'、startOnNewline=true、parentIndent=bs.indent=0）的 start=[space(' \\t'),anchor,space]（'-' 后 [' \\t']* 由 parseBlockStart pushSpaces(true) lexer.js:311-317 合并）；:37-39 豁免要求 indicator==='doc-start'，seq-item-ind 下 tab 被记录（:33-41），'-'（case indicator :92-99）与 startOnNewline 使 atNewline=true，anchor 为 tab 后首个 start token -> :26-31 in-loop TAB_AS_INDENT -> FAILED。`],
+    ['r5-tabprops-map-value-tab-props-fail', 'a:\n  \t&x [1]', FAIL_INVALID, `块映射值 valueProps（resolve-block-map.js:66-73，indicator='map-value-ind'、startOnNewline=true）：sep=[map-value-ind,newline,space('  '),space('\\t'),anchor,space]（parser.js blockMap 把 ':' 后 newline/space/anchor 压入 it.sep）；newline 后 atNewline=true，space('\\t') 记录 tab（:33-41），anchor in-loop :26-31 TAB_AS_INDENT -> FAILED。`],
+    ['r5-tabprops-verbatim-tag-unknown-fail', '\t!<tag:example.com,2020:x> [1]', FAIL_INVALID, `tab+props+flow 的豁免本身成立（${ok}），失败与 tab 无关：verbatim tag 'tag:example.com,2020:x' 不在 schema.tags（compose-collection.js:62-64），knownTags 无此条 -> TAG_RESOLVE_FAILED warning（:68-71，onError 第 4 参 -> composer.js:65-68 warnings），standard-files.ts:100 对 document.warnings 同样抛 'Unsafe YAML' -> FAILED。`],
+    // ---------- 对照侧：必须仍然 FAILED ----------
+    ['r5-tabprops-block-seq-fail', '\t&x - a', FAIL_INVALID, `文档值 token 为 block-seq（pushIndicators :646-657 对 '-' 后随空白产出 seq-item-ind，parser.js startBlockValue 建 block-seq）-> next?.type!=='flow-collection'，space('\\t') 记录 tab，anchor 为 tab 后首个 start token -> :26-31 in-loop TAB_AS_INDENT（compose-collection.js:36-43 block-seq props 后缺换行的 MISSING_CHAR 同向）-> FAILED。`],
+    ['r5-tabprops-block-map-fail', '\t&x a: 1', FAIL_INVALID, `文档值经 scalar('a') + map-value-ind 组成 block-map（parser.js:443-460 scalar 遇 map-value-ind 建 block-map，getFirstKeyStartProps :30-47 把 space/anchor props 划入 item.start）-> next?.type==='block-map'，tab 记录后 anchor in-loop :26-31 -> FAILED。`],
+    ['r5-tabprops-anchor-only-eof-fail', '\t&x', FAIL_INVALID, `anchor 后即流尾：doc.value 为空（compose-doc.js:33-34 走 composeEmptyNode），next=undefined -> :37-39 豁免不成立，space('\\t') 记录 tab；start 内 anchor 为 tab 之后 token -> :26-31 in-loop（atNewline=startOnNewline=true）TAB_AS_INDENT -> FAILED。`],
+    ['r5-tabprops-quoted-scalar-fail', '\t&x "s"', FAIL_INVALID, `文档值 token 为 double-quoted-scalar -> 豁免不成立，space('\\t') 记录 tab，anchor in-loop :26-31 -> FAILED。`],
+    ['r5-tabprops-plain-scalar-fail', '\t&x 1', FAIL_INVALID, `文档值 token 为 scalar -> 同上（:26-31 in-loop TAB_AS_INDENT）-> FAILED。`],
+    ['r5-tabprops-alias-doc-fail', '\t*x [1]', FAIL_INVALID, `alias token 不入 doc.start（parser.js:400-419 document() 的 start case 列表无 alias；'*' 在 parseDocument :344-346 pushUntil(isNotAnchorChar) 后经 startBlockValue flowScalar 成为文档值 token）-> next?.type==='alias' 豁免不成立，space('\\t') 记录 tab；start 内 tab 之后无其它 token，:129-133 尾查 atNewline 且 tab.indent(0)<=parentIndent(0) -> TAB_AS_INDENT -> FAILED。`],
+    ['r5-tabprops-second-key-fail', 'a: 1\n\t&x [1]', FAIL_INVALID, `第 2 行是 block map 的第二个 key：resolve-block-map.js:21-28 keyProps（parentIndent=bm.indent=0）中 space('\\t') 记录 tab（:37-39 豁免仅 doc-start），anchor 为 tab 后首个 start token -> :26-31 in-loop TAB_AS_INDENT -> FAILED。`],
+    ['r5-tabprops-map-value-col0-fail', 'a:\n\t&x [1]', FAIL_INVALID, `值位置 valueProps（resolve-block-map.js:66-73）：sep=[map-value-ind,newline,space('\\t'),anchor,space]，newline 后 atNewline=true，tab 记录（:33-41），anchor in-loop :26-31 -> FAILED。`],
+    ['r5-tabprops-content-after-flow-fail', '\t&x [1] x', FAIL_INVALID, `文档值 [1] 之后的标量 'x' 被并入 flow-collection token 的 end（parser.js:471-483 lineEnd default 分支），resolve-end.js:31 报 'Unexpected scalar at node end' -> FAILED（与 tab 无关，:37-39 豁免不受影响）。`],
+    ['r5-tabprops-second-document-fail', '\t&x [1]\n\t&y [2]', FAIL_INVALID, `首文档在值后换行处 yield（parser.js:471-483 lineEnd newline -> pop），'&y' anchor token 落在 stream 态（parser.js:369-399 stream 的 case 列表无 anchor）-> 'Unexpected anchor token in YAML stream' error 挂到 document.errors -> FAILED。`],
+    ['r5-tabprops-local-tag-fail', '\t!x [1]', FAIL_INVALID, `失败与 tab 无关（space('\\t') 仍被 :37-39 豁免）：本地 tag '!x'（pushTag :667-685；directives.js:104-142 handle '!' 返回本地 tag）不在 schema.tags -> TAG_RESOLVE_FAILED warning（compose-collection.js:68-71）-> standard-files.ts:100 warnings 亦拒 -> FAILED。`],
+    ['r5-tabprops-comma-anchor-fail', '\t&x, y', FAIL_INVALID, `',' 不是 anchor 终止符（invalidAnchorChars=' ,[]{}\\n\\r\\t' lexer.js:87 不含逗号），anchor token 为 '&x,'；文档值为标量 'y' -> 豁免不成立，space('\\t') 记录 tab，anchor in-loop :26-31 -> FAILED。`],
+    ['r5-tabprops-cross-line-block-map-fail', '\t&x\n\ty: 1', FAIL_INVALID, `文档值 token 为 block-map（第 2 行标量 'y'+map-value-ind，parser.js:443-460；parseLineStart pushSpaces(false) 不含 '\\t'，parseDocument pushSpaces(true) 产出 space('\\t')）-> next?.type!=='flow-collection'，space('\\t') 记录 tab，anchor in-loop :26-31 -> FAILED。`],
+    // ---------- 收录与实现精度守卫 ----------
+    ['r5-tabprops-nospace-before-flow-fail', '\t&x[1]', FAIL_INVALID, `${ok} 中 prop 后必须 whitespace：anchor 后 pushSpaces(true) 无空白可并入，props 数组以 anchor 结束且 next=flow-collection -> :121-128 尾查 reqSpace MISSING_CHAR（'[' 不在 space/newline/comma 之列）-> FAILED。`],
+    ['r5-tabprops-empty-anchor-fail', '\t& [1]', FAIL_INVALID, `pushUntil(isNotAnchorChar) 在空格处止步，anchor token 为 '&'；compose-node.js:53-54 node.anchor==='' -> BAD_ALIAS 'Anchor cannot be an empty string'（错误非 warning）-> FAILED。`],
+    ['r5-tabprops-nonspecific-tag-ok', '\t! [1]', okVal([1]), `${ok}；pushTag :667-685 对裸 '!' 产出非特定 tag token，directives.js:105-106 tagName('!')==='!' -> compose-collection.js:24-25 非特定 tag 快捷分支按纯流集合处理 -> SUCCEEDED [1]。`],
+    ['r5-tabprops-two-anchors-fail', '\t&a &b [1]', FAIL_INVALID, `resolve-props.js:71-73 第二个 anchor -> MULTIPLE_ANCHORS -> FAILED（tab 本身被 :37-39 豁免，失败与 tab 无关）。`],
+    ['r5-tabprops-two-tags-fail', '\t!!a !!b [1]', FAIL_INVALID, `resolve-props.js:82-84 第二个 tag -> MULTIPLE_TAGS -> FAILED（tab 本身被豁免）。`],
+    ['r5-tabprops-cross-blank-line-flow-ok', '\t&x\n\n[1]', okVal([1]), `${ok} 跨行变体：props 后空行（newline token 仍入 doc.start）+ 流集合，:37-39 只看 next?.type -> SUCCEEDED [1]。`],
+    ['r5-tabprops-cross-indent-flow-ok', '\t&x\n\t[1]', okVal([1]), `${ok} 跨行变体：第 2 行 space('\\t') 亦入 doc.start 且同样命中 :37-39 豁免 -> SUCCEEDED [1]。`],
+    ['r5-tabprops-cross-comment-flow-ok', '\t&x\n#c\n[1]', okVal([1]), `${ok} 跨行变体：注释 token 在 start 内不改变 atNewline 语义（resolve-props.js:51-59 comment case 保存注释），文档值仍为 flow-collection -> SUCCEEDED [1]。`],
+    ['r5-tabprops-cross-block-seq-fail', '\t&x\n- a', FAIL_INVALID, `跨行后文档值 token 为 block-seq（'-' 后随空白产出 seq-item-ind，parser.js startBlockValue）-> 豁免不成立，space('\\t') 记录 tab，anchor in-loop :26-31 -> FAILED。`],
+    ['r5-tabprops-tag-nospace-flow-fail', '\t&x !!seq[1]', FAIL_INVALID, `tag 后无空白直接接 '['：props 以 tag 结束且 next=flow-collection -> resolve-props.js:121-128 尾查 reqSpace MISSING_CHAR -> FAILED（tab 本身被豁免）。`],
+    ['r5-tabprops-props-eol-no-collection-fail', '\t&x  ', FAIL_INVALID, `anchor 与尾随空白后即流尾：doc.value 为空、next=undefined -> 豁免不成立，space('\\t') 记录 tab，anchor in-loop :26-31 TAB_AS_INDENT -> FAILED。`],
+    ['r5-tabprops-cross-crlf-flow-ok', '\t&x\r\n[1]', okVal([1]), `${ok} 跨行变体（CRLF）：lexer pushNewline（:688-699）与 parser newline token 处理 '\r\n'，:37-39 豁免只看 next?.type -> SUCCEEDED [1]。`],
+  ];
+  const cases = rows.map(([slug, text, outcome, detail]) => ({
+    case: `files/read-yaml/${slug}`,
+    input: [E(text)],
+    manual: M(note(detail), outcome),
+    run: (api, [src]) => api.readYaml(src),
+  }));
+  addFamily('files-read-yaml', cases);
+}
+
 export const scenarios = families;
