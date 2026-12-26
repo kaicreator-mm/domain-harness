@@ -104,16 +104,17 @@ TS `standard-files.ts:115` 使用 `stringify(safe, { schema: 'core', version: '1
 
 ### 6.1 录制产物与双录一致性
 
-- 场景定义：`python/tests/files/ts/scenarios.mjs`（12 个 scenario 族，共 **1,669** 条 case）。
+- 场景定义：`python/tests/files/ts/scenarios.mjs`（12 个 scenario 族，共 **1,705** 条 case；round 3 在 `scenarios` 末尾追加 1 个 36 条的 `files-read-yaml` 块，既有 1,669 条 case 的位置、内容与手工期望完全未动）。
 - 录制 CLI：`python/tests/files/ts/record.mjs`（薄 CLI，支持 `--out`、`--label`、`--sdk`、`--ts-sha`）：
   - 内部 `import { observe, buildRecord, toLine } from '../../../validation/oracle/ts/record.mjs'`。注：A01 的 `oracle/ts/record.mjs` 中 `loadInventory` 是未导出的模块私有函数，因此未导入它；按任务书 §5「`inventory.json` 不必重复提交」，本目录 `reference/` 不重复提交 `inventory.json`（表面核对直接只读使用 A01 已提交的 `python/validation/oracle/reference/inventory.json`）。
   - `api` 由固定构建 `packages/domain-harness/dist/index.js` 与内部模块 `standard-files.js` 合并组成；`ts_sha` 固定为 `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5`；`--sdk` 默认 `/d/xDev/_tmp/dh-py010-tsref/src`（Windows 下自动归一化为盘符路径）。
   - `record.mjs` 不改动 `python/validation/oracle/` 只读文件。
 - 两次独立 Node `v22.23.3` 进程录制（`--label a` 与 `--label b`）到 `python/tests/files/reference/`：
   - `ts-record-a.jsonl` 与 `ts-record-b.jsonl` **逐字节相同**（`manifest.json` `equal: true`）；
-  - 条数：各 **1,669** 条，全部 `expected.kind == "return"`（TS 文件 API 自身捕获错误并返回三态 outcome）；
+  - 条数：各 **1,705** 条，全部 `expected.kind == "return"`（TS 文件 API 自身捕获错误并返回三态 outcome）；
   - SHA-256（两份相同，且与 git 提交内 blob sha256 核对一致，证明未被 `core.autocrlf` 改写）：
-    `f01ddde2e825cf7f6b160ffee4b94cc489bc48a1a79eb0aaabb82aebd89f1c0f`；
+    `aee523b710448341ad4e185bffafd8d497386ca5364504a82570cc46930047d7`；
+  - 追加不覆盖核验：新 `ts-record-a.jsonl` 的前 1,669 行连同换行符的 SHA-256 等于原整文件 SHA-256 `f01ddde2e825cf7f6b160ffee4b94cc489bc48a1a79eb0aaabb82aebd89f1c0f`（逐字节一致、顺序不变）；新 36 条手工期望先于录制单独提交（commit `4eb0c75900e342eb28cb2222ac1973cde3bd9953`），随后用两个独立 Node `v22.23.3` 进程录制 a、b 并经 `dh_oracle.manifest.update_manifest` / `verify_manifest` 校验。
   - `python/tests/files/.gitattributes` 写入 `reference/*.jsonl -text` 与 `reference/*.json -text`，确保任何检出（含 Windows `autocrlf=true`）保持 LF 精确字节。
 
 ### 6.2 场景族与覆盖统计
@@ -121,7 +122,7 @@ TS `standard-files.ts:115` 使用 `stringify(safe, { schema: 'core', version: '1
 | scenario 族名 | 候选驱动方式 | 条数 |
 |---|---|---:|
 | `files-read-json` | `read_json(decode(input[0]))` | 138 |
-| `files-read-yaml` | `read_yaml(decode(input[0]))` | 360 |
+| `files-read-yaml` | `read_yaml(decode(input[0]))` | 396 |
 | `files-write-json` | `write_json(decode(input[0]))`（含 `undef`/`NaN`/`±Infinity`/`-0`/稀疏空洞/`__proto__` 自有键/`bytes`/`bigint`/`date`/`err` 等线码值） | 72 |
 | `files-write-yaml` | `write_yaml(decode(input[0]))`（其中 `str-` 字符串样式用例 **232** 条，远超 ≥60 要求；直接族合计 899 条） | 899 |
 | `files-special-write-json` | 非线码 `SPECIALS[name]` 等价构造后 `write_json` | 20 |
@@ -130,11 +131,11 @@ TS `standard-files.ts:115` 使用 `stringify(safe, { schema: 'core', version: '1
 | `files-generated-write-json` / `files-generated-write-yaml` | `materialize` 描述符构造深度/宽度/输出字节展开边界值后写出 | 18 / 16 |
 | `files-roundtrip` | `write_*` 后 `read_*` 及 `read -> write -> read` 文本往返 | 56 |
 | `files-readers` | `JsonReader`/`YamlReader` 实例 `read`/`write` 与双资源复用 | 23 |
-| **合计** | | **1,669** |
+| **合计** | | **1,705** |
 
-结果分布（TS `expected`）：`SUCCEEDED` 1,256、`FAILED` 315、`UNKNOWN` 39、roundtrip 复合对象 56、reader 多结果数组 3；`FAILED` 中 `DH_STD_FILE_INVALID` 与 `DH_STD_FILE_SIZE` 均非空覆盖，`UNKNOWN` 覆盖 `DH_STD_FILE_INPUT`。
+结果分布（TS `expected`）：`SUCCEEDED` 1,283、`FAILED` 324、`UNKNOWN` 39、roundtrip 复合对象 56、reader 多结果数组 3；`FAILED` 中 `DH_STD_FILE_INVALID` 与 `DH_STD_FILE_SIZE` 均非空覆盖，`UNKNOWN` 覆盖 `DH_STD_FILE_INPUT`。
 
-- **手工期望**：46 条记录在录制时内嵌了依据 `standard-files.ts` 具体行号推导的 `manual` 期望（`note` 引用源码行号），被 `digest` 覆盖；测试用 `dh_oracle.diff_manual` 逐条验证与 TS 观察零不符（46/46 通过）。参照录制前已完成场景与手工期望编写，绝不以 Python 输出反推修改期望。
+- **手工期望**：82 条记录在录制时内嵌了依据 `standard-files.ts` 具体行号推导的 `manual` 期望（`note` 引用源码行号），被 `digest` 覆盖；测试用 `dh_oracle.diff_manual` 逐条验证与 TS 观察零不符（82/82 通过，`manifest.json` 记录 `manual_total: 82`、`manual_mismatch: []`）。其中 36 条为 round 3 新增，既有 46 条手工期望未改动；参照录制前已完成场景与手工期望编写并先行提交，绝不以 Python 输出反推修改期望。
 - **A01 `json-stringify` 校准**：从 A01 `reference/ts-record-a.jsonl` 的 88 条 `value/js-probe/json-stringify/*` 中用纯线码结构条件筛选出 **50** 条属于 `StandardJsonValue` 值域的记录（排除的 38 条是 `NaN`/`Infinity`/`undefined`/空洞/`bytes`/`date`/`err`/`bigint` 等——`JSON.stringify` 对它们有特殊转换，而 B02 `snapshot` 按契约拒绝；这些情形已由 B02 自身参照覆盖）。测试对 `snapshot` 后的值用生产同源数字/字符串/键序原语紧凑序列化，与 A01 `JSON.stringify` 字符串结果逐字节相等，并断言 `write_json` 对这 50 条全部 `SUCCEEDED`。
 
 ### 6.3 非线码特殊输入构造与替身白名单
@@ -163,12 +164,37 @@ TS `standard-files.ts:115` 使用 `stringify(safe, { schema: 'core', version: '1
 | D10 | 字符串编码口径 | 字节数统一按 UTF-8（孤立代理项按 U+FFFD 计 3 字节）；键长 1024 限制、多行双引号阈值 40 及 `doubleQuotedString` 的索引均按 UTF-16 码元计算（`_u16_chars`/`utf16_length`），避免 Python `len` 与 JS `.length` 在非 BMP/代理项上偏差。 | 参照 `write_json`/`write_yaml` 代理项用例 + A01 50 条校准 |
 | D11 | 极深 YAML 的栈溢出翻转点 | V8 在 YAML 深度约 875（flow）/968（块序列）处因原生 JS 栈大小溢出把 `SIZE` 变成 `INVALID`（阈值取决于 V8 栈参数而非冻结合同常量）。参照只录跨平台稳定区（64、65、100、500 与 20,000），避开宿主栈临界点（875 附近不写入参照，保证跨平台双录稳定）。 | 参照 `files-generated-read-yaml/depth-*` + `test_depth_budget_64_and_65_exact` |
 
-### 契约外极窄语法边界的已知差异（如实披露，未藏入参照）
+### 原极窄语法边界差异的消除与剩余已知差异（如实披露）
 
-以下极窄输入不在 `standard-files.ts`、任务书验收或相关 TS 测试要求内，未写入冻结参照（参照一旦提交绝不重录或删改）；在本实现与 TS 间存在已知小差异，如实说明：
+round 3 已将下述原披露的前两项**先写手工期望（含 TS 源码行号依据）并先行提交，再在两个独立 Node `v22.23.3` 进程录制进 TS 参照（第 1,670–1,705 条，只追加不改既有记录），最后修实现至零差异**。原 1,669 条参照与 46 条既有手工期望逐字节/逐条未变；全部 1,705 条正式参照与 82 条手工期望 100% 零差异通过：
 
-1. 流序列中以空隐式键开头的极罕见缩写形式 `[:]`、`[: 1]`：TS 2.9.1 解析为 `[{"": null}]`、`[{"": 1}]`，本实现 PyYAML 解析器判 `INVALID`（普通空键 `: 1`、`{: 1}`、块内 `: 1` 与 TS 一致，均有参照覆盖）。
-2. 纯随机 token 字符汤压力测试（2,500 条随机拼接的无意义 YAML token/分隔符串）中有 2 条（0.08%）在空白/花括号不配对混合极端情形与 TS 的容错错误恢复不同；在结构化真实 YAML 语料（5,007 条）与 `write_yaml -> read_yaml` 往返语料（1,200 条）上测试均为 **0** 差异。所有 1,669 条正式冻结参照与全部手工期望均 100% 零差异通过。
+1. **流序列空隐式键缩写 `[:]` / `[: 1]`（已消除，29 条空隐式键与守卫负例参照）**
+   - **实测标准 PyYAML 行为**：直接调用 `yaml.safe_load`（PyYAML `SafeLoader`）实测 `'[:]'`、`'[: 1]'`、`'[ : 1 ]'`、`'[: 1, a]'`、`'[a, : 1]'` 均抛 `yaml.parser.ParserError`（`while parsing a flow node`）；它甚至对 `': 1'`、`'{: 1}'` 也抛 `ParserError`，而本实现自定义的 `_CoreScanner`/`_CoreParser` 已对块/流映射裸 `ValueToken` 做了空键兼容，所以 `': 1'`、`'{: 1}'` 原本就是 `SUCCEEDED`。因此差异**不在 AST 组合层**，而在 **Scanner 的 `check_value` token 判定** 与 **Parser 的流序列入口状态** 两层：
+     - **Scanner 层（`[:]`、`{:}` 失败处）**：原 `_CoreScanner.check_value`（`_yaml_load.py`）只放行 `:` 后随空白、`,` 或已有待决简单键的情况，漏掉了 `] { } [`（npm `yaml` `lexer.js:649-659` `pushIndicators` 与 `flowIndicatorChars`（`lexer.js:82`）在 flow 中把 `:` 后随任何 `,[]{} ` 都词法为 `map-value-ind`；`[:]`/`{:}` 在 `:` 处 `check_value` 为假、`check_plain` 也为假，直接抛 `ScannerError`）。改为放行 `nxt in ",[]{}"` 后，与 `scan_plain` 的 flow `:` 截断条件（`lexer.js:580`）完全对齐。
+     - **Parser 层（`[: 1]` 等失败处）**：`[: 1]` 的 token 流是 `[FlowSequenceStartToken, ValueToken, ScalarToken('1'), FlowSequenceEndToken]`（**没有前置 `KeyToken`**）；PyYAML 原生 `parse_flow_sequence_entry` 只在 `check_token(KeyToken)` 时进入单对映射分支，裸 `ValueToken` 落入 `parse_flow_node()` 报 `ParserError`。新增 `_CoreParser.parse_flow_sequence_entry`（与 PyYAML 相同的 `marks`/逗号/结束符维护）+ `elif self.check_token(ValueToken):` 分支进入新状态 `parse_flow_sequence_empty_key`，先 `process_empty_scalar` 补空键再交给既有 `parse_flow_sequence_entry_mapping_value`（对应 npm `resolve-flow-collection.js:90,101-108` 有 `sep` 无 `key` 走单对映射并补空节点、`addPairToJSMap.js:39-41` `stringifyKey` 将 `null` 键转为 `""`）。
+   - **守卫未放宽**：`uniqueKeys`（如同一 flow map 内 `{: 1, : 2}`、`{ : , : }` 仍 `FAILED`）、未定义/超预算别名（`[: *missing]` 仍 `FAILED`，`[: &x 1, *x]` 合法成功）、标签拒绝（`[: !!js/function x]`、`[: !!timestamp 2023-01-01]` 仍 `FAILED`）均有新增 TS 参照负例锁定；1,669 条旧参照重跑零差异、零回归。
+
+2. **原随机 token 字符汤（`random.Random(777)`、2,500 条）中的 2 条差异（已消除，2 条原样录入参照 + 5 条 `TAB_AS_INDENT` 邻近对照）**
+   这 2 条改前**并非同为 FAILED**，而是两组**方向相反的 SUCCEEDED/FAILED 不一致**（现已全部消除，两端完全一致，该种子 2,500 条语料当前为 **0/2,500** 差异；结构化真实 YAML 5,007 条语料亦为 **0/5,007** 差异）：
+
+   - **第 1 条（种子 777 索引 969，参照用例 `files/read-yaml/soup1-tab-space-after-plain-scalar`）**
+     - 完整输入（`\n`/`\t` 为转义记号）：`'null}\n\n  {-\t '`（即 `null}`、换行、换行、两个空格、`{-`、一个制表符、一个空格）。
+     - 改前 TS 结果：`kind = SUCCEEDED`，完整 `value = "null}\n{-"`（字符串 `null}` + 换行 + `{-`）。
+     - 改前 Python 结果：`kind = FAILED`，`code = DH_STD_FILE_INVALID`（即 `{'kind': 'FAILED', 'failure': {'code': 'DH_STD_FILE_INVALID', 'message': 'Invalid or unsafe file value'}}`）。
+     - 根因（Scanner 空白消费循环层，`_CoreScanner.scan_to_next_token`）：行 3 的 `{-` 在块上下文被并入前续 plain 标量（块上下文中 `{`/`}` 是合法 plain 字符，与 npm `parsePlainScalar` 一致），标量后的尾随空白是 `\t` 紧跟 `' '`；原 `scan_to_next_token` 在 `not at_line_indent` 分支消费完 `\t` 后直接 `break`，没有继续消费紧跟其后的 `' '`，导致残留的空格进入 `fetch_more_tokens` 抛 `ScannerError`（`found character ' ' that cannot start any token`）。npm 端由 `lexer.js:701-713` `pushSpaces(true)` 把 `[' \t']*` 一次性作为空白消费，普通标量折叠后正常返回。
+     - 修法（局部、有界）：在该消费 tab 的分支末尾加 `continue` 回到空白循环顶部（随后继续消费空格、处理 `#` 注释分隔检查与换行），只影响空白跳过，不触碰任何 token 判定规则。
+
+   - **第 2 条（种子 777 索引 1948，参照用例 `files/read-yaml/soup2-tab-indent-before-block-map`）**
+     - 完整输入（`\n`/`\t` 为转义记号）：`':\n  \t\t-null[1, 2]"d"{*a\'s\'{k: v}%YAML 1.2'`（即第 1 行 `:`，第 2 行两个空格、两个 tab、随后 `-null[1, 2]"d"{*a's'{k: v}%YAML 1.2`）。
+     - 改前 TS 结果：`kind = FAILED`，`code = DH_STD_FILE_INVALID`（`failure` 完整对象为 `{'code': 'DH_STD_FILE_INVALID', 'message': 'Invalid or unsafe file value'}`；底层 TS `document.errors` 为单条 `TAB_AS_INDENT`：`Tabs are not allowed as indentation at line 2, column 1` 起的行 2 列 3 处 tab 报错，`standard-files.ts:100` 因 `errors` 非空抛 `Unsafe YAML` 转为 `INVALID`）。
+     - 改前 Python 结果：`kind = SUCCEEDED`，完整 `value = {"": {"-null[1, 2]\"d\"{*a's'{k": "v}%YAML 1.2"}}`（外层空键 `""` 映射到内层一个键为 `-null[1, 2]"d"{*a's'{k`、值为 `v}%YAML 1.2` 的对象）。
+     - 根因（Scanner 行前 tab 跳过启发式与 npm `resolveProps` 组合检查的差异）：第 2 行以两个空格开头使 `at_line_indent` 为真，原 `_CoreScanner.scan_to_next_token` 在 `column > 0` 分支调用 `_line_has_block_mapping_colon` 的行文本启发式判断本行是否有 `: `；该启发式把行内 plain 标量中的 `{` 当成流集合开端而累加 `depth`（且 `{` 未闭合），导致 `'{k: v}'` 里的 `: ` 因 `depth != 0` 被忽略，误判「本行无块映射冒号」而放行并跳过 `\t\t` 缩进；随后 PyYAML 把冒号后内容解析为嵌套块映射并返回 `SUCCEEDED`。npm `yaml` 在 CST 组合阶段 `compose/resolve-props.js:33-41` 对含 tab 的行首 `space` token 记录 `tab`，并在 `resolve-props.js:129-133` 发现其后节点 `next?.type === 'block-map'` 时直接产生 `TAB_AS_INDENT` 错误（注意并非 V8 或不可复现的错误恢复细节，而是明确的缩进规则）。
+     - 修法（局部、有界、只拒绝不放宽）：新增 `_validate_tab_indent(root, source)`（在 `parse_yaml_value` 中紧随 `_validate_ast` 之后对**首个文档 AST** 调用，因此不受 `logLevel: 'silent'` 下被忽略的后续文档影响），按 `resolve-props.js:26-31,33-41,129-133` 对齐块映射值/块序列项/文档根处行首 tab 的两类报错（`next` 为块映射/块序列，或换行后 `tab.indent <= parentIndent`）及同行 anchor/tag props 报错，并保留文档根流集合豁免；跳过 `process_empty_scalar` 产生的隐式空标量以免误伤。该守卫只会拒绝输入、绝不放宽任何既有校验。在 122,481 个去重对抗性随机输入对照中，未出现任何「基线==TS(SUCCEEDED) 而修复后变为非 TS 一致」的新误拒。
+
+3. **仍然保留的已解释差异（未写入本轮参照，如实披露）**
+   - **文档根第 0 列直接以 tab 后接流集合**：如转义输入 `'\t[x]'`、`'\t{"a": 1}'`（tab 在文档第 1 列、紧跟 `[`/`{`）。TS 因 `yaml resolve-props.js:37-38` 对 `indicator === 'doc-start'` 且 `next` 为 `flow-collection` 豁免 tab 而返回 `SUCCEEDED`（`["x"]` / `{"a": 1}`）；本实现 `_CoreScanner.scan_to_next_token` 对第 0 列非空白/注释行的前导 tab 沿用原有保守扫描限制而判 `FAILED / DH_STD_FILE_INVALID`。此差异本轮前即存在，不在 round 3 裁定两项内，未改动。
+   - **超大规模纯随机 tab/空白/符号拼接汤（非真实 YAML、未录入参照的压力测试）**：npm 的 CST `parser.js` props/`sep` 分组与 PyYAML 扫描器 token 化在极端混合 tab 上仍有少量残余差异。例如额外 30,000 条固定种子随机 tab 拼接串（种子 271828）上，基线约有 1,690 条与 TS 不同，本轮修复后净降至约 689 条且未引入新的误拒；同理在 flow `:` 对抗性随机串上仍有少量本轮范围外差异（如流映射作键时隐式空值的键字符串化格式细节）。以上均未藏入或篡改参照。
+
 
 ## 8. TS 疑点 / 与任务书补充说明的矛盾（保留 TS 参照，未改参照迎合）
 
@@ -217,8 +243,8 @@ TS `standard-files.ts:115` 使用 `stringify(safe, { schema: 'core', version: '1
 在工位根目录、使用 `PYTHONDONTWRITEBYTECODE=1` 运行（避免生成 `__pycache__`；`python/tests/conftest.py` 亦已设置 `sys.dont_write_bytecode = True`）：
 
 1. B02 主验证入口：
-   `/d/xDev/_tmp/dh-py010-b02/venv313/Scripts/python.exe -m pytest -q python/tests/files/`
-   结果：**exit code 0，1790 passed**（其中参数化 TS 参照对照 1,669 条 + A01 `json-stringify` 校准 50 条 + 双录/manifest/manual/覆盖/负例自检、表面 8 项核对、合同/预算/安全测试、值域边界测试、类型样例与 AST 核对）。
+   `/d/xDev/_tmp/dh-py010-b02/venv313/Scripts/python.exe -B -m pytest -q -p no:cacheprovider python/tests/files/`
+   结果：**exit code 0，1826 passed（0 警告）**（其中参数化 TS 参照对照 1,705 条 + A01 `json-stringify` 校准 50 条 + 双录/manifest/manual/覆盖/负例自检、表面 8 项核对、合同/预算/安全测试、值域边界测试、类型样例与 AST 核对）。
 2. 回归套件（分别运行均全绿，退出码均为 0）：
    - `/d/xDev/_tmp/dh-py010-b02/venv313/Scripts/python.exe -m pytest -q python/validation/oracle/` -> **237 passed（rc=0）**
    - `/d/xDev/_tmp/dh-py010-b02/venv313/Scripts/python.exe -m pytest -q python/tests/base/` -> **645 passed（rc=0）**（含 wheel 离线构建、全新 venv 安装导入审计、卸载后不可导入测试；构建的 wheel 包含 `files/` 子包且无警告过滤器）。

@@ -1,4 +1,4 @@
-"""B02 TS 参照逐条对照测试：1,669 条双录参照 + 手工期望 + A01 json-stringify 校准。"""
+"""B02 TS 参照逐条对照测试：1,705 条双录参照 + 手工期望 + A01 json-stringify 校准。"""
 from __future__ import annotations
 
 import hashlib
@@ -51,6 +51,8 @@ def test_dual_recordings_byte_identical_and_manifest_valid() -> None:
     assert manifest["protocol"] == "dh-oracle/manifest/v1"
     assert manifest["ts_sha"] == "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
     assert manifest["equal"] is True
+    assert manifest["manual_mismatch"] == [], "全部手工期望必须与 TS 观察一致（manual_mismatch 为空）"
+    assert manifest["manual_total"] == sum(1 for r in RECORDS if r.manual is not None)
     for label, raw in (("a", a_bytes), ("b", b_bytes)):
         info = manifest["records"][label]
         assert hashlib.sha256(raw).hexdigest() == info["sha256"]
@@ -59,7 +61,7 @@ def test_dual_recordings_byte_identical_and_manifest_valid() -> None:
 
 
 def test_reference_counts_and_outcome_coverage() -> None:
-    assert len(RECORDS) == 1669
+    assert len(RECORDS) == 1705
     assert len({r.case for r in RECORDS}) == len(RECORDS)
     assert {r.scenario for r in RECORDS} == EXPECTED_FAMILIES
     for r in RECORDS:
@@ -162,7 +164,7 @@ def _calibration_records() -> list:
     ]
     assert len(probes) == 88
     # 在 StandardJsonValue 域内的 50 条（其余 38 条为 NaN/Infinity、undefined/空洞、bytes/date/err/bigint，
-    # JS JSON.stringify 对它们有特殊转换，而 B02 snapshot 按契约拒绝或转换不同，已由 B02 自身 1669 条参照覆盖）。
+    # JS JSON.stringify 对它们有特殊转换，而 B02 snapshot 按契约拒绝或转换不同，已由 B02 自身 1,705 条参照覆盖）。
     selected = [
         r for r in probes
         if r.expected.kind == "return" and r.expected.value["t"] == "str" and _json_value_domain_tv(r.input[1])

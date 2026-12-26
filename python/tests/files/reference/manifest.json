@@ -3,7 +3,7 @@
   "ts_sha": "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5",
   "families": {
     "files-read-json": 138,
-    "files-read-yaml": 360,
+    "files-read-yaml": 396,
     "files-write-json": 72,
     "files-write-yaml": 899,
     "files-special-write-json": 20,
@@ -18,14 +18,16 @@
   "records": {
     "a": {
       "file": "ts-record-a.jsonl",
-      "sha256": "f01ddde2e825cf7f6b160ffee4b94cc489bc48a1a79eb0aaabb82aebd89f1c0f",
-      "cases": 1669
+      "sha256": "aee523b710448341ad4e185bffafd8d497386ca5364504a82570cc46930047d7",
+      "cases": 1705
     },
     "b": {
       "file": "ts-record-b.jsonl",
-      "sha256": "f01ddde2e825cf7f6b160ffee4b94cc489bc48a1a79eb0aaabb82aebd89f1c0f",
-      "cases": 1669
+      "sha256": "aee523b710448341ad4e185bffafd8d497386ca5364504a82570cc46930047d7",
+      "cases": 1705
     }
   },
-  "equal": true
+  "equal": true,
+  "manual_total": 82,
+  "manual_mismatch": []
 }
