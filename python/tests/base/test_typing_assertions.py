@@ -5,7 +5,7 @@ import ast
 from pathlib import Path
 
 import domain_harness.base as base
-import typing_assertions
+from . import typing_assertions
 
 TYPING_SAMPLE_PATH = Path(typing_assertions.__file__).resolve()
 
