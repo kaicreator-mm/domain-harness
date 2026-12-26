@@ -128,3 +128,7 @@
   允许串尾换行前匹配）。
 - 非列表形状的结构性误用（如给数组形参传普通 dict）在 TS 里以「方法不存在」抛错，Python 侧的
   异常类型/文案未必逐字一致；参照场景只覆盖数组形输入与已录制的 nullish throw 路径。
+
+## 5. 参照与手工期望交叉核对
+
+测试以 `dh_oracle.loads_strict` 严格读取活文件 `python/tests/decision/manual/expectations.json`，逐条断言其与 `reference/ts-record-a.jsonl` 记录内嵌的 `manual` 结构完全相等（含 `note`），顶层键集合与带 `manual` 的 case 集合恰好一致、条数等于 `manifest.json` 的 `manual_total`、`dh_oracle.diff_manual` 重算的不符清单等于 `manual_mismatch`，活文件因此与 `reference/` 一样受 `.gitattributes` 的 `-text`（LF 精确字节）与该交叉核对双重保护。

@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from dh_oracle import diff_manual, load_records, records
+from dh_oracle import canonical_json, diff_manual, load_records, loads_strict, records
 from dh_oracle.manifest import compare_record_files, verify_manifest
 
 DECISION_TESTS_DIR = Path(__file__).resolve().parent
@@ -86,6 +86,7 @@ def test_gitattributes_protects_reference_bytes() -> None:
     attrs = (DECISION_TESTS_DIR / ".gitattributes").read_text(encoding="utf-8")
     assert "reference/*.jsonl -text" in attrs
     assert "reference/*.json -text" in attrs
+    assert "manual/expectations.json -text" in attrs
 
 
 def test_scenario_cases_are_globally_unique_and_whitelisted() -> None:
@@ -100,3 +101,46 @@ def test_scenario_cases_are_globally_unique_and_whitelisted() -> None:
     manual = json.loads(MANUAL_PATH.read_text(encoding="utf-8"))
     assert set(manual) <= {r.case for r in loaded}, "manual expectations may only pin recorded cases"
     assert len(manual) == EXPECTED_MANUAL_TOTAL
+
+
+def test_live_manual_file_equals_embedded_manual_exactly() -> None:
+    """活文件 ↔ 记录内嵌 ``manual`` 的精确交叉核对：事后改动活文件任何条目都会在此暴露。
+
+    ``reference/`` 中内嵌的 ``manual`` 受 record ``digest`` 保护，但活文件
+    ``manual/expectations.json`` 只在本测试与它逐条比对后才同样受保护。
+    """
+    loaded = load_records(REFERENCE_DIR / "ts-record-a.jsonl", whitelist=_whitelist())
+    manifest = verify_manifest(REFERENCE_DIR, DOUBLES_PATH)
+    live = loads_strict(MANUAL_PATH.read_bytes().decode("utf-8"), "/manual/expectations.json")
+    assert isinstance(live, dict), "manual expectations file must be a JSON object"
+    embedded_by_case = {r.case: r.manual for r in loaded if r.manual is not None}
+    without_manual = {r.case for r in loaded if r.manual is None}
+    # 键集合不多不少：活文件顶层键恰为参照里带 manual 的 case 集合
+    assert set(live) == set(embedded_by_case), (
+        "live manual keys must equal the recorded manual cases exactly"
+        f"; extra={sorted(set(live) - set(embedded_by_case))}"
+        f", missing={sorted(set(embedded_by_case) - set(live))}"
+    )
+    # manual is None 的记录在活文件里没有对应键
+    assert not set(live) & without_manual, "records without embedded manual must have no live entry"
+    # 活文件条数 == manifest 的 manual_total
+    assert len(live) == manifest["manual_total"] == EXPECTED_MANUAL_TOTAL, (
+        "live manual entry count must equal manifest manual_total"
+    )
+    # 逐条结构完全相等：含 note、kind、value 等全部键，键集合与取值（含类型）逐位一致
+    for case in sorted(embedded_by_case):
+        assert live[case] == embedded_by_case[case], (
+            f"{case}: live manual entry differs from the embedded manual"
+        )
+        assert canonical_json(live[case]) == canonical_json(embedded_by_case[case]), (
+            f"{case}: live manual entry is not canonically identical to the embedded manual"
+        )
+    # 用 diff_manual 逐条重算的不符清单 == manifest 的 manual_mismatch
+    recomputed = [
+        {"case": record.case, "diffs": [str(d) for d in diff_manual(record.manual, record.expected)]}
+        for record in loaded
+        if record.manual is not None and diff_manual(record.manual, record.expected)
+    ]
+    assert recomputed == manifest["manual_mismatch"], (
+        "recomputed manual mismatch list must equal manifest manual_mismatch"
+    )
