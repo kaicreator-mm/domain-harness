@@ -120,9 +120,7 @@ PY=/d/xDev/_tmp/dh-py010-a01/venv313/Scripts/python.exe
 $PY -m pytest -q python/validation/oracle/
 ```
 
-整个 `python/` 套件也可一次收集：`python -m pytest -q python/validation/oracle/ python/tests/`。
-
-测试目录都是包（含 `__init__.py`），pytest 用唯一的点分模块名收集，因此整套 `python/` 可一次收集：`python -m pytest -q python/validation/oracle/ python/tests/`；模块目录内的辅助模块用相对导入；共享辅助函数在 `python/tests/testkit.py`。
+测试目录都是包（含 `__init__.py`），pytest 用唯一的点分模块名收集，因此整套 `python/` 可一次收集：`python -m pytest -q python`（在仓库根目录执行）；模块目录内的辅助模块用相对导入；共享辅助函数在 `python/tests/testkit.py`（oracle 侧在 `tests/oracle_helpers.py`），不要再从 `conftest` 按裸名导入。`python/tests/test_suite_collection.py` 与 `tests/test_collection.py` 是这些约定的静态守卫。
 
 测试覆盖：TV 各标签往返与严格拒绝、记录加载器正负例、比较器路径与语义、inventory 对 API.tsv（含 `static:` 作用域）核对、真实参照双录一致性与 `encode(decode(tv))` 零不符还原、参数化篡改定位（错误码 `/value/v/message`、错误降级 `/value/t`、重复副作用 `/effects/actual/1`、数组状态值 `/value/v/items/<i>/v`、删导出/删成员路径），以及替身/观察/特殊值/清单防洗绿负例。所有测试在 `tmp_path` 副本上做篡改，绝不改动已提交的 `reference/` 文件。
 
