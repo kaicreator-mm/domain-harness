@@ -914,4 +914,66 @@ const addFamily = (name, cases) => families.push({ name, cases });
   addFamily('files-read-yaml', cases);
 }
 
+// round 6 追加（B02-r6）：块序列项 '-' 与显式键 '?' 指示符的同行 tab 空白串 + 嵌套指示符/props
+// 形态（关闭 round 5 报告的两处 indicator 交错残余：'- \t- &x a' 与 '? \t&x [1]\n: v'）。
+// 手工期望先于参照录制提交；本块追加在 scenarios 末尾，既有 1,828 条记录的顺序与内容保持不变。
+// 每条期望的值均由 npm yaml@2.9.1 源码规则推导（resolve-props.js / resolve-block-seq.js /
+// resolve-block-map.js / parser.js / lexer.js），并与 TS 实际观察逐条核对一致。
+{
+  const note = (detail) => `standard-files.ts:96-104 ${detail}`;
+  // 形态 1 规则前缀：块序列 item 的 resolveProps（resolve-block-seq.js:17-23，indicator='seq-item-ind'、
+  // startOnNewline=true、parentIndent=bs.indent）。parser.js blockSequence（:715-724）把 '-' 之后同行
+  // 空白/注释与 anchor/tag 压入 item.start；item 值为嵌套块集合时嵌套 block-seq/block-map token 在
+  // pop 时成为该 item 的 value（parser.js:324-339），即 resolveProps 的 next。
+  const seqBase = `resolve-block-seq.js:17-23 item 的 resolveProps（indicator='seq-item-ind'、startOnNewline=true、parentIndent=bs.indent）：lexer.js parseBlockStart（:310-317）以 pushSpaces(true)（:701-713）把 '-' 后 [' \\t']* 合并为单个 space token，含 '\\t' 时 :33-41 记录 tab（:37-39 豁免要求 indicator==='doc-start'，seq-item-ind 不适用）；'-'（case indicator :92-99）与 :99-100 使 atNewline 恒为真`;
+  const seqFail = `${seqBase}；item 值 token 为嵌套 block-seq/block-map 时 resolve-props.js:129-133 尾查的 next?.type 条件无条件成立 -> TAB_AS_INDENT -> standard-files.ts:100 Unsafe YAML -> FAILED DH_STD_FILE_INVALID`;
+  const seqOk = `${seqBase}；item 值 token 非 block-seq/block-map（标量/流集合）时 :129-133 的 next 条件不成立，:26-31 in-loop 在 tab 后无 anchor/tag token 时不触发，首支 atNewline && tab.indent<=parentIndent 因 tab.indent（space token 产出时 parser.js:211-214 的缩进计数，'- ' 计 1）大于 parentIndent(bs.indent=0) 不成立 -> SUCCEEDED`;
+  // 形态 2 规则前缀：显式键 keyProps（resolve-block-map.js:21-28，indicator='explicit-key-ind'、
+  // startOnNewline=true、parentIndent=bm.indent）。parser.js blockMap 把 '?' 后的 newline/space 与
+  // anchor/tag 压入 item.start（:494-528、:558-566）；标量/流集合/alias 走 it.key 不入 start。
+  const keyBase = `resolve-block-map.js:21-28 显式键 keyProps（indicator='explicit-key-ind'、startOnNewline=true、parentIndent=bm.indent）：lexer.js parseBlockStart（:310-317）在 '?' 后以 pushSpaces(true) 合并 [' \\t']* 为单个 space token，含 '\\t' 时 :33-41 记录 tab（:37-39 豁免要求 indicator==='doc-start'）；'?'（case indicator :92-99）与 :99-100 使 atNewline=true；anchor/tag token 紧随其后入 item.start（parser.js blockMap :558-566）`;
+  const keyFail = `${keyBase}；resolve-props.js:26-31 in-loop：tab 记录后 start 内首个后随 token 为 anchor/tag（非 comment/newline）且 atNewline -> TAB_AS_INDENT -> standard-files.ts:100 Unsafe YAML -> FAILED DH_STD_FILE_INVALID`;
+  const keyOk = `${keyBase}；key 位置只出现标量/流集合/alias token（parser.js blockMap :672-690 经 startBlockValue/pop 成为 it.key，不入 item.start）或换行/注释时，:26-31 的后随 token 为 newline（tab 即刻清空 :30）或 start 内 tab 之后无 anchor/tag，:129-133 尾查因 tab.indent（'?' 计 1 > parentIndent 0）或 next 非 block-seq/block-map 不成立 -> SUCCEEDED`;
+  const rows = [
+    // ---------- 形态 1：块序列项 tab 空白串 + 嵌套块指示符（round 5 残余 1 及直接变体） ----------
+    ['r6-indicator-seqitem-nested-seq', '- \t- a', FAIL_INVALID, `${seqFail}；嵌套 '-'（parser.js blockSequence case 'seq-item-ind' :731-736 以 this.indent!==seq.indent 分流进 startBlockValue）建 block-seq token 为 item1 的 value -> FAILED。`],
+    ['r6-indicator-seqitem-nested-seq-anchor', '- \t- &x a', FAIL_INVALID, `${seqFail}；round 5 报告的残余形态：嵌套 block-seq 为 item1 的 value（anchor &x 挂在其内层标量上，不影响 item1 的 start=[seq-item-ind,space(' \\t')] 与 next?.type）-> FAILED。`],
+    ['r6-indicator-seqitem-nested-flow-item', '- \t- [1]', FAIL_INVALID, `${seqFail}；嵌套 '-' 后值为流集合 [1] 不改变 item1 的 next（嵌套 block-seq token）-> FAILED。`],
+    ['r6-indicator-seqitem-nested-map-compact', '- \tb: c', FAIL_INVALID, `${seqFail}；标量 b 遇 map-value-ind（parser.js scalar() :440-460）以 it.start 的空白后半段为 item.start 建 block-map 成为 item1 的 value，next?.type==='block-map' -> FAILED。`],
+    ['r6-indicator-seqitem-second-item', '- a\n- \t- b', FAIL_INVALID, `${seqFail}；外层第 2 个 item（parentIndent 仍为 bs.indent=0）的 value 为嵌套 block-seq -> FAILED。`],
+    ['r6-indicator-seqitem-wide-tab-run', '- \t  - a', FAIL_INVALID, `${seqFail}；tab 空白串宽窄与多空格不影响（pushSpaces(true) 仍合并为单个含 '\\t' 的 space token）-> FAILED。`],
+    ['r6-indicator-seqitem-following-item', '- \t- a\n- b', FAIL_INVALID, `${seqFail}；item1 的 value 为嵌套 block-seq 即报（item2 '- b' 的存在不改变 item1 的 start/next）-> FAILED。`],
+    ['r6-indicator-seqitem-double-nested', '- - \t- a', FAIL_INVALID, `${seqFail}；tab 位于第 2 层 item 的 start=[seq-item-ind,space(' \\t')]，其 value 为第 3 层 block-seq（外层两段空白均不含 tab 不触发）-> FAILED。`],
+    // ---------- 形态 1 对照侧：TS 成功，修复后必须保持成功 ----------
+    ['r6-indicator-seqitem-plain-scalar-ok', '- \ta', okVal(['a']), `${seqOk}；'a' 为标量 token（next 非 block-seq/block-map）-> SUCCEEDED ["a"]。`],
+    ['r6-indicator-seqitem-quoted-scalar-ok', '- \t"a"', okVal(['a']), `${seqOk}；'"a"' 为 double-quoted-scalar token -> SUCCEEDED ["a"]。`],
+    ['r6-indicator-seqitem-flow-ok', '- \t[b]', okVal([['b']]), `${seqOk}；'[' 为 flow-seq-start（startBlockValue 建 flow-collection 作 item 值，next?.type==='flow-collection' 非 block）-> SUCCEEDED [["b"]]。`],
+    ['r6-indicator-seqitem-empty-item-ok', '- \t', okVal([null]), `${seqOk}；流尾：found='-'（case indicator）成立，无 anchor/tag/value -> composeEmptyNode 补空节点（resolve-block-seq.js:39-41）-> SUCCEEDED [null]。`],
+    ['r6-indicator-seqitem-comment-ok', '- \t# c\n- a', okVal([null, 'a']), `${seqOk} 跨行变体：'# c' comment token 在 :26-31 被排除且 tab 随即清空（:30 tab=null），第 2 项 '- a' 正常 -> SUCCEEDED [null,"a"]。`],
+    ['r6-indicator-seqitem-tab-newline-nested-ok', '- \t\n  - a', okVal([['a']]), `${seqOk} 跨行变体：newline token 使 :26-31 跳过并清空 tab（:30），其后 '  ' 不含 tab；嵌套 '-' 在第 2 行由 blockSequence 缩进分流为嵌套 block-seq，item1 的 start 内已无 tab -> SUCCEEDED [["a"]]。`],
+    // ---------- 形态 2：显式键 '?' tab 空白串 + props（round 5 残余 2 及直接变体） ----------
+    ['r6-indicator-explicit-key-anchor-flow', '? \t&x [1]\n: v', FAIL_INVALID, `${keyFail}；round 5 报告的残余形态：item.start=[explicit-key-ind,space(' \\t'),anchor(&x),space]，anchor 为 tab 后首个后随 token -> FAILED。`],
+    ['r6-indicator-explicit-key-anchor-empty-key', '? \t&x\n: v', FAIL_INVALID, `${keyFail}；空键变体：map-value-ind 分支（parser.js blockMap :560-563 includesToken(start,'newline')）只改写 key/sep、item.start 保留 anchor token，in-loop 照报；key 经 composeEmptyNode 补空节点（resolve-block-map.js:57-59），stringifyKey(null)='' 不影响 FAILED。`],
+    ['r6-indicator-explicit-key-tag-flow', '? \t!!seq [1]\n: v', FAIL_INVALID, `${keyFail}；tag token 同 anchor（blockMap case 'tag' 入 item.start）为 tab 后首个后随 token -> FAILED。`],
+    ['r6-indicator-explicit-key-scalar-anchor-tag', '? \t&x !!str 1\n: v', FAIL_INVALID, `${keyFail}；anchor 在 tab 后（iter3 触发），!!str tag 与标量 1 随后 -> FAILED。`],
+    ['r6-indicator-explicit-key-scalar-anchor', '? \t&x y\n: v', FAIL_INVALID, `${keyFail}；标量 y 经 startBlockValue 成为 it.key 不入 start，但 anchor 在 tab 后已触发 in-loop -> FAILED。`],
+    ['r6-indicator-explicit-key-nested-map', 'a:\n  ? \t&x [1]\n  : v', FAIL_INVALID, `${keyFail} 嵌套变体：第 2 行行首 '  ' 由 parseLineStart pushSpaces(false)（lexer.js:301-308）出不含 tab 的 space token，'? \\t' 由 parseBlockStart 合并出含 tab 的 space token（parentIndent=bm.indent=2），anchor in-loop 触发 -> FAILED。`],
+    ['r6-indicator-explicit-key-anchor-flow-multiline', '? \t&x [a,\n b]\n: v', FAIL_INVALID, `${keyFail}；流集合跨行不改变 keyProps 的 start=[?,space(' \\t'),anchor,space] 与 in-loop 触发点 -> FAILED。`],
+    // ---------- 形态 2 对照侧：TS 成功，修复后必须保持成功 ----------
+    ['r6-indicator-explicit-key-plain-scalar-ok', '? \ta\n: v', okVal({ a: 'v' }), `${keyOk}；'a' 标量入 it.key，start=[?,space(' \\t')] 内 tab 之后无 anchor/tag，:129-133 尾查 tab.indent=1>parentIndent=0 且 next 为标量 -> SUCCEEDED {"a":"v"}。`],
+    ['r6-indicator-explicit-key-quoted-scalar-ok', '? \t"x"\n: v', okVal({ x: 'v' }), `${keyOk}；'"x"' double-quoted-scalar 同上 -> SUCCEEDED {"x":"v"}。`],
+    ['r6-indicator-explicit-key-flow-no-props-ok', '? \t[1]\n: v', okVal({ '[ 1 ]': 'v' }), `${keyOk}；'[' flow-seq-start 经 pop（parser.js:324-339）成为 it.key（不入 item.start），尾查 next?.type==='flow-collection' 非 block -> SUCCEEDED（键为流集合按 stringifyKey 字符串化 '[ 1 ]'，addPairToJSMap.js:45-61）。`],
+    ['r6-indicator-explicit-key-tab-after-props-ok', '? &x\t[1]\n: v', okVal({ '[ 1 ]': 'v' }), `${keyOk}；tab 位于 anchor 之后（'&x' 已置 atNewline=false，resolve-props.js:87），start=[?,space(' '),anchor,space(' \\t')]，尾查 :129-133 因 atNewline 为假且 next 为流集合不触发 -> SUCCEEDED {"[ 1 ]":"v"}。`],
+    ['r6-indicator-explicit-key-tab-newline-ok', '? \t\n: v', okVal({ '': 'v' }), `${keyOk}；newline token 使 :26-31 跳过并清空 tab（:30）；key=null 空节点 stringifyKey(null)=''（addPairToJSMap.js:40-41）-> SUCCEEDED {"":"v"}。`],
+    ['r6-indicator-explicit-key-eof-ok', '? \t', okVal({ '': null }), `${keyOk}；流尾：found='?' 成立，key 经 composeEmptyNode 补空节点、无 sep 走 'key with no value' 分支（resolve-block-map.js:94-107 Pair(keyNode)）-> SUCCEEDED {"":null}。`],
+  ];
+  const cases = rows.map(([slug, text, outcome, detail]) => ({
+    case: `files/read-yaml/${slug}`,
+    input: [E(text)],
+    manual: M(note(detail), outcome),
+    run: (api, [src]) => api.readYaml(src),
+  }));
+  addFamily('files-read-yaml', cases);
+}
+
 export const scenarios = families;
