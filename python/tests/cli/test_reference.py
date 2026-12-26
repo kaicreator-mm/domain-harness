@@ -13,6 +13,7 @@ from .helpers import (
     DOUBLES_PATH,
     EXPECTED_CASE_COUNT,
     MANIFEST_PATH,
+    MANUAL_PATH,
     REFERENCE_B_PATH,
     REFERENCE_DIR,
     REFERENCE_PATH,
@@ -61,6 +62,47 @@ def test_reference_record_count_and_metadata_and_manual_consistency() -> None:
         assert diff_manual(r.manual, r.expected) == [], f"manual mismatch on {r.case}"
         assert r.expected.events == [] and r.expected.effects == []
         assert r.expected.cost == {} and r.expected.clock == [] and r.expected.ids == [] and r.expected.authz == []
+
+
+def test_live_manual_file_equals_embedded_reference_manual() -> None:
+    # Cross-check the live hand-written expectations file against the manual embedded in
+    # ts-record-a.jsonl (L2 §4 / PROTOCOL §7.3: independent manual expectations are committed
+    # before the reference and must stay in lockstep, so a silent edit of either side fails).
+    live = json.loads(MANUAL_PATH.read_text(encoding="utf-8"))
+    assert isinstance(live, dict), "manual/expectations.json must be a JSON object keyed by case"
+    with_manual = {r.case for r in RECORDS if r.manual is not None}
+    for r in RECORDS:
+        if r.manual is None:
+            assert r.case not in live, (
+                f"manual/expectations.json must not contain {r.case}: record manual is null"
+            )
+            continue
+        assert r.case in live, f"manual/expectations.json is missing case {r.case}"
+        assert r.manual == live[r.case], (
+            f"manual/expectations.json[{r.case}] differs from the manual embedded in "
+            f"ts-record-a.jsonl (all keys compared): embedded={r.manual!r} live={live[r.case]!r}"
+        )
+    assert set(live) == with_manual, (
+        "manual/expectations.json keys must exactly equal the reference manual cases "
+        f"(no more, no less): extra={sorted(set(live) - with_manual)} "
+        f"missing={sorted(with_manual - set(live))}"
+    )
+    stored = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    assert len(live) == stored["manual_total"] == EXPECTED_CASE_COUNT, (
+        f"manual/expectations.json has {len(live)} entries, manifest manual_total="
+        f"{stored['manual_total']}, expected {EXPECTED_CASE_COUNT}"
+    )
+    recomputed: list[dict[str, object]] = []
+    for r in RECORDS:
+        if r.manual is None:
+            continue
+        diffs = diff_manual(r.manual, r.expected)
+        if diffs:
+            recomputed.append({"case": r.case, "diffs": [str(d) for d in diffs]})
+    assert recomputed == stored["manual_mismatch"], (
+        f"recomputed manual mismatch {recomputed!r} != manifest manual_mismatch "
+        f"{stored['manual_mismatch']!r}"
+    )
 
 
 @pytest.mark.parametrize("record", RECORDS, ids=lambda r: r.case)
