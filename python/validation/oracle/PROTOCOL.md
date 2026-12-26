@@ -21,7 +21,7 @@
 | `bytes` | `Uint8Array` | 标准 Base64（带填充，解码再编码须逐字相同） | `bytes` |
 | `arr` | Array | `{"n": 长度, "items": [[下标, TV], …]}`，下标升序且唯一，未列出的下标即空洞 | `list`（空洞为 `HOLE`） |
 | `obj` | 普通对象（原型为 `Object.prototype` 或 `null`） | `[[键, TV], …]`，键为字符串，按 JS 属性迭代顺序；键重复非法；键存在且值为 `undef` ≠ 键缺失 | `dict`（键须为 `str`） |
-| `date` | Date | 纪元毫秒整数的十进制串；无效日期为 `null` | 带时区 `datetime`（毫秒精度）/ `INVALID_DATE` |
+| `date` | Date | 纪元毫秒整数的十进制串（`-0`、前导零、正号、空白均非法）；`\|ms\|` 超过 8,640,000,000,000,000（JS TimeClip 上限）两端都视为无效日期；无效日期为 `null` | 带时区 `datetime`（毫秒精度）/ `INVALID_DATE`；在 JS 范围内但超出 Python `datetime`（year > 9999）的值以 `DATE_OUT_OF_RANGE` 失败闭合，不做近似 |
 | `err` | Error | `{"name": str, "message": str, "fields": [[键, TV], …]}`；`fields` 为自有可枚举字符串键属性 | `BaseException`（`name` 属性 → `name`，否则类名；实例 `__dict__` 去掉 `name` → `fields`）；解码为 `TsError` |
 
 规则：
@@ -97,7 +97,9 @@
 1. 从固定提交干净导出并构建：`bash ts/build-ts-reference.sh <仓库> <sha> <输出目录>`。脚本校验 `package-lock.json` 未变、`sdk-capability-catalog.mjs --check` 通过（49 / 157），并记录 Node 版本与平台。
 2. `node ts/record.mjs --sdk <构建目录> --out <目录> --label a`，再以 `--label b` 独立进程重录。两份文件必须**逐字节相同**（双录一致）。
 3. 手工期望先于参照提交；录制后若 TS 观察与手工期望不符，**保留两者**，在 `reference/manifest.json` 的 `manual_mismatch` 单列，并在测试中复核该清单与重算结果一致。禁止为"变绿"重录或改写期望。
-4. 录制器只发出本协议的标签；遇到不可表示值直接失败并指出路径，不做投影。
+4. 录制器只发出本协议的标签；遇到不可表示值直接失败并指出路径，不做投影——返回值与抛出值的编码都在 `try` 之外，不可表示的结果不会被记成候选 `throw`。
+5. 参照文件是 LF 精确字节：所在目录用 `.gitattributes`（`*.jsonl -text`、`*.json -text`）禁止任何检出改写行尾（Windows `core.autocrlf=true` 会把 LF 变成 CRLF，严格加载器随即以 `BAD_JSONL` 拒绝）。
+6. 记录内嵌的 `env {node, platform, arch}` 只作环境说明，不参与摘要。同一环境的双录必须逐字节相同；在另一平台或 Node 版本上重放时，用 `dh_oracle.manifest.compare_record_files(a, b)` 判定：`env_only=True` 表示除 `env` 外逐条一致（行为已复现），`diff_cases` 非空才是行为差异。
 
 ## 8. 失败处理
 
