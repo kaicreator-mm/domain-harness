@@ -201,3 +201,33 @@ def test_a01_json_stringify_number_escape_keyorder_calibration(record) -> None:
     # 同时确认 write_json 对这些值均成功
     w = write_json(value)
     assert w["kind"] == "SUCCEEDED"
+
+
+def test_reference_checks_detect_wrong_implementations() -> None:
+    # 负例自检：占位固定返回、全部失败、全部 UNKNOWN 三类错误实现都被参照比较器识别为非零差异
+    bad_candidates = [
+        lambda _args: {"kind": "SUCCEEDED", "value": None},
+        lambda _args: dict(FAIL_INVALID_TEMPLATE),
+        lambda _args: {"kind": "UNKNOWN", "unknownReason": {"code": "DH_STD_FILE_INPUT", "message": "Invalid file input"}},
+    ]
+    cases = [
+        "files/read-json/null", "files/read-yaml/dup-plain-key", "files/write-json/undef",
+        "files/read-json/nonstring-undef", "files/write-yaml/str-060",
+    ]
+    by_case = {r.case: r for r in RECORDS}
+    probe_records = [by_case[c] for c in cases]
+    for bad in bad_candidates:
+        detected = 0
+        for r in probe_records:
+            args = [decode(tv) for tv in r.input]
+            obs = observe(lambda _ctx, b=bad, a=args: b(a), Context(r.doubles))
+            if diff_observation(r.expected, obs, "/actual") != []:
+                detected += 1
+        assert detected >= 3
+
+
+FAIL_INVALID_TEMPLATE = {
+    "kind": "FAILED",
+    "failure": {"code": "DH_STD_FILE_INVALID", "message": "Invalid or unsafe file value"},
+}
+
