@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import PYTHON_DIR
+from testkit import PYTHON_DIR
 
 # 跨平台默认临时目录（系统临时目录下 dh-py010-a02，可用 DH_A02_TMP_DIR 覆盖）；绝不写仓库树内。
 REPO_ROOT = PYTHON_DIR.resolve().parent

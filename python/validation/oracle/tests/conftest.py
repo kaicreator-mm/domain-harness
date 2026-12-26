@@ -2,63 +2,18 @@
 from __future__ import annotations
 
 import copy
+import sys
 from pathlib import Path
 
 import pytest
 
-from dh_oracle import inventory, records, tagged
+# 成为包后 pytest 不再把本目录放进 sys.path，裸名 oracle_helpers 导入需要显式保证。
+_TESTS_DIR = Path(__file__).resolve().parent
+if str(_TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TESTS_DIR))
 
-ORACLE_DIR = Path(__file__).resolve().parents[1]
-REPO_ROOT = Path(__file__).resolve().parents[4]
-REFERENCE_DIR = ORACLE_DIR / "reference"
-API_TSV_PATH = REPO_ROOT / "docs" / "implementation" / "python" / "0.1.0" / "API.tsv"
-TS_SRC_DIR = REPO_ROOT / "packages" / "domain-harness" / "src"
-TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
-
-
-def make_observation_wire(**overrides) -> dict:
-    base = {
-        "kind": "return",
-        "value": {"t": "num", "v": "3ff0000000000000"},
-        "events": [],
-        "effects": [],
-        "cost": {},
-        "clock": [],
-        "ids": [],
-        "authz": [],
-    }
-    base.update(overrides)
-    return base
-
-
-def make_record_dict(case: str = "test/sample", **overrides) -> dict:
-    core = {
-        "protocol": "dh-oracle/record/v1",
-        "case": case,
-        "scenario": "value/js-probe",
-        "doubles": {},
-        "input": [{"t": "str", "v": "1"}],
-        "env": {"node": "v22.23.3", "platform": "win32", "arch": "x64"},
-        "ts_sha": TS_SHA,
-        "expected": make_observation_wire(),
-        "manual": {"note": "synthetic fixture derived from test setup", "kind": "return",
-                   "value": {"t": "num", "v": "3ff0000000000000"}},
-    }
-    core.update(overrides)
-    core["digest"] = redigest(core)
-    return core
-
-
-def redigest(node: dict) -> str:
-    return tagged.digest_of({
-        "case": node["case"], "scenario": node["scenario"], "doubles": node["doubles"],
-        "input": node["input"], "expected": node["expected"], "manual": node["manual"],
-    })
-
-
-def compact_line(node: dict) -> str:
-    import json
-    return json.dumps(node, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
+from dh_oracle import inventory, records
+from oracle_helpers import API_TSV_PATH, ORACLE_DIR, REFERENCE_DIR, TS_SRC_DIR
 
 
 @pytest.fixture(scope="session")

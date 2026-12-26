@@ -19,7 +19,7 @@ from dh_oracle.doubles import Context
 from dh_oracle.records import Observation
 from dh_oracle.tagged import ProtocolError, encode
 
-from conftest import ORACLE_DIR, REFERENCE_DIR, compact_line, make_record_dict, redigest
+from oracle_helpers import ORACLE_DIR, REFERENCE_DIR, compact_line, make_record_dict, redigest
 
 
 # ------------------------------------------------------------------ doubles

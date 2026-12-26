@@ -8,7 +8,7 @@ import pytest
 
 import domain_harness
 import domain_harness.base
-from conftest import PYTHON_DIR, run_reference
+from testkit import PYTHON_DIR, run_reference
 
 PYPROJECT_PATH = PYTHON_DIR / "pyproject.toml"
 
