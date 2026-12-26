@@ -737,4 +737,112 @@ const addFamily = (name, cases) => families.push({ name, cases });
   addFamily('files-read-yaml', cases);
 }
 
+// round 4 追加（B02-r4）：文档根第 0 列行首 tab + 流集合的 doc-start 豁免（A），
+// 以及流映射/流序列作键时的键字符串化（B）。
+// 手工期望先于参照录制提交；本块追加在 scenarios 末尾，既有 1,705 条记录的顺序与内容保持不变。
+{
+  const note = (detail) => `standard-files.ts:96-104 ${detail}`;
+  // A 组规则前缀：文档级 resolveProps 唯一调用点（compose-doc.js:18-25，indicator='doc-start'、
+  // parentIndent=0、next=文档值 token）；space token 含 '\t' 时 resolve-props.js:33-41 记录 tab，
+  // 但 :37-38 在 indicator==='doc-start' 且 next?.type==='flow-collection' 时豁免（tab 不记录），
+  // 随后 :26-31（atNewline 且 tokens 内后随非注释/换行 token）与 :129-133（atNewline 且
+  // tab.indent<=parentIndent，或 next?.type 为 block-map/block-seq）的 TAB_AS_INDENT 全部不触发。
+  const docTabOk = `compose-doc.js:18-25 文档级 resolveProps 的 next 为 flow-collection token，resolve-props.js:37-38 豁免 doc-start+flow-collection：space token 中的 tab 不记录为 tab，:26-31 与 :129-133 的 TAB_AS_INDENT 均不触发；lexer.js:319-337 parseDocument 以 pushSpaces(true)（:701-713，' ' 与 '\\t' 一并合并为单个 space token）收集行首空白`;
+  const docTabFail = `tab 被记录（resolve-props.js:37-38 豁免要求 next?.type==='flow-collection'）后触发 TAB_AS_INDENT（:26-31 atNewline 且 tokens 内后随非注释/换行 token，或 :129-133 atNewline 且 tab.indent<=parentIndent / next?.type 为 block-map/block-seq）→ standard-files.ts:100 Unsafe YAML -> FAILED DH_STD_FILE_INVALID`;
+  // B 组规则前缀：集合键字符串化。
+  const r4Key = `addPairToJSMap.js:39-63 stringifyKey（jsKey 非标量时以 strCtx.inFlow=true、strCtx.anchors 调 key.toString，:45-61）-> YAMLMap.js:278-294（itemIndent=ctx.indent||''、flowChars {}）/ YAMLSeq.js:377-387（itemIndent=+2 空格、flowChars []）-> stringifyCollection.js:63-145 stringifyFlowCollection（indentStep '  ' :65、fcPadding ' ' :64,142、reqNewline :107 与 :131-134、换行缩进 :135-139）；内层 pair 由 stringifyPair.js:163-305 拼 'k: v'（:219,253）`;
+  const r4Valueless = `resolve-flow-collection.js:144-148 无 value token 且 valueProps.found 为空时 valueNode=null、:159 Pair(keyNode, null)（块映射对应 resolveBlockMap.js:105）；YAMLMap.js:285-286 hasAllNullValues -> allNullValues=true，stringifyPair.js:195-200 在 ctx.inFlow 且 value==null 时提前返回键串（str 空返回 '?'，explicitKey 返回 '? '+str），不再输出 ': '`;
+  const r4Scalar = `compose-scalar.js:230-233,250-251 隐式标量按 core schema test 命中 tag 并把 tag.format 写入 scalar.format；stringify.js:50-68 getTagObject 先按 item.format 匹配 tag -> null.js:12-14 / bool.js:11-18 命中 test 时保留 source，int.js:7-12,30-38 '0o'/'0x' 前缀 + toString(radix)，float.js:24-28 floatExp 用 toExponential，:35-41 resolve 设 minFractionDigits，stringifyNumber.js:3-24 Object.is(-0)->'-0' 且按 minFractionDigits 补尾零（仅 !format 且 tag 为空或 float）`;
+  const rows = [
+    // ---------- A：文档根第 0 列 tab + 流集合 ----------
+    ['r4-tab-doc-root-flow-seq', '\t[x]', okVal(['x']), `${docTabOk} -> SUCCEEDED ["x"]。`],
+    ['r4-tab-doc-root-flow-map', '\t{a: 1}', okVal({ a: 1 }), `${docTabOk} -> SUCCEEDED {"a":1}。`],
+    ['r4-tab-doc-root-flow-map-quoted-key', '\t{"a": 1}', okVal({ a: 1 }), `${docTabOk}（双引号键在流内照常词法化）-> SUCCEEDED {"a":1}。`],
+    ['r4-tab-doc-root-flow-seq-items', '\t[a, b]', okVal(['a', 'b']), `${docTabOk} -> SUCCEEDED ["a","b"]。`],
+    ['r4-tab-doc-root-flow-multiline', '\t[a,\n b]', okVal(['a', 'b']), `首行 tab 同 docTabOk 豁免；第二行前导空白在流内由 lexer.js:362-378 parseFlowCollection 处理（流上下文 resolve-props.js:29-37 的 flow 参数为真值，tab 永不记录，:36-37 注释 'only the parser handles indent'），:377-384 缩进检查 indent(0) < indentNext(0) 不成立 -> SUCCEEDED ["a","b"]。`],
+    ['r4-tab-doc-root-flow-empty-seq', '\t[]', okVal([]), `${docTabOk} -> SUCCEEDED []。`],
+    ['r4-tab-doc-root-flow-empty-map', '\t{}', okVal({}), `${docTabOk} -> SUCCEEDED {}。`],
+    ['r4-tab-doc-root-flow-inner-tab', '\t[a,\n\tb]', okVal(['a', 'b']), `同上：行首 tab 在文档根被 :37-38 豁免，流内第 2 行 '\tb' 由 lexer.js:362-378 pushSpaces 处理且 :377-384 缩进检查不成立 -> SUCCEEDED ["a","b"]。`],
+    ['r4-tab-doc-root-inner-tabs', '\t\t\t[a,\n\t\tb]', okVal(['a', 'b']), `${docTabOk}（'\t\t\t' 合并为单个 space token）-> SUCCEEDED ["a","b"]。`],
+    ['r4-tab-doc-root-after-comment-line', '\t#\n\t[x]', okVal(['x']), `首行 '\t#' 为仅空白+注释行（lexer.js:164-174 atLineEnd），文档级 resolveProps 只遍历 [space('\t'), comment] 且 :37-38 豁免；第 2 行同第 1 条 -> SUCCEEDED ["x"]。`],
+    ['r4-tab-doc-root-mixed-ws', '\t \t [a]', okVal(['a']), `${docTabOk}（'\t \t ' 单个 space token，token.source.includes('\t') 仍命中豁免分支）-> SUCCEEDED ["a"]。`],
+    ['r4-tab-doc-root-multi-tab', '\t\t[x]', okVal(['x']), `${docTabOk} -> SUCCEEDED ["x"]。`],
+    ['r4-tab-doc-root-trailing-comment', '\t[x] # c', okVal(['x']), `docTabOk；']' 后的 ' # c' 由 resolve-end.js 作为注释收集（resolve-props.js:44-54 注释不报错）-> SUCCEEDED ["x"]。`],
+    ['r4-tab-doc-root-after-docstart', '---\n\t[x]', okVal(['x']), `显式 doc-start 同走 compose-doc.js:18-25（props.found=true 仅在 :28-31 对 block-map/block-seq 且无换行才报 MISSING_CHAR）；第 2 行 tab+flow 由 :37-38 豁免 -> SUCCEEDED ["x"]。`],
+    ['r4-tab-doc-root-directive-docstart', '%YAML 1.2\n---\n\t[x]', okVal(['x']), `指令 + 显式 doc-start 后同 'r4-tab-doc-root-after-docstart' 条规则 -> SUCCEEDED ["x"]。`],
+    ['r4-tab-doc-root-space-tab', ' \t[x]', okVal(['x']), `对照（此形态在修实现前两端一致）：' \t' 亦为单个 space token 且 :37-38 豁免 -> SUCCEEDED ["x"]。`],
+    ['r4-tab-doc-root-same-line-docstart', '--- \t[x]', okVal(['x']), `tab 在 '---' 同行（compose-doc.js:18-25 start=[space(' \t')]，仍为 doc-start+flow-collection 豁免）-> SUCCEEDED ["x"]。`],
+    ['r4-tab-doc-root-flow-in-brace', '\t{x: 1}', okVal({ x: 1 }), `行内 ': 1' 位于流映射 depth 1，行级冒号判定按 flow 深度处理（lexer.js:311-317 仅把空白后的 -/?: 视为块指示符）+ ${docTabOk} -> SUCCEEDED {"x":1}。`],
+    ['r4-seq-item-tab-before-flow', '- \t[x]', okVal([['x']]), `'- ' 同行后的 tab：resolveBlockSeq.js:134-141 的 item resolveProps 中 tab 被记录（:37-38 豁免仅限 doc-start），但 :129-133 需 tab.indent(1) <= parentIndent(0) 不成立且 next 为 flow-collection -> 无错误 -> SUCCEEDED [["x"]]。`],
+    ['r4-map-value-tab-space-before-flow', 'a:\n  \t[1]', okVal({ a: [1] }), `值位置 valueProps（resolveBlockMap.js:66-73 map-value-ind）：tab 被记录，但值 token 属于 next 不入 tokens，:26-31 不触发；:129-133 atNewline && tab.indent(1) <= parentIndent(bm.indent=0) 不成立且 next 为 flow-collection -> SUCCEEDED {"a":[1]}。`],
+    ['r4-tab-inside-flow-map-key', '[{\ta: 1}: 2]', okVal([{ '{ a: 1 }': 2 }]), `流映射内的 tab 由 lexer.js:345-361 flow 状态 pushSpaces(true) 收集（resolve-props.js:29-37 flow 真值永不记录 tab）；键字符串化 ${r4Key} -> SUCCEEDED [{"{ a: 1 }":2}]。`],
+    ['r4-tab-inside-flow-map', '{\t a: 1}', okVal({ a: 1 }), `流内 tab 同上（flow 上下文 tab 永不记录）-> SUCCEEDED {"a":1}。`],
+    ['r4-tab-doc-root-block-seq-fail', '\t- a', FAIL_INVALID, `${docTabFail}：composeDoc 的 next 为 block-seq（resolve-props.js:129-132 next?.type==='block-seq'）-> FAILED。`],
+    ['r4-tab-doc-root-block-map-fail', '\ta: 1', FAIL_INVALID, `${docTabFail}：next 为 block-map（:129-132）-> FAILED。`],
+    ['r4-tab-doc-root-scalar-plain-fail', '\ttrue', FAIL_INVALID, `${docTabFail}：tokens 内 tab 后首个非 space token 是标量且 atNewline 为真 -> :26-31 立即 TAB_AS_INDENT -> FAILED。`],
+    ['r4-tab-doc-root-scalar-quoted-fail', '\t"x"', FAIL_INVALID, `${docTabFail}：同上（double-quoted-scalar token）-> FAILED。`],
+    ['r4-tab-doc-root-scalar-int-fail', '\t1', FAIL_INVALID, `${docTabFail}：同上（标量 token）-> FAILED。`],
+    ['r4-tab-doc-root-tag-flow-fail', '\t!x [1]', FAIL_INVALID, `失败与 tab 无关：tag token 后无空白直接接 flow-seq-start，resolve-props.js:19-24,121-127 reqSpace 报 MISSING_CHAR（tab 本身仍被 :37-38 豁免）-> Unsafe YAML -> FAILED。`],
+    ['r4-tab-doc-root-block-map-after-pair-fail', 'a: 1\n\t[x]', FAIL_INVALID, `第 2 行是 block map 的第二个 key：resolveBlockMap.js:21-28 keyProps（explicit-key-ind，parentIndent=bm.indent）中 tab 被记录且 :26-31 在后随 flow-seq-start token 时立即 TAB_AS_INDENT -> FAILED。`],
+    ['r4-tab-doc-root-map-value-col0-fail', 'a:\n\t[x]', FAIL_INVALID, `值位置 valueProps（map-value-ind）tab.indent=0 <= parentIndent=0（resolve-props.js:129-130）-> TAB_AS_INDENT -> FAILED。`],
+    ['r4-tab-doc-root-flow-then-block-key-fail', '\t[x]: y', FAIL_INVALID, `文档级 tab 虽被 :37-38 豁免，但 flow-collection 随后成为 block map 隐式键：resolveBlockMap.js:21-28 keyProps 遍历到同一 space token 时 indicator!=='doc-start' -> :26-31 立即 TAB_AS_INDENT -> FAILED。`],
+    ['r4-tab-doc-root-flow-map-then-block-key-fail', '\t{a: 1}: x', FAIL_INVALID, `同上：'\t{a: 1}' 作为 block map 键在 keyProps（explicit-key-ind）中触发 :26-31 TAB_AS_INDENT -> FAILED。`],
+    ['r4-tab-doc-root-two-flow-second-fail', ' \t[x]\n \t[y]', FAIL_INVALID, `失败与 tab 无关：首个文档值 [x] 之后出现第二个 flow-collection token -> parser 报 'Unexpected flow-seq-start at node end' -> Unsafe YAML -> FAILED。`],
+    ['r4-tab-doc-root-flow-then-scalar-fail', '\t[a] x', FAIL_INVALID, `文档值 [a] 之后同源出现标量 token -> parser 'Unexpected scalar at node end'（与 tab 无关）-> FAILED。`],
+    // ---------- B：流映射/流序列作键时的键字符串化 ----------
+    ['r4-key-flow-map-nospace-valueless', '[{a:1}: 2]', okVal([{ '{ a:1 }': 2 }]), `{a:1} 中 ':' 后随普通字符不作 map-value-ind（lexer.js:649-659 pushIndicators 仅 ':' 后随空白或 ,[]{} 时词法为 map-value-ind），'a:1' 为单个 plain scalar；${r4Valueless}（值为 null）；键串 'a:1' -> '{ a:1 }' -> SUCCEEDED [{"{ a:1 }":2}]。`],
+    ['r4-key-flow-map-basic', '[{a: 1}: 2]', okVal([{ '{ a: 1 }': 2 }]), `${r4Key} -> SUCCEEDED [{"{ a: 1 }":2}]。`],
+    ['r4-key-flow-map-two-pairs', '[{a: 1, b: 2}: 3]', okVal([{ '{ a: 1, b: 2 }': 3 }]), `${r4Key}（项间逗号+空格 join :142）-> SUCCEEDED [{"{ a: 1, b: 2 }":3}]。`],
+    ['r4-key-flow-seq-two-ints', '[[1, 2]: 3]', okVal([{ '[ 1, 2 ]': 3 }]), `${r4Key}（YAMLSeq flowChars []）-> SUCCEEDED [{"[ 1, 2 ]":3}]。`],
+    ['r4-key-flow-seq-scalar', '[[a]: 1]', okVal([{ '[ a ]': 1 }]), `${r4Key} -> SUCCEEDED [{"[ a ]":1}]。`],
+    ['r4-key-flow-map-empty', '[{}: 1]', okVal([{ '{}': 1 }]), `${r4Key}；stringifyCollection.js:127-129 空集合直接返回 start+end '{}' -> SUCCEEDED [{"{}":1}]。`],
+    ['r4-key-flow-seq-empty', '[[]: 1]', okVal([{ '[]': 1 }]), `${r4Key}；空集合 '[]' -> SUCCEEDED [{"[]":1}]。`],
+    ['r4-key-explicit-flow-map', '[? {a: 1}: 2]', okVal([{ '{ a: 1 }': 2 }]), `显式键 '?'（resolve-props.js:92-102 explicit-key-ind）；${r4Key} -> SUCCEEDED [{"{ a: 1 }":2}]。`],
+    ['r4-key-map-explicit-flow-seq', '{? [x]: 1}', okVal({ '[ x ]': 1 }), `${r4Key}（YAMLSeq）-> SUCCEEDED {"[ x ]":1}。`],
+    ['r4-key-map-explicit-flow-map', '{? {a: 1}: 2}', okVal({ '{ a: 1 }': 2 }), `${r4Key}（YAMLMap）-> SUCCEEDED {"{ a: 1 }":2}。`],
+    ['r4-key-nested-flow-seq-value', '[{k: [v]}: 1]', okVal([{ '{ k: [ v ] }': 1 }]), `${r4Key}（嵌套 YAMLSeq 递归 stringifyFlowCollection）-> SUCCEEDED [{"{ k: [ v ] }":1}]。`],
+    ['r4-key-nested-deep-map', '[{a: {b: {c: 1}}}: 2]', okVal([{ '{ a: { b: { c: 1 } } }': 2 }]), `${r4Key}（逐层 fcPadding）-> SUCCEEDED [{"{ a: { b: { c: 1 } } }":2}]。`],
+    ['r4-key-flow-seq-explicit-no-value', '[? a]: 1', okVal({ '[ { a } ]': 1 }), `[? a] 为单对映射包装：props.found（explicit-key-ind）、无 value -> ${r4Valueless} -> 内层 pair 'a' -> 包装 map '{ a }' -> 键 '[ { a } ]' -> SUCCEEDED {"[ { a } ]":1}。`],
+    ['r4-key-flow-seq-explicit-collection', '[? [a]: 1]', okVal([{ '[ a ]': 1 }]), `显式键为 flow-seq、值 1 非空 -> ${r4Key} -> SUCCEEDED [{"[ a ]":1}]。`],
+    ['r4-key-seq-explicit-valueless-wrapper', '[[? {a}]]: 1', okVal({ '[ [ { ? { a } } ] ]': 1 }), `外层 seq 的项为显式键单对映射（键 map{a}->null）：${r4Valueless} 的 explicitKey 分支返回 '? { a }' -> 包装 map '{ ? { a } }' -> 外层键 '[ { ? { a } } ]' -> SUCCEEDED。`],
+    ['r4-key-valueless-pair', '[{a}: 2]', okVal([{ '{ a }': 2 }]), `{a} 的 ':' 缺失 -> ${r4Valueless} -> 键串 'a' -> '{ a }' -> SUCCEEDED [{"{ a }":2}]。`],
+    ['r4-key-valueless-trailing-comma', '[{a,}]: 1', okVal({ '[ { a } ]': 1 }), `resolve-flow-collection.js:39-52 末位空 item 仅收集注释/offset 不报错，map 仅含 ('a'->null) 单对；${r4Valueless} -> SUCCEEDED {"[ { a } ]":1}。`],
+    ['r4-key-valueless-with-pair', '[{a, b: 2}: 3]', okVal([{ '{ a, b: 2 }': 3 }]), `null 值对 'a'（${r4Valueless}）与正常对 'b: 2' 并存（value==null 逐对判断，与 allNullValues 无关）-> SUCCEEDED [{"{ a, b: 2 }":3}]。`],
+    ['r4-key-two-valueless-maps', '[{a}: 1, {a}: 2]', okVal([{ '{ a }': 1 }, { '{ a }': 2 }]), `${r4Valueless}；两个独立 flow map 对象经 util-map-includes 的节点同一性比较不相等，无 DUPLICATE_KEY -> SUCCEEDED 两元素。`],
+    ['r4-key-valueless-explicit-map', '{? {a}: 2}', okVal({ '{ a }': 2 }), `${r4Valueless}（stringifyKey 作用于 map{a->null} 的内层对，键串 'a'）-> SUCCEEDED {"{ a }":2}。`],
+    ['r4-key-colon-empty-value-not-valueless', '[[a: ]]: 1', okVal({ '[ [ { a: } ] ]': 1 }), `':' 后无值但 valueProps.found 为真 -> composeEmptyNode 产出 Scalar('') 节点（node 非 null，:144-148 第二分支）-> 不走 stringifyPair.js:195-200 早退 -> :219 拼 'a:' 且 :290-292 ws='' -> SUCCEEDED {"[ [ { a: } ] ]":1}。`],
+    ['r4-key-valueless-mixed-keys', '[{a: 1}: 1, [2]: 2]', okVal([{ '{ a: 1 }': 1 }, { '[ 2 ]': 2 }]), `同一 flow seq 内两种单对映射键形态并存 -> ${r4Key} -> SUCCEEDED。`],
+    ['r4-key-alias-in-key-fail', 'n: &n 1\n[{a: *n}: 2]', FAIL_INVALID, `键集合内的别名：toJS.js:24 ctx.anchors 以锚点目标的 JS 值为键，addPairToJSMap.js:47-49 取 .anchor 全为 undefined -> strCtx.anchors 不含 'n'，Alias.toString 锚点校验失败抛错 -> standard-files.ts:104-105 catch -> FAILED DH_STD_FILE_INVALID。`],
+    ['r4-key-multiline-flow-map-fail', '[{a: 1,\nb: 2}]: 3', FAIL_INVALID, `strict 下 flow seq 单对的隐式键含换行：resolve-flow-collection.js:53-55（containsNewline(key)）MULTILINE_IMPLICIT_KEY -> Unsafe YAML -> FAILED。`],
+    ['r4-key-long-multiline', `[{${'a'.repeat(92)}: 1}: 2]`, okVal([{ ['{\n  ' + 'a'.repeat(92) + ': 1\n}']: 2 }]), `键 map 串长超过 lineWidth 80：stringifyCollection.js:131-134 reqNewline -> :135-139 '\n'+indentStep+indent 逐项换行 -> SUCCEEDED（键含换行的对象）。`],
+    ['r4-key-seq-hex-lowercase', '[0x1F]: 1', okVal({ '[ 0x1f ]': 1 }), `${r4Scalar}（intHex 前缀 '0x' + 31.toString(16) 小写）-> SUCCEEDED {"[ 0x1f ]":1}。`],
+    ['r4-key-seq-oct', '[0o17]: 1', okVal({ '[ 0o17 ]': 1 }), `${r4Scalar}（intOct 前缀 '0o' + 15.toString(8)）-> SUCCEEDED {"[ 0o17 ]":1}。`],
+    ['r4-key-seq-float-minfrac', '[1.0]: 1', okVal({ '[ 1.0 ]': 1 }), `${r4Scalar}（minFractionDigits=1 补尾零）-> SUCCEEDED {"[ 1.0 ]":1}。`],
+    ['r4-key-seq-float-minfrac-two', '[1.50]: 1', okVal({ '[ 1.50 ]': 1 }), `${r4Scalar}（minFractionDigits=2）-> SUCCEEDED {"[ 1.50 ]":1}。`],
+    ['r4-key-seq-float-exp', '[1e3]: 1', okVal({ '[ 1e+3 ]': 1 }), `${r4Scalar}（floatExp toExponential -> '1e+3'）-> SUCCEEDED {"[ 1e+3 ]":1}。`],
+    ['r4-key-seq-point-float', '[.5]: 1', okVal({ '[ 0.5 ]': 1 }), `${r4Scalar}（stringifyNumber JSON.stringify(0.5)）-> SUCCEEDED {"[ 0.5 ]":1}。`],
+    ['r4-key-map-null-source', '[{a: ~}: 2]', okVal([{ '{ a: ~ }': 2 }]), `${r4Scalar}（nullTag stringify 命中 test 保 source '~'，值节点为 Scalar(null) 非 node-null，不走 stringifyPair.js:195-200）-> SUCCEEDED [{"{ a: ~ }":2}]。`],
+    ['r4-key-map-bool-source', '[{a: True}: 2]', okVal([{ '{ a: True }': 2 }]), `${r4Scalar}（boolTag stringify 命中 test 且 value===sv 保 source 'True'）-> SUCCEEDED [{"{ a: True }":2}]。`],
+    ['r4-key-map-negzero-minfrac', '[{a: -0.0}: 2]', okVal([{ '{ a: -0.0 }': 2 }]), `${r4Scalar}（stringifyNumber.js:9 Object.is(-0)->'-0' + minFractionDigits=1 -> '-0.0'）-> SUCCEEDED [{"{ a: -0.0 }":2}]。`],
+    ['r4-key-map-explicit-float-minfrac', '[{a: !!float 1.0}: 2]', okVal([{ '{ a: !!float 1.0 }': 2 }]), `${r4Scalar}；显式 !!float 时 stringify.js:89 输出 tag props（!!float）且 stringifyNumber 的 tag===float 允许补尾零 -> SUCCEEDED [{"{ a: !!float 1.0 }":2}]。`],
+    ['r4-key-map-tag-str', '[{a: !!str 1}: 2]', okVal([{ '{ a: !!str "1" }': 2 }]), `显式 !!str：schema/common/string.js:11 actualString=true，stringifyString.js:289-294 因 '1' 仍被 int tag test 命中而 quotedString -> SUCCEEDED [{"{ a: !!str \"1\" }":2}]。`],
+    ['r4-key-map-tag-int', '[{a: !!int 5}: 2]', okVal([{ '{ a: !!int 5 }': 2 }]), `显式 !!int：stringify.js:89 node.tag 非默认 -> props '!!int'；int stringify '5' plain 不加引号（actualString 仅 str tag 设置）-> SUCCEEDED [{"{ a: !!int 5 }":2}]。`],
+    ['r4-key-map-anchor-on-value', '[{a: &anc 1}: 2]', okVal([{ '{ a: &anc 1 }': 2 }]), `集合内标量项的 props 走 stringify.js:80-92,126-128（'&anc 1'）-> SUCCEEDED [{"{ a: &anc 1 }":2}]。`],
+    ['r4-key-anchor-on-collection', '[&k {a: 1}: 2]', okVal([{ '{ a: 1 }': 2 }]), `集合键的 &k 不进键串：stringifyKey 直接调 YAMLMap.toString（YAMLMap.js:278-294），props 产物仅在 stringify.js:116-128 的标量路径出现 -> SUCCEEDED [{"{ a: 1 }":2}]。`],
+    ['r4-key-tag-on-collection', '[!!map {a: 1}: 2]', okVal([{ '{ a: 1 }': 2 }]), `同上：集合键 toString 不输出 !!map tag -> SUCCEEDED [{"{ a: 1 }":2}]。`],
+    ['r4-key-map-quoted-value', '[{a: "y"}: 2]', okVal([{ '{ a: "y" }': 2 }]), `${r4Key}（double-quoted 项原样）-> SUCCEEDED [{"{ a: \"y\" }":2}]。`],
+    ['r4-key-dup-same-stringified-ok', '[{a: 1}: 1, {a: 1}: 2]', okVal([{ '{ a: 1 }': 1 }, { '{ a: 1 }': 2 }]), `键字符串化相同也不触发 uniqueKeys：util-map-includes.js 对非 scalar 键用节点同一性 ===（两个独立 flow map 对象不等）；两个单对映射分属不同包装 map -> SUCCEEDED 两元素。`],
+    ['r4-key-dup-different-ok', '[{a: 1}: 1, {a: 2}: 2]', okVal([{ '{ a: 1 }': 1 }, { '{ a: 2 }': 2 }]), `${r4Key}；键串不同 -> SUCCEEDED 两元素。`],
+    ['r4-key-dup-same-shape-ok', '[{a: 1}: 2, {a: 1}: 3]', okVal([{ '{ a: 1 }': 2 }, { '{ a: 1 }': 3 }]), `同 'r4-key-dup-same-stringified-ok' -> SUCCEEDED 两元素。`],
+    ['r4-root-explicit-key-valueless', '[? a]', okVal([{ a: null }]), `根级流序列显式键无值：${r4Valueless} 的解析侧（Pair(keyNode, null)）-> toJS {"a":null}（根序列不做键字符串化）-> SUCCEEDED [{"a":null}]。`],
+  ];
+  const cases = rows.map(([slug, text, outcome, detail]) => ({
+    case: `files/read-yaml/${slug}`,
+    input: [E(text)],
+    manual: M(note(detail), outcome),
+    run: (api, [src]) => api.readYaml(src),
+  }));
+  addFamily('files-read-yaml', cases);
+}
+
 export const scenarios = families;
