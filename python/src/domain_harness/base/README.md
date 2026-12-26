@@ -3,7 +3,7 @@
 本包移植 `packages/domain-harness/src/model-json.ts` 及其依赖的 JS/UTF-8 标量语义，属内部接缝（与 TS 的 `model-json.ts` 相同，不进入根包 `domain_harness` 的公共导出；A02 在 `API.tsv` 中公共导出数为 0，公共导出由 G01 汇合）。
 
 - 构建后端：**hatchling**（纯 Python，wheel 直接映射 `src/domain_harness`，不在源码树产生 `.egg-info`；`py.typed` 随包分发）。
-- 运行依赖：A02 为空（`dependencies = []`），仅标准库。
+- 运行依赖：按 L2 §1「A02 在锁定兼容版本及平台工件后登记依赖」登记唯一运行依赖 `PyYAML==6.0.5`（`python/pyproject.toml` 的 `dependencies`）。A02 base 值协议自身仅用标准库；PyYAML 供 B02 的受限 YAML 加载器（`domain_harness.files`）运行时使用。
 
 ## 验证环境依赖（`.[dev]`）
 
@@ -13,13 +13,15 @@
 - 原因：`test_wheel_import.py` 通过 `python -m build --wheel --no-isolation` 在本地离线构建 wheel（不走隔离构建环境、不隐式出网拉构建依赖），因此要求运行 pytest 的解释器本身可导入 `build` 与后端 `hatchling`。
 - 安装方式（在工位根目录用目标 venv 的解释器执行）：
   - `uv pip install --python <venv_python> "./python[dev]"`，或已激活 venv 下 `python -m pip install "./python[dev]"`（源码布局由 `python/tests/conftest.py` 自动加入 `sys.path`，不依赖 editable 安装）。
-  - 最小验证环境等价于只安装 `pytest`、`build`、`hatchling`（即 `.[dev]` 全部内容，无运行时第三方依赖）。
-- 若在未装 `build`/`hatchling` 的环境中运行，`test_wheel_import` 会在调用构建前显式失败并提示安装 `.[dev]`，**不会 skip/xfail**。
+  - 最小验证环境等价于 `.[dev]` 全部内容（`pytest`、`build`、`hatchling`）加 PATH 上的 `uv`；A02 自身的测试不导入 PyYAML，运行依赖以声明登记（见下节）。
+- wheel 测试还需要 **`uv` 可执行文件在 PATH 上**（`test_wheel_import.py` 以 `shutil.which("uv")` 显式检查）：全新隔离 venv、离线安装与卸载都通过 `uv venv` / `uv pip` 完成。
+- 带运行依赖的完整安装（解析并安装 `PyYAML==6.0.5`）**不在本测试内做**——它需要锁定的 wheelhouse，由 G01 / V01–V03 验证；`test_wheel_import.py` 只以 `--no-deps` 离线安装本包 wheel，并断言 wheel 元数据恰有一行运行依赖 `Requires-Dist: pyyaml==6.0.5`（hatchling 按 PEP 503 规范化为小写）、全新 venv 里 `import yaml` 抛 `ModuleNotFoundError`（PyYAML 未被 vendoring、未被静默带入）。
+- 若在未装 `build`/`hatchling` 的环境中运行，`test_wheel_import` 会在调用构建前显式失败并提示安装 `.[dev]`，测试不会以任何方式跳过。
 - `test_wheel_import.py` 临时产物默认放在系统临时目录（`tempfile.gettempdir()` 下的 `dh-py010-a02`），可用环境变量 `DH_A02_TMP_DIR` 覆盖；若指向仓库树内会直接失败，仓库内不留下任何构建产物。
 
-## YAML 候选版本与平台工件核对（供 B02 锁定依赖使用）
+## YAML 运行依赖登记（已按 L2 §1 完成）
 
-L2 §1 约定 YAML 候选为 PyYAML 的受限加载器。按 A02 任务书要求，A02 **不把 PyYAML 写入运行依赖**（由 B02 接入受限加载器时锁定依赖），在此登记候选版本与平台工件核对结论：
+L2 §1 约定 YAML 候选为 PyYAML 的受限加载器，A02 在锁定兼容版本及平台工件后登记依赖。A02 已完成锁定，并把 `PyYAML==6.0.5` 写入 `python/pyproject.toml` 的 `dependencies`（wheel 元数据随之携带 `Requires-Dist: pyyaml==6.0.5`，见上节）；受限加载器（禁用任意对象构造、重复键、别名、非有限数）由 B02 在 `domain_harness.files` 中配置。版本与平台工件核对结论如下：
 
 - **最新稳定版本**：`PyYAML 6.0.5`（PyPI JSON `https://pypi.org/pypi/PyYAML/json` 于 2026-12-26 实测 `info.version == "6.0.5"`，`requires_python >=3.10`，满足本包 `>=3.12`；本工位测试环境 `venv313` 实装同为 `6.0.5`）。
 - **核对方法**：`uv pip download` 在当前 uv 版本（0.11.23）不存在（报 `unrecognized subcommand 'download'`），改用 PyPI JSON `releases["6.0.5"]` 文件清单逐项核对，并对关键 wheel 实际下载后重算 SHA-256，与 PyPI `digests.sha256` 完全一致。sdist `pyyaml-6.0.5.tar.gz` 亦存在。
@@ -44,7 +46,7 @@ L2 §1 约定 YAML 候选为 PyYAML 的受限加载器。按 A02 任务书要求
 
 ## `value/js-probe` 覆盖与未覆盖探针归属
 
-计数已用实际收集结果逐类核对（`python -m pytest --collect-only -q python/tests/base/test_js_probes_reference.py` 中 `test_js_probe_reference` 参数化用例为 **425** 条，与下表合计一致；`test_model_json_reference.py` 中 `model-json` 参数化用例为 **171** 条；`python/tests/base/` 全部测试共 **645** 项）：
+计数已用实际收集结果逐类核对（`python -m pytest --collect-only -q python/tests/base/test_js_probes_reference.py` 中 `test_js_probe_reference` 参数化用例为 **425** 条，与下表合计一致；`test_model_json_reference.py` 中 `model-json` 参数化用例为 **171** 条；`python/tests/base/` 全部测试共 **673** 项，其中 28 项属 `test_number_to_string_thresholds.py` 的 `base-number-to-string` 参照、敏感性自检与活文件手工期望交叉核对）：
 
 | 探针短名 | 驱动方式 | 驱动条数 | 其中 throw 条数 |
 |---|---|---:|---:|
@@ -72,6 +74,8 @@ L2 §1 约定 YAML 候选为 PyYAML 的受限加载器。按 A02 任务书要求
 
 其中 `utf8-bytes` 探针（19 条）在驱动 TV `bytes` 结果的同时，另有独立测试直接断言 `utf8_byte_length` 等于 TS `TextEncoder` 产出的字节数。
 
+此外有直接探针场景族 **`base-number-to-string`**（A02-fix，24 条，独立于 978 条 `value/js-probe`）：ECMA-262 `Number::toString` 定点记法阈值 `1e-6 <= |x| < 1e21` 的上下界两侧（`1e-6`/`1.5e-6`/`1e-5` 对 `9.999999e-7`/`1e-7`；`1e20`/`1.5e20`/`123456789012345680000` 对 `1e21`）、各自负值、`-0`、`0`、最小非正规数 `5e-324` 与 `MAX_VALUE`，由薄录制器 `python/tests/base/ts/record.mjs` 以 Node 22.23.3 独立双进程录制到 `python/tests/base/reference/`（a/b 逐字节相同），手工期望先于录制提交（PROTOCOL §7.3，`manual_total=24`、`manual_mismatch=[]`）；驱动测试为 `python/tests/base/test_number_to_string_thresholds.py`，并含参照敏感性自检（在内存中把定点范围收窄为 `1e-5..1e20` 的两支变异必须被参照抓住）与活文件交叉核对（pytest 时读取 `manual/expectations.json`，断言其与参照内嵌 `manual` 逐字段相等、键集合恰为带 `manual` 的 case 集合、条数等于 `manual_total`、`diff_manual` 重算不符清单等于 `manual_mismatch`）。活期望文件与 `reference/` 一样经 `python/tests/base/.gitattributes` 的 `-text` 规则固定为 LF 精确字节，任何检出下保持逐字节不变。
+
 - **全量驱动（16 个探针类，285 条）**：`utf16-length`(19)、`utf8-bytes`(19)、`to-well-formed`(19)、`bytes-length`(9)、`bytes-to-base64`(9)、`bytes-to-hex`(9)、`text-decode-utf8`(9)、`text-decode-utf8-fatal`(9，含 **6** 条 `ERR_ENCODING_INVALID_ENCODED_DATA` 抛错记录)、`number-is-finite`(20)、`number-is-integer`(20)、`number-is-safe-integer`(20)、`typeof`(88)、`object-keys`(10)、`array-holes`(9)、`bigint-as-int-n-64`(8)、`bigint-as-uint-n-64`(8)。
 - **`string` / `json-stringify` 部分覆盖**（各 70 条，共 140 条；合计驱动 285 + 140 = **425/978** 条）：
   - `string` 驱动 **70** 条 JSON 值域、bigint 及数组/普通对象记录；排除 18 条非本域值（`bytes-*` 9 条：`Uint8Array` 的逗号连接字符串化；`date-*` 3 条：`Date.prototype.toString` 依赖录制主机本地时区，如 `GMT+0630 (Myanmar Time)`；`err-*` 6 条：`Error.prototype.toString` 自定义 name/message 拼接），不属 A02 base 值协议。
@@ -89,4 +93,4 @@ L2 §1 约定 YAML 候选为 PyYAML 的受限加载器。按 A02 任务书要求
 ## 类型样例与类型检查器说明
 
 - 类型样例位于 `python/tests/base/typing_assertions.py`，使用 Python 3.12+ 标准库 `typing.assert_type` 与 `Protocol` 结构赋值（mypy / pyright 可直接静态检查的形式）覆盖 `base` 全部公开函数、`Clock`/`SystemClock`/`FakeClock`、`UNDEFINED` 与 `ModelJsonError`。
-- **未引入 mypy / pyright 额外依赖**：开发依赖 `dev` 仅含验证所需的 `pytest>=8`、`build>=1.2`、`hatchling>=1.27`（后两者供 `test_wheel_import.py` 以 `--no-isolation` 离线构建 wheel 使用），不含静态类型检查器，运行期 `dependencies = []` 无第三方依赖。`python/tests/base/test_typing_assertions.py` 在运行时执行 `check_callable_types()`（输入全部合法）并通过 AST 核对 `assert_type` 覆盖全部必需公开名，防止类型样例与公开签名脱节。
+- **未引入 mypy / pyright 额外依赖**：开发依赖 `dev` 仅含验证所需的 `pytest>=8`、`build>=1.2`、`hatchling>=1.27`（后两者供 `test_wheel_import.py` 以 `--no-isolation` 离线构建 wheel 使用），不含静态类型检查器；运行依赖为登记的 `PyYAML==6.0.5`（A02 自身仅用标准库，见「YAML 运行依赖登记」）。`python/tests/base/test_typing_assertions.py` 在运行时执行 `check_callable_types()`（输入全部合法）并通过 AST 核对 `assert_type` 覆盖全部必需公开名，防止类型样例与公开签名脱节。

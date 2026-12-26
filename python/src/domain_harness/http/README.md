@@ -1,0 +1,97 @@
+# `domain_harness.http` · B07 HTTP 边界
+
+对应 TS `packages/domain-harness/src/standard-http.ts`（固定基线 `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5`），任务 Issue #1965（L3 B07 卡，AC04 / QA-10 B）。
+
+实现仅使用 Python 标准库（`asyncio.open_connection`、`ssl.create_default_context()`、流式 UTF-8 编解码），不引入任何第三方运行时依赖（不用 `aiohttp`/`httpx`/`requests`），也不通过子进程调用 Node/TS。每次请求使用独立连接，并在返回、异常、超时、取消的所有出口关闭连接（对应 TS `finally` 中 `reader.cancel()` + `releaseLock()` 的关闭语义）。
+
+## 导出与类型
+
+`from domain_harness.http import ...` 提供：
+
+| 名称 | Python 形态 | 说明 |
+|---|---|---|
+| `HttpElement` | class（公开可构造） | `HttpElement(limits)`；实例公开方法 `request`（`async def`） |
+| `HttpLimits` | `TypedDict` | 必填 `requestBytes: int`、`responseBytes: int`、`timeoutMs: int`；可选 `allowTrustedHttp: bool`（`NotRequired`） |
+| `HttpRequest` | `TypedDict` | 必填 `url: str`、`method: Literal["GET", "POST"]`；可选 `headers: Mapping[str, str]`、`body: str`（`NotRequired`） |
+| `HttpResponse` | `TypedDict` | 必填 `status: int`、`body: str`；返回值为含这两个键的普通 `dict` |
+| `request_http` | 模块级 `async` 函数（非 API.tsv 根导出） | TS `requestHttp` 接缝，签名 `request_http(limits, input, signal, model=False)`，供 M01 复用 |
+
+字段名保持 TS 原 camelCase 拼写（L2 §1）；`HttpLimits`/`HttpRequest`/`HttpResponse` 所在模块未使用推迟注解（postponed annotations），运行时 `__required_keys__`、`__optional_keys__` 和 `typing.get_type_hints(..., include_extras=True)` 中的 `NotRequired` 均真实有效。
+
+### `HttpElement(limits)` 构造校验（`standard-http.ts:90-94`）
+
+- `requestBytes`、`responseBytes`、`timeoutMs` 必须是正的安全整数（`1 <= v <= 2^53 - 1`，按 JS `Number.isSafeInteger` 语义：布尔值、`NaN`、`Infinity`、非整浮点、字符串、`None` 一律拒绝；整数值浮点如 `12.0` 视为同一 JS number 并接受）。
+- `timeoutMs <= 2147483647`（`2^31 - 1`）。
+- `allowTrustedHttp` 只能缺省或为布尔值（`0`/`1`/`"true"`/`None` 均拒绝）。
+- 不满足任一条件抛 `HTTP_INVALID_LIMIT`。内部保存一份浅冻结副本（`MappingProxyType` 包装的新 `dict`），不修改调用方字典，后续修改原字典不影响已构造实例。
+
+### 取消信号与优先级
+
+`HttpElement.request(input, signal=base.UNDEFINED)` 的 `signal` 接受：
+
+- 鸭子类型对象：具有布尔/真值 `.aborted` 属性或特性即可（若有协程方法 `async def wait_aborted()` 则事件驱动即时唤醒；无该方法时按 5ms 间隔轮询 `.aborted`，跨协程或跨线程修改均可感知）；
+- `asyncio.Event`（`.is_set()` / `.wait()` 语义）；
+- 省略、`base.UNDEFINED` 或 `None` 表示无外部信号。
+
+`HttpElement.request` 在入口处先检查外部信号已取消（抛 `HTTP_CANCELLED`，优先于 URL/方法/请求体校验），再建立覆盖「连接 + 发送 + 响应头 + 响应体读取」全周期的总预算计时器（对应 TS `AbortSignal.timeout(timeoutMs)`）。取消与超时通过关闭底层 socket 和中断内部 I/O 任务实现，不会取消调用方自身的 task。若宿主代码直接用 `asyncio.Task.cancel()` 取消 `request` 协程，清理连接后按 asyncio 惯例重新抛出 `asyncio.CancelledError`。
+
+错误优先级与 TS `publicHttpError`（`standard-http.ts:79-83`）一致：
+
+1. 外部信号已取消 -> `HTTP_CANCELLED`；
+2. 内部计时器已超时 -> `HTTP_TIMEOUT`；
+3. 消息匹配 `^HTTP_[A-Z_]+$`（ASCII 字符、整串全匹配）的 `Exception` -> 保留该错误码；
+4. 其它任何内部异常 -> `HTTP_TRANSPORT_FAILED`。
+
+所有公开错误都是 `Exception` 子类实例：`name == "Error"`、`str(exc)` 恰为错误码、`vars(exc)` 为空（无自有可枚举字段）、转换异常处一律 `raise ... from None`（`__cause__ is None`），不会把底层 socket/TLS 错误文本、URL、端口或请求头里的凭据写进 `str`/`repr`/默认 traceback。
+
+`request_http(limits, input, signal, model=False)` 与 TS `requestHttp` 一样**不读取 `limits.timeoutMs`**，其超时完全由传入 `signal` 决定；当传入信号在 `fetch` 阶段取消时直接抛 `HTTP_CANCELLED`（源码第 50 行），不会自行转换成 `HTTP_TIMEOUT`（`HTTP_TIMEOUT` 映射属于 `HttpElement.request` 的 `publicHttpError`）。`model=True` 分支按源码第 51–61 行实现完整（非 2xx 不读内容直接返回 `{status, body: ""}`；无 body 流时抛 `MODEL_INVALID_RESPONSE`），`model=True` 的验收由 M01 负责，B07 只录制与测试 `model=False` 通用路径。
+
+## 协议与边界行为要点
+
+- **协议与端点**：`https:` 始终允许；`http:` 仅当 `limits.allowTrustedHttp is True` 时允许。按 WHATWG `new URL` 规则做输入预处理（剥离首尾 C0 控制字符与空格、去除所有制表/换行符、特殊 scheme 忽略 `/` 与 `\`、解析 `userinfo`/`port`/IPv6/IDNA/百分号编码路径与查询）。
+  - `username` 或 `password` 非空字符串拒绝（因此 `http://user@`、`http://:pw@` 拒绝，而 WHATWG 下两者均为空串的 `http://:@host`、`http://@host` 通过）。
+  - `hash` 非空拒绝（带非空 fragment 的 URL 拒绝；末尾裸 `#` 的 WHATWG `.hash` 为 `""`，通过且 fragment 从不发往服务端）。
+  - 用户名/密码/fragment/协议/URL 解析任一失败均为 `HTTP_INVALID_REQUEST`，且在打开 socket 之前完成（不触网）。
+- **请求方法与请求体**：`method` 严格区分大小写，只接受 `"GET"`、`"POST"`；`GET` 只要 `body` 不为 `undefined` 即拒绝（包括 `body=""`）；`body` 非 `undefined` 时必须是 `str`（`None`/数字/布尔/`bytes` 均 `HTTP_INVALID_REQUEST`）。请求体按 UTF-8 编码计字节（未配对代理项按 U+FFFD 3 字节处理，同 `Buffer.byteLength`），`> requestBytes` 抛 `HTTP_BYTE_LIMIT`（`==` 允许），在连接前拒绝。
+- **请求头发送**：头部名大小写不敏感、在线上转小写；头部值按 undici `ByteString` 语义校验（码点 `> 255` 或含 CR/LF/NUL/DEL 等非法字符时在连接前拒绝并映射为 `HTTP_TRANSPORT_FAILED`），latin-1 编码发送并去除首尾 HTTP 空白。
+- **重定向与状态**：等价于 `redirect: "manual"`，从不跟随 `301`/`302`/`303`/`307`/`308` 等重定向，原样返回 `status` 和响应体。非 2xx（如 `404`/`422`/`500`）不是传输失败，照常返回 `{status, body}`。
+- **响应定界与 `content-length` 预检**（`standard-http.ts:55-62`）：
+  - 响应头名大小写不敏感；`content-length` 预检发生在「无 body 判断」**之前**。
+  - `204`/`205`/`304` 视为无响应体流（`response.body` 为 `null` 的对应物）：若 `content-length` 缺失、或存在且为纯 ASCII 数字且数值 `<= responseBytes`（允许前导零如 `"005"`、`"0000"`），返回 `{status, body: ""}`；若 `content-length` 超限则先抛 `HTTP_BYTE_LIMIT`（例如 204 带 `Content-Length: 1000` 且 `responseBytes=64`）。
+  - `Content-Length` 流严格按声明字节数读取，未到齐长度就 EOF 视为流传输失败（`HttpElement` 映射为 `HTTP_TRANSPORT_FAILED`），不会把截断内容当成功返回。
+  - 支持 `Transfer-Encoding: chunked`（含 chunk extension 与 trailer 消耗）、非 chunked `Transfer-Encoding` 及无 `Content-Length` 的关闭连接定界（读到干净 EOF 为正常结束）；`Transfer-Encoding` 与 `Content-Length` 同时出现属于非法分帧。
+- **流式字节上限与严格 UTF-8**（`standard-http.ts:63-76`）：
+  - 累计响应字节 `bytes` 在每个分片解码**之前**检查，`bytes > responseBytes` 抛 `HTTP_BYTE_LIMIT`（因此超过字节上限且含非法 UTF-8 的分片优先报 `HTTP_BYTE_LIMIT`）。
+  - 流式严格 UTF-8 解码（等价 `new TextDecoder("utf-8", { fatal: true })` 且 `ignoreBOM=false`）：多字节序列跨 TCP 分片/HTTP chunk 边界正确缓冲；孤立代理项编码、过长编码、超范围码点、EOF 截断序列抛 `HTTP_INVALID_RESPONSE`；流首恰好一个 UTF-8 BOM（即使拆在多个分片）剥除，非流首 `EF BB BF` 保留为 `U+FEFF`。
+  - 流读完后再检查一次信号是否已取消（`standard-http.ts:74`），已取消则抛 `HTTP_CANCELLED`。
+
+## 已核实的 Node `fetch`（undici/llhttp）边界事实（与任务书括号说明的对照）
+
+B07 录制了 145 条 TS 参照（`python/tests/http/reference/ts-record-a.jsonl` / `b.jsonl`），全部按 `diff_observation` 逐字段零差异通过。录制过程中确认以下平台层事实：
+
+1. **畸形或重复 `Content-Length` 在线上不会走到 `standard-http.ts:56`**：Node 22 `fetch` 底层的 llhttp/undici 在 HTTP 解析/内容长度核对阶段就拒绝非纯数字（如 `abc`、`+5`）、逗号拼接（`5, 5`）、内部空格/制表符、重复 `Content-Length` 头、超出 uint64 的值、`Transfer-Encoding` 与 `Content-Length` 并存等情形，`fetch()` 直接拒绝 -> TS `HttpElement` 实际返回 **`HTTP_TRANSPORT_FAILED`**。因此任务书 §9 中「`content-length` 不是纯数字或重复头经 `, ` 拼接 -> `HTTP_BYTE_LIMIT`」的括号说明，在这些 HTTP/1.1 线码样例上与 TS 实际端到端行为不同。Python 与 TS 线上可观察行为完全一致（同时源码第 56 行的 `/^\d+$/` 检查也保留在 `request_http` 中，并可由**通过了传输分帧但含尾随空格**的值如 `'5  '` 触发 `HTTP_BYTE_LIMIT`——Node `Headers.get('content-length')` 对 `'Content-Length: 5  '` 返回 `'5  '`）。此外前导零 `'005'` 是纯数字可通过 `/^\d+$/` 并正常返回 body。
+2. **WHATWG 空值用户信息与空 fragment 语义**：`url.username`、`url.password`、`url.hash` 为空串时是 JS 假值，源码第 35 行用 `||` 真值判断，因此空用户信息和空 `#` 不会被拒绝——Python 按同样真值规则实现。
+3. **2xx 内特殊无 body 状态**：`204`、`205`、`304` 在 undici 中 `response.body` 为 `null`，但 `content-length` 响应头仍可见并参与第 56 行预检；`200` 带 `Content-Length: 0` 的 `response.body` 非 `null`（走空流读取并检查第 74 行取消信号）。两者 Python 均一致复现。
+4. **Windows 回环「连接已关闭端口」耗时特性**：本机 Windows TCP 对回环已关闭端口的 `ECONNREFUSED` 可能延迟约 2 秒返回；若 `timeoutMs` 设得比该延迟小（如 `1000`ms），按优先级超时先生效返回 `HTTP_TIMEOUT`（这是预期行为而非错误映射），`timeoutMs` 足够大（如 `5000`）时正常返回 `HTTP_TRANSPORT_FAILED`。
+
+以上均为已解释的 TS/平台行为对齐项，未发现 TS `standard-http.ts` 源码自相矛盾之处；上述第 1 点属于任务书 §9 文字描述与 TS 实际 `fetch` 栈行为的差异，证据保留在参照记录 `http/response/cl-*-raw`、`te-and-cl-raw`、`cl-trailing-space`、`cl-big-uint64-digits` 等条目中。
+
+## 参照录制与验证
+
+- 参照录制脚本：`python/tests/http/ts/record.mjs`（薄 CLI：`--out <dir> --label a|b [--sdk <dir>] [--ts-sha <40hex>]`，默认 `--sdk` 为 `/d/xDev/_tmp/dh-py010-tsref/src` 或环境变量 `DH_TS_SDK`），场景在 `ts/scenarios.mjs`，白名单在 `ts/doubles.json`（只用内置 `recording-log` 替身，角色 `log`），手工期望在 `manual/expectations.json`。
+- 双录一致性：在 Node `v22.23.3` 下用独立进程分别录制 `--label a`、`--label b`，`ts-record-a.jsonl` 与 `ts-record-b.jsonl` 逐字节相同（`sha256` 一致，另做了第三次独立录制也逐字节一致），`manifest.json` 经 `dh_oracle.manifest` 复核 `equal: true`、`manual_total: 145`、`manual_mismatch: []`。手工期望先于录制提交（commit `b1df062e`），首录 2 条手工推理漏看 `Content-Length: 100 > responseBytes: 64` 预检，按 PROTOCOL §7 在独立后续提交（`925042aa`）以 `CORRECTION:` 注记修正手工期望并重录嵌入，原 143 条 TS `expected` 逐条比对零变化。
+- 测试只打 `127.0.0.1` 回环临时端口，结束即关闭全部 socket 与连接任务；不访问任何外网地址，不使用真实凭据（泄漏负例仅用明显占位串 `test-token`）。`reference/.gitattributes` 规则位于 `python/tests/http/.gitattributes`（`reference/*.jsonl -text` 与 `reference/*.json -text`）。
+- 测试包 `python/tests/http/__init__.py` 已建立；模块内辅助模块一律相对导入（`from .loopback import ...`），不导入 `conftest`，路径常量定义在 `helpers.py`。
+
+在当前工位（基线早于 PR #1985，测试树需分开跑）验证命令（在工位根目录执行，Python 为指定 venv）：
+
+```bash
+PY=/d/xDev/_tmp/dh-py010-b07/venv313/Scripts/python.exe
+export PATH="/c/Users/cc/.local/bin:$PATH"   # wheel 回归测试需要 uv 在 PATH 上
+export PYTHONDONTWRITEBYTECODE=1
+$PY -B -m pytest -q -p no:cacheprovider python/tests/http/
+$PY -B -m pytest -q -p no:cacheprovider python/validation/oracle/
+$PY -B -m pytest -q -p no:cacheprovider python/tests/base/
+```
+
+预期结果分别为 `175 passed`、`237 passed`、`645 passed`（均无警告、无跳过或预期失败用例）。HTTP 边界直接返回 `{status, body}` 或抛带稳定错误码的异常，从不包装成 Workflow 六态结果。

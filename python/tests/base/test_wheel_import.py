@@ -1,4 +1,10 @@
-"""仅安装 wheel 后在空目录离线导入：无网络/子进程/写文件副作用，py.typed 随包，卸载后不可导入。"""
+"""仅安装 wheel 后在空目录离线导入：无网络/子进程/写文件副作用，py.typed 随包，卸载后不可导入。
+
+wheel 携带 L2 §1 登记的唯一运行依赖 ``PyYAML==6.0.5``（元数据按 PEP 503 规范化为小写
+``pyyaml==6.0.5``）：安装用 ``--no-deps``（仍 ``--no-index --offline``），并断言 METADATA 恰有
+这一行运行依赖、全新 venv 里 ``import yaml`` 抛 ModuleNotFoundError——PyYAML 是外部声明依赖，
+未被 vendoring 进 wheel，也未被静默带入。完整的"带依赖解析安装"需要锁定的 wheelhouse，
+由 G01 / V01–V03 验证，本测试不做。"""
 from __future__ import annotations
 
 import importlib
@@ -12,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import PYTHON_DIR
+from testkit import PYTHON_DIR
 
 # 跨平台默认临时目录（系统临时目录下 dh-py010-a02，可用 DH_A02_TMP_DIR 覆盖）；绝不写仓库树内。
 REPO_ROOT = PYTHON_DIR.resolve().parent
@@ -105,7 +111,7 @@ def _run(cmd: list[str], cwd: Path, env: dict[str, str], expect_returncode: int 
 
 
 def _ensure_dev_build_tools() -> None:
-    """显式检查 ``build`` 与 ``hatchling`` 可导入；缺失即失败并提示安装 ``.[dev]``（不 skip/xfail）。"""
+    """显式检查 ``build`` 与 ``hatchling`` 可导入；缺失即失败并提示安装 ``.[dev]``（测试不会以任何方式跳过）。"""
     missing: list[str] = []
     for module_name in ("build", "hatchling"):
         try:
@@ -118,7 +124,7 @@ def _ensure_dev_build_tools() -> None:
             "验证环境需要安装 .[dev] extra（含 pytest>=8、build>=1.2、hatchling>=1.27）：例如在 python/ 目录执行 "
             "`python -m pip install -e \".[dev]\"`，或在工位根目录执行 "
             "`python -m pip install \"./python[dev]\"`（也可 uv pip install 对应参数）后重跑 "
-            "`python -m pytest -q python/tests/base/`。本测试故意不使用 skip/xfail。",
+            "`python -m pytest -q python/tests/base/`。本测试在依赖缺失时显式失败，不会以任何方式跳过。",
             pytrace=False,
         )
 
@@ -153,7 +159,7 @@ def test_wheel_offline_install_import_audit_and_uninstall(wheel_workspace: Path)
     dist_dir.mkdir()
     # 1. 在 python/ 目录用当前解释器已装的 build+hatchling 离线构建 wheel（--no-isolation），产物输出到临时目录。
     _run(
-        [sys.executable, "-m", "build", "--wheel", "--no-isolation", "--outdir", str(dist_dir), "."],
+        [sys.executable, "-B", "-m", "build", "--wheel", "--no-isolation", "--outdir", str(dist_dir), "."],
         cwd=PYTHON_DIR,
         env=_uv_env(),
     )
@@ -164,12 +170,26 @@ def test_wheel_offline_install_import_audit_and_uninstall(wheel_workspace: Path)
 
     with zipfile.ZipFile(wheel_path) as zf:
         names = set(zf.namelist())
+        metadata_name = next(name for name in zf.namelist() if name.endswith(".dist-info/METADATA"))
+        metadata_text = zf.read(metadata_name).decode("utf-8")
     assert "domain_harness/py.typed" in names
     assert "domain_harness/__init__.py" in names
     assert "domain_harness/base/__init__.py" in names
     assert not any(name.startswith("dh_oracle") for name in names), "wheel must not bundle test-only dh_oracle"
 
-    # 2. uv venv 全新隔离环境，离线 --no-index 安装本地 wheel。
+    # 1b. L2 §1 登记的唯一运行依赖必须如实进入 wheel 元数据（恰一行；hatchling 按 PEP 503
+    # 把 PyYAML 规范化为小写 pyyaml==6.0.5），dev extra 三项照旧。
+    requires_dist = [line for line in metadata_text.splitlines() if line.startswith("Requires-Dist:")]
+    base_requires = [line for line in requires_dist if "extra ==" not in line]
+    assert base_requires == ["Requires-Dist: pyyaml==6.0.5"], base_requires
+    assert {line for line in requires_dist if "extra ==" in line} == {
+        "Requires-Dist: build>=1.2; extra == 'dev'",
+        "Requires-Dist: hatchling>=1.27; extra == 'dev'",
+        "Requires-Dist: pytest>=8; extra == 'dev'",
+    }
+
+    # 2. uv venv 全新隔离环境，离线 --no-index --no-deps 安装本地 wheel（解析 PyYAML 的
+    #    完整安装由 G01 / V01–V03 用锁定的 wheelhouse 验证，不属本测试）。
     venv_dir = wheel_workspace / "venv"
     _run([uv, "venv", str(venv_dir), "--python", sys.executable], cwd=wheel_workspace, env=_uv_env())
     venv_python = venv_dir / "Scripts" / "python.exe"
@@ -178,12 +198,21 @@ def test_wheel_offline_install_import_audit_and_uninstall(wheel_workspace: Path)
     assert venv_python.is_file()
 
     _run(
-        [uv, "pip", "install", "--python", str(venv_python), "--no-index", "--offline", "--link-mode", "copy", str(wheel_path)],
+        [uv, "pip", "install", "--python", str(venv_python), "--no-deps", "--no-index", "--offline", "--link-mode", "copy", str(wheel_path)],
         cwd=wheel_workspace,
         env=_uv_env(),
     )
     list_proc = _run([uv, "pip", "list", "--python", str(venv_python)], cwd=wheel_workspace, env=_uv_env())
     assert "domain-harness" in list_proc.stdout.lower() or "domain_harness" in list_proc.stdout.lower()
+    # 运行依赖只是声明：全新 venv 里只有本 wheel，PyYAML 未被静默带入，import yaml 必须失败。
+    assert "pyyaml" not in list_proc.stdout.lower(), list_proc.stdout
+    yaml_fail = _run(
+        [str(venv_python), "-I", "-B", "-c", "import yaml"],
+        cwd=wheel_workspace,
+        env=_uv_env(),
+        expect_returncode=1,
+    )
+    assert "ModuleNotFoundError" in yaml_fail.stderr, yaml_fail.stderr
 
     # 3. 在完全为空的目录执行审计导入；确认包路径位于该全新 venv 而非源码树。
     empty_dir = wheel_workspace / "empty"

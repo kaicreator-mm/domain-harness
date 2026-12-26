@@ -1,0 +1,7 @@
+# Reference records are LF-exact by protocol (PROTOCOL.md §3) and digested as bytes;
+# they must round-trip byte-identically on every checkout, like the committed dist/ outputs.
+# The live manual expectations file joins them: pytest-time cross-checking compares it against
+# the manual copies embedded in the records, so it stays LF-exact on every checkout too.
+reference/*.jsonl -text
+reference/*.json -text
+manual/expectations.json -text

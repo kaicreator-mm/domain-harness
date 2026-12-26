@@ -1,0 +1,2281 @@
+{
+  "http/limits/request-zero": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): requestBytes=0 fails limit(v)>0; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/request-neg": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): requestBytes=-1 fails value>0; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/request-float": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): requestBytes=1.5 fails Number.isSafeInteger; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/request-bool": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): requestBytes=true fails Number.isSafeInteger (typeof boolean); constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/request-string": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): requestBytes='100' fails Number.isSafeInteger (string not number); constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/request-null": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): requestBytes=null fails Number.isSafeInteger; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/request-nan": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): requestBytes=NaN fails Number.isSafeInteger; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/request-infinity": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): requestBytes=Infinity fails Number.isSafeInteger; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/request-two53": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): requestBytes=2**53 exceeds MAX_SAFE_INTEGER=2**53-1; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/request-max-safe-ok": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-94 requestBytes=MAX_SAFE_INTEGER=9007199254740991 is safe integer >0 so constructor succeeds; GET /echo returns empty body 200.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/limits/request-missing": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): missing requestBytes is undefined -> limit(undefined) false; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/response-zero": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): responseBytes=0 fails limit; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/response-neg": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): responseBytes=-2 fails limit; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/response-float": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): responseBytes=8.25 fails Number.isSafeInteger; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/response-bool": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): responseBytes=false fails Number.isSafeInteger; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/timeout-zero": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): timeoutMs=0 fails limit; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/timeout-neg": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): timeoutMs=-10 fails limit; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/timeout-2p31": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): timeoutMs=2147483648 > 2147483647 (line 92 upper bound); constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/timeout-max-ok": {
+    "note": "packages/domain-harness/src/standard-http.ts:91-93 timeoutMs=2147483647 is safe integer >0 and not >2147483647, so constructor succeeds; GET /echo completes well within limit.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/limits/timeout-float": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): timeoutMs=10.5 fails Number.isSafeInteger; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/timeout-bool": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): timeoutMs=false fails Number.isSafeInteger; constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/allow-http-null": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): allowTrustedHttp=null !== undefined and typeof null !== 'boolean' (line 93); constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/allow-http-int": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): allowTrustedHttp=1 typeof number !== 'boolean' (line 93); constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/allow-http-str": {
+    "note": "packages/domain-harness/src/standard-http.ts:29-31,90-93 Number.isSafeInteger && value>0 and timeoutMs<=2147483647 and optional allowTrustedHttp boolean validation -> Error('HTTP_INVALID_LIMIT'): allowTrustedHttp='true' typeof string !== 'boolean' (line 93); constructor throws before any request is made.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/allow-http-false-valid-ctor": {
+    "note": "packages/domain-harness/src/standard-http.ts:93 typeof false === 'boolean' so constructor succeeds; line 42 endpoint receives allowHttp=(limits.allowTrustedHttp===true)=false and rejects http: protocol per lines 35-36.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/limits/allow-http-omitted": {
+    "note": "packages/domain-harness/src/standard-http.ts:42 limits.allowTrustedHttp===true is false when omitted -> endpoint allowHttp=false -> http: URL fails protocol check (line 35-36).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/http-explicit-denied": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): allowTrustedHttp=false denies http: protocol.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/userinfo-user": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): url.username='user' truthy -> line 35 rejects.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/userinfo-pass-only": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): url.password='testpw' truthy -> line 35 rejects.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/userinfo-empty-colon": {
+    "note": "packages/domain-harness/src/standard-http.ts:35,42 and WHATWG URL userinfo serialization: http://:@host has username='' and password='' (both falsy) and href omits userinfo; empty hash -> endpoint passes -> GET /echo returns 200.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/url/userinfo-at-only": {
+    "note": "packages/domain-harness/src/standard-http.ts:35 WHATWG URL 'http://@host' yields username='' password='' (probed) -> falsy so endpoint passes -> GET /echo returns 200.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/url/userinfo-user-empty-pass": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): url.username='user' truthy even with empty password -> line 35 rejects.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/fragment-nonempty": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): url.hash='#frag' truthy -> line 35 rejects fragment.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/fragment-empty-hash": {
+    "note": "packages/domain-harness/src/standard-http.ts:35 WHATWG URL '.hash' is '' (not '#') for empty fragment on trailing '#' -> falsy so endpoint passes; fragment is not sent in HTTP request target -> GET /echo 200.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/url/query-preserved": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 URL with query and no credentials/hash passes endpoint; fetch sends query in path /echo?a=1&b=%E4%B8%AD -> GET /echo 200 empty body.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/url/uppercase-scheme": {
+    "note": "packages/domain-harness/src/standard-http.ts:35 WHATWG URL lowercases special scheme 'HTTP:' to 'http:' so url.protocol==='http:' allowed with allowHttp=true -> 200.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/url/ws-trimmed": {
+    "note": "packages/domain-harness/src/standard-http.ts:34 WHATWG URL parser strips leading/trailing C0 controls and spaces and removes ASCII tab/newline from input -> valid http URL -> 200.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/url/no-slashes-http": {
+    "note": "packages/domain-harness/src/standard-http.ts:34 WHATWG special scheme parsing treats 'http:127.0.0.1:0/abc' as authority 127.0.0.1:0 path /abc -> fetch manual -> /abc returns 200 'ok' (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "ok"
+          }
+        ]
+      ]
+    }
+  },
+  "http/url/ftp-scheme": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): url.protocol='ftp:' is neither https: nor allowed http:.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/data-scheme": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): url.protocol='data:' is not https: or http:.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/not-a-url": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): 'not a url' fails new URL parsing -> caught and mapped to HTTP_INVALID_REQUEST.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/empty-string": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): empty string fails new URL parsing.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/https-no-host": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): 'https://' has no host and fails new URL parsing.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/https-userinfo-external": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): https URL with non-empty username rejected by line 35 before fetch.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/https-fragment-external": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): https URL with non-empty hash rejected by line 35 before fetch.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/bad-port": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): port 99999 > 65535 fails WHATWG URL port parser -> new URL throws.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/bad-host-space": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): space inside host is a forbidden host code point -> new URL throws.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/bad-ipv6": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): unclosed IPv6 bracket fails WHATWG host parser -> new URL throws.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/url-null": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): new URL(null) throws TypeError per WebIDL/WHATWG URL (probed) -> endpoint catch -> HTTP_INVALID_REQUEST.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/url-number": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): new URL(123) throws per WHATWG URL parser (probed) -> HTTP_INVALID_REQUEST.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/url-missing": {
+    "note": "packages/domain-harness/src/standard-http.ts:32-37 endpoint: new URL failure, url.username/url.password/url.hash truthy, or protocol not https: (or http: only when allowHttp) -> Error('HTTP_INVALID_REQUEST'): input.url missing is undefined; new URL(undefined) throws (probed) -> HTTP_INVALID_REQUEST.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/url/https-to-plain-http": {
+    "note": "packages/domain-harness/src/standard-http.ts:35 https: always allowed by endpoint; line 48-50 fetch over TLS to a plaintext HTTP loopback server fails TLS handshake and rejects -> line 50 signal not aborted -> HTTP_TRANSPORT_FAILED (probed).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  },
+  "http/request/get-default": {
+    "note": "packages/domain-harness/src/standard-http.ts:96-100,75 GET with omitted signal and body fetches loopback /echo -> status 200 empty body.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/request/get-explicit-signal": {
+    "note": "packages/domain-harness/src/standard-http.ts:96-100 explicit non-aborted AbortSignal does not throw at line 97 -> GET /echo returns 200 empty body.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/request/post-cjk": {
+    "note": "packages/domain-harness/src/standard-http.ts:45,75 '\u7f05\u7538\u8bed' is 9 UTF-8 bytes <= requestBytes=12 -> POST /echo returns body verbatim (also packages/domain-harness/tests/core/language-native-standard-http.test.ts:32).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "\u7f05\u7538\u8bed"
+          }
+        ]
+      ]
+    }
+  },
+  "http/request/post-over-byte-limit": {
+    "note": "packages/domain-harness/src/standard-http.ts:45 '\u4e2d\u6587\u4e2d\u6587\u4e2d' is 15 UTF-8 bytes > requestBytes=12 -> Error('HTTP_BYTE_LIMIT') before fetch (also packages/domain-harness/tests/core/language-native-standard-http.test.ts:35).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/request/post-exact-byte-limit": {
+    "note": "packages/domain-harness/src/standard-http.ts:45 byte comparison is strict '>' so 15-byte body with requestBytes=15 is allowed -> POST /echo returns 200 body.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "\u4e2d\u6587\u4e2d\u6587\u4e2d"
+          }
+        ]
+      ]
+    }
+  },
+  "http/request/get-empty-string-body": {
+    "note": "packages/domain-harness/src/standard-http.ts:43-44 method must be exactly 'GET' or 'POST', GET forbids body!==undefined (even ''), body when defined must have typeof 'string' -> HTTP_INVALID_REQUEST: GET with body='' has body!==undefined true.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/request/get-string-body": {
+    "note": "packages/domain-harness/src/standard-http.ts:43-44 method must be exactly 'GET' or 'POST', GET forbids body!==undefined (even ''), body when defined must have typeof 'string' -> HTTP_INVALID_REQUEST: GET with non-undefined string body.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/request/get-undef-body": {
+    "note": "packages/domain-harness/src/standard-http.ts:43 explicit body=undefined satisfies input.body!==undefined false, so GET allowed (probed) -> 200 empty body.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/request/post-null-body": {
+    "note": "packages/domain-harness/src/standard-http.ts:43-44 method must be exactly 'GET' or 'POST', GET forbids body!==undefined (even ''), body when defined must have typeof 'string' -> HTTP_INVALID_REQUEST: POST body=null has body!==undefined and typeof null!=='string'.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/request/post-num-body": {
+    "note": "packages/domain-harness/src/standard-http.ts:43-44 method must be exactly 'GET' or 'POST', GET forbids body!==undefined (even ''), body when defined must have typeof 'string' -> HTTP_INVALID_REQUEST: POST body=123 typeof number !== 'string'.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/request/post-bool-body": {
+    "note": "packages/domain-harness/src/standard-http.ts:43-44 method must be exactly 'GET' or 'POST', GET forbids body!==undefined (even ''), body when defined must have typeof 'string' -> HTTP_INVALID_REQUEST: POST body=true typeof boolean !== 'string'.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/request/method-lowercase": {
+    "note": "packages/domain-harness/src/standard-http.ts:43-44 method must be exactly 'GET' or 'POST', GET forbids body!==undefined (even ''), body when defined must have typeof 'string' -> HTTP_INVALID_REQUEST: method='get' is case-sensitive !== 'GET'.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/request/method-put": {
+    "note": "packages/domain-harness/src/standard-http.ts:43-44 method must be exactly 'GET' or 'POST', GET forbids body!==undefined (even ''), body when defined must have typeof 'string' -> HTTP_INVALID_REQUEST: method='PUT' not in {'GET','POST'}.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/request/method-delete": {
+    "note": "packages/domain-harness/src/standard-http.ts:43-44 method must be exactly 'GET' or 'POST', GET forbids body!==undefined (even ''), body when defined must have typeof 'string' -> HTTP_INVALID_REQUEST: method='DELETE' not in {'GET','POST'}.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/request/method-head": {
+    "note": "packages/domain-harness/src/standard-http.ts:43-44 method must be exactly 'GET' or 'POST', GET forbids body!==undefined (even ''), body when defined must have typeof 'string' -> HTTP_INVALID_REQUEST: method='HEAD' not in {'GET','POST'}.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/request/method-empty": {
+    "note": "packages/domain-harness/src/standard-http.ts:43-44 method must be exactly 'GET' or 'POST', GET forbids body!==undefined (even ''), body when defined must have typeof 'string' -> HTTP_INVALID_REQUEST: method='' not in {'GET','POST'}.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/request/method-null": {
+    "note": "packages/domain-harness/src/standard-http.ts:43-44 method must be exactly 'GET' or 'POST', GET forbids body!==undefined (even ''), body when defined must have typeof 'string' -> HTTP_INVALID_REQUEST: method=null !== 'GET' && !== 'POST'.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/request/method-missing": {
+    "note": "packages/domain-harness/src/standard-http.ts:43-44 method must be exactly 'GET' or 'POST', GET forbids body!==undefined (even ''), body when defined must have typeof 'string' -> HTTP_INVALID_REQUEST: method omitted is undefined -> !== 'GET' && !== 'POST'.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/request/post-body-omitted": {
+    "note": "packages/domain-harness/src/standard-http.ts:43-45,48 omitted body is undefined -> POST without body -> echo 0 bytes -> 200 body ''.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/request/post-lone-surrogate-under": {
+    "note": "packages/domain-harness/src/standard-http.ts:45 Buffer.byteLength('\\ud800')=3 (unpaired surrogate encoded as 3-byte U+FFFD) > requestBytes=2 -> HTTP_BYTE_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/request/post-lone-surrogate-exact": {
+    "note": "packages/domain-harness/src/standard-http.ts:45,48 requestBytes=3 allows 3-byte length; fetch encodes body string to well-formed UTF-8 so lone surrogate becomes EF BF BD (U+FFFD) on wire and echoes back as '\\ufffd'.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "\ufffd"
+          }
+        ]
+      ]
+    }
+  },
+  "http/request/post-emoji-nonbmp": {
+    "note": "packages/domain-harness/src/standard-http.ts:45 '\ud835\udc9c\ud83d\ude80' is 8 UTF-8 bytes (4+4) <= 12 -> echo roundtrip exact non-BMP text.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "\ud835\udc9c\ud83d\ude80"
+          }
+        ]
+      ]
+    }
+  },
+  "http/headers/caller-headers": {
+    "note": "packages/domain-harness/src/standard-http.ts:48,75 caller headers object passed to fetch -> server receives x-custom='alpha', content-type='application/json' and body '{\"k\":1}' echoed -> 200.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "{\"k\":1}"
+          }
+        ]
+      ]
+    }
+  },
+  "http/headers/outer-space-trimmed": {
+    "note": "packages/domain-harness/src/standard-http.ts:48 undici normalizes header value OWS ('  a  b  ' -> 'a  b'); GET /echo returns 200.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/headers/latin1-value": {
+    "note": "packages/domain-harness/src/standard-http.ts:48 undici ByteString accepts U+00E9 (<=255) and sends latin1 byte 0xE9; Node server decodes latin1 back to '\u00e9'; GET /echo 200 (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/headers/invalid-name": {
+    "note": "packages/domain-harness/src/standard-http.ts:48-50 undici Headers validation rejects header name with space before sending request -> fetch rejects with signal not aborted -> HTTP_TRANSPORT_FAILED (probed).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  },
+  "http/headers/invalid-value-newline": {
+    "note": "packages/domain-harness/src/standard-http.ts:48-50 newline inside header value rejected before request is sent -> fetch rejects -> HTTP_TRANSPORT_FAILED (probed).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  },
+  "http/headers/invalid-value-non-latin1": {
+    "note": "packages/domain-harness/src/standard-http.ts:48-50 undici ByteString conversion rejects U+4E2D (>255) -> fetch rejects -> HTTP_TRANSPORT_FAILED (probed).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  },
+  "http/response/status-404": {
+    "note": "packages/domain-harness/src/standard-http.ts:75 non-2xx status is not a transport failure; returns {status, body} (packages/domain-harness/tests/core/language-native-standard-http.test.ts:33).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4079400000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "\u62d2\u7edd"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/status-422": {
+    "note": "packages/domain-harness/src/standard-http.ts:75 non-2xx 422 returned with decoded UTF-8 body (packages/domain-harness/tests/core/language-native-standard-http.test.ts:33).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "407a600000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "unprocessable"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/status-500": {
+    "note": "packages/domain-harness/src/standard-http.ts:75 status 500 body returned normally.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "407f400000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "boom"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/status-201": {
+    "note": "packages/domain-harness/src/standard-http.ts:75 status 201 (2xx) returned with body 'created'.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069200000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "created"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/status-299": {
+    "note": "packages/domain-harness/src/standard-http.ts:75 status 299 returned with body 'ok' (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4072b00000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "ok"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/redirect-302": {
+    "note": "packages/domain-harness/src/standard-http.ts:49 redirect:'manual' prevents following 302 location; undici manual redirect exposes 302 status and body 'redirect' -> {302,'redirect'}, targetHits 0 (packages/domain-harness/tests/core/language-native-standard-http.test.ts:39-40).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4072e00000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "redirect"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/redirect-307": {
+    "note": "packages/domain-harness/src/standard-http.ts:49 redirect:'manual' does not follow 307 and returns response status and its body.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4073300000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "re-dir"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/redirect-301": {
+    "note": "packages/domain-harness/src/standard-http.ts:49 redirect:'manual' does not follow 301 and returns response status and its body.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4072d00000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "moved"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/status-304-empty": {
+    "note": "packages/domain-harness/src/standard-http.ts:59-62 undici response.body is null for 304 and content-length absent -> returns {status:304, body:''} (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4073000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/status-304-small-cl": {
+    "note": "packages/domain-harness/src/standard-http.ts:56,59-62 content-length '5' passes precheck (5<=64), then !response.body is true for 304 -> {304,''} (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4073000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/status-204": {
+    "note": "packages/domain-harness/src/standard-http.ts:59-62 content-length null and response.body null for 204 -> {204,''} (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069800000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/status-204-small-cl": {
+    "note": "packages/domain-harness/src/standard-http.ts:55-61 content-length '5' <= 64 passes precheck, !response.body true on 204 -> {204,''} (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069800000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/status-204-big-cl": {
+    "note": "packages/domain-harness/src/standard-http.ts:55-59 content-length precheck runs BEFORE !response.body check: '1000' matches /^\\d+$/ and Number('1000')=1000 > responseBytes=64 -> Error('HTTP_BYTE_LIMIT') even on 204 (header '1000' visible per probe).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/response/status-304-big-cl": {
+    "note": "packages/domain-harness/src/standard-http.ts:56 content-length '1000' > 64 -> HTTP_BYTE_LIMIT before empty-body return on 304 (probed).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/response/status-205-empty": {
+    "note": "packages/domain-harness/src/standard-http.ts:55-62 Content-Length '0' passes precheck and undici response.body is null for 205 -> {205,''} (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069a00000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/cl-zero-200": {
+    "note": "packages/domain-harness/src/standard-http.ts:56,63-75 Content-Length '0' passes precheck and 200 has non-null empty body stream -> loop ends immediately, body '' -> {200,''} (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/cl-precheck-over-limit-hang-body": {
+    "note": "packages/domain-harness/src/standard-http.ts:56-57 Content-Length '100' > responseBytes=64 rejected immediately from headers before reading body, even though server holds body open forever -> HTTP_BYTE_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/response/cl-precheck-exact-limit": {
+    "note": "packages/domain-harness/src/standard-http.ts:56,75 Content-Length 64 == responseBytes 64 passes precheck and stream byte limit ('>' strict) -> {200, 'a'*64}.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/cl-leading-zeros": {
+    "note": "packages/domain-harness/src/standard-http.ts:56 Content-Length '005' matches /^\\d+$/ and Number('005')=5 <= 64 -> reads 5 bytes 'hello' (probed cl='005').",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "hello"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/cl-trailing-space": {
+    "note": "packages/domain-harness/src/standard-http.ts:56 undici exposes trailing spaces in content-length header value ('5  ') which passes HTTP framing but fails /^\\d+$/ at line 56 -> HTTP_BYTE_LIMIT (probed cl='5  ').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/response/cl-alpha-raw": {
+    "note": "packages/domain-harness/src/standard-http.ts:48-50 undici/llhttp rejects non-digit Content-Length 'abc' during header parse before Response is returned -> fetch rejects -> HTTP_TRANSPORT_FAILED (probed).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  },
+  "http/response/cl-plus-raw": {
+    "note": "packages/domain-harness/src/standard-http.ts:48-50 Content-Length '+5' contains non-digit '+' rejected by HTTP parser -> fetch rejects -> HTTP_TRANSPORT_FAILED (probed).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  },
+  "http/response/cl-comma-raw": {
+    "note": "packages/domain-harness/src/standard-http.ts:48-50 Content-Length '5, 5' rejected by undici content-length validation -> fetch rejects -> HTTP_TRANSPORT_FAILED (probed).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  },
+  "http/response/cl-dup-same-raw": {
+    "note": "packages/domain-harness/src/standard-http.ts:48-50 duplicate Content-Length headers cause undici UND_ERR_RES_CONTENT_LENGTH_MISMATCH -> fetch rejects -> HTTP_TRANSPORT_FAILED (probed).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  },
+  "http/response/cl-big-uint64-digits": {
+    "note": "packages/domain-harness/src/standard-http.ts:56 Content-Length '999999999999999999' fits llhttp uint64 (<2^64-1) so headers reach line 56 where Number(length) > 64 -> HTTP_BYTE_LIMIT (probed).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/response/cl-uint64-overflow": {
+    "note": "packages/domain-harness/src/standard-http.ts:48-50 Content-Length with 20 nines overflows llhttp uint64 length -> HTTP parser rejects before Response -> HTTP_TRANSPORT_FAILED (probed).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  },
+  "http/response/te-and-cl-raw": {
+    "note": "packages/domain-harness/src/standard-http.ts:48-50 simultaneous Transfer-Encoding and Content-Length rejected by llhttp as request-smuggling framing error -> fetch rejects -> HTTP_TRANSPORT_FAILED (probed).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  },
+  "http/response/chunked-ok": {
+    "note": "packages/domain-harness/src/standard-http.ts:67-75 chunked framing decodes two chunks into 'hello world' -> {200,'hello world'} (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "hello world"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/chunk-ext-and-trailer": {
+    "note": "packages/domain-harness/src/standard-http.ts:67-75 HTTP chunk extensions and trailers are framing metadata not body; decoded body is 'hello' (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "hello"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/chunked-utf8-split": {
+    "note": "packages/domain-harness/src/standard-http.ts:63,71 TextDecoder('utf-8',{fatal:true}) with stream:true buffers 3-byte UTF-8 sequence across chunk boundaries -> '\u4e2d' (packages/domain-harness/tests/core/language-native-standard-http.test.ts UTF-8 semantics, probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "\u4e2d"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/chunked-emoji-split-1byte": {
+    "note": "packages/domain-harness/src/standard-http.ts:63,71 streaming fatal UTF-8 decoder buffers 4-byte non-BMP sequence byte by byte -> returns '\ud83d\ude80'.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "\ud83d\ude80"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/chunked-cumulative-under-8": {
+    "note": "packages/domain-harness/src/standard-http.ts:69-70 cumulative stream bytes 10 exceed responseBytes=8 -> HTTP_BYTE_LIMIT on chunked body without Content-Length (packages/domain-harness/tests/core/language-native-standard-http.test.ts:41 /large).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/response/chunked-cumulative-exact-10": {
+    "note": "packages/domain-harness/src/standard-http.ts:69-70,75 cumulative bytes 10 == responseBytes 10 not > so full '1234567890' returned.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "1234567890"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/close-delimited": {
+    "note": "packages/domain-harness/src/standard-http.ts:67-75 response with no Content-Length or Transfer-Encoding is close-delimited and decoded until EOF -> 'hello world' (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "hello world"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/close-delimited-over-limit": {
+    "note": "packages/domain-harness/src/standard-http.ts:69-70 close-delimited body of 20 bytes with responseBytes=10 exceeds stream byte limit -> HTTP_BYTE_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/response/http10-no-cl": {
+    "note": "packages/domain-harness/src/standard-http.ts:75 HTTP/1.0 close-delimited response body 'hi there' returned (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "hi there"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/bad-utf8-c3-28": {
+    "note": "packages/domain-harness/src/standard-http.ts:71 invalid UTF-8 bytes C3 28 throw in fatal TextDecoder -> caught and rethrown as Error('HTTP_INVALID_RESPONSE') (packages/domain-harness/tests/core/language-native-standard-http.test.ts:43).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_RESPONSE",
+        "fields": []
+      }
+    }
+  },
+  "http/response/bad-utf8-surrogate": {
+    "note": "packages/domain-harness/src/standard-http.ts:71 UTF-8 surrogate bytes ED A0 80 are invalid UTF-8 (WHATWG upper bound 0x9F after 0xED) -> fatal decoder throws -> HTTP_INVALID_RESPONSE.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_RESPONSE",
+        "fields": []
+      }
+    }
+  },
+  "http/response/bad-utf8-overlong": {
+    "note": "packages/domain-harness/src/standard-http.ts:71 overlong sequence C0 AF has invalid start byte 0xC0 -> fatal TextDecoder throws -> HTTP_INVALID_RESPONSE.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_RESPONSE",
+        "fields": []
+      }
+    }
+  },
+  "http/response/bad-utf8-truncated-eof": {
+    "note": "packages/domain-harness/src/standard-http.ts:73 trailing incomplete sequence E4 B8 buffered during stream decode fails on final decoder.decode() flush -> HTTP_INVALID_RESPONSE (probed).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_RESPONSE",
+        "fields": []
+      }
+    }
+  },
+  "http/response/byte-limit-before-utf8": {
+    "note": "packages/domain-harness/src/standard-http.ts:69-71 line 70 cumulative byte check precedes line 71 decode: first 4 ASCII bytes 'abcd' decode cleanly, byte 5 (0xFF) pushes bytes to 5 > 4 so HTTP_BYTE_LIMIT throws before decoding 0xFF regardless of packetization.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/response/utf8-bom-stripped": {
+    "note": "packages/domain-harness/src/standard-http.ts:63 WHATWG TextDecoder default ignoreBOM=false consumes one leading UTF-8 BOM EF BB BF -> body is '\u4e2d' (probed).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "\u4e2d"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/utf8-bom-middle-kept": {
+    "note": "packages/domain-harness/src/standard-http.ts:63 UTF-8 BOM sequence appearing mid-stream is U+FEFF character not stripped (only leading BOM stripped, probed) -> 'a\\ufeff'.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "a\ufeff"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/utf8-bom-split": {
+    "note": "packages/domain-harness/src/standard-http.ts:63,71 streaming TextDecoder handles leading BOM split across chunks and strips it -> body 'a'.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "a"
+          }
+        ]
+      ]
+    }
+  },
+  "http/response/cl-short-body-eof": {
+    "note": "packages/domain-harness/src/standard-http.ts:67 premature EOF at 5 bytes of Content-Length 100 causes body reader.read() to reject ('terminated') -> requestHttp finally cancels reader and propagates non-HTTP_ error -> HttpElement catch publicHttpError maps to HTTP_TRANSPORT_FAILED (probed fetch bodyErr). CORRECTION: initial draft overlooked Content-Length: 100 > BASE_LIMITS.responseBytes 64, so precheck at packages/domain-harness/src/standard-http.ts:56 rejects with Error('HTTP_BYTE_LIMIT') before any body is read; TS expected observation (HTTP_BYTE_LIMIT) is unchanged.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/response/reset-mid-body": {
+    "note": "packages/domain-harness/src/standard-http.ts:67,79-82 socket destroy mid-body rejects reader.read() with non-HTTP_ error -> HttpElement publicHttpError maps to HTTP_TRANSPORT_FAILED (probed). CORRECTION: initial draft overlooked Content-Length: 100 > BASE_LIMITS.responseBytes 64, so precheck at packages/domain-harness/src/standard-http.ts:56 rejects with Error('HTTP_BYTE_LIMIT') before any body is read; TS expected observation (HTTP_BYTE_LIMIT) is unchanged.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/response/connect-destroy-before-response": {
+    "note": "packages/domain-harness/src/standard-http.ts:48-50 server destroys TCP connection after request before any response bytes -> fetch rejects and combined signal not aborted -> HTTP_TRANSPORT_FAILED.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  },
+  "http/response/http103-then-200": {
+    "note": "packages/domain-harness/src/standard-http.ts:48,75 undici skips informational 103 Early Hints and returns final 200 response (probed) -> {200,'ok'}.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "ok"
+          }
+        ]
+      ]
+    }
+  },
+  "http/cancel/pre-aborted-valid": {
+    "note": "packages/domain-harness/src/standard-http.ts:97 signal?.aborted is true at entry of HttpElement.request -> immediate Error('HTTP_CANCELLED') before timer/fetch (packages/domain-harness/tests/core/language-native-standard-http.test.ts:36-37).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_CANCELLED",
+        "fields": []
+      }
+    }
+  },
+  "http/cancel/pre-aborted-invalid-url": {
+    "note": "packages/domain-harness/src/standard-http.ts:97 line 97 pre-aborted signal check precedes URL validation inside requestHttp -> HTTP_CANCELLED wins over HTTP_INVALID_REQUEST.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_CANCELLED",
+        "fields": []
+      }
+    }
+  },
+  "http/cancel/pre-aborted-get-with-body": {
+    "note": "packages/domain-harness/src/standard-http.ts:97 pre-aborted signal check precedes method/body validation -> HTTP_CANCELLED.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_CANCELLED",
+        "fields": []
+      }
+    }
+  },
+  "http/cancel/abort-after-active-body": {
+    "note": "packages/domain-harness/src/standard-http.ts:80,100,102 abort during pending body read cancels fetch reader; publicHttpError sees external signal aborted -> HTTP_CANCELLED (packages/domain-harness/tests/core/language-native-standard-http.test.ts:45-48).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_CANCELLED",
+        "fields": []
+      }
+    }
+  },
+  "http/cancel/abort-after-request-seen-headers": {
+    "note": "packages/domain-harness/src/standard-http.ts:50,80 abort during fetch header wait rejects fetch with combined signal.aborted true -> requestHttp throws HTTP_CANCELLED and publicHttpError keeps HTTP_CANCELLED.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_CANCELLED",
+        "fields": []
+      }
+    }
+  },
+  "http/cancel/timeout-vs-abort-precedence": {
+    "note": "packages/domain-harness/src/standard-http.ts:97 pre-aborted signal throws HTTP_CANCELLED before timer creation (and line 80 cancelled precedes timedOut in publicHttpError) -> HTTP_CANCELLED wins over timeout.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_CANCELLED",
+        "fields": []
+      }
+    }
+  },
+  "http/timeout/headers-hang": {
+    "note": "packages/domain-harness/src/standard-http.ts:98-102,81 timer AbortSignal.timeout(80) aborts pending fetch for headers; publicHttpError sees cancelled=false, timer.aborted=true -> Error('HTTP_TIMEOUT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TIMEOUT",
+        "fields": []
+      }
+    }
+  },
+  "http/timeout/body-hang-after-first-byte": {
+    "note": "packages/domain-harness/src/standard-http.ts:98-102,81 timer expires while reader.read() waits for rest of body after first byte -> publicHttpError maps timer.aborted to HTTP_TIMEOUT (packages/domain-harness/tests/core/language-native-standard-http.test.ts:44 /slow).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TIMEOUT",
+        "fields": []
+      }
+    }
+  },
+  "http/timeout/total-budget-body-trickle": {
+    "note": "packages/domain-harness/src/standard-http.ts:98 AbortSignal.timeout measures total request budget from start, not per-read idle timeout; 200ms deadline fires while third chunk (at ~480ms) has not arrived -> HTTP_TIMEOUT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TIMEOUT",
+        "fields": []
+      }
+    }
+  },
+  "http/raw-http/get-ok": {
+    "note": "packages/domain-harness/src/standard-http.ts:40,75 requestHttp with model default false on 200 'ok' returns {status:200, body:'ok'}.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "ok"
+          }
+        ]
+      ]
+    }
+  },
+  "http/raw-http/non2xx-returned": {
+    "note": "packages/domain-harness/src/standard-http.ts:51,75 with model=false line 51 'model && !response.ok' is false, so non-2xx 500 body IS read and returned as {500,'boom'}.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "407f400000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": "boom"
+          }
+        ]
+      ]
+    }
+  },
+  "http/raw-http/invalid-request": {
+    "note": "packages/domain-harness/src/standard-http.ts:44 requestHttp throws Error('HTTP_INVALID_REQUEST') directly for POST body=null (outside fetch try).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_INVALID_REQUEST",
+        "fields": []
+      }
+    }
+  },
+  "http/raw-http/pre-aborted-signal": {
+    "note": "packages/domain-harness/src/standard-http.ts:41 requestHttp checks signal.aborted at entry and throws Error('HTTP_CANCELLED').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_CANCELLED",
+        "fields": []
+      }
+    }
+  },
+  "http/raw-http/timeout-signal-on-fetch-gives-cancelled": {
+    "note": "packages/domain-harness/src/standard-http.ts:41,50 raw requestHttp has no publicHttpError wrapper: when its signal (AbortSignal.timeout(80)) aborts during fetch header wait, line 50 catch throws Error('HTTP_CANCELLED'), not HTTP_TIMEOUT (timeout code belongs to HttpElement wrapper).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_CANCELLED",
+        "fields": []
+      }
+    }
+  },
+  "http/raw-http/byte-limit-response": {
+    "note": "packages/domain-harness/src/standard-http.ts:56-57 raw requestHttp enforces content-length responseBytes precheck -> Error('HTTP_BYTE_LIMIT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/response/cl-short-body-eof-under-limit": {
+    "note": "packages/domain-harness/src/standard-http.ts:55-56 Content-Length '50' <= responseBytes=64 so precheck passes; server closes cleanly after only 5 body bytes, so reader.read() at line 67 rejects on incomplete body; non-HTTP_ error propagates through finally to HttpElement catch publicHttpError lines 79-82 -> HTTP_TRANSPORT_FAILED.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  },
+  "http/response/reset-mid-body-under-limit": {
+    "note": "packages/domain-harness/src/standard-http.ts:55-56 Content-Length '50' <= responseBytes=64 passes precheck; socket destroy after 5 of 50 body bytes rejects reader.read() at line 67 with non-HTTP_ error -> publicHttpError lines 79-82 -> HTTP_TRANSPORT_FAILED (probe7 pattern with responseBytes > CL).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  }
+}

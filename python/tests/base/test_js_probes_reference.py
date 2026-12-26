@@ -20,7 +20,7 @@ from typing import Any, Callable
 
 import pytest
 
-from conftest import DOUBLES_PATH, PYTHON_DIR, REFERENCE_PATH, run_reference
+from testkit import DOUBLES_PATH, PYTHON_DIR, REFERENCE_PATH, run_reference
 from dh_oracle import JsBigInt, UNDEFINED as ORACLE_UNDEFINED, load_records, records
 from domain_harness.base import (
     UNDEFINED,
