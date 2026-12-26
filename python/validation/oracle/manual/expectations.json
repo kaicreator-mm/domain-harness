@@ -1,1 +1,1421 @@
-{}
+{
+  "expression/add-unsafe-integer": {
+    "note": "packages/domain-harness/src/standard-expression.ts:134,139-140 add computes MAX_SAFE_INTEGER + 1 = 9007199254740992, numericResult -> validNumber fails Number.isSafeInteger -> fail('EXPRESSION_EVALUATION').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression/and-missing-path": {
+    "note": "Contrast to short-circuit-and: first arg lit(true) keeps 'and' loop (packages/domain-harness/src/standard-expression.ts:169) going into get('missing') on input {} -> Object.hasOwn false -> fail('EXPRESSION_INPUT') at packages/domain-harness/src/standard-expression.ts:163.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression/div-by-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:136 binary 'div' checks b === 0 -> fail('EXPRESSION_EVALUATION') (packages/domain-harness/src/standard-expression.ts:23 throws TypeError(code)).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression/eq-null-false": {
+    "note": "packages/domain-harness/src/standard-expression.ts:123-124 binary 'eq' requires typeof a === typeof b and same nullness: typeof null ('object') !== typeof false ('boolean') -> fail('EXPRESSION_EVALUATION') (no JS loose coercion).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression/forbidden-path-__proto__": {
+    "note": "packages/domain-harness/src/standard-expression.ts:62,98 '__proto__' is a forbidden path segment -> fail('EXPRESSION_INVALID') in validateAst.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression/forbidden-path-constructor": {
+    "note": "packages/domain-harness/src/standard-expression.ts:98 validateAst get checks forbidden('constructor') (packages/domain-harness/src/standard-expression.ts:62) -> fail('EXPRESSION_INVALID') during AST validation (before input parsing or evaluation).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression/forbidden-path-prototype": {
+    "note": "packages/domain-harness/src/standard-expression.ts:62,98 'prototype' is a forbidden path segment -> fail('EXPRESSION_INVALID') in validateAst.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression/get-array-index": {
+    "note": "scenarios.mjs:231 get('x','0') on {x:[1]}: packages/domain-harness/src/standard-expression.ts:46-48 record() excludes arrays (!Array.isArray); first key 'x' yields [1], second key '0' fails !record([1]) at {EX}:163 -> fail('EXPRESSION_INPUT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression/get-missing": {
+    "note": "packages/domain-harness/src/standard-expression.ts:163 get path 'missing' on {}: !Object.hasOwn(value,'missing') -> fail('EXPRESSION_INPUT') (scenarios.mjs:231 default input = {}).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression/get-object-not-scalar": {
+    "note": "packages/domain-harness/src/standard-expression.ts:166 get returns scalar(value, limits, 'EXPRESSION_INPUT') after path traversal; value {} fails scalar object check -> fail('EXPRESSION_INPUT') (scenarios.mjs:258).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression/inherited-path-toString": {
+    "note": "packages/domain-harness/src/standard-expression.ts:163 get uses Object.hasOwn(value, key) so inherited Object.prototype.toString on default input {} is not found -> fail('EXPRESSION_INPUT') (scenarios.mjs:258).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression/input-forbidden-constructor": {
+    "note": "packages/domain-harness/src/standard-expression.ts:73 input object key 'constructor' is forbidden in validateInput -> fail('EXPRESSION_INPUT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression/input-proto-key": {
+    "note": "scenarios.mjs:259 input '{\"__proto__\":{}}' via JSON.parse creates own enumerable '__proto__'; packages/domain-harness/src/standard-expression.ts:70-73 validateInput Object.entries sees key '__proto__' and forbidden(key) fails with 'EXPRESSION_INPUT' (unlike AST path which fails EXPRESS_INVALID).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression/literal-1e999": {
+    "note": "scenarios.mjs:255 raw AST literal 1e999: JSON.parse overflows to Infinity without throwing (packages/domain-harness/src/standard-expression.ts:44 succeeds); packages/domain-harness/src/standard-expression.ts:92 scalar(Infinity, limits, 'EXPRESSION_INVALID') fails validNumber (Number.isFinite false) -> EXPRESSION_INVALID.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression/literal-int": {
+    "note": "packages/domain-harness/src/standard-expression.ts:92 literal 1 passes scalar(); evaluate runs charge (maxOperations default 256, packages/domain-harness/src/standard-expression.ts:20-21,154) and returns 1; scenarios.mjs:212 run calls BoundedExpressionElement.evaluate -> number 1 -> tag 'num'.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "3ff0000000000000"
+    }
+  },
+  "expression/literal-neg-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:255 scenarios raw AST '{\"op\":\"literal\",\"value\":-0}' parsed by JSON.parse gives -0; packages/domain-harness/src/standard-expression.ts:50 validNumber rejects Object.is(value,-0), scalar uses code 'EXPRESSION_INVALID' ({EX}:92).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression/mul-neg-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:135,140,50 mul of lit(-1) and lit(0) computes -0; validNumber rejects -0 -> numericResult fails with 'EXPRESSION_EVALUATION'.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression/not-number": {
+    "note": "packages/domain-harness/src/standard-expression.ts:168 not applies boolean(run(arg)); packages/domain-harness/src/standard-expression.ts:119 boolean(1) fails typeof !== 'boolean' -> fail('EXPRESSION_EVALUATION').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_EVALUATION",
+        "fields": []
+      }
+    }
+  },
+  "expression/ops-zero": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 maxOperations=0 passes limitsOf (0 >= 0 && <= 256 allowed); packages/domain-harness/src/standard-expression.ts:154 charge() checks operations >= limits.maxOperations (0 >= 0) on root literal node -> fail('EXPRESSION_LIMIT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression/option-over-hard": {
+    "note": "packages/domain-harness/src/standard-expression.ts:33 limitsOf read('maxInputBytes') rejects value 32769 > hard.maxInputBytes 32768 (packages/domain-harness/src/standard-expression.ts:20-21) -> fail('EXPRESSION_LIMIT') before parsing AST (scenarios.mjs:248).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression/path-nine-segments": {
+    "note": "packages/domain-harness/src/standard-expression.ts:96 path length 9 > limits.maxPathSegments default hard.maxPathSegments = 8 (packages/domain-harness/src/standard-expression.ts:21) -> fail('EXPRESSION_LIMIT') in validateAst (scenarios.mjs:238).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression/raw-bytes-over-limit": {
+    "note": "packages/domain-harness/src/standard-expression.ts:43 parse(astJson, hard.maxInputBytes=32768, 'EXPRESSION_INVALID') checks length/byteLength > maxBytes before JSON.parse and calls fail('EXPRESSION_LIMIT') (code param only applies to JSON.parse failure); 32769 > 32768 (scenarios.mjs:245).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "expression/short-circuit-and": {
+    "note": "packages/domain-harness/src/standard-expression.ts:169 'and' evaluates args left-to-right and returns false as soon as an arg is falsy: root and charges op 1, lit(false) charges op 2 (operations=2 < maxOperations=2 is false before increment) and returns false, so get('missing') is never evaluated -> returns boolean false ({EX}:20,154,169; scenarios.mjs:232).",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": false
+    }
+  },
+  "expression/short-circuit-or": {
+    "note": "packages/domain-harness/src/standard-expression.ts:170 'or' returns true as soon as an arg is truthy: root or charges op 1, lit(true) charges op 2 returns true, div(1,0) never runs -> boolean true with maxOperations=2 (scenarios.mjs:233).",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression/special-cyclic-object-ast": {
+    "note": "scenarios.mjs:270 special-cyclic-object-ast passes cyclic object as astJson; packages/domain-harness/src/standard-expression.ts:42 parse checks typeof text !== 'string' -> fail(code) where code='EXPRESSION_INVALID' for AST ({EX}:150).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression/special-cyclic-object-input": {
+    "note": "scenarios.mjs:270 special-cyclic-object-input passes cyclic object as inputJson; packages/domain-harness/src/standard-expression.ts:42 parse checks typeof text !== 'string' -> fail('EXPRESSION_INPUT') ({EX}:151).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression/special-cyclic-object-options": {
+    "note": "scenarios.mjs:264-270,275 passes cyclic plain object ({self: self}) as options; standard-expression.ts:25-38 limitsOf checks only proto === Object.prototype (true) and Object.getOwnPropertyDescriptor for the 6 limit keys (none present on cyclic object -> all hard defaults), never iterating keys; evaluate of lit(true) on '{}' returns true.",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "expression/special-function-options": {
+    "note": "scenarios.mjs:46,275 arrow function as options: packages/domain-harness/src/standard-expression.ts:25 limitsOf checks typeof options !== 'object' (typeof function is 'function') -> fail('EXPRESSION_INPUT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression/special-promise-options": {
+    "note": "scenarios.mjs:47,275 Promise.resolve(true) as options: packages/domain-harness/src/standard-expression.ts:25-27 limitsOf checks Object.getPrototypeOf(options) which is Promise.prototype (neither Object.prototype nor null) -> fail('EXPRESSION_INPUT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression/special-proxy-options": {
+    "note": "scenarios.mjs:56,264-270,275 passes SPECIALS['proxy']() as options to evaluate; standard-expression.ts:25 limitsOf checks types.isProxy(options) (which does not invoke proxy get/ownKeys traps) -> fail('EXPRESSION_INPUT'), so thrown error is TypeError('EXPRESSION_INPUT') with fields=[] rather than trap Error('get'/'keys').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression/sub-inventory": {
+    "note": "scenarios.mjs:260 op('sub', get('stock'), get('reserved')) on {stock:12,reserved:3}: both gets return scalars (12 and 3), packages/domain-harness/src/standard-expression.ts:135 sub returns numericResult(12-3=9) which is a safe integer -> number 9.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "4022000000000000"
+    }
+  },
+  "model-json/parse/array-items-8192": {
+    "note": "packages/domain-harness/src/model-json.ts:35 ++items counts every read() call including the root array itself (items=1 at root), so an array of 8192 scalar elements makes the last element read() the 8193rd call -> 8193 > 8192 -> MODEL_STRUCTURE_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_STRUCTURE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "model-json/parse/array-items-8193": {
+    "note": "packages/domain-harness/src/model-json.ts:35 root array is item 1 and its elements reach item 8193 at the 8192nd element (>8192) -> MODEL_STRUCTURE_LIMIT before consuming all 8193 elements.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_STRUCTURE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "model-json/parse/array-nested-32": {
+    "note": "packages/domain-harness/src/model-json.ts:35 depth check is 'depth > 32' and root is read(0), so nest('[',']',32,'0') has its leaf 0 at read(32) (32 > 32 false) and passes -> 32 nested arrays around 0.",
+    "kind": "return",
+    "value": {
+      "t": "arr",
+      "v": {
+        "n": 1,
+        "items": [
+          [
+            0,
+            {
+              "t": "arr",
+              "v": {
+                "n": 1,
+                "items": [
+                  [
+                    0,
+                    {
+                      "t": "arr",
+                      "v": {
+                        "n": 1,
+                        "items": [
+                          [
+                            0,
+                            {
+                              "t": "arr",
+                              "v": {
+                                "n": 1,
+                                "items": [
+                                  [
+                                    0,
+                                    {
+                                      "t": "arr",
+                                      "v": {
+                                        "n": 1,
+                                        "items": [
+                                          [
+                                            0,
+                                            {
+                                              "t": "arr",
+                                              "v": {
+                                                "n": 1,
+                                                "items": [
+                                                  [
+                                                    0,
+                                                    {
+                                                      "t": "arr",
+                                                      "v": {
+                                                        "n": 1,
+                                                        "items": [
+                                                          [
+                                                            0,
+                                                            {
+                                                              "t": "arr",
+                                                              "v": {
+                                                                "n": 1,
+                                                                "items": [
+                                                                  [
+                                                                    0,
+                                                                    {
+                                                                      "t": "arr",
+                                                                      "v": {
+                                                                        "n": 1,
+                                                                        "items": [
+                                                                          [
+                                                                            0,
+                                                                            {
+                                                                              "t": "arr",
+                                                                              "v": {
+                                                                                "n": 1,
+                                                                                "items": [
+                                                                                  [
+                                                                                    0,
+                                                                                    {
+                                                                                      "t": "arr",
+                                                                                      "v": {
+                                                                                        "n": 1,
+                                                                                        "items": [
+                                                                                          [
+                                                                                            0,
+                                                                                            {
+                                                                                              "t": "arr",
+                                                                                              "v": {
+                                                                                                "n": 1,
+                                                                                                "items": [
+                                                                                                  [
+                                                                                                    0,
+                                                                                                    {
+                                                                                                      "t": "arr",
+                                                                                                      "v": {
+                                                                                                        "n": 1,
+                                                                                                        "items": [
+                                                                                                          [
+                                                                                                            0,
+                                                                                                            {
+                                                                                                              "t": "arr",
+                                                                                                              "v": {
+                                                                                                                "n": 1,
+                                                                                                                "items": [
+                                                                                                                  [
+                                                                                                                    0,
+                                                                                                                    {
+                                                                                                                      "t": "arr",
+                                                                                                                      "v": {
+                                                                                                                        "n": 1,
+                                                                                                                        "items": [
+                                                                                                                          [
+                                                                                                                            0,
+                                                                                                                            {
+                                                                                                                              "t": "arr",
+                                                                                                                              "v": {
+                                                                                                                                "n": 1,
+                                                                                                                                "items": [
+                                                                                                                                  [
+                                                                                                                                    0,
+                                                                                                                                    {
+                                                                                                                                      "t": "arr",
+                                                                                                                                      "v": {
+                                                                                                                                        "n": 1,
+                                                                                                                                        "items": [
+                                                                                                                                          [
+                                                                                                                                            0,
+                                                                                                                                            {
+                                                                                                                                              "t": "arr",
+                                                                                                                                              "v": {
+                                                                                                                                                "n": 1,
+                                                                                                                                                "items": [
+                                                                                                                                                  [
+                                                                                                                                                    0,
+                                                                                                                                                    {
+                                                                                                                                                      "t": "arr",
+                                                                                                                                                      "v": {
+                                                                                                                                                        "n": 1,
+                                                                                                                                                        "items": [
+                                                                                                                                                          [
+                                                                                                                                                            0,
+                                                                                                                                                            {
+                                                                                                                                                              "t": "arr",
+                                                                                                                                                              "v": {
+                                                                                                                                                                "n": 1,
+                                                                                                                                                                "items": [
+                                                                                                                                                                  [
+                                                                                                                                                                    0,
+                                                                                                                                                                    {
+                                                                                                                                                                      "t": "arr",
+                                                                                                                                                                      "v": {
+                                                                                                                                                                        "n": 1,
+                                                                                                                                                                        "items": [
+                                                                                                                                                                          [
+                                                                                                                                                                            0,
+                                                                                                                                                                            {
+                                                                                                                                                                              "t": "arr",
+                                                                                                                                                                              "v": {
+                                                                                                                                                                                "n": 1,
+                                                                                                                                                                                "items": [
+                                                                                                                                                                                  [
+                                                                                                                                                                                    0,
+                                                                                                                                                                                    {
+                                                                                                                                                                                      "t": "arr",
+                                                                                                                                                                                      "v": {
+                                                                                                                                                                                        "n": 1,
+                                                                                                                                                                                        "items": [
+                                                                                                                                                                                          [
+                                                                                                                                                                                            0,
+                                                                                                                                                                                            {
+                                                                                                                                                                                              "t": "arr",
+                                                                                                                                                                                              "v": {
+                                                                                                                                                                                                "n": 1,
+                                                                                                                                                                                                "items": [
+                                                                                                                                                                                                  [
+                                                                                                                                                                                                    0,
+                                                                                                                                                                                                    {
+                                                                                                                                                                                                      "t": "arr",
+                                                                                                                                                                                                      "v": {
+                                                                                                                                                                                                        "n": 1,
+                                                                                                                                                                                                        "items": [
+                                                                                                                                                                                                          [
+                                                                                                                                                                                                            0,
+                                                                                                                                                                                                            {
+                                                                                                                                                                                                              "t": "arr",
+                                                                                                                                                                                                              "v": {
+                                                                                                                                                                                                                "n": 1,
+                                                                                                                                                                                                                "items": [
+                                                                                                                                                                                                                  [
+                                                                                                                                                                                                                    0,
+                                                                                                                                                                                                                    {
+                                                                                                                                                                                                                      "t": "arr",
+                                                                                                                                                                                                                      "v": {
+                                                                                                                                                                                                                        "n": 1,
+                                                                                                                                                                                                                        "items": [
+                                                                                                                                                                                                                          [
+                                                                                                                                                                                                                            0,
+                                                                                                                                                                                                                            {
+                                                                                                                                                                                                                              "t": "arr",
+                                                                                                                                                                                                                              "v": {
+                                                                                                                                                                                                                                "n": 1,
+                                                                                                                                                                                                                                "items": [
+                                                                                                                                                                                                                                  [
+                                                                                                                                                                                                                                    0,
+                                                                                                                                                                                                                                    {
+                                                                                                                                                                                                                                      "t": "arr",
+                                                                                                                                                                                                                                      "v": {
+                                                                                                                                                                                                                                        "n": 1,
+                                                                                                                                                                                                                                        "items": [
+                                                                                                                                                                                                                                          [
+                                                                                                                                                                                                                                            0,
+                                                                                                                                                                                                                                            {
+                                                                                                                                                                                                                                              "t": "arr",
+                                                                                                                                                                                                                                              "v": {
+                                                                                                                                                                                                                                                "n": 1,
+                                                                                                                                                                                                                                                "items": [
+                                                                                                                                                                                                                                                  [
+                                                                                                                                                                                                                                                    0,
+                                                                                                                                                                                                                                                    {
+                                                                                                                                                                                                                                                      "t": "arr",
+                                                                                                                                                                                                                                                      "v": {
+                                                                                                                                                                                                                                                        "n": 1,
+                                                                                                                                                                                                                                                        "items": [
+                                                                                                                                                                                                                                                          [
+                                                                                                                                                                                                                                                            0,
+                                                                                                                                                                                                                                                            {
+                                                                                                                                                                                                                                                              "t": "arr",
+                                                                                                                                                                                                                                                              "v": {
+                                                                                                                                                                                                                                                                "n": 1,
+                                                                                                                                                                                                                                                                "items": [
+                                                                                                                                                                                                                                                                  [
+                                                                                                                                                                                                                                                                    0,
+                                                                                                                                                                                                                                                                    {
+                                                                                                                                                                                                                                                                      "t": "num",
+                                                                                                                                                                                                                                                                      "v": "0000000000000000"
+                                                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                                                  ]
+                                                                                                                                                                                                                                                                ]
+                                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                          ]
+                                                                                                                                                                                                                                                        ]
+                                                                                                                                                                                                                                                      }
+                                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                                  ]
+                                                                                                                                                                                                                                                ]
+                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                          ]
+                                                                                                                                                                                                                                        ]
+                                                                                                                                                                                                                                      }
+                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                  ]
+                                                                                                                                                                                                                                ]
+                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                          ]
+                                                                                                                                                                                                                        ]
+                                                                                                                                                                                                                      }
+                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                  ]
+                                                                                                                                                                                                                ]
+                                                                                                                                                                                                              }
+                                                                                                                                                                                                            }
+                                                                                                                                                                                                          ]
+                                                                                                                                                                                                        ]
+                                                                                                                                                                                                      }
+                                                                                                                                                                                                    }
+                                                                                                                                                                                                  ]
+                                                                                                                                                                                                ]
+                                                                                                                                                                                              }
+                                                                                                                                                                                            }
+                                                                                                                                                                                          ]
+                                                                                                                                                                                        ]
+                                                                                                                                                                                      }
+                                                                                                                                                                                    }
+                                                                                                                                                                                  ]
+                                                                                                                                                                                ]
+                                                                                                                                                                              }
+                                                                                                                                                                            }
+                                                                                                                                                                          ]
+                                                                                                                                                                        ]
+                                                                                                                                                                      }
+                                                                                                                                                                    }
+                                                                                                                                                                  ]
+                                                                                                                                                                ]
+                                                                                                                                                              }
+                                                                                                                                                            }
+                                                                                                                                                          ]
+                                                                                                                                                        ]
+                                                                                                                                                      }
+                                                                                                                                                    }
+                                                                                                                                                  ]
+                                                                                                                                                ]
+                                                                                                                                              }
+                                                                                                                                            }
+                                                                                                                                          ]
+                                                                                                                                        ]
+                                                                                                                                      }
+                                                                                                                                    }
+                                                                                                                                  ]
+                                                                                                                                ]
+                                                                                                                              }
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        ]
+                                                                                                                      }
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                ]
+                                                                                                              }
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        ]
+                                                                                                      }
+                                                                                                    }
+                                                                                                  ]
+                                                                                                ]
+                                                                                              }
+                                                                                            }
+                                                                                          ]
+                                                                                        ]
+                                                                                      }
+                                                                                    }
+                                                                                  ]
+                                                                                ]
+                                                                              }
+                                                                            }
+                                                                          ]
+                                                                        ]
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                ]
+                                                              }
+                                                            }
+                                                          ]
+                                                        ]
+                                                      }
+                                                    }
+                                                  ]
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "model-json/parse/array-nested-33": {
+    "note": "packages/domain-harness/src/model-json.ts:35 read(depth) checks ++items > 8192 || depth > 32 with root read(0); nest('[',']',33,'0') reaches leaf 0 at read(33) -> depth 33 > 32 -> MODEL_STRUCTURE_LIMIT.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_STRUCTURE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "model-json/parse/byte-limit-cjk": {
+    "note": "packages/domain-harness/src/model-json.ts:19 JSON text '\"\u4e2d\"' has UTF-8 byte length 1+3+1 = 5 > max 4 -> MODEL_BYTE_LIMIT before string parse.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "model-json/parse/byte-limit-exact": {
+    "note": "packages/domain-harness/src/model-json.ts:19 7 > 7 is false so parse proceeds; returns frozen null-proto object with own 'a':1; tagged.mjs:47-50,82-85 isPlainObject accepts null prototype and encodes as obj [['a', num 1]].",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "a",
+          {
+            "t": "num",
+            "v": "3ff0000000000000"
+          }
+        ]
+      ]
+    }
+  },
+  "model-json/parse/byte-limit-exceeded": {
+    "note": "packages/domain-harness/src/model-json.ts:19 Buffer.byteLength('{\"a\":1}') = 7 > max 6 -> invalid('MODEL_BYTE_LIMIT') before parsing.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "model-json/parse/null": {
+    "note": "packages/domain-harness/src/model-json.ts:57-58 'null' literal returns JS null -> tag 'null' (after byte limit 4 <= 1048576 and trailing ws check).",
+    "kind": "return",
+    "value": {
+      "t": "null",
+      "v": null
+    }
+  },
+  "model-json/parse/number-1e400": {
+    "note": "packages/domain-harness/src/model-json.ts:64-65 '1e400' matches regex but Number('1e400') = Infinity, Number.isFinite false -> invalid() default 'MODEL_INVALID_JSON' (not byte/structure limit).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_JSON",
+        "fields": []
+      }
+    }
+  },
+  "model-json/parse/number-neg-zero": {
+    "note": "packages/domain-harness/src/model-json.ts:61-65 token '-0' matches number regex and Number('-0') is IEEE -0; Number.isFinite(-0) is true so returns -0; tagged.mjs packDouble encodes -0 as 8000000000000000.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "8000000000000000"
+    }
+  },
+  "model-json/parse/object-constructor-key": {
+    "note": "packages/domain-harness/src/model-json.ts:16,43 unsafe('constructor') is true -> invalid() default 'MODEL_INVALID_JSON'.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_JSON",
+        "fields": []
+      }
+    }
+  },
+  "model-json/parse/object-dup-key": {
+    "note": "packages/domain-harness/src/model-json.ts:43 duplicate key check Object.hasOwn(out,key) after first 'a' triggers invalid() default code (packages/domain-harness/src/model-json.ts:4 throws plain Error('MODEL_INVALID_JSON'), name='Error', fields=Object.keys(err)=[]).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_JSON",
+        "fields": []
+      }
+    }
+  },
+  "model-json/parse/object-int-keys": {
+    "note": "packages/domain-harness/src/model-json.ts:39 out = Object.create(null) with '2','1','b' assigned; returned to caller, and tagged.mjs:83-84 encode uses Object.keys which orders integer-index keys ascending ('1','2') then string insertion order ('b').",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "1",
+          {
+            "t": "num",
+            "v": "3ff0000000000000"
+          }
+        ],
+        [
+          "2",
+          {
+            "t": "num",
+            "v": "3ff0000000000000"
+          }
+        ],
+        [
+          "b",
+          {
+            "t": "num",
+            "v": "3ff0000000000000"
+          }
+        ]
+      ]
+    }
+  },
+  "model-json/parse/object-proto-key": {
+    "note": "packages/domain-harness/src/model-json.ts:16,43 unsafe('__proto__') is true -> invalid() default 'MODEL_INVALID_JSON' as plain Error.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_JSON",
+        "fields": []
+      }
+    }
+  },
+  "model-json/parse/object-prototype-key": {
+    "note": "packages/domain-harness/src/model-json.ts:16,43 unsafe('prototype') is true -> invalid() default 'MODEL_INVALID_JSON'.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_JSON",
+        "fields": []
+      }
+    }
+  },
+  "model-json/parse/string-lone-surrogate-escape": {
+    "note": "packages/domain-harness/src/model-json.ts:22-30,13-14 string scanner skips '\\u' escape via JSON.parse -> lone surrogate '\\ud800' (1 UTF-16 unit, Buffer.byteLength utf8 = 3 bytes) passes str(value, max=1048576); returns JS string '\\ud800' (tag 'str').",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "\ud800"
+    }
+  },
+  "model-json/snapshot/bigint-1": {
+    "note": "packages/domain-harness/src/model-json.ts:81 snapshotJson: typeof 1n is 'bigint' (!== 'object') -> invalid() default 'MODEL_INVALID_JSON'.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_JSON",
+        "fields": []
+      }
+    }
+  },
+  "model-json/snapshot/date": {
+    "note": "Case model-json/snapshot/date comes from snapshotSpecialCase('date') (scenarios.mjs:48,171) = new Date(0); packages/domain-harness/src/model-json.ts:92 snapshotJson rejects proto !== Object.prototype && !== null (Date.prototype) -> MODEL_INVALID_JSON.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_JSON",
+        "fields": []
+      }
+    }
+  },
+  "model-json/snapshot/nan": {
+    "note": "packages/domain-harness/src/model-json.ts:76-77 snapshotJson copy(): typeof NaN === 'number' && !Number.isFinite(NaN) -> invalid() default 'MODEL_INVALID_JSON'.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_JSON",
+        "fields": []
+      }
+    }
+  },
+  "model-json/snapshot/neg-zero": {
+    "note": "packages/domain-harness/src/model-json.ts:76-78 snapshotJson copy(-0): Number.isFinite(-0) is true, debits JSON.stringify(-0)='0' byte count, returns x unchanged (-0); tagged.mjs packDouble(-0) -> 8000000000000000 (tag 'num').",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "8000000000000000"
+    }
+  },
+  "model-json/snapshot/non-enumerable": {
+    "note": "scenarios.mjs:58 SPECIALS['non-enumerable'] builds {a:1} with non-enumerable own 'hidden':2; packages/domain-harness/src/model-json.ts:94 snapshotJson iterates keys with `for (const k in x)` which only yields enumerable properties, so 'hidden' is skipped -> {a:1}.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "a",
+          {
+            "t": "num",
+            "v": "3ff0000000000000"
+          }
+        ]
+      ]
+    }
+  },
+  "model-json/snapshot/obj-undef-value": {
+    "note": "packages/domain-harness/src/model-json.ts:94-96,81 snapshotJson on {a: undefined}: 'a' is enumerated by for...in with own value descriptor, recurses copy(undefined) -> typeof !== 'object' -> MODEL_INVALID_JSON.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_JSON",
+        "fields": []
+      }
+    }
+  },
+  "model-json/snapshot/undef": {
+    "note": "packages/domain-harness/src/model-json.ts:81 snapshotJson: typeof undefined is 'undefined' (!== 'object') -> invalid() default 'MODEL_INVALID_JSON'.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_JSON",
+        "fields": []
+      }
+    }
+  },
+  "value/js-probe/array-from/arr-hole": {
+    "note": "ECMAScript Array.from uses the same iterator protocol as spread -> holes become undefined values (scenarios.mjs:101 PROBES['js/array-from']).",
+    "kind": "return",
+    "value": {
+      "t": "arr",
+      "v": {
+        "n": 4,
+        "items": [
+          [
+            0,
+            {
+              "t": "undef",
+              "v": null
+            }
+          ],
+          [
+            1,
+            {
+              "t": "num",
+              "v": "3ff0000000000000"
+            }
+          ],
+          [
+            2,
+            {
+              "t": "undef",
+              "v": null
+            }
+          ],
+          [
+            3,
+            {
+              "t": "num",
+              "v": "4008000000000000"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "value/js-probe/array-holes/arr-hole": {
+    "note": "scenarios.mjs:66 holes(): pushes indices i where !(i in x); for [,1,,3] indices 0 and 2 are absent -> [0,2].",
+    "kind": "return",
+    "value": {
+      "t": "arr",
+      "v": {
+        "n": 2,
+        "items": [
+          [
+            0,
+            {
+              "t": "num",
+              "v": "0000000000000000"
+            }
+          ],
+          [
+            1,
+            {
+              "t": "num",
+              "v": "4000000000000000"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "value/js-probe/array-join/arr-hole": {
+    "note": "ECMAScript Array.prototype.join: holes (indices 0 and 2 of [,1,,3]) stringify as empty segments -> ',1,,3' (scenarios.mjs:32,99).",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": ",1,,3"
+    }
+  },
+  "value/js-probe/array-spread/arr-hole": {
+    "note": "ECMAScript spread [...x] uses GetIterator / ArrayIterator.next (Get by index, not HasProperty), so holes become explicit undefined elements: [undefined,1,undefined,3] dense array n=4 (scenarios.mjs:32,100).",
+    "kind": "return",
+    "value": {
+      "t": "arr",
+      "v": {
+        "n": 4,
+        "items": [
+          [
+            0,
+            {
+              "t": "undef",
+              "v": null
+            }
+          ],
+          [
+            1,
+            {
+              "t": "num",
+              "v": "3ff0000000000000"
+            }
+          ],
+          [
+            2,
+            {
+              "t": "undef",
+              "v": null
+            }
+          ],
+          [
+            3,
+            {
+              "t": "num",
+              "v": "4008000000000000"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "value/js-probe/bigint-as-int-n-64/bigint-min-int64": {
+    "note": "ECMAScript BigInt.asIntN(64, x): -2^63 = -9223372036854775808 is already within [-2^63, 2^63-1] -> unchanged bigint.",
+    "kind": "return",
+    "value": {
+      "t": "int",
+      "v": "-9223372036854775808"
+    }
+  },
+  "value/js-probe/bigint-as-int-n-64/bigint-two64-minus1": {
+    "note": "ECMAScript BigInt.asIntN(64, 2^64-1): signed two's complement wrap of 0xFFFFFFFFFFFFFFFF -> -1n (wire tag 'int').",
+    "kind": "return",
+    "value": {
+      "t": "int",
+      "v": "-1"
+    }
+  },
+  "value/js-probe/bigint-as-uint-n-64/bigint-min-int64": {
+    "note": "ECMAScript BigInt.asUintN(64, -2^63): wraps modulo 2^64 -> 2^64 - 2^63 = 9223372036854775808n -> wire tag 'int' decimal.",
+    "kind": "return",
+    "value": {
+      "t": "int",
+      "v": "9223372036854775808"
+    }
+  },
+  "value/js-probe/bigint-as-uint-n-64/bigint-two64-minus1": {
+    "note": "ECMAScript BigInt.asUintN(64, 2^64-1): modulo 2^64 keeps 18446744073709551615n (wire tag 'int').",
+    "kind": "return",
+    "value": {
+      "t": "int",
+      "v": "18446744073709551615"
+    }
+  },
+  "value/js-probe/eq-null/undef": {
+    "note": "ECMAScript IsLooselyEqual (==): undefined == null is true (scenarios.mjs:72 PROBES['js/eq-null']).",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "value/js-probe/error-fields/err-cause": {
+    "note": "ES2022 Error cause option installs 'cause' as a NON-enumerable own property (InstallErrorCause); tagged.mjs:79/158 encodes fields via Object.keys (so input err fields=[] and decode drops non-enumerable cause), and PROBES['js/error-fields'] = x => ({...x}) spreads only own enumerable keys -> {} (scenarios.mjs:40,110).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": []
+    }
+  },
+  "value/js-probe/json-stringify/bigint-1": {
+    "note": "ECMAScript SerializeJSONProperty BigInt branch throws TypeError; V8 message 'Do not know how to serialize a BigInt'; tagged.mjs:79 fields = Object.keys(err) = [] for fresh TypeError.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "Do not know how to serialize a BigInt",
+        "fields": []
+      }
+    }
+  },
+  "value/js-probe/json-stringify/nan": {
+    "note": "ECMAScript JSON.stringify: non-finite Number (NaN) serializes to JSON text 'null' (returned JS string).",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "null"
+    }
+  },
+  "value/js-probe/json-stringify/neg-zero": {
+    "note": "ECMAScript JSON.stringify SerializeJSONProperty Number branch: finite number -> Number::toString, so -0 -> string '0'.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "0"
+    }
+  },
+  "value/js-probe/json-stringify/undef": {
+    "note": "ECMAScript JSON.stringify: top-level undefined is not JSON-serializable, returns undefined (not a string).",
+    "kind": "return",
+    "value": {
+      "t": "undef",
+      "v": null
+    }
+  },
+  "value/js-probe/not/str-empty": {
+    "note": "ECMAScript ToBoolean('') is false, so !'' is true (scenarios.mjs:71 PROBES['js/not']).",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "value/js-probe/number-to-bigint/half": {
+    "note": "ECMAScript BigInt(0.5) throws RangeError because 0.5 is not an integer (scenarios.mjs:81); V8 message-template BigIntFromNumberError formats number via Number::toString -> 'The number 0.5 cannot be converted to a BigInt because it is not an integer'; Object.keys -> [].",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "RangeError",
+        "message": "The number 0.5 cannot be converted to a BigInt because it is not an integer",
+        "fields": []
+      }
+    }
+  },
+  "value/js-probe/object-is-neg-zero/neg-zero": {
+    "note": "ECMAScript SameValue / Object.is(-0, -0) is true (scenarios.mjs:73).",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": true
+    }
+  },
+  "value/js-probe/object-is-neg-zero/zero": {
+    "note": "ECMAScript SameValue / Object.is(+0, -0) is false (+0 and -0 distinguished; scenarios.mjs:73).",
+    "kind": "return",
+    "value": {
+      "t": "bool",
+      "v": false
+    }
+  },
+  "value/js-probe/object-keys/obj-int-keys": {
+    "note": "ECMAScript OrdinaryOwnPropertyKeys / Object.keys: canonical array-index keys ('0','1','2') ascending first, then other string keys in insertion order from JSON text ('b','a','-1','1.5','01','1e2'); scenarios.mjs:34,102.",
+    "kind": "return",
+    "value": {
+      "t": "arr",
+      "v": {
+        "n": 9,
+        "items": [
+          [
+            0,
+            {
+              "t": "str",
+              "v": "0"
+            }
+          ],
+          [
+            1,
+            {
+              "t": "str",
+              "v": "1"
+            }
+          ],
+          [
+            2,
+            {
+              "t": "str",
+              "v": "2"
+            }
+          ],
+          [
+            3,
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ],
+          [
+            4,
+            {
+              "t": "str",
+              "v": "a"
+            }
+          ],
+          [
+            5,
+            {
+              "t": "str",
+              "v": "-1"
+            }
+          ],
+          [
+            6,
+            {
+              "t": "str",
+              "v": "1.5"
+            }
+          ],
+          [
+            7,
+            {
+              "t": "str",
+              "v": "01"
+            }
+          ],
+          [
+            8,
+            {
+              "t": "str",
+              "v": "1e2"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "value/js-probe/reciprocal/neg-zero": {
+    "note": "IEEE 754 / ECMAScript numeric division: 1 / -0 = -Infinity (scenarios.mjs:74); packDouble preserves -Infinity bits fff0000000000000.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "fff0000000000000"
+    }
+  },
+  "value/js-probe/reciprocal/zero": {
+    "note": "IEEE 754 / ECMAScript numeric division: 1 / +0 = +Infinity (scenarios.mjs:74 PROBES['js/reciprocal']); tagged.mjs packDouble encodes +Infinity bits 7ff0000000000000.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "7ff0000000000000"
+    }
+  },
+  "value/js-probe/string/bigint-1": {
+    "note": "ECMAScript String(bigint) applies BigInt::toString (decimal digits without trailing 'n') -> '1' (scenarios.mjs:69).",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "1"
+    }
+  },
+  "value/js-probe/string/neg-zero": {
+    "note": "ECMAScript Number::toString: -0 and +0 both stringify to '0'; E(-0)/decode preserve -0 bits.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "0"
+    }
+  },
+  "value/js-probe/text-decode-utf8-fatal/bytes-invalid-utf8": {
+    "note": "WHATWG Encoding fatal TextDecoder('utf-8',{fatal:true}) rejects on first invalid byte 0xFF (scenarios.mjs:95); Node raises ERR_ENCODING_INVALID_ENCODED_DATA (TypeError subclass, message 'The encoded data was not valid for encoding utf-8') with own enumerable 'code' property exposed in tagged fields.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "The encoded data was not valid for encoding utf-8",
+        "fields": [
+          [
+            "code",
+            {
+              "t": "str",
+              "v": "ERR_ENCODING_INVALID_ENCODED_DATA"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "value/js-probe/text-decode-utf8/bytes-invalid-utf8": {
+    "note": "WHATWG Encoding UTF-8 decoder in non-fatal mode: 0xFF and 0xFE are invalid lead bytes and lone 0x80 is an unexpected continuation byte -> each emits one U+FFFD and consumes 1 byte -> three U+FFFD (scenarios.mjs:30,94).",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "\ufffd\ufffd\ufffd"
+    }
+  },
+  "value/js-probe/to-well-formed/str-lone-high-surrogate": {
+    "note": "ES2024 String.prototype.toWellFormed replaces lone surrogates with U+FFFD; '\\ud800' is unpaired -> '\\ufffd' (scenarios.mjs:88).",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "\ufffd"
+    }
+  },
+  "value/js-probe/typeof/bigint-1": {
+    "note": "ECMAScript typeof operator: bigint -> 'bigint' (scenarios.mjs:68).",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "bigint"
+    }
+  },
+  "value/js-probe/typeof/null": {
+    "note": "ECMAScript typeof operator: null -> 'object' historical rule (scenarios.mjs:68).",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "object"
+    }
+  },
+  "value/js-probe/typeof/str-empty": {
+    "note": "ECMAScript typeof operator: string -> 'string' (scenarios.mjs:68).",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "string"
+    }
+  },
+  "value/js-probe/typeof/undef": {
+    "note": "ECMAScript typeof operator: undefined -> 'undefined' (scenarios.mjs:68 PROBES['js/typeof']).",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "undefined"
+    }
+  },
+  "value/js-probe/utf16-length/str-cjk": {
+    "note": "'\u4e2d\u6587' (scenarios.mjs:25) is two BMP code points U+4E2D U+6587 -> UTF-16 length 2 (scenarios.mjs:85).",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "4000000000000000"
+    }
+  },
+  "value/js-probe/utf16-length/str-emoji-zwj": {
+    "note": "str-emoji-zwj = U+1F468 + U+200D + U+1F469 + U+200D + U+1F467 (scenarios.mjs:27): three non-BMP emoji (2 UTF-16 units each = 6) plus two BMP ZWJ U+200D (1 each = 2) -> x.length = 8 (scenarios.mjs:85).",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "4020000000000000"
+    }
+  },
+  "value/js-probe/utf16-length/str-non-bmp": {
+    "note": "JS string .length counts UTF-16 code units; U+1D49C (scenarios.mjs:25) is one surrogate pair -> length 2 (scenarios.mjs:85).",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "4000000000000000"
+    }
+  }
+}
