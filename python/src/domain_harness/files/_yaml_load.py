@@ -1662,17 +1662,37 @@ def _prev_ws_has_tab(source: str, idx: int) -> bool:
 def _validate_tab_indent(root: _Node, source: str) -> None:
     """``yaml/dist/compose/resolve-props.js`` 的行首 tab 缩进守卫（对应 ``TAB_AS_INDENT`` 进入 ``document.errors`` -> ``standard-files.ts:100`` INVALID）。
 
-    只作用于首个文档 AST 的非隐式空标量节点，且**只拒绝、不放宽**任何既有守卫：
+    只作用于首个文档 AST 的节点，且**只拒绝、不放宽**任何既有守卫：
     - ``resolve-props.js:129-133`` 末段检查：块映射值/块序列项/文档根的 ``next`` 为 ``block-map``/``block-seq`` 时行首 tab 报错；
       否则在换行后 ``tab.indent <= parentIndent``（首个 tab 前空格数不大于所在块集合缩进列）时报错；
+    - ``resolve-props.js:129-133`` 末段的块序列项同行形态：``-`` 之后同行 tab 空白串后跟嵌套的
+      ``block-seq``/``block-map`` 值 token（``next?.type`` 条件不依赖 atNewline 与 tab.indent）；
     - ``resolve-props.js:26-31,33-41``：行首 tab 后同行直接跟 anchor/tag props 时报错（文档根 ``next`` 为 flow collection 时按
       ``resolve-props.js:37-39`` ``indicator !== 'doc-start' || next?.type !== 'flow-collection'`` 条件豁免）；
     - ``resolve-props.js:26-31`` in-loop 的块序列项形态：``-`` 同行后的 tab 空白串紧邻 anchor/tag props
-      （``seq-item-ind`` 使 ``atNewline`` 恒为真，props 即为 start tokens 内 tab 之后的首个 token）。
+      （``seq-item-ind`` 使 ``atNewline`` 恒为真，props 即为 start tokens 内 tab 之后的首个 token）；
+    - ``resolve-props.js:26-31`` in-loop 的显式键形态：``?`` 同行后的 tab 空白串紧邻 anchor/tag props
+      （``explicit-key-ind`` 同使 ``atNewline`` 恒为真；``?`` 后空键的 key 为隐式空标量，此检查须先于
+      隐式空标量跳过执行，因为报错点只取决于 props token 与 tab 的相邻性）。
     """
     stack = [(root, "doc", 0)]
     while stack:
         n, role, pind = stack.pop()
+        # resolve-props.js:26-31 in-loop TAB_AS_INDENT 的显式键形态（'? \t&x [1]'、'? \t&x'）。
+        # explicit-key-ind 与 seq-item-ind 同使 atNewline 恒为真（resolve-props.js:99-100），anchor/tag
+        # 进入 item.start（parser.js blockMap :558-566；标量/流集合/alias 经 startBlockValue/pop 成为
+        # it.key，不入 start），tab 记录后 start 内首个后随 token 为 props 即报错。'? \t&x' 的 key 为
+        # process_empty_scalar 隐式空标量，但 PyYAML 事件 start_mark 仍取首个 props token 位置，
+        # 与 in-loop 报错点（props token 相邻性）一致，故先于隐式空标量跳过执行。alias 节点无 props
+        # token（'*' 经 startBlockValue 入 it.key，resolve-props 的 start 内无 tab 后随 token），排除。
+        if (
+            role == "map-key"
+            and n is not None
+            and n.kind != "alias"
+            and (n.anchor is not None or n.raw_tag is not None)
+            and _prev_ws_has_tab(source, n.start_idx)
+        ):
+            raise _Unsafe("TAB_AS_INDENT")
         if n is None or _is_implicit_empty_scalar(n):
             continue
         tcol = _line_leading_tab_spaces(source, n.start_idx)
@@ -1699,6 +1719,22 @@ def _validate_tab_indent(root: _Node, source: str) -> None:
             role == "seq-item"
             and n.kind != "alias"
             and (n.anchor is not None or n.raw_tag is not None)
+            and _prev_ws_has_tab(source, n.start_idx)
+        ):
+            raise _Unsafe("TAB_AS_INDENT")
+        # resolve-props.js:129-133 尾查的块序列项同行形态（'- \t- a'、'- \t- &x a'、'- \tb: c'）：
+        # item 值为嵌套块集合时嵌套 block-seq/block-map token 成为该 item resolveProps 的 next
+        # （parser.js blockSequence :731-736 以 this.indent!==seq.indent 分流进 startBlockValue，
+        # pop 时成为 item value），尾查 next?.type==='block-seq'/'block-map' 条件无条件成立，
+        # 不依赖 atNewline 与 tab.indent。嵌套块集合节点（PyYAML 事件 start_mark 取首个 '-'/'?'/
+        # 键 token 位置）之前的同行空白串即 pushSpaces(true) 合并的单个 space token（'-' 后
+        # [' \t']*，lexer.js parseBlockStart :310-317）。流集合 next（'- \t[b]'，TS :129-133 不触发）
+        # 与标量 next（'- \ta'）保持 SUCCEEDED；tab 串在换行前结束的形态（'- \t\n  - a'）由
+        # :26-31 的 newline 清空语义覆盖，_prev_ws_has_tab 不跨行（'\n' 非 ' \t'）。
+        if (
+            role == "seq-item"
+            and n.kind in ("seq", "map")
+            and not n.flow
             and _prev_ws_has_tab(source, n.start_idx)
         ):
             raise _Unsafe("TAB_AS_INDENT")
