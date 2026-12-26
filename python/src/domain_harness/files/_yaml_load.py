@@ -186,9 +186,11 @@ def resolve_scalar_value(raw_tag: str | None, tags_map: dict, style: str | None,
     """
     if raw_tag is None:
         if style is None:
-            for rx, fn, _turi, _fmt, _name in CORE_SCALAR_TAGS:
+            for rx, fn, _turi, fmt, _name in CORE_SCALAR_TAGS:
                 if rx.search(value):
-                    return fn(value), None, None, False
+                    # fmt 对应 npm compose-scalar.js:250-251 写入的 scalar.format（OCT/HEX/EXP），
+                    # 供键字符串化 getTagObject（stringify.js:50-68）按 format 选 tag 使用
+                    return fn(value), None, fmt, False
             return value, None, None, False
         return value, None, None, False
 
@@ -276,6 +278,20 @@ class _CoreScanner(yaml.scanner.Scanner):
                             self.forward()
                         has_ws = True
                     elif self.column > 0 and not self._line_has_block_mapping_colon(k):
+                        for _i in range(k):
+                            self.forward()
+                        has_ws = True
+                    elif (
+                        self.column == 0
+                        and self.indent == -1
+                        and self.flow_level == 0
+                        and after in ("[", "{")
+                        and not self._line_has_block_mapping_colon(k)
+                    ):
+                        # 文档根（npm compose-doc.js:18-25 唯一 indicator='doc-start' 的 resolveProps，
+                        # next=文档值 token）：行首 tab 后接流集合时 resolve-props.js:37-38 豁免
+                        # doc-start+flow-collection，tab 不记录为 tab，TAB_AS_INDENT（:26-31、:129-133）
+                        # 全部不触发；按行首前导空白消费（与 npm pushSpaces(true) 合并语义一致）。
                         for _i in range(k):
                             self.forward()
                         has_ws = True
@@ -433,6 +449,18 @@ class _CoreScanner(yaml.scanner.Scanner):
 
 
 # ---------------------------------------------------------------- 解析器
+
+
+class _ValuelessScalarEvent(yaml.events.ScalarEvent):
+    """既无值 token 也无 ``:`` 值指示符的空标量事件。
+
+    对应 npm yaml 组合层的 ``valueNode = null``（``resolve-flow-collection.js:144-148`` 的第三分支
+    与 ``resolveBlockMap.js:105`` 的 ``new Pair(keyNode)``）：该空标量只出现在 ``Pair`` 的值位置，
+    用于键字符串化时复刻 ``stringifyPair.js:195-200`` 的提前返回；解析、``toJS`` 与值域不受影响
+    （空标量照常解析为 JS null）。
+    """
+
+    __slots__ = ()
 
 
 class _CoreParser(yaml.parser.Parser):
@@ -610,6 +638,44 @@ class _CoreParser(yaml.parser.Parser):
         self.state = self.parse_flow_sequence_entry_mapping_value
         return self.process_empty_scalar(token.start_mark)
 
+    # ---- TS Pair 值节点为 null 的标记（仅影响集合键字符串化，见 _ValuelessScalarEvent）----
+
+    def _mark_valueless(self, event):
+        if isinstance(event, yaml.events.ScalarEvent) and not isinstance(event, _ValuelessScalarEvent):
+            return _ValuelessScalarEvent(
+                event.anchor, event.tag, event.implicit, event.value, event.start_mark, event.end_mark,
+                style=event.style,
+            )
+        return event
+
+    def parse_block_mapping_value(self):
+        # 块映射无 ':'（仅显式键无值）时 npm 为 new Pair(keyNode)（resolveBlockMap.js:95-108）
+        had_value_token = self.check_token(ValueToken)
+        event = super().parse_block_mapping_value()
+        if not had_value_token:
+            return self._mark_valueless(event)
+        return event
+
+    def parse_flow_mapping_value(self):
+        # 流映射有键但无 ':' 时 npm 为 Pair(keyNode, null)（resolve-flow-collection.js:144-148,159）
+        had_value_token = self.check_token(ValueToken)
+        event = super().parse_flow_mapping_value()
+        if not had_value_token:
+            return self._mark_valueless(event)
+        return event
+
+    def parse_flow_mapping_empty_value(self):
+        # 流映射隐式键后无任何 value/sep token（parse_flow_mapping_key 安排的状态，同样无 ':'）
+        return self._mark_valueless(super().parse_flow_mapping_empty_value())
+
+    def parse_flow_sequence_entry_mapping_value(self):
+        # 流序列单对映射无 ':' 时 npm 为 Pair(keyNode, null)（resolve-flow-collection.js:144-148,159）
+        had_value_token = self.check_token(ValueToken)
+        event = super().parse_flow_sequence_entry_mapping_value()
+        if not had_value_token:
+            return self._mark_valueless(event)
+        return event
+
 
 def _build_core_implicit_resolvers() -> dict:
     out: dict = {}
@@ -667,7 +733,7 @@ class _Node:
     __slots__ = (
         "kind", "anchor", "raw_tag", "node_tag", "tag_fmt", "style", "value", "source", "items", "flow",
         "alias_name", "tags_map", "resolve_known", "is_merge_key", "pairs_mode", "pairs_items",
-        "resolved_scalar", "collection_tag_uri", "start_idx", "end_idx",
+        "resolved_scalar", "collection_tag_uri", "start_idx", "end_idx", "ts_valueless",
     )
 
     def __init__(self, kind: str):
@@ -691,6 +757,8 @@ class _Node:
         self.collection_tag_uri: str | None = None
         self.start_idx = 0
         self.end_idx = 0
+        # Pair 值位置的无值空标量（源中无 ':' 值指示符）：npm 组合层的 valueNode=null
+        self.ts_valueless = False
 
 
 def _build_ast(source: str) -> _Node | None:
@@ -745,7 +813,7 @@ def _build_ast(source: str) -> _Node | None:
                     break  # 显式 '...' 结束首文档
                 expecting_boundary = True
                 continue
-            if tname == "ScalarEvent":
+            if tname == "ScalarEvent" or isinstance(ev, _ValuelessScalarEvent):
                 n = _Node("scalar")
                 n.anchor = ev.anchor
                 n.raw_tag = ev.tag
@@ -755,6 +823,7 @@ def _build_ast(source: str) -> _Node | None:
                 n.end_idx = ev.end_mark.index
                 n.tags_map = tags_map
                 n.resolve_known = resolve_known
+                n.ts_valueless = isinstance(ev, _ValuelessScalarEvent)
                 add_node(n)
             elif tname == "AliasEvent":
                 n = _Node("alias")
@@ -1065,6 +1134,34 @@ def _style_type(style: str | None) -> str:
     }.get(style, "PLAIN")
 
 
+def _float_min_fraction_digits(source: object, node_tag: str | None) -> int:
+    """core float.resolve（yaml 2.9.1 dist/schema/float.js:35-41）写入的 ``minFractionDigits``。
+
+    源含 ``.`` 且末字符为 ``0`` 时为 ``len(source) - dot - 1``；仅在 float 标签（隐式 float 或
+    显式 ``!!float``）下生效。
+    """
+    if not isinstance(source, str):
+        return 0
+    dot = source.find(".")
+    if dot == -1 or not source.endswith("0"):
+        return 0
+    if node_tag is not None and node_tag != "tag:yaml.org,2002:float":
+        return 0
+    return len(source) - dot - 1
+
+
+def _pad_fraction(s: str, min_fraction_digits: int) -> str:
+    """``stringifyNumber.js:10-23`` 的补尾零（``/^-?\\d/`` 且不含 ``e`` 才应用）。"""
+    if "e" in s or "E" in s or not re.match(r"^-?\d", s):
+        return s
+    i = s.find(".")
+    if i == -1:
+        i = len(s)
+        s += "."
+    pad = min_fraction_digits - (len(s) - i - 1)
+    return s + ("0" * pad) if pad > 0 else s
+
+
 class _FlowCtx:
     __slots__ = (
         "indent", "implicit_key", "in_flow", "indent_at_start", "line_width",
@@ -1131,7 +1228,9 @@ def _ast_node_str(n: _Node, ctx: _FlowCtx) -> str:
             elif type(val) is bool:
                 use_bool = True
             elif is_js_number(val):
-                num_mode = "num"
+                # getTagObject（stringify.js:50-68）按 scalar.format 优先匹配 tag（compose-scalar.js:250-251
+                # 在隐式解析命中 test 时同样写入 format），故 OCT/HEX/EXP 对隐式标量同样生效
+                num_mode = {"OCT": "oct", "HEX": "hex", "EXP": "exp"}.get(n.tag_fmt, "num")
             else:
                 use_string = True
         elif tag == "tag:yaml.org,2002:str":
@@ -1169,7 +1268,11 @@ def _ast_node_str(n: _Node, ctx: _FlowCtx) -> str:
         if num_mode == "exp":
             f = float(val)  # type: ignore[arg-type]
             return _number_to_exponential(f) if math.isfinite(f) else stringify_number(val)
-        return stringify_number(val)
+        s = stringify_number(val)
+        mfd = _float_min_fraction_digits(n.source, n.node_tag)
+        if mfd > 0:
+            s = _pad_fraction(s, mfd)
+        return s
 
     if n.kind == "alias":
         return _ast_child_stringify(n, ctx)
@@ -1225,6 +1328,13 @@ def _ast_pair_stringify(k: _Node, v: _Node, ctx: _FlowCtx) -> str:
     key_str = _ast_child_stringify(k, pctx)
     if not explicit_key and not ctx.in_flow and utf16_length(key_str) > 1024:
         explicit_key = True
+
+    # stringifyPair.js:195-200：流上下文中值节点为 null 的 Pair（resolve-flow-collection.js:144-148 /
+    # resolveBlockMap.js:105，见 _ValuelessScalarEvent）提前返回键串，不输出 ': ' 与值。
+    if ctx.in_flow and v is not None and v.ts_valueless:
+        if key_str == "":
+            return "?"
+        return f"? {key_str}" if explicit_key else key_str
 
     vctx = pctx.copy()
     vctx.implicit_key = False
@@ -1443,7 +1553,13 @@ def _validate_tab_indent(root: _Node, source: str) -> None:
         tcol = _line_leading_tab_spaces(source, n.start_idx)
         if tcol is not None and n.kind != "alias":
             is_block_coll = n.kind in ("map", "seq") and not n.flow
-            if role in ("doc", "map-value", "seq-item") and (is_block_coll or tcol <= pind):
+            # resolve-props.js:37-38：文档根（role=='doc'）且 next 为 flow-collection 时 tab 不记录，
+            # :129-133 的 tab.indent<=parentIndent 检查对该 token 永不触发（仅块集合/标量 next 报错）。
+            if (
+                role in ("doc", "map-value", "seq-item")
+                and not (role == "doc" and n.flow)
+                and (is_block_coll or tcol <= pind)
+            ):
                 raise _Unsafe("TAB_AS_INDENT")
             if (n.anchor is not None or n.raw_tag is not None) and not (role == "doc" and n.flow):
                 raise _Unsafe("TAB_AS_INDENT")
