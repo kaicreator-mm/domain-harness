@@ -60,8 +60,10 @@ def test_pyproject_metadata_and_packaging_config() -> None:
     assert project["name"] == "domain-harness"
     assert project["version"] == "0.1.0"
     assert project["requires-python"] == ">=3.12"
-    # L2 §1 approves exactly one runtime dependency (PyYAML, registered by G01); nothing else may ever appear.
-    assert all(dep.strip().lower().startswith("pyyaml") for dep in project["dependencies"]), project["dependencies"]
+    # L2 §1: A02 registers exactly one runtime dependency after locking the compatible version and
+    # platform artifacts (PyYAML 6.0.5, see src/domain_harness/base/README.md); B02 configures the
+    # restricted loader on top of it. Nothing else may ever appear.
+    assert project["dependencies"] == ["PyYAML==6.0.5"], project["dependencies"]
     assert {"pytest>=8", "build>=1.2", "hatchling>=1.27"} <= set(project["optional-dependencies"]["dev"])
     assert data["build-system"]["build-backend"] == "hatchling.build"
     assert data["tool"]["hatch"]["build"]["targets"]["wheel"]["packages"] == ["src/domain_harness"]
