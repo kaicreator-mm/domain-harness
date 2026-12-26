@@ -24,7 +24,7 @@ from domain_harness.base import (
 from domain_harness.base._sentinel import is_undefined
 
 from ._errors import CliError
-from ._types import CliAbortSignal, CliRunOptions
+from ._types import CliRunOptions
 
 _MAX_LIMIT = 2_147_483_647
 _DEFAULT_TIMEOUT_MS = 10_000
@@ -32,6 +32,8 @@ _DEFAULT_OUTPUT_LIMIT = 65_536
 _DEFAULT_INPUT_LIMIT = 65_536
 _REAP_SECONDS = 0.25
 _READ_CHUNK = 65_536
+# POSIX signal.SIGKILL (9); Windows 上无 SIGKILL 属性，非 Linux 实际终止走 proc.kill()，此处仅为跨平台可导入常量。
+_SIGKILL = getattr(signal, "SIGKILL", signal.SIGTERM)
 
 
 def _valid_limit(value: Any) -> bool:
@@ -250,7 +252,7 @@ class _Execution:
             return self.cleanup_ok
         try:
             if self.group:
-                os.killpg(self.proc.pid, signal.SIGKILL)
+                os.killpg(self.proc.pid, _SIGKILL)
             elif not self.exited:
                 self.proc.kill()
         except OSError as exc:
@@ -298,6 +300,26 @@ class _Execution:
         self.stop("CLI_TIMEOUT")
 
     def _on_grace_timeout(self) -> None:
+        if self.settled or self.stopping is None:
+            return
+        # 直接核实底层进程退出状态，避免事件循环回调排队把「已退出但 wakeup 尚未调度」误判为未退出。
+        rc = self.proc.returncode if self.proc is not None else None
+        if rc is None and self.proc is not None:
+            transport = getattr(self.proc, "_transport", None)
+            popen = getattr(transport, "_proc", None) or getattr(self.proc, "_proc", None)
+            poll = getattr(popen, "poll", None)
+            if poll is not None:
+                try:
+                    rc = poll()
+                except Exception:
+                    rc = None
+        if rc is not None:
+            if not self.exited:
+                self.exited = True
+            if self.exit_code is None:
+                self.exit_code = rc
+            self.finish(self.stopping)
+            return
         self.finish("CLI_REAP_TIMEOUT")
 
     def _unsubscribe_signal(self) -> None:
