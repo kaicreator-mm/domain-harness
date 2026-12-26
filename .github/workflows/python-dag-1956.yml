@@ -1,0 +1,21 @@
+name: Verify Python core dependencies for 1956
+on:
+  push:
+    branches: ['ops/python-v0.1.0-dag-1956']
+permissions:
+  contents: read
+  issues: write
+jobs:
+  bind:
+    if: github.repository == 'kaicreator-mm/domain-harness' && github.event.before == '89228a003afc688fb211154ebf12cd9ab7401d11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Bind frozen issues and verify both directions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api -H "Accept: application/vnd.github.raw+json" 'repos/kaicreator-mm/domain-harness/contents/docs/implementation/python/0.1.0/native_dag.py?ref=89228a003afc688fb211154ebf12cd9ab7401d11' > "$RUNNER_TEMP/bind.py"
+          echo "bf06fa17422a10680a2a3397884b730cf616fd4fcc8608561340cca0511caf84  $RUNNER_TEMP/bind.py" | sha256sum -c -
+          python3 "$RUNNER_TEMP/bind.py" --apply
