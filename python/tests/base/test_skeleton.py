@@ -35,7 +35,7 @@ def test_pyproject_metadata_and_packaging_config() -> None:
     assert project["version"] == "0.1.0"
     assert project["requires-python"] == ">=3.12"
     assert project["dependencies"] == []
-    assert project["optional-dependencies"]["dev"] == ["pytest>=8"]
+    assert project["optional-dependencies"]["dev"] == ["pytest>=8", "build>=1.2", "hatchling>=1.27"]
     assert data["build-system"]["build-backend"] == "hatchling.build"
     assert data["tool"]["hatch"]["build"]["targets"]["wheel"]["packages"] == ["src/domain_harness"]
     assert "no:cacheprovider" in data["tool"]["pytest"]["ini_options"]["addopts"]

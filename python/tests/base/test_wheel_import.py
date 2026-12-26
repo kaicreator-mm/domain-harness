@@ -1,6 +1,7 @@
 """仅安装 wheel 后在空目录离线导入：无网络/子进程/写文件副作用，py.typed 随包，卸载后不可导入。"""
 from __future__ import annotations
 
+import importlib
 import os
 import shutil
 import subprocess
@@ -13,9 +14,9 @@ import pytest
 
 from conftest import PYTHON_DIR
 
-# 临时产物只写派发指定 _tmp 目录（Linux 等非 Windows 环境回落到系统临时目录下的同名子目录，绝不写仓库树）。
-_DISPATCH_TMP = Path("/d/xDev/_tmp/dh-py010-a02")
-TMP_PARENT = Path(os.environ.get("DH_A02_TMP_DIR", str(_DISPATCH_TMP if _DISPATCH_TMP.parent.exists() else Path(tempfile.gettempdir()) / "dh-py010-a02")))
+# 跨平台默认临时目录（系统临时目录下 dh-py010-a02，可用 DH_A02_TMP_DIR 覆盖）；绝不写仓库树内。
+REPO_ROOT = PYTHON_DIR.resolve().parent
+TMP_PARENT = Path(os.environ.get("DH_A02_TMP_DIR") or str(Path(tempfile.gettempdir()) / "dh-py010-a02"))
 
 AUDIT_IMPORT_SNIPPET = r"""
 import os
@@ -103,23 +104,54 @@ def _run(cmd: list[str], cwd: Path, env: dict[str, str], expect_returncode: int 
     return proc
 
 
+def _ensure_dev_build_tools() -> None:
+    """显式检查 ``build`` 与 ``hatchling`` 可导入；缺失即失败并提示安装 ``.[dev]``（不 skip/xfail）。"""
+    missing: list[str] = []
+    for module_name in ("build", "hatchling"):
+        try:
+            importlib.import_module(module_name)
+        except ImportError:
+            missing.append(module_name)
+    if missing:
+        pytest.fail(
+            f"test_wheel_import 缺少可导入的构建模块 {missing}（当前解释器 {sys.executable}）。"
+            "验证环境需要安装 .[dev] extra（含 pytest>=8、build>=1.2、hatchling>=1.27）：例如在 python/ 目录执行 "
+            "`python -m pip install -e \".[dev]\"`，或在工位根目录执行 "
+            "`python -m pip install \"./python[dev]\"`（也可 uv pip install 对应参数）后重跑 "
+            "`python -m pytest -q python/tests/base/`。本测试故意不使用 skip/xfail。",
+            pytrace=False,
+        )
+
+
+def _assert_outside_repo(path: Path) -> Path:
+    resolved = path.resolve()
+    assert resolved != REPO_ROOT and REPO_ROOT not in resolved.parents, (
+        f"wheel 测试临时产物必须位于仓库树之外（仓库根 {REPO_ROOT}，当前路径 {resolved}）；"
+        "请勿把 DH_A02_TMP_DIR 指向仓库目录。"
+    )
+    return resolved
+
+
 @pytest.fixture
 def wheel_workspace():
-    TMP_PARENT.mkdir(parents=True, exist_ok=True)
-    work = Path(tempfile.mkdtemp(prefix="a02-wheel-", dir=str(TMP_PARENT)))
+    tmp_parent = _assert_outside_repo(TMP_PARENT)
+    tmp_parent.mkdir(parents=True, exist_ok=True)
+    work = _assert_outside_repo(Path(tempfile.mkdtemp(prefix="a02-wheel-", dir=str(tmp_parent))))
     yield work
-    # 测试通过才清理临时目录；失败时保留现场供排查（均位于 _tmp 下，不污染仓库）。
+    # 测试通过才清理临时目录；失败时保留现场供排查（均在仓库外的临时目录下）。
     if work.exists():
         shutil.rmtree(work, ignore_errors=True)
 
 
 def test_wheel_offline_install_import_audit_and_uninstall(wheel_workspace: Path) -> None:
+    # 显式依赖检查先于任何 python -m build 调用（在测试体内失败记为 FAILED 而非 fixture ERROR）。
+    _ensure_dev_build_tools()
     uv = shutil.which("uv")
     assert uv is not None, "uv executable must be on PATH"
 
     dist_dir = wheel_workspace / "dist"
     dist_dir.mkdir()
-    # 1. 在 python/ 目录用已装 hatchling 的当前解释器离线构建 wheel（--no-isolation），产物输出到 _tmp。
+    # 1. 在 python/ 目录用当前解释器已装的 build+hatchling 离线构建 wheel（--no-isolation），产物输出到临时目录。
     _run(
         [sys.executable, "-m", "build", "--wheel", "--no-isolation", "--outdir", str(dist_dir), "."],
         cwd=PYTHON_DIR,

@@ -5,6 +5,18 @@
 - 构建后端：**hatchling**（纯 Python，wheel 直接映射 `src/domain_harness`，不在源码树产生 `.egg-info`；`py.typed` 随包分发）。
 - 运行依赖：A02 为空（`dependencies = []`），仅标准库。
 
+## 验证环境依赖（`.[dev]`）
+
+运行 `python/tests/base/` 验证前，**必须安装 `.[dev]` extra**（开发依赖声明在 `python/pyproject.toml`）：
+
+- `dev = ["pytest>=8", "build>=1.2", "hatchling>=1.27"]`
+- 原因：`test_wheel_import.py` 通过 `python -m build --wheel --no-isolation` 在本地离线构建 wheel（不走隔离构建环境、不隐式出网拉构建依赖），因此要求运行 pytest 的解释器本身可导入 `build` 与后端 `hatchling`。
+- 安装方式（在工位根目录用目标 venv 的解释器执行）：
+  - `uv pip install --python <venv_python> "./python[dev]"`，或已激活 venv 下 `python -m pip install "./python[dev]"`（源码布局由 `python/tests/conftest.py` 自动加入 `sys.path`，不依赖 editable 安装）。
+  - 最小验证环境等价于只安装 `pytest`、`build`、`hatchling`（即 `.[dev]` 全部内容，无运行时第三方依赖）。
+- 若在未装 `build`/`hatchling` 的环境中运行，`test_wheel_import` 会在调用构建前显式失败并提示安装 `.[dev]`，**不会 skip/xfail**。
+- `test_wheel_import.py` 临时产物默认放在系统临时目录（`tempfile.gettempdir()` 下的 `dh-py010-a02`），可用环境变量 `DH_A02_TMP_DIR` 覆盖；若指向仓库树内会直接失败，仓库内不留下任何构建产物。
+
 ## YAML 候选版本与平台工件核对（供 B02 锁定依赖使用）
 
 L2 §1 约定 YAML 候选为 PyYAML 的受限加载器。按 A02 任务书要求，A02 **不把 PyYAML 写入运行依赖**（由 B02 接入受限加载器时锁定依赖），在此登记候选版本与平台工件核对结论：
@@ -32,10 +44,38 @@ L2 §1 约定 YAML 候选为 PyYAML 的受限加载器。按 A02 任务书要求
 
 ## `value/js-probe` 覆盖与未覆盖探针归属
 
-- **全量驱动（16 个探针类）**：`utf16-length`(19)、`utf8-bytes`(19)、`to-well-formed`(19)、`bytes-length`(9)、`bytes-to-base64`(9)、`bytes-to-hex`(9)、`text-decode-utf8`(9)、`text-decode-utf8-fatal`(9，含 5 条 `ERR_ENCODING_INVALID_ENCODED_DATA` 抛错记录)、`number-is-finite`(20)、`number-is-integer`(20)、`number-is-safe-integer`(20)、`typeof`(88)、`object-keys`(10)、`array-holes`(9)、`bigint-as-int-n-64`(8)、`bigint-as-uint-n-64`(8)。其中 `utf8-bytes` 同时直接验证 `utf8_byte_length` 等于 TS `TextEncoder` 字节数。
-- **`string` / `json-stringify` 部分覆盖**：
-  - `string` 驱动 70 条 JSON 值域、bigint 及数组/普通对象记录；排除 `bytes-*`（`Uint8Array` 的逗号连接字符串化）、`date-*`（`Date.prototype.toString` 依赖录制主机本地时区，如 `GMT+0630 (Myanmar Time)`）、`err-*`（`Error.prototype.toString` 自定义 name/message 拼接），不属 A02 base 值协议。
-  - `json-stringify` 驱动 71 条（含 8 条 bigint `Do not know how to serialize a BigInt` TypeError 抛错记录、`NaN`/`Infinity`→`null`、`-0`→`0`、孤立代理项转义、空洞/`undefined`→`null`、整数索引键序、`str-long` 等）；排除 `bytes-*`（`Uint8Array` 序列化为 `{"0":...}` 下标对象）、`date-*`（`Date#toJSON` 归 D01 日期编码）、`err-*`（Error 自有可枚举属性展开）。三者均非 `model-json.ts` 的 `StandardJsonValue` 输入域。
+计数已用实际收集结果逐类核对（`python -m pytest --collect-only -q python/tests/base/test_js_probes_reference.py` 中 `test_js_probe_reference` 参数化用例为 **425** 条，与下表合计一致；`test_model_json_reference.py` 中 `model-json` 参数化用例为 **171** 条；`python/tests/base/` 全部测试共 **645** 项）：
+
+| 探针短名 | 驱动方式 | 驱动条数 | 其中 throw 条数 |
+|---|---|---:|---:|
+| `utf16-length` | 全量 | 19 | 0 |
+| `utf8-bytes` | 全量 | 19 | 0 |
+| `to-well-formed` | 全量 | 19 | 0 |
+| `bytes-length` | 全量 | 9 | 0 |
+| `bytes-to-base64` | 全量 | 9 | 0 |
+| `bytes-to-hex` | 全量 | 9 | 0 |
+| `text-decode-utf8` | 全量 | 9 | 0 |
+| `text-decode-utf8-fatal` | 全量（含 6 条 `ERR_ENCODING_INVALID_ENCODED_DATA` 抛错） | 9 | 6 |
+| `number-is-finite` | 全量 | 20 | 0 |
+| `number-is-integer` | 全量 | 20 | 0 |
+| `number-is-safe-integer` | 全量 | 20 | 0 |
+| `typeof` | 全量 | 88 | 0 |
+| `object-keys` | 全量 | 10 | 0 |
+| `array-holes` | 全量 | 9 | 0 |
+| `bigint-as-int-n-64` | 全量 | 8 | 0 |
+| `bigint-as-uint-n-64` | 全量 | 8 | 0 |
+| **全量驱动小计（16 个探针类）** | — | **285** | **6** |
+| `string` | 部分覆盖（排除 18 条非 JSON 值域） | 70 | 0 |
+| `json-stringify` | 部分覆盖（排除 18 条非 JSON 值域） | 70 | 8 |
+| **合计驱动（18 个探针类）** | — | **425 / 978** | **14** |
+| 未驱动合计（25 个整类探针共 517 条 + `string`/`json-stringify` 各排除 18 条共 36 条） | — | **553 / 978** | — |
+
+其中 `utf8-bytes` 探针（19 条）在驱动 TV `bytes` 结果的同时，另有独立测试直接断言 `utf8_byte_length` 等于 TS `TextEncoder` 产出的字节数。
+
+- **全量驱动（16 个探针类，285 条）**：`utf16-length`(19)、`utf8-bytes`(19)、`to-well-formed`(19)、`bytes-length`(9)、`bytes-to-base64`(9)、`bytes-to-hex`(9)、`text-decode-utf8`(9)、`text-decode-utf8-fatal`(9，含 **6** 条 `ERR_ENCODING_INVALID_ENCODED_DATA` 抛错记录)、`number-is-finite`(20)、`number-is-integer`(20)、`number-is-safe-integer`(20)、`typeof`(88)、`object-keys`(10)、`array-holes`(9)、`bigint-as-int-n-64`(8)、`bigint-as-uint-n-64`(8)。
+- **`string` / `json-stringify` 部分覆盖**（各 70 条，共 140 条；合计驱动 285 + 140 = **425/978** 条）：
+  - `string` 驱动 **70** 条 JSON 值域、bigint 及数组/普通对象记录；排除 18 条非本域值（`bytes-*` 9 条：`Uint8Array` 的逗号连接字符串化；`date-*` 3 条：`Date.prototype.toString` 依赖录制主机本地时区，如 `GMT+0630 (Myanmar Time)`；`err-*` 6 条：`Error.prototype.toString` 自定义 name/message 拼接），不属 A02 base 值协议。
+  - `json-stringify` 驱动 **70** 条（含 **8** 条 bigint `Do not know how to serialize a BigInt` TypeError 抛错记录、`NaN`/`Infinity`→`null`、`-0`→`0`、孤立代理项转义、空洞/`undefined`→`null`、整数索引键序、`str-long` 等）；同样排除 18 条非本域值（`bytes-*` 9 条：`Uint8Array` 序列化为 `{"0":...}` 下标对象；`date-*` 3 条：`Date#toJSON` 归 D01 日期编码；`err-*` 6 条：Error 自有可枚举属性展开）。三者均非 `model-json.ts` 的 `StandardJsonValue` 输入域。
 
 ### js-probe 未覆盖探针（显式列出，不硬凑）
 
@@ -49,4 +89,4 @@ L2 §1 约定 YAML 候选为 PyYAML 的受限加载器。按 A02 任务书要求
 ## 类型样例与类型检查器说明
 
 - 类型样例位于 `python/tests/base/typing_assertions.py`，使用 Python 3.12+ 标准库 `typing.assert_type` 与 `Protocol` 结构赋值（mypy / pyright 可直接静态检查的形式）覆盖 `base` 全部公开函数、`Clock`/`SystemClock`/`FakeClock`、`UNDEFINED` 与 `ModelJsonError`。
-- **未引入 mypy / pyright 额外依赖**：保持 `[project.optional-dependencies] dev = ["pytest>=8"]` 唯一开发依赖，运行期无第三方依赖。`python/tests/base/test_typing_assertions.py` 在运行时执行 `check_callable_types()`（输入全部合法）并通过 AST 核对 `assert_type` 覆盖全部必需公开名，防止类型样例与公开签名脱节。
+- **未引入 mypy / pyright 额外依赖**：开发依赖 `dev` 仅含验证所需的 `pytest>=8`、`build>=1.2`、`hatchling>=1.27`（后两者供 `test_wheel_import.py` 以 `--no-isolation` 离线构建 wheel 使用），不含静态类型检查器，运行期 `dependencies = []` 无第三方依赖。`python/tests/base/test_typing_assertions.py` 在运行时执行 `check_callable_types()`（输入全部合法）并通过 AST 核对 `assert_type` 覆盖全部必需公开名，防止类型样例与公开签名脱节。

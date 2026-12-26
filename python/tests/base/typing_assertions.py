@@ -91,7 +91,7 @@ def check_static_only_shapes() -> NoReturn:
     custom: Clock = CustomClock()
     assert_type(custom.now(), int)
     assert_type(invalid("MODEL_INVALID_JSON"), NoReturn)
-    raise NotImplementedError
+    raise AssertionError("static-only")
 
 
 if __name__ == "__main__":  # pragma: no cover - 手动静态/运行自检入口
