@@ -5,7 +5,7 @@ import inspect
 
 import pytest
 
-from conftest import DOUBLES_PATH, REFERENCE_PATH, run_reference
+from testkit import DOUBLES_PATH, REFERENCE_PATH, run_reference
 from dh_oracle import load_records, records, specials
 from domain_harness.base import parse_json, snapshot_json
 

@@ -8,7 +8,7 @@ import pytest
 from dh_oracle import compare, records, tagged
 from dh_oracle.tagged import ProtocolError
 
-from conftest import compact_line, make_observation_wire, make_record_dict, redigest
+from oracle_helpers import compact_line, make_observation_wire, make_record_dict, redigest
 
 
 def test_parse_valid_record_variants(whitelist):
