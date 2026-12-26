@@ -5,9 +5,10 @@
  *
  * Reuses A01's `observe`, `buildRecord`, `toLine` from validation/oracle/ts/record.mjs
  * (python/tests/base/ts/ sits exactly as deep as python/tests/<module>/ts/, so the relative import
- * is three levels up, same as the module-task recorders). The `base-number-to-string` family probes
- * the ECMAScript language builtin String(number), so no SDK dist module is loaded and no
- * inventory.json is written; `--sdk` is accepted for CLI uniformity with the other module recorders.
+ * is three levels up, same as the module-task recorders). The probes only call the ECMAScript
+ * language builtin String(number), so no SDK dist module is loaded and no inventory.json is written;
+ * `--sdk` is accepted for the same command shape as the other module-task recorders but never read
+ * (the argument is ignored).
  * Manual expectations come from ../manual/expectations.json (committed before the first run,
  * PROTOCOL §7.3); comparison against the recorded observations is done by `python -m dh_oracle.manifest`.
  */
