@@ -1,0 +1,2620 @@
+{
+  "actor/run/sync-done-via-raise": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:120-134 status done invokes mapOutput on output; XState macrostep processes initial raised GO, assign n=(3+1)+10=14, machine output n*2=28.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "COMPLETE"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "num",
+            "v": "403c000000000000"
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/initial-final-void-output": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:120-134 done snapshot maps via complete-const; TS language-native-workflow.test.ts R139 permits undefined output mapped to COMPLETE.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "COMPLETE"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "void-complete"
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/entry-self-send-two-snapshots": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:120-134 entry self.send queues GO during start; machine reaches final state output 'from-done' and only done maps.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "COMPLETE"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "from-done"
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/promise-input-times": {
+    "note": "TS language-native-workflow.test.ts:10-18 fromPromise input*3 resolves done output 21; mapper returns COMPLETE(21).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "COMPLETE"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "num",
+            "v": "4035000000000000"
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/promise-echo-non-number-unknown": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:134 finish(mapped) passes through non-COMPLETE outcomes produced by mapper on done output.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "UNKNOWN"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "OUTPUT_UNKNOWN"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Output type not established"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/promise-reject-sensitive": {
+    "note": "TS language-native-workflow.test.ts:22-32 promise rejection produces error snapshot -> error notification -> finish(WORKFLOW_EXECUTION_FAILED), never leaking upstream message.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/promise-gate-resolve-late": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:120-134 gate release resolves fromPromise with args[0]+5=15 -> done -> COMPLETE(15).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "COMPLETE"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "num",
+            "v": "402e000000000000"
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/promise-gate-reject": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:138-139,151-155 error snapshot goes to error channel; run() finishes with WORKFLOW_EXECUTION_FAILED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/entry-throw-sync": {
+    "note": "TS language-native-workflow.test.ts:115-144 and packages/domain-harness/src/standard-workflow.ts:120-124,151-155 initial entry throw becomes error status, error notification -> WORKFLOW_EXECUTION_FAILED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/transition-action-throw": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:151-155 XState _process catches transition error into error snapshot and notifies observer.error -> finish(WORKFLOW_EXECUTION_FAILED).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/self-stop-sync-in-entry": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:140-141,156-160 sync self.stop in entry enqueues XSTATE_STOP after active next; complete reads stopped snapshot -> WORKFLOW_STOPPED. Mirrors R138 P1.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_STOPPED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow stopped before completion"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/self-stop-microtask": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:140-141,156-160 queued microtask self.stop completes actor with stopped snapshot, never done -> WORKFLOW_STOPPED (R138 P1 async variant).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_STOPPED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow stopped before completion"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/done-maps-reject": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:134 mapper on true done may return any six-state outcome, including REJECT; finish passes it unchanged.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "REJECT"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "BIZ_REJECT"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "rejected by business"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/done-maps-ask": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:134 mapper on true done returns ASK with reason unchanged.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "ASK"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "NEED_INPUT"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "need human input"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/done-maps-wait-approval": {
+    "note": "TS language-native-workflow.test.ts:34-46 mapper maps done output 'review' to WAIT reason WAIT_APPROVAL.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "WAIT"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WAIT_APPROVAL"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "review"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/done-maps-unknown": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:134 mapper on true done returns UNKNOWN with reason unchanged.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "UNKNOWN"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "NOT_PROVEN"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "cannot verify"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/done-maps-business-failed": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:134 a business mapper FAILED outcome keeps its own reason.code/message (not overwritten by WORKFLOW_EXECUTION_FAILED).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "BIZ_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "domain failure, not actor error"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/map-async-fn-not-started": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:123-125 types.isAsyncFunction(this.mapOutput) short-circuits to WORKFLOW_EXECUTION_FAILED before invoking mapper. TS language-native-workflow.test.ts FND02.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/map-reject-promise": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:129-132 mapper returning rejecting Promise attaches rejection observer and finishes WORKFLOW_EXECUTION_FAILED. FND02.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/map-resolve-promise": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:129-132 mapper returning resolved Promise with value 99 is not awaited/adopted -> WORKFLOW_EXECUTION_FAILED. FND02.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/map-throws-sync": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:135-136 mapOutput synchronous throw is caught -> WORKFLOW_EXECUTION_FAILED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/late-callbacks-after-complete": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:92,107 settled flag makes subsequent next/complete/error callbacks no-ops after first settlement.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "COMPLETE"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "first"
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/non-object-and-non-done-status-callbacks": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:107 non-object snapshots (null, string, number, boolean) are ignored; active snapshot ignored; scripted done transitions to COMPLETE('scripted-done').",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "COMPLETE"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "scripted-done"
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/observe-error-status-direct-next": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:138-139 snapshot with status 'error' observed via next finishes WORKFLOW_EXECUTION_FAILED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/observe-stopped-status-direct-next": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:140-141 snapshot with status 'stopped' observed via next finishes WORKFLOW_STOPPED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_STOPPED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow stopped before completion"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/scripted-error-transition-uses-error-channel": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:151-155 XState Actor.update status 'error' calls _error (not next) -> error callback -> WORKFLOW_EXECUTION_FAILED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/external-actor-stop": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:156-160 external actor.stop triggers complete; observe/getSnapshot + !settled guard yields WORKFLOW_STOPPED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_STOPPED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow stopped before completion"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/null-logic": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:151-155,165-166 createActor(null) captures init error into status 'error'; error notification yields WORKFLOW_EXECUTION_FAILED (probed on tsref dist).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/empty-logic-object": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:151-155,165-166 createActor({}) captures missing getInitialSnapshot error into status 'error'; error notification yields WORKFLOW_EXECUTION_FAILED (probed on tsref dist).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/sync-done-complete-projects-once": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:110-112,164 snapshot identity dedup prevents re-projection of done snapshot on getSnapshot() readback; outcome COMPLETE(21).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "COMPLETE"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "num",
+            "v": "4035000000000000"
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/self-send-two-snapshots-budget2": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:113,120-134 two distinct snapshots projected (budget 2), only done maps output 99 to COMPLETE.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "COMPLETE"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "num",
+            "v": "4058c00000000000"
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/self-send-two-snapshots-budget1-fails-before-map": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:113-116 when budget 1 is consumed by active snapshot, done projection returns false -> finish(WORKFLOW_EXECUTION_FAILED) before mapOutput (compare workflow-managed-actor.test.ts P=1).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/self-stop-budget2-workflow-stopped": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:140-141 with budget 2 both active and stopped snapshots project, stopped status yields WORKFLOW_STOPPED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_STOPPED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow stopped before completion"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/self-stop-budget1-exhausts-on-stopped-snapshot": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:113-115 with budget 1 active projection consumes budget; stopped snapshot projection returns false -> WORKFLOW_EXECUTION_FAILED instead of WORKFLOW_STOPPED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/entry-throw-projects-error-snapshot-on-error": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:151-155 error callback with attached scope calls observe(actor.getSnapshot()) (status error) -> WORKFLOW_EXECUTION_FAILED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/stop-throws-complete-becomes-execution-failed": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:97-102 actor.stop() throwing inside finish flips COMPLETE to WORKFLOW_EXECUTION_FAILED when attached scope exists.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/stop-throws-in-entry-and-finish-non-complete-keeps-failed": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:97-102,99-101 entry self.stop throws -> error -> WORKFLOW_EXECUTION_FAILED; finish's actor.stop() throw does not alter non-COMPLETE result.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/stop-throws-on-abort-keeps-workflow-stopped": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:88,97-102 abort finishes WORKFLOW_STOPPED; actor.stop() throwing does not change non-COMPLETE result.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_STOPPED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow stopped before completion"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/pre-aborted-signal-stops-before-subscribe": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:147 attached.signal.aborted before subscribe calls aborted() -> finish(WORKFLOW_STOPPED) and returns without subscribe/start.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_STOPPED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow stopped before completion"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/cancel-while-active-stops-and-stops-map": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:88,147-148 signal abort listener calls finish(WORKFLOW_STOPPED) once; later gate resolution cannot turn it COMPLETE.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_STOPPED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow stopped before completion"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/late-callbacks-after-attached-complete-no-reproject": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:92,107 settled guard ignores late callbacks after attached COMPLETE settlement.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "COMPLETE"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "done-1"
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/project-callback-throws-fails-execution": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:113-115 fake attached.project catches callback throw and returns false -> WORKFLOW_EXECUTION_FAILED (mirrors native-workflow-composition.ts:500-505).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/project-returns-promise-fails-execution": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:113-115 Promise returned by project callback triggers fake project guard -> false -> WORKFLOW_EXECUTION_FAILED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/project-async-fn-guarded-fails-execution": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:113-115 async project callback returns Promise -> project guard rejects Promise return -> false -> WORKFLOW_EXECUTION_FAILED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/project-force-false-fails-execution": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:113-115 attached.project returning false always finishes WORKFLOW_EXECUTION_FAILED even on done.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/oversize-projection-fails-execution": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:113-115 oversized project detail fails fake project size check (native-workflow-composition.ts:503 safeDetail 64512) -> WORKFLOW_EXECUTION_FAILED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/map-returns-promise-when-unguarded-fails-execution": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:129-132 when attached.map returns a native Promise without guarding, types.isPromise(mapped) finishes WORKFLOW_EXECUTION_FAILED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/map-guards-promise-throws-caught-by-observe": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:121,135-137 attached.map throwing on async policy is caught by observe try/catch -> WORKFLOW_EXECUTION_FAILED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/admission-closed-before-done-map-returns-scope-closed": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:134 with admission closed and projectCheckAdmission disabled, attached.map returns managedFailure('WORKFLOW_SCOPE_CLOSED') which passes through finish unchanged (native-workflow-composition.ts:509).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_SCOPE_CLOSED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Managed workflow did not complete"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/map-invalid-outcome-normalized-when-validating": {
+    "note": "native-workflow-composition.ts:512 snapshotOutcome normalizes non-six-state mapper return {status:'COMPLETE'} without value to managedFailure('WORKFLOW_INVALID_OUTCOME'); packages/domain-harness/src/standard-workflow.ts:134 finish(mapped) keeps it.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_INVALID_OUTCOME"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Managed workflow did not complete"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/map-genuine-wait-outcome-with-admission-stop-cancel-true": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:134 genuine done mapped to WAIT stays WAIT with reason unchanged (never upgraded to COMPLETE).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "WAIT"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WAIT_MORE"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "still waiting"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/subscribe-throws-fails-execution-and-stops": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:149,165-166 actor.subscribe throwing inside runActor try block is caught -> finish(WORKFLOW_EXECUTION_FAILED).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/attached/cancel-then-late-done-settles-once-stopped": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:92,107 cancellation settles WORKFLOW_STOPPED once; subsequent raw done/send notifications are ignored.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_STOPPED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow stopped before completion"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run/stop-throws-does-not-overturn-complete": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:97-102 actor.stop() throw in plain run() (no attached) is swallowed and COMPLETE('keep-me') is kept.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "COMPLETE"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "keep-me"
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/public-options-missing": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:68-70 runIn option/input/project pre-check resolves WORKFLOW_EXECUTION_FAILED before borrowActorScope is called.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/public-options-null": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:68-70 runIn option/input/project pre-check resolves WORKFLOW_EXECUTION_FAILED before borrowActorScope is called.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/public-options-empty-project-missing": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:68-70 runIn option/input/project pre-check resolves WORKFLOW_EXECUTION_FAILED before borrowActorScope is called.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/public-options-no-project": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:68-70 runIn option/input/project pre-check resolves WORKFLOW_EXECUTION_FAILED before borrowActorScope is called.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/public-project-non-function": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:68-70 runIn option/input/project pre-check resolves WORKFLOW_EXECUTION_FAILED before borrowActorScope is called.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/public-input-not-function": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:68-70 runIn option/input/project pre-check resolves WORKFLOW_EXECUTION_FAILED before borrowActorScope is called.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/public-input-async-fn-rejected-before-borrow": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:68-70 runIn option/input/project pre-check resolves WORKFLOW_EXECUTION_FAILED before borrowActorScope is called.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/public-project-async-fn-rejected-before-borrow": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:68-70 runIn option/input/project pre-check resolves WORKFLOW_EXECUTION_FAILED before borrowActorScope is called.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/public-valid-options-unregistered-root-invalid-limit": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:73 calling real borrowActorScope with unregistered root (native-workflow-composition.ts:479-482 also checks maxProjections safe int 1..65536) resolves managedFailure('WORKFLOW_INVALID_LIMIT').",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_INVALID_LIMIT"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Managed workflow did not complete"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/public-max-projections-zero-invalid-limit": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:73 calling real borrowActorScope with unregistered root (native-workflow-composition.ts:479-482 also checks maxProjections safe int 1..65536) resolves managedFailure('WORKFLOW_INVALID_LIMIT').",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_INVALID_LIMIT"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Managed workflow did not complete"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/public-max-projections-too-large-invalid-limit": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:73 calling real borrowActorScope with unregistered root (native-workflow-composition.ts:479-482 also checks maxProjections safe int 1..65536) resolves managedFailure('WORKFLOW_INVALID_LIMIT').",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_INVALID_LIMIT"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Managed workflow did not complete"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/public-max-projections-float-via-input-invalid-limit": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:73 calling real borrowActorScope with unregistered root (native-workflow-composition.ts:479-482 also checks maxProjections safe int 1..65536) resolves managedFailure('WORKFLOW_INVALID_LIMIT').",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_INVALID_LIMIT"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Managed workflow did not complete"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/mirror-sync-complete": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:73-76,120-134 mirror of runIn callback with maxProjections 3 projects active and done, maps context v=5+2=7 to COMPLETE(7).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "COMPLETE"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "num",
+            "v": "401c000000000000"
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/mirror-input-factory-throw-mirror-borrow-wraps": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:74 input factory throw escapes runActor; native-workflow-composition.ts:697 borrow try/catch converts action throw to failure('WORKFLOW_EXECUTION_FAILED') with message 'Workflow could not complete' (native-workflow-composition.ts:30-32).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow could not complete"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/mirror-input-factory-throw-propagate-borrow": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:73-76 runIn returns borrow result without catching; when borrow entry propagates action exception, it escapes runIn unchanged (not wrapped into six-state).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "input factory raw secret",
+        "fields": []
+      }
+    }
+  },
+  "actor/run_in/mirror-input-factory-returns-promise-guard-rejects": {
+    "note": "native-workflow-composition.ts:489-492 + workflow-managed-runtime.ts:384 attached.input guard rejects Promise returned by factory with Error('WORKFLOW_ASYNC_POLICY'); propagating borrow passes error out of runIn.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "WORKFLOW_ASYNC_POLICY",
+        "fields": []
+      }
+    }
+  },
+  "actor/run_in/mirror-borrow-admission-failure-passthrough": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:73-76 borrow admission failure from root borrow entry (managedFailure('WORKFLOW_ACTOR_ADMISSION'), native-workflow-composition.ts:487) is passed through runIn unchanged.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_ACTOR_ADMISSION"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Managed workflow did not complete"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/mirror-borrow-invalid-limit-zero": {
+    "note": "native-workflow-composition.ts:480 borrow entry enforces maxProjections >= 1 and returns managedFailure('WORKFLOW_INVALID_LIMIT'); runIn passes it through.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_INVALID_LIMIT"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Managed workflow did not complete"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/mirror-pre-aborted-root-signal-stops-before-subscribe": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:73-76,147 pre-aborted child signal inside attached scope resolves runActor to WORKFLOW_STOPPED which borrow passes back.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_STOPPED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow stopped before completion"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/mirror-project-throw-consumed-by-borrow-scope": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:113-115 project callback throw is caught by attached.project (native-workflow-composition.ts:505 catch -> false) -> WORKFLOW_EXECUTION_FAILED.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "actor/run_in/mirror-project-async-fn-rejected-at-run-in-precheck": {
+    "note": "packages/domain-harness/src/standard-workflow.ts:68-70 types.isAsyncFunction(options.project) resolves WORKFLOW_EXECUTION_FAILED before borrow.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_EXECUTION_FAILED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Workflow execution failed"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  }
+}
