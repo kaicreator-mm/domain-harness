@@ -11,7 +11,7 @@ import pytest
 
 from dh_oracle import compare, inventory, observe, records, tagged
 
-from conftest import ORACLE_DIR, REFERENCE_DIR
+from oracle_helpers import ORACLE_DIR, REFERENCE_DIR
 
 
 def _load_real():
