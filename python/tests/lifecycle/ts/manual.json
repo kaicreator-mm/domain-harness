@@ -1,0 +1,2656 @@
+{
+  "lifecycle/order-skip-reverse-exit": {
+    "note": "kernel-lifecycle.ts:140-146 stable ascending sort by packageMeta.order (kdp=0,sdk=4,business=6), skip Init===undefined (142), run finally Exit (216-223); reverse stack exit with element.asyncDispose (254-260); Exit throw logs DH_KDP_EXIT_FAILED with componentId=sdk entryIndex=1 reasonCode=EXIT_HOOK_FAILED (261-268), sdk Exit threw after logging its own trace so log sits between exit:sdk and exit:kdp.",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "4044800000000000"
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:kdp"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:sdk"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:business"
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "business"
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:business"
+        }
+      ],
+      [
+        5,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:sdk"
+        }
+      ],
+      [
+        6,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_EXIT_FAILED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "exit"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "An Exit Hook failed; continuing cleanup"
+              }
+            ],
+            [
+              "componentId",
+              {
+                "t": "str",
+                "v": "sdk"
+              }
+            ],
+            [
+              "entryIndex",
+              {
+                "t": "num",
+                "v": "3ff0000000000000"
+              }
+            ],
+            [
+              "reasonCode",
+              {
+                "t": "str",
+                "v": "EXIT_HOOK_FAILED"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        7,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:kdp"
+        }
+      ]
+    ],
+    "effects": [
+      [
+        "business:exit",
+        1
+      ],
+      [
+        "business:run",
+        1
+      ],
+      [
+        "business:start",
+        1
+      ],
+      [
+        "kdp:exit",
+        1
+      ],
+      [
+        "kdp:start",
+        1
+      ],
+      [
+        "sdk:exit",
+        1
+      ],
+      [
+        "sdk:start",
+        1
+      ]
+    ]
+  },
+  "lifecycle/stable-order-ties": {
+    "note": "kernel-lifecycle.ts:140 uses Array.prototype.sort on a shallow copy ([...this.cores]) with numeric comparator; ECMAScript Array.prototype.sort is stable (ES2019) so equal order=1 preserves input [b, a]; reverse Exit a,b,z.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "total",
+          {
+            "t": "num",
+            "v": "4008000000000000"
+          }
+        ],
+        [
+          "label",
+          {
+            "t": "str",
+            "v": "ok"
+          }
+        ]
+      ]
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:z"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:b"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:a"
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:a"
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:b"
+        }
+      ],
+      [
+        5,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:z"
+        }
+      ]
+    ]
+  },
+  "lifecycle/empty-cores": {
+    "note": "kernel-lifecycle.ts:140-146 empty cores loop body never runs; execute returns business value (204); Exit over empty entered list is a no-op (254).",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "401c000000000000"
+    },
+    "events": [],
+    "effects": []
+  },
+  "lifecycle/no-init-only-cores": {
+    "note": "kernel-lifecycle.ts:142 core.Init === undefined skipped after ensureStarting; no entered records pushed (168 only in enter) -> zero Exit and zero effects.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "done"
+    },
+    "events": [],
+    "effects": []
+  },
+  "lifecycle/context-spread-and-enter-fallback": {
+    "note": "kernel-lifecycle.ts:135-137 initContext={...context, enter:...} overwrites spoofed context.enter while keeping appId and extra; enter with undefined componentId falls back to element.constructor.name 'ExtensionInit' (162, ??); exit failure logs componentId='ExtensionInit', entryIndex=1.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "ok"
+    },
+    "events": [
+      [
+        0,
+        "state",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "appId",
+              {
+                "t": "str",
+                "v": "app-ctx"
+              }
+            ],
+            [
+              "extra",
+              {
+                "t": "str",
+                "v": "kept"
+              }
+            ],
+            [
+              "enterIsFunction",
+              {
+                "t": "bool",
+                "v": true
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "ext:start"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "ext:exit"
+        }
+      ],
+      [
+        3,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_EXIT_FAILED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "exit"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "An Exit Hook failed; continuing cleanup"
+              }
+            ],
+            [
+              "componentId",
+              {
+                "t": "str",
+                "v": "ExtensionInit"
+              }
+            ],
+            [
+              "entryIndex",
+              {
+                "t": "num",
+                "v": "3ff0000000000000"
+              }
+            ],
+            [
+              "reasonCode",
+              {
+                "t": "str",
+                "v": "EXIT_HOOK_FAILED"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "parent:exit"
+        }
+      ]
+    ],
+    "effects": [
+      [
+        "ExtensionInit:exit",
+        1
+      ],
+      [
+        "ExtensionInit:start",
+        1
+      ],
+      [
+        "parent:exit",
+        1
+      ]
+    ]
+  },
+  "lifecycle/component-id-sanitize": {
+    "note": "kernel-lifecycle.ts:165 regex /^[a-zA-Z0-9._-]{1,100}$/u: '', 'bad id/space', 101-char string, trailing newline 'bad\\n', non-ASCII fail -> 'unknown-component'; 100-char and good.Name-1_x pass. Indices: parent=0, seven children=1..7, reverse exit indices 7..1.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "done"
+    }
+  },
+  "lifecycle/three-packages-second-start-fails": {
+    "note": "kernel-lifecycle.ts:168 pushes element to entered BEFORE calling start at 172, so failing 'second' still Exits; 'third' never entered -> zero cleanup (L3 card); start catch logs one DH_KDP_UNHANDLED/init (123-127) then awaits aclose (129) and rethrows original root error (130); repeated aclose shares exitFlight (230) so no extra Exit.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "SECRET_TOKEN_INIT_42",
+        "fields": []
+      }
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:first"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:second"
+        }
+      ],
+      [
+        2,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_UNHANDLED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "init"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "A Core Init raised an unhandled error"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:second"
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:first"
+        }
+      ]
+    ],
+    "effects": [
+      [
+        "first:exit",
+        1
+      ],
+      [
+        "first:start",
+        1
+      ],
+      [
+        "second:exit",
+        1
+      ],
+      [
+        "second:start",
+        1
+      ]
+    ]
+  },
+  "lifecycle/init-constructor-throws-unentered": {
+    "note": "kernel-lifecycle.ts:143 evaluates new core.Init() before initContext.enter is entered, so a constructor throw never pushes to entered (168) and the failing core gets zero Exit; error is not LifecycleClosingError -> one DH_KDP_UNHANDLED/init log then Exit of previously entered core 'a' and original rethrow.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "ctor boom secret 999",
+        "fields": []
+      }
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:a"
+        }
+      ],
+      [
+        1,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_UNHANDLED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "init"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "A Core Init raised an unhandled error"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:a"
+        }
+      ]
+    ],
+    "effects": [
+      [
+        "a:exit",
+        1
+      ],
+      [
+        "a:start",
+        1
+      ]
+    ]
+  },
+  "lifecycle/init-async-reject-rich-error": {
+    "note": "kernel-lifecycle.ts:172-176 Promise.resolve wraps async rejection; catch at 121 rethrows original error object unchanged (name TypeError, own enumerable code/flag preserved per tagged.mjs:79); log record carries only fixed fields (no error message/fields).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "async init detail secret-key",
+        "fields": [
+          [
+            "code",
+            {
+              "t": "str",
+              "v": "E_INIT"
+            }
+          ],
+          [
+            "flag",
+            {
+              "t": "bool",
+              "v": true
+            }
+          ]
+        ]
+      }
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:a"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:b"
+        }
+      ],
+      [
+        2,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_UNHANDLED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "init"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "A Core Init raised an unhandled error"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:b"
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:a"
+        }
+      ]
+    ]
+  },
+  "lifecycle/nested-child-enter-fails": {
+    "note": "kernel-lifecycle.ts:168-183 enter registers child in entered stack before start; child start throw propagates through parent's ctx.enter (137) to startCores; start catch logs DH_KDP_UNHANDLED once and exits child (index 1) before parent (index 0).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "nested Init failed",
+        "fields": []
+      }
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "parent:init"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "child:init"
+        }
+      ],
+      [
+        2,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_UNHANDLED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "init"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "A Core Init raised an unhandled error"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "child:exit"
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "parent:exit"
+        }
+      ]
+    ]
+  },
+  "lifecycle/concurrent-close-during-start": {
+    "note": "kernel-lifecycle.ts:231 asyncDispose sets phase='stopping' synchronously; startCores resumes after B's start and hits ensureStarting (141/150) or enter phase check -> throws LifecycleClosingError; start catch skips log for LifecycleClosingError (122) and awaits shared exitFlight (129); reverse Exit B then A, C never entered.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "ok",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "name",
+          {
+            "t": "str",
+            "v": "LifecycleClosingError"
+          }
+        ],
+        [
+          "message",
+          {
+            "t": "str",
+            "v": "The Domain App lifecycle is closing"
+          }
+        ]
+      ]
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:A"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:B"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "aclose-called"
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "finish:B"
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:B"
+        }
+      ],
+      [
+        5,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:A"
+        }
+      ]
+    ],
+    "effects": [
+      [
+        "A:exit",
+        1
+      ],
+      [
+        "A:start",
+        1
+      ],
+      [
+        "B:exit",
+        1
+      ],
+      [
+        "B:start",
+        1
+      ]
+    ]
+  },
+  "lifecycle/concurrent-close-second-fails-l3": {
+    "note": "kernel-lifecycle.ts:229-275 external aclose and failing second Init share one barrier: entered stack [p1, p2] reversed to exit:p2 then exit:p1, p3 unentered gets zero cleanup; start rejects with original rootCause and logs exactly one DH_KDP_UNHANDLED/init record.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "startSameRoot",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "startMessage",
+          {
+            "t": "str",
+            "v": "p2 root secret token"
+          }
+        ],
+        [
+          "logs",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "event",
+                        {
+                          "t": "str",
+                          "v": "DH_KDP_UNHANDLED"
+                        }
+                      ],
+                      [
+                        "stage",
+                        {
+                          "t": "str",
+                          "v": "init"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "A Core Init raised an unhandled error"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:p1"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:p2"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "aclose-called"
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:p2"
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:p1"
+        }
+      ]
+    ],
+    "effects": [
+      [
+        "logger:DH_KDP_UNHANDLED",
+        1
+      ],
+      [
+        "p1:exit",
+        1
+      ],
+      [
+        "p1:start",
+        1
+      ],
+      [
+        "p2:exit",
+        1
+      ],
+      [
+        "p2:start",
+        1
+      ]
+    ]
+  },
+  "lifecycle/close-during-suspended-init-blocks": {
+    "note": "kernel-lifecycle.ts:240-246 closeEntered awaits initFlight and drains pending before Exit (R138 P1: close cannot complete while Init suspended); after gate release startCores hits ensureStarting for next core B (141/150) -> LifecycleClosingError (no log per 122); run rejects before business (217).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "closedBeforeRelease",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "runName",
+          {
+            "t": "str",
+            "v": "LifecycleClosingError"
+          }
+        ],
+        [
+          "runMessage",
+          {
+            "t": "str",
+            "v": "The Domain App lifecycle is closing"
+          }
+        ]
+      ]
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "A:start"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "A:finish"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "A:exit"
+        }
+      ]
+    ]
+  },
+  "lifecycle/parallel-children-grandchild-rejected": {
+    "note": "kernel-lifecycle.ts:158-168 synchronous enter calls register failed-child (index 1) and slow-child (index 2) after parent (index 0); after close phase is stopping so grandchild enter rejects (159); closeEntered drains pending (244) then exits reverse stack slow-child, failed-child, parent.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "rootSame",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "logs",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "event",
+                        {
+                          "t": "str",
+                          "v": "DH_KDP_UNHANDLED"
+                        }
+                      ],
+                      [
+                        "stage",
+                        {
+                          "t": "str",
+                          "v": "init"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "A Core Init raised an unhandled error"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "parent:init"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "failed:init"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "slow:init"
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "grand:rejected"
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "slow:exit"
+        }
+      ],
+      [
+        5,
+        "trace",
+        {
+          "t": "str",
+          "v": "failed:exit"
+        }
+      ],
+      [
+        6,
+        "trace",
+        {
+          "t": "str",
+          "v": "parent:exit"
+        }
+      ]
+    ]
+  },
+  "lifecycle/concurrent-execute-close-barrier": {
+    "note": "kernel-lifecycle.ts:191 execute after stopping rejects LifecycleClosingError before invoking business; 249-251 closeEntered awaits businessFlights so exit runs only after both registered business bodies finish; business return values 1 and 2 pass through unchanged.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "thirdOutcome",
+          {
+            "t": "str",
+            "v": "LifecycleClosingError"
+          }
+        ],
+        [
+          "closedAfterTick",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "closedAfterSecond",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "exitedAfterSecond",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "firstValue",
+          {
+            "t": "num",
+            "v": "3ff0000000000000"
+          }
+        ],
+        [
+          "secondValue",
+          {
+            "t": "num",
+            "v": "4000000000000000"
+          }
+        ]
+      ]
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "init"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "first:start"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "second:start"
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "third:rejected"
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "second:end"
+        }
+      ],
+      [
+        5,
+        "trace",
+        {
+          "t": "str",
+          "v": "first:end"
+        }
+      ],
+      [
+        6,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit"
+        }
+      ]
+    ]
+  },
+  "lifecycle/close-waits-failing-business-keeps-root": {
+    "note": "kernel-lifecycle.ts:249-251 closeEntered waits businessFlights (inner business promise, not outer run) so close does not Exit before business settles; execute catch logs business error and rethrows root (205-211); run finally awaits aclose and root error propagates.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "rootSame",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "logCountBeforeRelease",
+          {
+            "t": "num",
+            "v": "0000000000000000"
+          }
+        ],
+        [
+          "logs",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "event",
+                        {
+                          "t": "str",
+                          "v": "DH_KDP_UNHANDLED"
+                        }
+                      ],
+                      [
+                        "stage",
+                        {
+                          "t": "str",
+                          "v": "business"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "An unhandled business execution error reached KDP"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "lifecycle/exit-errors-continue-sanitized": {
+    "note": "kernel-lifecycle.ts:254-269 Exit loop continues after each Exit failure; log has fixed message and componentId/entryIndex/reasonCode but never the thrown error message (277-287); reverse stack order biz(2), sdk(1), kdp(0).",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "biz-value"
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:kdp"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:sdk"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:biz"
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:biz"
+        }
+      ],
+      [
+        4,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_EXIT_FAILED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "exit"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "An Exit Hook failed; continuing cleanup"
+              }
+            ],
+            [
+              "componentId",
+              {
+                "t": "str",
+                "v": "biz"
+              }
+            ],
+            [
+              "entryIndex",
+              {
+                "t": "num",
+                "v": "4000000000000000"
+              }
+            ],
+            [
+              "reasonCode",
+              {
+                "t": "str",
+                "v": "EXIT_HOOK_FAILED"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        5,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:sdk"
+        }
+      ],
+      [
+        6,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_EXIT_FAILED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "exit"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "An Exit Hook failed; continuing cleanup"
+              }
+            ],
+            [
+              "componentId",
+              {
+                "t": "str",
+                "v": "sdk"
+              }
+            ],
+            [
+              "entryIndex",
+              {
+                "t": "num",
+                "v": "3ff0000000000000"
+              }
+            ],
+            [
+              "reasonCode",
+              {
+                "t": "str",
+                "v": "EXIT_HOOK_FAILED"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        7,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:kdp"
+        }
+      ],
+      [
+        8,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_EXIT_FAILED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "exit"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "An Exit Hook failed; continuing cleanup"
+              }
+            ],
+            [
+              "componentId",
+              {
+                "t": "str",
+                "v": "kdp"
+              }
+            ],
+            [
+              "entryIndex",
+              {
+                "t": "num",
+                "v": "0000000000000000"
+              }
+            ],
+            [
+              "reasonCode",
+              {
+                "t": "str",
+                "v": "EXIT_HOOK_FAILED"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "lifecycle/reentrant-and-repeated-close": {
+    "note": "kernel-lifecycle.ts:230-234 exitFlight is assigned before any user Exit hook can run and reused on every subsequent/reentrant call; each element disposed once (253-257), reverse B then A.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "closed"
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "A:init"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "B:init"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "B:exit"
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "A:exit"
+        }
+      ]
+    ],
+    "effects": [
+      [
+        "A:exit",
+        1
+      ],
+      [
+        "A:start",
+        1
+      ],
+      [
+        "B:exit",
+        1
+      ],
+      [
+        "B:start",
+        1
+      ]
+    ]
+  },
+  "lifecycle/same-element-twice-disposed-once": {
+    "note": "kernel-lifecycle.ts:253-257 disposed Set deduplicates by element object identity: same element entered at indices 1 and 2 is disposed once at first reverse visit (i=2, componentId='second-name'), second record skipped.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "done"
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "parent:init"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "child:init"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "child:exit"
+        }
+      ],
+      [
+        3,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_EXIT_FAILED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "exit"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "An Exit Hook failed; continuing cleanup"
+              }
+            ],
+            [
+              "componentId",
+              {
+                "t": "str",
+                "v": "second-name"
+              }
+            ],
+            [
+              "entryIndex",
+              {
+                "t": "num",
+                "v": "4000000000000000"
+              }
+            ],
+            [
+              "reasonCode",
+              {
+                "t": "str",
+                "v": "EXIT_HOOK_FAILED"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "parent:exit"
+        }
+      ]
+    ],
+    "effects": [
+      [
+        "child:exit",
+        1
+      ]
+    ]
+  },
+  "lifecycle/optional-exit-absent": {
+    "note": "kernel-lifecycle.ts:259 optional call record.element[Symbol.asyncDispose]?.() skips elements without Exit hook without throwing; execute after close rejects LifecycleClosingError (191).",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "ok"
+          }
+        ],
+        [
+          "after",
+          {
+            "t": "str",
+            "v": "LifecycleClosingError"
+          }
+        ]
+      ]
+    }
+  },
+  "lifecycle/start-twice-rejected": {
+    "note": "kernel-lifecycle.ts:115-117 phase !== 'created' returns Promise.reject(new Error('Domain App lifecycle can only start once')) (name 'Error', no own enumerable fields) before registering initFlight/catch, so no DH_KDP_UNHANDLED log; first kernel still exits once on aclose.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "Domain App lifecycle can only start once",
+        "fields": []
+      }
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:kdp"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:kdp"
+        }
+      ]
+    ],
+    "effects": [
+      [
+        "kdp:exit",
+        1
+      ],
+      [
+        "kdp:start",
+        1
+      ]
+    ]
+  },
+  "lifecycle/start-after-close-still-start-once": {
+    "note": "kernel-lifecycle.ts:115 checks phase !== 'created' (phase is 'stopped' after close per 273) -> Error('Domain App lifecycle can only start once'); execute checks phase !== 'running' (191) -> LifecycleClosingError.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "startError",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "name",
+                {
+                  "t": "str",
+                  "v": "Error"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Domain App lifecycle can only start once"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "execError",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "name",
+                {
+                  "t": "str",
+                  "v": "LifecycleClosingError"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "The Domain App lifecycle is closing"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "events": [],
+    "effects": []
+  },
+  "lifecycle/execute-outside-running-rejected": {
+    "note": "kernel-lifecycle.ts:191 guard throws before try/business() at 194 so business is never called when phase is 'created' or 'stopping'/'stopped'; when running business returns 5.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "before",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "name",
+                {
+                  "t": "str",
+                  "v": "LifecycleClosingError"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "The Domain App lifecycle is closing"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "during",
+          {
+            "t": "num",
+            "v": "4014000000000000"
+          }
+        ],
+        [
+          "after",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "name",
+                {
+                  "t": "str",
+                  "v": "LifecycleClosingError"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "The Domain App lifecycle is closing"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "bizCalls",
+          {
+            "t": "num",
+            "v": "0000000000000000"
+          }
+        ]
+      ]
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:kdp"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:kdp"
+        }
+      ]
+    ]
+  },
+  "lifecycle/execute-sync-throw-root-passthrough": {
+    "note": "kernel-lifecycle.ts:194-197 sync throw becomes rejected flight; catch 205-212 logs fixed DH_KDP_UNHANDLED/business record (no optional fields) and rethrows original error with its name/message/own enumerable fields intact; execute does not dispose.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "business secret sk-live-777",
+        "fields": [
+          [
+            "code",
+            {
+              "t": "str",
+              "v": "E_PAY"
+            }
+          ],
+          [
+            "stage",
+            {
+              "t": "str",
+              "v": "charge"
+            }
+          ]
+        ]
+      }
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:kdp"
+        }
+      ],
+      [
+        1,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_UNHANDLED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "business"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "An unhandled business execution error reached KDP"
+              }
+            ]
+          ]
+        }
+      ]
+    ],
+    "effects": [
+      [
+        "kdp:start",
+        1
+      ]
+    ]
+  },
+  "lifecycle/execute-undefined-null-and-outcome-passthrough": {
+    "note": "kernel-lifecycle.ts:204 returns await flight unchanged: undefined stays undefined (TV undef) distinct from null (TV null, tagged.mjs:59-60), and plain outcome object {status:'UNKNOWN',...} is returned verbatim (not unwrapped or converted).",
+    "kind": "return",
+    "value": {
+      "t": "arr",
+      "v": {
+        "n": 3,
+        "items": [
+          [
+            0,
+            {
+              "t": "undef",
+              "v": null
+            }
+          ],
+          [
+            1,
+            {
+              "t": "null",
+              "v": null
+            }
+          ],
+          [
+            2,
+            {
+              "t": "obj",
+              "v": [
+                [
+                  "status",
+                  {
+                    "t": "str",
+                    "v": "UNKNOWN"
+                  }
+                ],
+                [
+                  "reason",
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "NOT_KNOWN"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "No fact"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:kdp"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:kdp"
+        }
+      ]
+    ]
+  },
+  "lifecycle/concurrent-execute-errors-and-logs": {
+    "note": "kernel-lifecycle.ts:190-213 each concurrent execute registers its own flight in businessFlights, logs one DH_KDP_UNHANDLED/business record per rejection (206-210) and rethrows that flight's original root error.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "r1",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "same",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "first secret A"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "r2",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "same",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "second secret B"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "v3",
+          {
+            "t": "str",
+            "v": "ok-3"
+          }
+        ]
+      ]
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:kdp"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "b1:start"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "b2:start"
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "b3:run"
+        }
+      ],
+      [
+        4,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_UNHANDLED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "business"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "An unhandled business execution error reached KDP"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        5,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_UNHANDLED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "business"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "An unhandled business execution error reached KDP"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        6,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:kdp"
+        }
+      ]
+    ]
+  },
+  "lifecycle/run-happy-path": {
+    "note": "kernel-lifecycle.ts:140-146 order ascending (first=1, third=3; none skipped); 216-223 start -> execute -> finally aclose runs business once and exits third then first.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "total",
+          {
+            "t": "num",
+            "v": "4045000000000000"
+          }
+        ]
+      ]
+    }
+  },
+  "lifecycle/run-init-failure-skips-business": {
+    "note": "kernel-lifecycle.ts:217 await this.start(context) is outside try/finally (218-222): when start rejects with root error, business never runs and run rejects with that root error after start's own cleanup.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "run init secret",
+        "fields": []
+      }
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:ok"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:bad"
+        }
+      ],
+      [
+        2,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_UNHANDLED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "init"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "A Core Init raised an unhandled error"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:bad"
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:ok"
+        }
+      ]
+    ],
+    "effects": [
+      [
+        "bad:exit",
+        1
+      ],
+      [
+        "bad:start",
+        1
+      ],
+      [
+        "ok:exit",
+        1
+      ],
+      [
+        "ok:start",
+        1
+      ]
+    ]
+  },
+  "lifecycle/logger-throws-sync-preserved": {
+    "note": "kernel-lifecycle.ts:278-287 log() catches synchronous logger.error throw so it cannot override business root error or prevent Exit of both entered elements; Exit failure logger call also swallowed.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "primary",
+        "fields": []
+      }
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:kdp"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:sdk"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "business"
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:sdk"
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:kdp"
+        }
+      ]
+    ],
+    "effects": [
+      [
+        "kdp:exit",
+        1
+      ],
+      [
+        "kdp:start",
+        1
+      ],
+      [
+        "logger-attempt",
+        2
+      ],
+      [
+        "sdk:exit",
+        1
+      ],
+      [
+        "sdk:start",
+        1
+      ]
+    ]
+  },
+  "lifecycle/logger-rejects-async-preserved": {
+    "note": "kernel-lifecycle.ts:282-283 returned Promise rejection observed via then(undefined, () => undefined) without awaiting: logger stage traces interleave synchronously with business/Exit catches (TS language-native-lifecycle.test.ts:382-390), and primary root error still thrown.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "primary",
+        "fields": []
+      }
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:kdp"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:sdk"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "log:business"
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:sdk"
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "log:exit"
+        }
+      ],
+      [
+        5,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:kdp"
+        }
+      ]
+    ]
+  },
+  "lifecycle/logger-hanging-promise-does-not-block": {
+    "note": "kernel-lifecycle.ts:279-283 logger Promise is never awaited by lifecycle, only given a rejection handler, so a never-resolving logger cannot block init failure cleanup (TS language-native-lifecycle.test.ts:392-400).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "Init failure: bad",
+        "fields": []
+      }
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:kdp"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "start:bad"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:bad"
+        }
+      ],
+      [
+        3,
+        "trace",
+        {
+          "t": "str",
+          "v": "exit:kdp"
+        }
+      ]
+    ],
+    "effects": [
+      [
+        "bad:exit",
+        1
+      ],
+      [
+        "bad:start",
+        1
+      ],
+      [
+        "kdp:exit",
+        1
+      ],
+      [
+        "kdp:start",
+        1
+      ],
+      [
+        "logger-called",
+        1
+      ]
+    ]
+  },
+  "lifecycle/enter-undefined-and-null-component-id": {
+    "note": "kernel-lifecycle.ts:162 uses ?? (nullish coalescing): both undefined and null componentId fall back to element.constructor.name; indices FirstNamed=1, SecondNamed=2 and reverse Exit logs them in order SecondNamed(2), FirstNamed(1).",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "done"
+    },
+    "events": [
+      [
+        0,
+        "trace",
+        {
+          "t": "str",
+          "v": "first:start"
+        }
+      ],
+      [
+        1,
+        "trace",
+        {
+          "t": "str",
+          "v": "second:start"
+        }
+      ],
+      [
+        2,
+        "trace",
+        {
+          "t": "str",
+          "v": "second:exit"
+        }
+      ],
+      [
+        3,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_EXIT_FAILED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "exit"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "An Exit Hook failed; continuing cleanup"
+              }
+            ],
+            [
+              "componentId",
+              {
+                "t": "str",
+                "v": "SecondNamed"
+              }
+            ],
+            [
+              "entryIndex",
+              {
+                "t": "num",
+                "v": "4000000000000000"
+              }
+            ],
+            [
+              "reasonCode",
+              {
+                "t": "str",
+                "v": "EXIT_HOOK_FAILED"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        4,
+        "trace",
+        {
+          "t": "str",
+          "v": "first:exit"
+        }
+      ],
+      [
+        5,
+        "log",
+        {
+          "t": "obj",
+          "v": [
+            [
+              "event",
+              {
+                "t": "str",
+                "v": "DH_KDP_EXIT_FAILED"
+              }
+            ],
+            [
+              "stage",
+              {
+                "t": "str",
+                "v": "exit"
+              }
+            ],
+            [
+              "message",
+              {
+                "t": "str",
+                "v": "An Exit Hook failed; continuing cleanup"
+              }
+            ],
+            [
+              "componentId",
+              {
+                "t": "str",
+                "v": "FirstNamed"
+              }
+            ],
+            [
+              "entryIndex",
+              {
+                "t": "num",
+                "v": "3ff0000000000000"
+              }
+            ],
+            [
+              "reasonCode",
+              {
+                "t": "str",
+                "v": "EXIT_HOOK_FAILED"
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        6,
+        "trace",
+        {
+          "t": "str",
+          "v": "parent:exit"
+        }
+      ]
+    ]
+  },
+  "lifecycle/execute-before-start-escapes-closing-error": {
+    "note": "kernel-lifecycle.ts:85-90 LifecycleClosingError sets this.name='LifecycleClosingError' by assignment, which creates an own ENUMERABLE string property (ECMAScript OrdinarySet/CreateDataProperty) so tagged.mjs:79 Object.keys includes 'name' in fields alongside envelope name/message.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "LifecycleClosingError",
+        "message": "The Domain App lifecycle is closing",
+        "fields": [
+          [
+            "name",
+            {
+              "t": "str",
+              "v": "LifecycleClosingError"
+            }
+          ]
+        ]
+      }
+    },
+    "events": [],
+    "effects": []
+  }
+}
