@@ -2291,7 +2291,7 @@
     }
   },
   "http/headers/undefined-headers-no-headers": {
-    "note": "HYG2 \u952e\u7f3a\u5931/\u663e\u5f0f undefined \u5bf9\u7167\u7ec4\uff1astandard-http.ts:48 `input.headers === undefined` \u2192 \u4e0d\u5e26 headers \u53d1\u8d77\u8bf7\u6c42 \u2192 200 echo\uff08\u4e0e\u663e\u5f0f null \u7684 TRANSPORT_FAILED \u5f62\u6210\u5bf9\u7167\uff09",
+    "note": "HYG2 \u952e\u7f3a\u5931/\u663e\u5f0f undefined \u5bf9\u7167\u7ec4\uff1astandard-http.ts:48 `input.headers === undefined` \u2192 \u4e0d\u5e26 headers \u53d1\u8d77\u8bf7\u6c42 \u2192 200 echo\uff08\u4e0e\u663e\u5f0f null \u7684 TRANSPORT_FAILED \u5f62\u6210\u5bf9\u7167\uff09 CORRECTION: \u521d\u7248\u671f\u671b\u628a echo body \u8bef\u9489\u4e3a\u6536\u5230\u7684\u8bf7\u6c42\u5934\u6e05\u5355\uff08\u539f\u503c body \"[\\\"accept\\\",\\\"accept-encoding\\\",\\\"accept-language\\\",\\\"connection\\\",\\\"host\\\",\\\"sec-fetch-mode\\\",\\\"user-agent\\\"]\"\uff0c\u53d6\u81ea\u76f4\u8fde requestHttp \u5bf9\u4e34\u65f6 ad-hoc \u670d\u52a1\u5668\u7684\u63a2\u9488\uff0c\u8be5\u670d\u52a1\u5668\u56de\u663e\u7684\u662f\u5934\u90e8\u540d\uff09\uff1b\u573a\u666f harness \u7684 /echo \u56de\u663e\u7684\u662f**\u8bf7\u6c42\u4f53**\uff0cheaders: undefined \u7684 GET \u65e0\u8bf7\u6c42\u4f53 \u2192 body \u4e3a\u7a7a\u4e32 ''\uff08\u9996\u5f55 B \u7684 TS expected \u5373\u5982\u6b64\uff0cmanual_mismatch \u6070\u4e3a\u8be5\u6761\uff09\uff1b\u6536\u5230\u7684\u8bf7\u6c42\u5934\u7ecf server \u89c2\u5bdf\u53cc\u843d\u5165 details \u4e8b\u4ef6\uff0c\u4e0d\u8fdb body\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2307,7 +2307,7 @@
           "body",
           {
             "t": "str",
-            "v": "[\"accept\",\"accept-encoding\",\"accept-language\",\"connection\",\"host\",\"sec-fetch-mode\",\"user-agent\"]"
+            "v": ""
           }
         ]
       ]
