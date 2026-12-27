@@ -235,3 +235,34 @@ def test_yaml_directive_line_whitespace_matches_ecmascript_trim() -> None:
     assert read_yaml("%YAML 1.2\t") == FAIL_INVALID
     # 指令行引用侧不变：prefix 干净后未知 tag 仍按 TAG_RESOLVE_FAILED 拒绝
     assert read_yaml("%TAG !e! tag:example.com,2000:\u00A0\n---\n!e!x 1\n") == FAIL_INVALID
+
+
+def test_yaml_directive_line_only_before_content_or_after_doc_end() -> None:
+    """round 8（HYG3a 第二轮 #1）：指令行只在「流首」或「显式 '...' 之后」合法。
+
+    TS：lexer.js:245-278 parseStream 只在 'stream' 态把行首 '%' 切成 directive token；
+    parseLineStart（:286-309）的 '...' 分支（:292-307）回到 'stream' 态，'---' 不重开；
+    隐式文档内或 '---' 之后的行首 '%' 是 plain scalar 起点，被
+    resolve-flow-scalar.js:43-68 plainValue 拒绝（:54 case '%'、:68 onError BAD_SCALAR_START）。
+    Python 原缺陷：PyYAML check_directive（scanner.py:683-688）对任意列 0 '%' 返回 True，
+    _build_ast 对第二个 DocumentStartEvent break（:968-970）——内容后的 '%YAML/%TAG' 行被当作
+    下一文档指令放行（15 例 directive-after-content 矩阵 5 例分歧）。修复为
+    _CoreScanner.check_directive 位置门禁；块标量与注释里的 '%' 行不经 token 分发，不受影响。
+    """
+    ok_doc = ok({"a": 1.0})
+    # 分歧修复侧：内容之后出现指令行 -> FAILED（TS BAD_SCALAR_START）
+    assert read_yaml("a: 1\n%YAML 1.2\n---\nb: 2\n") == FAIL_INVALID
+    assert read_yaml("a: 1\n%TAG !e! tag:example.com,2000:\n---\nb: 2\n") == FAIL_INVALID
+    assert read_yaml("a: 1\n\n%YAML 1.2\n---\nb: 2\n") == FAIL_INVALID
+    assert read_yaml("a: 1\n%YAML\t1.2\n---\nb: 2\n") == FAIL_INVALID
+    assert read_yaml("a: 1 ...\n%YAML 1.2\n---\nb: 2\n") == FAIL_INVALID
+    # 对照侧：显式 '...' 之后指令重新合法；块标量与注释里的 '%' 行是数据/注释
+    assert read_yaml("---\na: 1\n...\n%YAML 1.2\n---\nb: 2\n") == ok_doc
+    assert read_yaml("a: |\n  %YAML 1.2\n") == ok({"a": "%YAML 1.2\n"})
+    assert read_yaml("a: 1\n# %YAML 1.2\n") == ok_doc
+    # 多文档无指令 / 流首指令 + 多文档：parseDocument 首文档语义
+    assert read_yaml("a: 1\n---\nb: 2\n") == ok_doc
+    assert read_yaml("%YAML 1.2\n---\na: 1\n---\nb: 2\n") == ok_doc
+    # 失败侧对照：'---' 不重开指令位置；plain scalar 值不能以 '%' 开头
+    assert read_yaml("%YAML 1.2\n---\n%TAG !e! tag:example.com,2000:\n---\na: 1\n") == FAIL_INVALID
+    assert read_yaml("a: %x\n") == FAIL_INVALID

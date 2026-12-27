@@ -44,6 +44,7 @@ from yaml.tokens import (
     FlowSequenceStartToken,
     KeyToken,
     ScalarToken,
+    StreamEndToken,
     TagToken,
     ValueToken,
 )
@@ -267,6 +268,39 @@ def _ecma_trim(value: str) -> str:
 
 class _CoreScanner(yaml.scanner.Scanner):
     """PyYAML Scanner 子类：覆盖 plain 标量边界/展开、块标量、注释空白分隔与 core 1.2 指示符/制表符规则。"""
+
+    # 指令行只允许出现在「流首」或「显式 '...' 文档结束之后」（TS lexer.js:245-278 parseStream
+    # 只在 'stream' 态处理行首 '%'；:292-307 parseLineStart 的 '...' 分支回到 'stream' 态）。
+    # 文档内容一旦出现（或 '---' 之后）即关闭，直到显式 '...' 才重新打开；类属性为流首初值，
+    # 实例级状态由 fetch_more_tokens 按 token 类型维护。
+    _directive_position_ok = True
+
+    def check_directive(self):
+        """round 8（RV 第二轮 #1）：内容之后的行首 '%' 不是指令。
+
+        TS：隐式文档内或 '---' 之后的行首 '%' 走 plain scalar 路径，compose 期被
+        ``resolve-flow-scalar.js:43-68`` plainValue 拒绝（:54 case '%'、:68 onError
+        ``BAD_SCALAR_START`` "Plain value cannot start with directive indicator character %"），
+        经 ``standard-files.ts:101`` errors 非空收敛为 FAILED / DH_STD_FILE_INVALID。
+        PyYAML 原生 ``check_directive``（scanner.py:683-688）对任意列 0 '%' 返回 True，而
+        ``_build_ast`` 对第二个 DocumentStartEvent 直接 break（:968-970，只取首个文档）——
+        内容后的 '%YAML/%TAG' 行因此被当作下一文档的指令而放行。此处关闭指令分发后，
+        '%' 落入 check_plain 的保留字符拒绝（"found character '%' that cannot start any
+        token"），与 TS 同为「指令样行不能出现在文档中间」的失败。块标量与注释里的 '%'
+        行不经过 token 分发，不受影响。
+        """
+        if not self._directive_position_ok:
+            return False
+        return super().check_directive()
+
+    def fetch_more_tokens(self):
+        token = super().fetch_more_tokens()
+        last = self.tokens[-1] if self.tokens else None
+        if isinstance(last, DocumentEndToken):
+            self._directive_position_ok = True
+        elif not isinstance(last, (DirectiveToken, StreamEndToken)):
+            self._directive_position_ok = False
+        return token
 
     def scan_to_next_token(self):
         if self.index == 0 and self.peek() == "\uFEFF":
