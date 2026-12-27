@@ -4,8 +4,10 @@ Usage:
 
     python compare.py cp <node.tsv> <py.tsv>
     python compare.py cp2 <node.tsv> <py.tsv>
+    python compare.py path <node.tsv> <py.tsv>          # two exhaustive path positions
     python compare.py corpus <node.jsonl> <py.jsonl>
-    python compare.py rows <node.tsv> <py.tsv>          # bidi / random / joiners (same format)
+    python compare.py hrefset <node.jsonl> <py.jsonl>   # fixed set ({"url", "href"} rows)
+    python compare.py rows <node.tsv> <py.tsv>          # bidi / random / joiners / pathrandom
 
 Counts divergences by class (node-rejects/python-accepts, node-accepts/python-rejects,
 both-accept-but-different-result), prints the first N examples per class and writes the full
@@ -31,7 +33,19 @@ def main(argv: list[str] | None = None) -> int:
 
     diffs: list[dict[str, object]] = []
     same = 0
-    if mode == "corpus":
+    if mode == "hrefset":
+        with open(node_path, encoding="utf-8", newline="") as f:
+            node = [json.loads(line) for line in f]
+        with open(py_path, encoding="utf-8", newline="") as f:
+            py = [json.loads(line) for line in f]
+        assert len(node) == len(py), (len(node), len(py))
+        for n, p in zip(node, py):
+            assert n["url"] == p["url"], (n["url"][:40], p["url"][:40])
+            if n["href"] == p["href"]:
+                same += 1
+            else:
+                diffs.append({"key": n["url"], "node": n["href"], "py": p["href"]})
+    elif mode == "corpus":
         with open(node_path, encoding="utf-8", newline="") as f:
             node = [json.loads(line) for line in f]
         with open(py_path, encoding="utf-8", newline="") as f:
@@ -48,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
         py_rows = read_cells(py_path, 1)
         assert len(node_rows) == len(py_rows), (len(node_rows), len(py_rows))
         for n, p in zip(node_rows, py_rows):
-            if mode in ("cp", "cp2"):
+            if mode in ("cp", "cp2", "path"):
                 assert n[0] == p[0], (n[0], p[0])
                 n_cells, p_cells = n[1:], p[1:]
                 diff_key = n[0]

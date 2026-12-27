@@ -9,6 +9,9 @@ Usage (from anywhere):
     python run_python.py bidi <bidi-node.tsv> <out.tsv>
     python run_python.py random <random-node.tsv> <out.tsv>
     python run_python.py joiners <joiners-node.tsv> <out.tsv>
+    python run_python.py path <path-node.tsv> <out.tsv>          # two exhaustive positions
+    python run_python.py hrefset <inputs.json> <out.jsonl>       # fixed set, same exclusion
+    python run_python.py pathrandom <random-node.tsv> <out.tsv>
 
 For cp/cp2 the inputs are re-derived from the hexadecimal code-point column; for the other
 modes the (JSON-escaped) input column of the Node output is re-parsed. Every input is run as
@@ -62,6 +65,44 @@ def main(argv: list[str] | None = None) -> int:
                 host = hostname_of(label)
                 out.write(json.dumps({"i": i, "host": None if host == "!" else host}, ensure_ascii=False) + "\n")
                 count += 1
+        elif mode in ("path", "pathrandom", "hrefset"):
+            def href_of(url: str) -> str:
+                normalized = _normalize_url(url)
+                return "!" if normalized is None else normalized["href"]
+
+            if mode == "path":
+                with open(node_path, encoding="utf-8", newline="") as f:
+                    for line in f:
+                        cells = line.rstrip("\r\n").split("\t")
+                        cp = int(cells[0], 16)
+                        ch = chr(cp)
+                        cells_out = [href_of("https://a.example/v1/" + ch + "/chat/completions"),
+                                     href_of("https://api.example.com/v1/chat/completions" + ch)]
+                        out.write(cells[0] + "\t" + "\t".join(cells_out) + "\n")
+                        count += 1
+            elif mode == "hrefset":
+                inputs = json.loads(node_path.read_text(encoding="utf-8"))
+                from urllib.parse import urlsplit
+                for url in inputs:
+                    try:
+                        parts = urlsplit(url)
+                        unobservable = bool(parts.username or parts.password or parts.query or parts.fragment)
+                    except ValueError:
+                        unobservable = False
+                    if unobservable:
+                        continue
+                    href = href_of(url)
+                    out.write(json.dumps({"url": url, "href": None if href == "!" else href}, ensure_ascii=False) + "\n")
+                    count += 1
+            else:
+                with open(node_path, encoding="utf-8", newline="") as f:
+                    for line in f:
+                        parts = line.rstrip("\r\n").split("\t")
+                        url_column = parts[-2]  # second-to-last column is the JSON-escaped URL
+                        url = json.loads(url_column)
+                        href = href_of(url)
+                        out.write(url_column + "\t" + href + "\n")
+                        count += 1
         else:
             with open(node_path, encoding="utf-8", newline="") as f:
                 for line in f:

@@ -56,6 +56,13 @@ TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
 # URL-syntax characters the probes skip (probe_cp.mjs / probe_cp2.mjs) and surrogates:
 SKIP_CPS = frozenset({0x23, 0x2F, 0x3A, 0x3F, 0x40, 0x5C, 0x25})
 PROBE_MIN_CP = 0x21
+# Path battery sampling pins (dispatch range boundaries + separators / dot / percent +
+# surrogates + non-BMP): each entry is pinned in BOTH exhaustive probe positions.
+PATH_PIN_CPS = (
+    0x00, 0x09, 0x0A, 0x0D, 0x1F, 0x20, 0x21, 0x22, 0x25, 0x2E, 0x2F,
+    0x3C, 0x3E, 0x5E, 0x60, 0x7B, 0x7C, 0x7D, 0x7E, 0x7F,
+    0xD7FF, 0xD800, 0xDBFF, 0xDFFF, 0xE000, 0xFFFF, 0x10000, 0x10FFFF,
+)
 
 # ---------------------------------------------------------------- vendored ada tables (Node v22.23.3)
 
@@ -288,6 +295,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--icu", default=REF_ICU_VERSION)
     parser.add_argument("--out-table", default=str(HERE.parent.parent.parent / "src" / "domain_harness" / "model" / "_uts46_table.py"))
     parser.add_argument("--out-pins", default=str(HERE / "pins_data.py"))
+    parser.add_argument("--path-tsv", default=None, help="probe_path.mjs output (two exhaustive path positions)")
+    parser.add_argument("--path-random-tsv", default=None, help="probe_pathrandom.mjs output (provenance only)")
+    parser.add_argument("--hrefset-jsonl", default=None, help="probe_hrefset.mjs output (provenance only)")
     args = parser.parse_args(argv)
 
     cp2_path, cp1_path = Path(args.cp2_tsv), Path(args.cp1_tsv)
@@ -485,18 +495,48 @@ def main(argv: list[str] | None = None) -> int:
                 pin_rows.append((table_name, cp, cp2[cp][0], cp1.get(cp, "<unprobed>")))
     pin_payload = repr(pin_rows)
     pins_sha = hashlib.sha256(pin_payload.encode("utf-8")).hexdigest()
+    path_doc_lines: list[str] = []
+    path_assignment: list[str] = []
+    if args.path_tsv:
+        with open(args.path_tsv, encoding="utf-8", newline="") as f:
+            path_by_cp = {int(line.split("\t")[0], 16): line.rstrip("\r\n").split("\t")[1:] for line in f}
+        missing_path_cps = [cp for cp in PATH_PIN_CPS if cp not in path_by_cp]
+        if missing_path_cps:
+            print(f"path probe missing pinned code points: {[hex(c) for c in missing_path_cps]}", file=sys.stderr)
+            return 2
+        path_rows = [(cp, path_by_cp[cp][0], path_by_cp[cp][1]) for cp in PATH_PIN_CPS]
+        path_random_sha = sha256_file(Path(args.path_random_tsv)) if args.path_random_tsv else "<not given>"
+        hrefset_sha = sha256_file(Path(args.hrefset_jsonl)) if args.hrefset_jsonl else "<not given>"
+        path_payload = repr(path_rows)
+        path_pins_sha = hashlib.sha256(path_payload.encode("utf-8")).hexdigest()
+        # the path pin documentation goes INSIDE the module docstring (before the closing quotes)
+        path_doc_lines = [
+            "",
+            "Path differential pins (probe_path.mjs): each PATH_PINS row is",
+            "(code_point, node_href_middle, node_href_end) where middle =",
+            "https://a.example/v1/<cp>/chat/completions and end =",
+            "https://api.example.com/v1/chat/completions<cp>; '!' = URL parse failed (the same",
+            "marker is the literal hostname '!', an ambiguity that only affects accepted parses",
+            "whose hostname is exactly '!').",
+            f"Source: Node {args.node} (ICU {args.icu}); path probe sha256 {sha256_file(Path(args.path_tsv))};",
+            f"pathrandom sha256 {path_random_sha}; hrefset sha256 {hrefset_sha}.",
+            f"PATH_PINS rows sha256 {path_pins_sha}.",
+        ]
+        path_assignment = [f"PATH_PINS = {path_payload}", ""]
     pins_parts = [
-        '"""GENERATED — sampling pins for the exhaustive host differential (do not edit by hand).',
+        '"""GENERATED — sampling pins for the exhaustive host+path differential (do not edit by hand).',
         "",
         "Each row: (table_name, code_point, node_host_with_a_base, node_host_single).",
         "node_host_with_a_base is the hostname Node returns for https://a<cp>/x ('!' = rejected);",
         "node_host_single is the hostname for https://<cp>/x ('<unprobed>' = code point skipped by",
         "the single-code-point probe, e.g. URL-syntax characters).",
         f"Source: Node {args.node} (ICU {args.icu}); rows sha256 {pins_sha}.",
+        *path_doc_lines,
         '"""',
         "",
         f"PINS = {pin_payload}",
         "",
+        *path_assignment,
     ]
     out_pins = Path(args.out_pins)
     out_pins.parent.mkdir(parents=True, exist_ok=True)
