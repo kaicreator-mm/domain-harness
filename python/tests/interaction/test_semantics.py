@@ -191,7 +191,7 @@ def test_map_clarification_response_identity_and_binding_guards() -> None:
 
 def test_submit_reject_codes_pin_the_full_code_table() -> None:
     async def scenario() -> None:
-        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: None})
+        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: UNDEFINED})
         run_task = asyncio.ensure_future(element.run(
             {"maxCalls": 4, "maxSteps": 5, "maxDepth": 0},
             lambda scope: scope.resolve(0, lambda _s, _e, _r, _g: _ok({"kind": "clarify", "state": 1, "prompt": _prompt_spec()}) if _e["kind"] == "initial" else _ok({"kind": "ready", "intent": "seen"})),
@@ -235,7 +235,7 @@ async def _resolve_ready(scope, decide):
 
 def test_duplicate_submit_two_forms_and_response_snapshot_isolation() -> None:
     async def scenario() -> None:
-        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: None})
+        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: UNDEFINED})
         run_task = asyncio.ensure_future(element.run(
             {"maxCalls": 4, "maxSteps": 5, "maxDepth": 0},
             lambda scope: scope.resolve(0, lambda _s, _e, _r, _g: _ok({"kind": "clarify", "state": 1, "prompt": _prompt_spec()}) if _e["kind"] == "initial" else _ok({"kind": "ready", "intent": _e["response"]["values"]["mode"]})),
@@ -271,6 +271,7 @@ def test_sync_duplicate_submit_is_already_settled_and_processed_once() -> None:
             second = interaction_owner.submit({**_envelope(prompt), "action": "submit", "values": {"mode": "other"}})
             assert first == {"accepted": True}
             assert second == {"accepted": False, "code": "ALREADY_SETTLED"}
+            return UNDEFINED
 
         element = interaction.InteractionElement({"onPrompt": on_prompt})
         result = await element.run({"maxCalls": 4, "maxSteps": 5, "maxDepth": 0}, lambda scope: _resolve_ready(scope, decide))
@@ -286,6 +287,7 @@ def test_cancel_during_notify_wins_over_captured_response() -> None:
         def on_prompt(prompt, interaction_owner):
             assert interaction_owner.submit({**_envelope(prompt), "action": "submit", "values": {"mode": "current"}}) == {"accepted": True}
             interaction_owner.cancel()
+            return UNDEFINED
 
         # onPrompt 不得返回值（TS: 返回非 undefined 即 INTERACTION_ASYNC_NOTIFICATION）；此处无返回。
         element = interaction.InteractionElement({"onPrompt": on_prompt})
@@ -310,6 +312,7 @@ def test_invalidate_semantics_revise_all_submit_key_and_listed_keys() -> None:
 
         def on_prompt(prompt, interaction_owner):
             interaction_owner.submit({**_envelope(prompt), "action": "submit", "values": {"mode": "scenario"}})
+            return UNDEFINED
 
         element = interaction.InteractionElement({"onPrompt": on_prompt})
         result = await element.run({"maxCalls": 8, "maxSteps": 9, "maxDepth": 0}, lambda scope: _twice_resolve(scope, decide))
@@ -346,6 +349,7 @@ def test_revise_invalidates_all_records_and_submit_only_same_key() -> None:
                 interaction_owner.submit({**_envelope(prompt), "action": "revise", "text": "Change"})
             else:
                 interaction_owner.submit({**_envelope(prompt), "action": "submit", "values": {"mode": "current"}})
+            return UNDEFINED
 
         element = interaction.InteractionElement({"onPrompt": on_prompt})
         result = await element.run({"maxCalls": 8, "maxSteps": 9, "maxDepth": 0}, lambda scope: _resolve_ready(scope, decide))
@@ -364,6 +368,7 @@ def test_action_outcomes_reject_cancel_and_passthrough_never_fake_complete() -> 
         ):
             def _on_prompt(prompt, owner, _a=action):
                 owner.submit({**_envelope(prompt), "action": _a})
+                return UNDEFINED
             element = interaction.InteractionElement({"onPrompt": _on_prompt})
             analyzed: list[str] = []
 
@@ -382,6 +387,7 @@ def test_action_outcomes_reject_cancel_and_passthrough_never_fake_complete() -> 
                     owner.submit({**_envelope(prompt), "action": _a, "text": "words"})
                 else:
                     owner.submit({**_envelope(prompt), "action": _a})
+                return UNDEFINED
             element = interaction.InteractionElement({"onPrompt": _on_prompt2})
             result = await element.run({"maxCalls": 4, "maxSteps": 5, "maxDepth": 0}, lambda scope: _resolve_ready(scope, lambda s, e, r, g: _domain_passthrough(s, e, domain)))
             assert result is domain or result == domain, "非成功领域结果不被包装"
@@ -415,6 +421,8 @@ def test_notification_failures_end_with_interaction_notification_failed_and_no_p
             holder: dict = {}
 
             def on_prompt(prompt, owner, _holder=holder, _mode=mode, _callback=callback):
+                # 本测试的五个模式都是“返回非 undefined 值/抛错”的负例：
+                # 回调返回值必须原样交给 #wait 的 returned !== undefined 检查。
                 if _mode == "self":
                     return _holder["promise"]
                 return _callback(prompt, owner)
@@ -445,6 +453,7 @@ def test_budget_table_pins_call_and_step_reservation_order() -> None:
             def on_prompt(prompt, owner, _notified=notified):
                 _notified.append(1)
                 owner.submit({**_envelope(prompt), "action": "submit", "values": {"mode": "scenario"}})
+                return UNDEFINED
 
             element = interaction.InteractionElement({"onPrompt": on_prompt})
 
@@ -498,7 +507,7 @@ def test_second_run_already_run_and_stale_scope_denied() -> None:
 
 def test_concurrent_resolve_is_denied_and_unjoined_work_never_fakes_complete() -> None:
     async def scenario() -> None:
-        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: None})
+        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: UNDEFINED})
 
         def decide(_state, _event, _root, _signal):
             return _ok({"kind": "clarify", "state": 1, "prompt": _prompt_spec()})
@@ -517,7 +526,7 @@ def test_concurrent_resolve_is_denied_and_unjoined_work_never_fakes_complete() -
 
 def test_invalid_clarify_decision_paths_fail_before_the_wait() -> None:
     async def scenario() -> None:
-        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: None})
+        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: UNDEFINED})
         prompt = _prompt_spec()
         clarification = interaction.ClarificationElement.prepare(
             {"complete": True, "items": [{"key": "x", "status": "missing", "reason": "NO_OBSERVATION", "evidence": [], "proposals": []}]},
@@ -538,13 +547,13 @@ def test_invalid_clarify_decision_paths_fail_before_the_wait() -> None:
             {"kind": "clarify", "state": 1, "prompt": UNDEFINED},
             {"kind": "clarify", "state": 1},
         ):
-            forged_element = interaction.InteractionElement({"onPrompt": lambda _p, _i: None})
+            forged_element = interaction.InteractionElement({"onPrompt": lambda _p, _i: UNDEFINED})
             decided = await forged_element.run({"maxCalls": 4, "maxSteps": 5, "maxDepth": 0}, lambda scope: scope.resolve(0, lambda _s, _e, _r, _g, _d=decision: _ok(_d)))
             assert decided == {"status": "FAILED", "reason": {"code": "INTERACTION_INVALID_PROMPT", "message": "Interaction could not continue"}}, decision
             assert forged_element.current() is None
 
         forged = object.__new__(interaction.ClarificationElement)
-        proxied = interaction.InteractionElement({"onPrompt": lambda _p, _i: None})
+        proxied = interaction.InteractionElement({"onPrompt": lambda _p, _i: UNDEFINED})
         decided = await proxied.run({"maxCalls": 4, "maxSteps": 5, "maxDepth": 0}, lambda scope: scope.resolve(0, lambda _s, _e, _r, _g: _ok({"kind": "clarify", "state": 1, "clarification": forged})))
         assert decided["reason"]["code"] == "INTERACTION_INVALID_PROMPT"
 
@@ -559,7 +568,7 @@ def test_run_in_attached_completes_and_borrowed_scope_closes() -> None:
             "current": lambda: True,
         }
         completion = {"goal": "interaction", "requiredKnowledge": [], "terminalReads": 0, "validate": lambda _v, _view: _ok(None)}
-        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: None})
+        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: UNDEFINED})
         saved: dict = {}
         session = StandardWorkflowSession({"maxCalls": 7, "maxSteps": 9, "maxDepth": 1}, control)
 
@@ -592,7 +601,7 @@ def test_run_in_attached_completes_and_borrowed_scope_closes() -> None:
 def test_run_interactive_recognition_handling_passthrough_and_checkpoint() -> None:
     async def scenario() -> None:
         for status in ("ASK", "WAIT", "REJECT", "UNKNOWN", "FAILED"):
-            element = interaction.InteractionElement({"onPrompt": lambda _p, _i: None})
+            element = interaction.InteractionElement({"onPrompt": lambda _p, _i: UNDEFINED})
             denied = {"status": status, "reason": {"code": "DOMAIN", "message": "DOMAIN"}}
             handled: list[int] = []
             result = await interaction.run_interactive_recognition_handling(
@@ -603,7 +612,7 @@ def test_run_interactive_recognition_handling_passthrough_and_checkpoint() -> No
             assert result == denied, status
             assert handled == [], f"{status} 不进入处理"
 
-        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: None})
+        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: UNDEFINED})
         handled: list[int] = []
         result = await interaction.run_interactive_recognition_handling(
             element, {"maxCalls": 2, "maxSteps": 3, "maxDepth": 0}, 3,
@@ -619,7 +628,7 @@ def test_run_interactive_recognition_handling_passthrough_and_checkpoint() -> No
 def test_decide_receives_shared_signal_and_legacy_three_arg_callback() -> None:
     async def scenario() -> None:
         holder: dict = {}
-        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: None})
+        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: UNDEFINED})
 
         def decide(state, _event, root, signal):
             holder["signal"] = signal
@@ -746,6 +755,101 @@ def test_value_matches_counts_utf16_units_not_code_points() -> None:
              "values": {"emoji": "a😀bc"}},
             prompt,
         )
+
+
+# ---------------------------------------------------------------- null 注入语义钉（RV-I02-1 第 5/9/10 行；TS 端 record.mjs 不可确定性驱动）
+
+def test_read_response_treats_null_bounds_as_nullish_defaults() -> None:
+    """RV-I02-1 #5（IP:143-144）：已发布表单的字段带显式 ``null`` 长度界时
+    ``field.minLength ?? 0`` / ``field.maxLength ?? MAX_BYTES`` 兜住（undefined 与 null 同取默认）；
+    number 的 ``min/max: null`` 经 JS ToNumber(null)=0 比较（IP:144）。
+
+    TS 端不可达：makePrompt 在 :168/:172 拒绝 null 界，因此该 prompt 只能手工构造
+    （模拟「已放进来的表单」），期望取 TS readResponse 在 dist@7775242a 的实测行为。
+    """
+    prompt = {
+        "decisionKey": "fields", "title": "F", "intentId": "intent-1", "revision": 2,
+        "actions": ["submit"],
+        "fields": [
+            {"id": "s", "kind": "string", "label": "S", "required": True, "minLength": None, "maxLength": None},
+            {"id": "n", "kind": "number", "label": "N", "required": True, "min": None, "max": None},
+        ],
+    }
+    envelope = {"intentId": "intent-1", "revision": 2, "decisionKey": "fields"}
+
+    passed = interaction.read_response({**envelope, "action": "submit", "values": {"s": "ab", "n": 0}}, prompt)
+    assert passed["values"] == {"s": "ab", "n": 0}
+    empty = interaction.read_response({**envelope, "action": "submit", "values": {"s": "", "n": 0}}, prompt)
+    assert empty["values"]["s"] == "", "string 类别无 _str 检查，0 >= 0 通过"
+
+    for tag, values in (("65537 units", {"s": "x" * 65537, "n": 0}), ("n 5 > null->0", {"s": "ab", "n": 5}),
+                        ("n -1 < null->0", {"s": "ab", "n": -1}), ("n -0.5 < null->0", {"s": "ab", "n": -0.5})):
+        with pytest.raises(interaction._protocol.InteractionError) as exc:
+            interaction.read_response({**envelope, "action": "submit", "values": values}, prompt)
+        assert str(exc.value) == "INTERACTION_INVALID_DATA", tag
+
+
+def test_on_prompt_returning_null_ends_with_notification_failed() -> None:
+    """RV-I02-1 #9（SI:110）：``returned !== undefined`` —— 显式 ``null`` 也是返回值，
+    ``Promise.resolve(null)`` 观察后立即抛 ``INTERACTION_ASYNC_NOTIFICATION`` ->
+    ``FAILED`` / ``INTERACTION_NOTIFICATION_FAILED``，不挂起、不进入等待。
+
+    TS 端 ``onPrompt: () => null``（dist@7775242a 实测 FAILED:INTERACTION_NOTIFICATION_FAILED）；
+    Python 侧 ``None`` 即 JS ``null``（JSON null 的语言内表示）。
+    """
+    async def scenario() -> None:
+        element = interaction.InteractionElement({"onPrompt": lambda _p, _i: None})
+        result = await asyncio.wait_for(
+            element.run({"maxCalls": 4, "maxSteps": 5, "maxDepth": 0},
+                        lambda scope: scope.resolve(0, lambda _s, _e, _r, _g: _ok(
+                            {"kind": "clarify", "state": 1, "prompt": _prompt_spec()}))),
+            timeout=5.0)
+        assert result == {"status": "FAILED", "reason": {"code": "INTERACTION_NOTIFICATION_FAILED", "message": "Interaction could not continue"}}
+        assert element.current() is None
+
+    asyncio.run(scenario())
+
+
+def test_invalidate_null_raises_decision_failed_after_publish() -> None:
+    """RV-I02-1 #10（SI:127-130,161,196）：``decision.invalidate !== undefined`` —— 显式
+    ``null`` 传入 ``#invalidate`` 后 ``null.includes`` 抛 ``TypeError``，被 ``#resolve`` 外层
+    ``catch`` 接住 -> ``FAILED`` / ``INTERACTION_DECISION_FAILED``。
+
+    两半都对齐 TS 实测（dist@7775242a）：零记录时 ``map`` 不执行 ``includes`` -> COMPLETE；
+    发布过表单（记录非空）-> DECISION_FAILED。任何取消/停止/异常不得变成 ``COMPLETE``。
+    """
+    async def scenario() -> None:
+        prompt_spec = _prompt_spec()
+        envelope = {"intentId": None, "revision": None, "decisionKey": None}  # 占位，notify 时回填
+
+        def on_prompt(prompt, interaction_owner):
+            interaction_owner.submit({"intentId": prompt["intentId"], "revision": prompt["revision"],
+                                      "decisionKey": prompt["decisionKey"], "action": "submit",
+                                      "values": {"mode": "scenario"}})
+            return UNDEFINED
+
+        element = interaction.InteractionElement({"onPrompt": on_prompt})
+
+        def decide(_state, event, _root, _signal):
+            if event["kind"] == "initial":
+                return _ok({"kind": "clarify", "state": 1, "prompt": prompt_spec})
+            return _ok({"kind": "ready", "intent": 1, "invalidate": None})
+
+        result = await asyncio.wait_for(
+            element.run({"maxCalls": 8, "maxSteps": 9, "maxDepth": 0},
+                        lambda scope: scope.resolve(0, decide)),
+            timeout=5.0)
+        assert result == {"status": "FAILED", "reason": {"code": "INTERACTION_DECISION_FAILED", "message": "Interaction could not continue"}}
+        assert element.current() is None
+
+        zero_records = interaction.InteractionElement()
+        direct = await zero_records.run(
+            {"maxCalls": 2, "maxSteps": 3, "maxDepth": 0},
+            lambda scope: scope.resolve(0, lambda _s, _e, _r, _g: _ok({"kind": "ready", "intent": 1, "invalidate": None})),
+        )
+        assert direct == _ok(1), "零记录时 #invalidate 的 map 不执行 includes -> COMPLETE（TS 实测一致）"
+
+    asyncio.run(scenario())
 
 # ---------------------------------------------------------------- 变异自证清单（汇报用；≥ 8）
 
