@@ -10254,7 +10254,7 @@
   ]
  },
  "external-run/budget/parallel-two-ok": {
-  "note": "two invokes with maxCalls=2: both admitted, two independent transports, two distinct correlations (pinned via recording-log form facts), outcomes [COMPLETE, COMPLETE].",
+  "note": "two invokes with maxCalls=2: both admitted, two independent transports, two distinct correlations (pinned via recording-log form facts), outcomes [COMPLETE, COMPLETE]. Citation basis: native-workflow-composition.ts:626-631,859-860 (invokeOutcome/run reserve order) and standard-external-workflow.ts:79-82 (budget charged before the action; correlation freshness via recording-log form facts).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -10397,7 +10397,7 @@
   ]
  },
  "external-run/budget/sequential-two": {
-  "note": "two awaited invokes: same totals, strictly ordered request events.",
+  "note": "two awaited invokes: same totals, strictly ordered request events. Citation basis: native-workflow-composition.ts:626-631,859-860 (invokeOutcome/run reserve order) and standard-external-workflow.ts:79-82 (budget charged before the action; correlation freshness via recording-log form facts).",
   "kind": "return",
   "value": {
    "t": "obj",
