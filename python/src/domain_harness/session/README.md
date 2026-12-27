@@ -152,6 +152,31 @@ python -m pytest -q python/tests/session/
     `a`/`B`、变音符号、可变权重标点）时，传给 `prepare`/`action` 回调的 stamp 字符串两端
     不同（Node v22.23.3 en-US 实测：`['a','B']` localeCompare → `a,B`，码点序 → `B,a`）；
     stamp 不进入本模块的任何记录/投影/预算，参照 session-model 12 条用例亦不断言 stamp。
+14. **`limits.model` 为非 dict 的垃圾值**（Controller 裁定：登记，不改产品代码）：TS
+    `snapshotControl`（workflow-managed-runtime.ts:100-107）以对象展开规范化——`{...'x'}`
+    得 `{0:'x'}`、数字得 `{}`，下游 `limits?.model?.maxCalls ?? 0`（workflow-resource-control.ts:155）
+    归零，会话照常完成；Python `snapshot_control`（_runtime.py:164-165）对非 dict 的
+    `limits["model"]` 调 `dict(...)` 抛 ValueError/TypeError，构造（StandardWorkflowSession
+    构造器，composition.ts:824-826）即失败。可观测条件：仅当 `control.limits.model`
+    传入字符串/数字等类型非法值（合同上 `model` 是对象）。不影响的依据：Python 在构造边界
+    拒绝，不会把任何取消/超时/停止/未验证/异常变成 COMPLETE，且比 TS 更严格；合法 `model`
+    对象（含缺 `maxOutputTokens`）两端行为一致（RV-W02FIX-3 用例钉住）。
+15. **`capture_flow` 元数据 `reason` 的空串归一**（RV-W02FIX-1，登记不修）：TS
+    （workflow-managed-runtime.ts:317/:318/:320 的 `record.reason ?? null`）保留空串；Python
+    （_runtime.py:1570/:1586/:1618/:1624 的 `x is not None and x or None`）把空串归一为
+    None。可观测条件：仅当到达 capture_flow 的记录 `reason` 为空字符串。不影响的依据：
+    能到达该处的 `reason` 只有固定字面量码（scope/node 记录构造）、模型 decision 的 reason
+    （`bounded_text` + ≤1024 字节校验，_runtime.py:1106）与模型调用 reason（composition.ts:345
+    的 `_js_trim` 非空 + 字节校验），空串不可达。
+16. **`capture_decision` 的 limit 早退**（RV-W02FIX-2，登记不修）：TS
+    （workflow-managed-runtime.ts:349-351）`limit === undefined` 直接 ok 返回、null 走
+    `x >= null` 数值化归 0 丢弃，且 limit 检查在 try 之外；Python（_runtime.py:1675-1680）
+    对 `executionFlow` 缺失或 `maxRecords` 为 None 一律静默 ok(None)（`executionFlow` 存在而
+    `maxRecords` 键缺失会 KeyError）。可观测条件：仅当 `control.executionFlow.maxRecords`
+    缺失或为 null/None。不影响的依据：control 先经 `snapshot_control` 快照并在
+    ManagedRuntime 构造期由 `valid_managed_control` 校验（_runtime.py:192-193 ↔
+    workflow-managed-runtime.ts:116：`maxRecords` 必须为合法安全整数且 > 0），能到达
+    capture_decision 的运行时其 `maxRecords` 已合法，分歧不可达。
 
 ## 参照未覆盖的时间敏感行为（由注入时钟的 Python 测试覆盖）
 
@@ -179,8 +204,16 @@ python -m pytest -q python/tests/session/
 
 ## 实测数字
 
-- `python -m pytest -q python/tests/session/` → **408 passed**（含 180 条参照重放），0 警告。
+- `python -m pytest -q python/tests/session/` → **411 passed**（含 180 条参照重放），0 警告。
 - `python -m pytest -q python/validation/oracle/` → **238 passed**。
-- 整树一次收集 → 全绿（版本分支 a9592cd8 的 5274 + 本轮净增 57：新测试文件 34+11+6、
-  完整性断言 +2、参照 180 条重放 +4），0 警告。
-- Python 3.12 任务入口 → 408 passed、0 警告。
+- 整树一次收集 → 全绿（版本分支 a9592cd8 的 5274 + 累计净增 60：第三轮 57——新测试文件
+  34+11+6、完整性断言 +2、参照 180 条重放 +4；第四轮 3——VAL-W02FIX-1 节点级负例 1、
+  RV-W02FIX-3 分支用例 2），0 警告。
+- Python 3.12 任务入口 → 411 passed、0 警告。
+
+### 变异自证小表
+
+| 条目 | 变异 | 被抓住的测试 | 结果 |
+|---|---|---|---|
+| VAL-W02FIX-1 | 停用 `_node.py:557` 的 outstanding 检查 | `test_r2_fixes.py::test_node_run_outstanding_invoke_staled_by_close_attempt` | 1 failed, 408 passed（修复后全绿） |
+| RV-W02FIX-3 | `_resource.py` 的 `is_undefined(self._output_limit)` 改回 `is None` | `test_resource_primitives.py::test_reserve_model_calls_without_output_limit_denied_and_not_charged` | 1 failed, 30 passed（修复后全绿） |
