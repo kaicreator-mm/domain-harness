@@ -1533,4 +1533,35 @@ hostCase('host-octal-quad-ipv4', 'https://0177.0.0.1' + HOST_PATH);
 hostCase('host-backslash-separator', 'https://a\\b' + HOST_PATH);
 hostCase('host-double-quote-kept', 'https://a"b' + HOST_PATH);
 
-export const scenarios = [profileFamily, openaiFamily, anthropicFamily, capsFamily, limitsFamily, usageFamily, planFamily, runFamily, hostFamily];
+// ---------------------------------------------------------------- family: model-endpoint-path
+// RV-M01-1（r2c）endpoint 的 path 口径参照（Node v22.23.3 new URL().href 实测；差分工具见
+// python/tests/model/host_diff/）。覆盖：整串首尾 C0/空格剥离（(T)，含 urlsplit 只 lstrip
+// 的尾随侧）、path percent-encode set（(P)，含 ^ | ' [ ] 与既有 % 序列原样保留）、
+// 百分号编码的点段与 ada trivial-path 捷径（(D)）、空 query/fragment 标记进入 href
+// （u.search === '' 可通过 captureProfile）、以及 ?x/#x/userinfo 的不可达拒绝。
+
+const pathFamily = { name: 'model-endpoint-path', cases: [] };
+const pathCase = (name, endpoint) => addCase(pathFamily, name, runProfile, wireInput({ protocol: 'openai-chat', endpoint, tokenField: 'max_tokens' }));
+
+pathCase('path-trailing-space-accepted', 'https://api.example.com/v1/chat/completions ');
+pathCase('path-trailing-c0-accepted', 'https://api.example.com/v1/chat/completions\u0000');
+pathCase('path-trailing-vertical-tab-accepted', 'https://api.example.com/v1/chat/completions\u000b');
+pathCase('path-leading-space-accepted', ' https://api.example.com/v1/chat/completions');
+pathCase('path-space-encoded', 'https://api.example.com/v1 beta/chat/completions');
+pathCase('path-nonascii-encoded', 'https://api.example.com/v1/\u00e9/chat/completions');
+pathCase('path-brace-encoded', 'https://api.example.com/v1/a{b}/chat/completions');
+pathCase('path-caret-kept', 'https://api.example.com/v1/a^b/chat/completions');
+pathCase('path-pct-encoded-dot-double', 'https://api.example.com/v1/%2e%2e/chat/completions');
+pathCase('path-pct-encoded-dot-single', 'https://api.example.com/v1/%2e/chat/completions');
+pathCase('path-pct-dot-mixed-case', 'https://api.example.com/v1/a/%2e%2E/b/../chat/completions');
+pathCase('path-dot-triple-not-segment', 'https://api.example.com/v1/%2e%2e%2e/chat/completions');
+pathCase('path-leading-double-dot-empty-pop', 'https://api.example.com/..//v1/chat/completions');
+pathCase('path-ada-trivial-verbatim', 'https://api.example.com/0/.a2[/v1/chat/completions');
+pathCase('path-empty-query-kept', 'https://api.example.com/v1/chat/completions?');
+pathCase('path-empty-fragment-kept', 'https://api.example.com/v1/chat/completions#');
+pathCase('path-query-content-rejected', 'https://api.example.com/v1/chat/completions?x');
+pathCase('path-fragment-content-rejected', 'https://api.example.com/v1/chat/completions#x');
+pathCase('path-userinfo-rejected', 'https://user:pw@api.example.com/v1/chat/completions');
+pathCase('path-nonascii-emoji-rejected-profile', 'https://api.example.com/v1/chat/completions/\u{1F600}');
+
+export const scenarios = [profileFamily, openaiFamily, anthropicFamily, capsFamily, limitsFamily, usageFamily, planFamily, runFamily, hostFamily, pathFamily];

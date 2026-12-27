@@ -19195,5 +19195,2469 @@
         ]
       ]
     }
+  },
+  "model-endpoint-path/path-trailing-space-accepted": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：basic URL parser 第一步剥离整串尾部的 C0/空格（urlsplit 只 lstrip 不剥尾）；剥离后的 pathname 才做 endsWith 判断 → 接受。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/v1/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-trailing-c0-accepted": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：尾随 U+0000 在剥离集合内 → 接受，href 与无 NUL 时相同。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/v1/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-trailing-vertical-tab-accepted": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：尾随 U+000B 在剥离集合内（C0）→ 接受。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/v1/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-leading-space-accepted": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：首部剥离是显式实现（不依赖 CPython urlsplit 的 lstrip 细节）。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/v1/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-space-encoded": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：path percent-encode set 编码 U+0020 → %20（大写十六进制）。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/v1%20beta/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-nonascii-encoded": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：非 ASCII 按 UTF-8 序列化编码（é → %C3%A9）。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/v1/%C3%A9/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-brace-encoded": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：path encode set 额外编码 ` { } → %7B/%7D。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/v1/a%7Bb%7D/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-caret-kept": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：^ | ' [ ] 不在 path encode set 内，原样保留。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/v1/a^b/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-pct-encoded-dot-double": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：%2e%2e（大小写不敏感）按双点段处理（URL Standard path state 的 double-dot path segment）。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-pct-encoded-dot-single": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：%2e 按​单点段处理：段被丢弃，不改变其余路径。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/v1/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-pct-dot-mixed-case": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：%2e%2E 大小写混写同样识别为双点段；连续点段逐段处理。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/v1/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-dot-triple-not-segment": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：%2e%2e%2e（三点）不是点段，按普通段保留（含 % 序列原样）。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/v1/%2e%2e%2e/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-leading-double-dot-empty-pop": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：路径开头 /..//：短化在空路径上不动、随后空段入列 → href 保留 //（Node 实测）。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com//v1/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-ada-trivial-verbatim": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：Node 内置 ada 的 trivial-path 捷径：首个 /. 后不是串尾/./ 段时整条路径原样保留、完全不做点段处理（Node 实测与 ada 源码一致）。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/0/.a2[/v1/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-empty-query-kept": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：u.search === '' 在 captureProfile 门里为假值可通过；href 保留空 ? 标记（Node 实测）。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/v1/chat/completions?"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-empty-fragment-kept": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：u.hash === '' 同上；href 保留空 # 标记。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://api.example.com/v1/chat/completions#"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-endpoint-path/path-query-content-rejected": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：非空 query（u.search 真值）→ MODEL_INVALID_ENDPOINT（该 href 形态不可达）。",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_ENDPOINT",
+        "fields": []
+      }
+    }
+  },
+  "model-endpoint-path/path-fragment-content-rejected": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：非空 fragment（u.hash 真值）→ MODEL_INVALID_ENDPOINT（不可达）。",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_ENDPOINT",
+        "fields": []
+      }
+    }
+  },
+  "model-endpoint-path/path-userinfo-rejected": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：userinfo（username/password 真值）→ MODEL_INVALID_ENDPOINT（不可达）。",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_ENDPOINT",
+        "fields": []
+      }
+    }
+  },
+  "model-endpoint-path/path-nonascii-emoji-rejected-profile": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-56 Node 实测：emoji 编码为 %F0%9F%98%80 后 pathname 不再以 /chat/completions 结尾 → endsWith 判断在规范化 pathname 上 → MODEL_INVALID_PROFILE。",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "MODEL_INVALID_PROFILE",
+        "fields": []
+      }
+    }
   }
 }

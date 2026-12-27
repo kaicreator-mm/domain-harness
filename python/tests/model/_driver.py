@@ -520,7 +520,7 @@ async def run_generate(args: list[Any], ctx: Any) -> Any:
 
 
 async def run_scenario(ctx: Any, case_name: str, args: list[Any]) -> Any:
-    if case_name.startswith("model-profile/") or case_name.startswith("model-endpoint-host/"):
+    if case_name.startswith(("model-profile/", "model-endpoint-host/", "model-endpoint-path/")):
         return run_profile(args)
     if case_name in DECODE_CASES:
         return run_decode(args)
