@@ -20,6 +20,7 @@ from domain_harness.interaction._protocol import (
     InteractionRecord,
     InteractionResponse,
     InteractionSubmitResult,
+    _get,
     make_prompt,
     read_response,
     response_data,
@@ -272,10 +273,12 @@ class InteractionElement:
         pending.finish = finish
         self._pending = pending
         try:
-            returned: Any = None
+            returned: Any = UNDEFINED
             if self._notify is not None:
                 returned = self._notify(prompt, self)
-            if returned is not None and not is_undefined(returned):
+            if not is_undefined(returned):
+                # TS ``returned !== undefined``（SI:110）：显式 null 也是返回值 ->
+                # ``Promise.resolve(null)`` 观察后抛 ASYNC_NOTIFICATION。
                 _observe_rejection_only(returned)
                 raise InteractionError("INTERACTION_ASYNC_NOTIFICATION")
             pending.notifying = False
@@ -295,11 +298,15 @@ class InteractionElement:
 
     # -- 失效与事件（SI:127-134）----------------------------------------------
 
-    def _invalidate(self, keys: Any) -> None:
-        """TS ``#invalidate``：``keys === undefined`` 表示全部；否则只失效列出的 decisionKey。"""
+    def _invalidate(self, keys: Any = UNDEFINED) -> None:
+        """TS ``#invalidate(keys?)``（SI:127-130）：``keys === undefined`` 表示全部。
+
+        显式 ``null`` 是调用方提供的值：``null.includes`` 抛 ``TypeError``，由 ``#resolve``
+        的外层 ``catch`` 接住映射为 ``INTERACTION_DECISION_FAILED``（SI:196）。
+        """
         updated: list[dict[str, Any]] = []
         for record in self._records:
-            if record["valid"] and (keys is None or record["response"]["decisionKey"] in keys):
+            if record["valid"] and (is_undefined(keys) or record["response"]["decisionKey"] in keys):
                 updated.append({"response": record["response"], "valid": False})
             else:
                 updated.append(record)
@@ -357,8 +364,9 @@ class InteractionElement:
                 if result["status"] != "COMPLETE":
                     return result
                 decision = result["value"]
-                if "invalidate" in decision and decision["invalidate"] is not None and not is_undefined(decision["invalidate"]):
-                    self._invalidate(decision["invalidate"])
+                invalidate = _get(decision, "invalidate")
+                if not is_undefined(invalidate):
+                    self._invalidate(invalidate)
                 if decision["kind"] == "ready":
                     return _ok(decision["intent"])
                 state = decision["state"]
@@ -400,7 +408,7 @@ class InteractionElement:
                 if checkpoint is not None and checkpoint["status"] != "COMPLETE":
                     return checkpoint
                 if accepted["action"] == "revise":
-                    self._invalidate(None)
+                    self._invalidate()
                 else:
                     self._invalidate([accepted["decisionKey"]])
                 self._records.append({"response": accepted, "valid": True})
