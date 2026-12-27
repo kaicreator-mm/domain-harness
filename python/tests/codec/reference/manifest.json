@@ -1,0 +1,354 @@
+{
+  "protocol": "dh-oracle/manifest/v1",
+  "ts_sha": "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5",
+  "records": {
+    "a": {
+      "file": "ts-record-a.jsonl",
+      "sha256": "9304c68a18cb44b23f34d3eef5ad23f934e72162facc3b268c8cf1ad63f5020f",
+      "cases": 321
+    },
+    "b": {
+      "file": "ts-record-b.jsonl",
+      "sha256": "9304c68a18cb44b23f34d3eef5ad23f934e72162facc3b268c8cf1ad63f5020f",
+      "cases": 321
+    }
+  },
+  "families": {
+    "codec-contract": 27,
+    "codec-canonical": 63,
+    "codec-digest": 21,
+    "codec-pin": 27,
+    "codec-limits": 55,
+    "codec-value": 25,
+    "codec-rebind": 46,
+    "codec-definition": 34,
+    "codec-artifact": 23
+  },
+  "env": {
+    "a": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "b": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    }
+  },
+  "equal": true,
+  "manual_total": 321,
+  "manual_mismatch": [
+    {
+      "case": "codec-canonical/null-root",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/bool-true",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/bool-false",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/num-zero",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/num-negative",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/num-exponent",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/num-small-exponent",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/num-max-safe",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/num-two-power-53",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/string-cjk",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/string-escapes",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/string-astral",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/empty-object",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/empty-array",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/nested-mixed",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/obj-key-sort-basic",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/obj-key-sort-numeric-like",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/obj-key-sort-nul",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/obj-key-sort-astral",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/obj-key-sort-astral-pair",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/obj-key-sort-cjk",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/array-of-objects",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/proto-null-object",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/depth-exact-two",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/items-object-exact",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/items-array-exact",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/key-bytes-exact",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/key-bytes-cjk-three",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/text-bytes-exact",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/output-bytes-exact",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-canonical/bounds-max-bytes-at-two-power-53-minus-one",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-digest/policy-digest-override",
+      "diffs": [
+        "extra /expected/value/v/code: expected=None actual='{\"t\":\"str\",\"v\":\"BOUND_EXCEEDED\"}'",
+        "missing /expected/value/v/digest: expected='{\"t\":\"str\",\"v\":\"39b043823ef139628fe27f6dd22d8f94b286de8a72b94ab77cfb33a1be0f9ad9\"}' actual=None",
+        "extra /expected/value/v/kind: expected=None actual='{\"t\":\"str\",\"v\":\"rejected\"}'"
+      ]
+    },
+    {
+      "case": "codec-digest/decode-value-full",
+      "diffs": [
+        "extra /expected/value/v/code: expected=None actual='{\"t\":\"str\",\"v\":\"BOUND_EXCEEDED\"}'",
+        "unequal /expected/value/v/kind/v: expected=\"'accepted'\" actual=\"'rejected'\"",
+        "missing /expected/value/v/value: expected='{\"t\":\"obj\",\"v\":[[\"maxRecordBytes\",{\"t\":\"num\",\"v\":\"40e0000000000000\"}],[\"maxCheckpointBytes\",{\"t\":\"num\",\"v\":\"4130000000000000\"}],[\"maxLocalMemoryBytes\",{\"t\":\"nu\u2026' actual=None"
+      ]
+    },
+    {
+      "case": "codec-pin/snapshot-ok",
+      "diffs": [
+        "unequal /expected/value/v/value/v/codecId/v: expected=\"'string-v1'\" actual=\"'catalog-state'\""
+      ]
+    },
+    {
+      "case": "codec-pin/snapshot-padded-id",
+      "diffs": [
+        "unequal /expected/value/v/value/v/codecId/v: expected=\"'string-v1'\" actual=\"'catalog-state'\""
+      ]
+    },
+    {
+      "case": "codec-pin/digest-ok",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-pin/digest-key-order-insensitive",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-pin/digest-version-change",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-pin/digest-package-change",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-pin/key-bytes-exact",
+      "diffs": [
+        "unequal /expected/value/v/value/v/codecId/v: expected=\"'string-v1'\" actual=\"'catalog-state'\""
+      ]
+    },
+    {
+      "case": "codec-pin/key-bytes-cjk-exact",
+      "diffs": [
+        "unequal /expected/value/v/value/v/codecId/v: expected=\"'string-v1'\" actual=\"'catalog-state'\""
+      ]
+    },
+    {
+      "case": "codec-value/encode-string",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-value/encode-object",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-value/bigint-encode",
+      "diffs": [
+        "tag /expected/value/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "codec-value/bigint-decode-roundtrip",
+      "diffs": [
+        "extra /expected/value/v/code: expected=None actual='{\"t\":\"str\",\"v\":\"CODEC_INVALID\"}'",
+        "unequal /expected/value/v/kind/v: expected=\"'accepted'\" actual=\"'rejected'\"",
+        "missing /expected/value/v/value: expected='{\"t\":\"int\",\"v\":\"1234567890123456789\"}' actual=None"
+      ]
+    },
+    {
+      "case": "codec-rebind/lookup-wait-and-verify",
+      "diffs": [
+        "extra /expected/value/v/verified/v/code: expected=None actual='{\"t\":\"str\",\"v\":\"SCOPE_DENIED\"}'",
+        "unequal /expected/value/v/verified/v/kind/v: expected=\"'accepted'\" actual=\"'rejected'\"",
+        "missing /expected/value/v/verified/v/value: expected='{\"t\":\"obj\",\"v\":[[\"value\",{\"t\":\"str\",\"v\":\"hi\"}],[\"sourceRevision\",{\"t\":\"str\",\"v\":\"rev-1\"}],[\"evidenceRef\",{\"t\":\"str\",\"v\":\"ev-1\"}]]}' actual=None"
+      ]
+    },
+    {
+      "case": "codec-rebind/wait-async-verify-allowed",
+      "diffs": [
+        "tag /expected/value/t: expected='obj' actual='str'"
+      ]
+    },
+    {
+      "case": "codec-definition/bind-chain-depth-bound",
+      "diffs": [
+        "extra /expected/value/v/default/v/current: expected=None actual='{\"t\":\"bool\",\"v\":true}'",
+        "extra /expected/value/v/default/v/key: expected=None actual='{\"t\":\"str\",\"v\":\"8980b791a63c99e0338da06ad9ffd223820658ece3f8c3cf78b31470660138af\"}'",
+        "extra /expected/value/v/default/v/limits: expected=None actual='{\"t\":\"obj\",\"v\":[[\"maxRecordBytes\",{\"t\":\"num\",\"v\":\"40f0000000000000\"}],[\"maxCheckpointBytes\",{\"t\":\"num\",\"v\":\"4130000000000000\"}],[\"maxLocalMemoryBytes\",{\"t\":\"nu\u2026'",
+        "extra /expected/value/v/default/v/pin: expected=None actual='{\"t\":\"obj\",\"v\":[[\"codecId\",{\"t\":\"str\",\"v\":\"string-v1\"}],[\"codecManifestDigest\",{\"t\":\"str\",\"v\":\"fdd16d84f8ded10f9af07cacf084cda675779907ac53f42ed385b701674baffa\u2026'",
+        "missing /expected/value/v/default/v/value: expected='{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"accepted\"}],[\"pin\",{\"t\":\"obj\",\"v\":[[\"codecId\",{\"t\":\"str\",\"v\":\"string-v1\"}],[\"codecManifestDigest\",{\"t\":\"str\",\"v\":\"fdd16\u2026' actual=None",
+        "extra /expected/value/v/maxDepthFour/v/current: expected=None actual='{\"t\":\"bool\",\"v\":true}'",
+        "extra /expected/value/v/maxDepthFour/v/key: expected=None actual='{\"t\":\"str\",\"v\":\"8980b791a63c99e0338da06ad9ffd223820658ece3f8c3cf78b31470660138af\"}'",
+        "extra /expected/value/v/maxDepthFour/v/limits: expected=None actual='{\"t\":\"obj\",\"v\":[[\"maxRecordBytes\",{\"t\":\"num\",\"v\":\"40f0000000000000\"}],[\"maxCheckpointBytes\",{\"t\":\"num\",\"v\":\"4130000000000000\"}],[\"maxLocalMemoryBytes\",{\"t\":\"nu\u2026'",
+        "extra /expected/value/v/maxDepthFour/v/pin: expected=None actual='{\"t\":\"obj\",\"v\":[[\"codecId\",{\"t\":\"str\",\"v\":\"string-v1\"}],[\"codecManifestDigest\",{\"t\":\"str\",\"v\":\"fdd16d84f8ded10f9af07cacf084cda675779907ac53f42ed385b701674baffa\u2026'",
+        "missing /expected/value/v/maxDepthFour/v/value: expected='{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"accepted\"}],[\"pin\",{\"t\":\"obj\",\"v\":[[\"codecId\",{\"t\":\"str\",\"v\":\"string-v1\"}],[\"codecManifestDigest\",{\"t\":\"str\",\"v\":\"fdd16\u2026' actual=None"
+      ]
+    },
+    {
+      "case": "codec-artifact/identity-id-exact-key-bytes",
+      "diffs": [
+        "unequal /expected/value/v/value/v/ref/v/id/v: expected=\"'a1'\" actual=\"'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026\""
+      ]
+    }
+  ]
+}
