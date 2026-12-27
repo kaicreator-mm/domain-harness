@@ -89,6 +89,11 @@ def _valid_limit(value: Any) -> bool:
     return is_safe_integer(value) and value >= 0
 
 
+def _absent(value: Any) -> bool:
+    """TS ``=== undefined`` 的 Python 对应：``UNDEFINED`` 哨兵或 ``None``（dict 型可选项的自然缺失）。"""
+    return value is None or is_undefined(value)
+
+
 async def route_workflow_outcome(outcome: dict, exits: Any) -> Any:
     """以普通函数显式声明全部结果分支，无中央 FunctionRef/Target（:53-57）。
 
@@ -117,7 +122,7 @@ class RootBudget:
         if ledger is not None:
             self.ledger = ledger
         else:
-            limits_arg = UNDEFINED if control is None or is_undefined(control) or control.get("limits") is None else control["limits"]
+            limits_arg = UNDEFINED if _absent(control) or control.get("limits") is None else control["limits"]
             self.ledger = WorkflowResourceLedger(limits["maxCalls"], limits["maxSteps"], limits_arg)
 
     @property
@@ -285,9 +290,12 @@ scope_borrowers: "WeakKeyDictionary[Any, Callable[..., Any]]" = WeakKeyDictionar
 
 
 def _scope_lifetime(context: Any) -> ScopeLifetime:
-    lifetime = scope_lifetimes.get(context)
+    try:
+        lifetime = scope_lifetimes.get(context)
+    except TypeError:
+        raise RuntimeError("Missing native workflow scope") from None
     if lifetime is None:
-        raise TypeError("Cannot read properties of undefined (reading 'managed')")
+        raise RuntimeError("Missing native workflow scope")
     return lifetime
 
 
@@ -319,7 +327,10 @@ def _resolved(value: Any) -> Any:
 
 def borrow_workflow_scope(root: Any, max_descendant_depth: int, action: Any, max_local_work: Any = UNDEFINED) -> Any:
     """内部 Region/Actor 入口使用同一借用生命周期；不从 SDK 根导出（:214-219）。"""
-    borrow = scope_borrowers.get(root)
+    try:
+        borrow = scope_borrowers.get(root)
+    except TypeError:
+        borrow = None  # 不可弱引用的对象（如 {}）等价于未登记
     if borrow is None:
         return _resolved(managed_failure("WORKFLOW_SCOPE_CLOSED"))
     return borrow(max_descendant_depth, action, max_local_work)
@@ -337,7 +348,10 @@ def borrow_region_scope(
     """区域沿用借用生命周期，可信区域策略加入祖先策略链（:222-227）。"""
     if _scope_lifetime(root).managed is None:
         return _resolved(managed_failure("WORKFLOW_CONTROL_REQUIRED"))
-    borrow = scope_borrowers.get(root)
+    try:
+        borrow = scope_borrowers.get(root)
+    except TypeError:
+        borrow = None
     if borrow is None:
         return _resolved(managed_failure("WORKFLOW_SCOPE_CLOSED"))
     return borrow(depth, action, local, UNDEFINED, options, prepaid, occurrence_id)
@@ -347,7 +361,10 @@ def borrow_declared_child_scope(
     root: Any, id: str, depth: int, local: int, options: Any, completion: Any, action: Any
 ) -> Any:
     """登记子定义沿用原生借用与作用域关闭，完成验证也在同一 Session（:230-234）。"""
-    borrow = scope_borrowers.get(root)
+    try:
+        borrow = scope_borrowers.get(root)
+    except TypeError:
+        borrow = None
     if borrow is None:
         return _resolved(managed_failure("WORKFLOW_SCOPE_CLOSED"))
     return borrow(depth, action, local, UNDEFINED, options, False, id, completion)
@@ -812,7 +829,10 @@ class AttachedActorScope:
 
 def borrow_actor_scope(root: Any, max_projections: int, action: Any, occurrence_id: Any = UNDEFINED) -> Any:
     """W01 的 ``run_in`` 依赖的根作用域入口（:477-517）。"""
-    borrow = scope_borrowers.get(root)
+    try:
+        borrow = scope_borrowers.get(root)
+    except TypeError:
+        borrow = None  # 不可弱引用的对象（如 {}）等价于未登记
     if borrow is None or not is_safe_integer(max_projections) or max_projections < 1 or max_projections > 65536:
         return _resolved(managed_failure("WORKFLOW_INVALID_LIMIT"))
     depth = max(0, root.remaining()["maxDescendantDepth"] - 1)
@@ -847,12 +867,16 @@ class NativeWorkflowContext:
     def __init__(self, budget: RootBudget, ancestors: list[AncestorLimit], depth: int) -> None:
         self._budget = budget
         self._ancestors = ancestors
-        self.depth = depth
+        self._depth = depth
         scope_lifetimes[self] = ScopeLifetime()
         bound_nodes[self] = lambda definition, options, binding: self._run_node(definition, binding["input"], options, binding)
         scope_borrowers[self] = self._borrow_entry
 
     # -- 属性 ---------------------------------------------------------------
+
+    @property
+    def depth(self) -> int:
+        return self._depth
 
     @property
     def signal(self) -> Any:
@@ -950,13 +974,15 @@ class NativeWorkflowContext:
 
     # -- 余额 ---------------------------------------------------------------
 
-    def remaining(self) -> dict:
-        """当前共享根余额及本层可用子层深度；只读快照，不预留或增加额度（:594-600）。"""
-        return {
+    def remaining(self) -> Any:
+        """当前共享根余额及本层可用子层深度；只读快照，不预留或增加额度（:594-600，``Object.freeze``）。"""
+        from types import MappingProxyType
+
+        return MappingProxyType({
             "calls": self._budget.calls,
             "steps": self._budget.steps,
             "maxDescendantDepth": min(item.descendants - (self.depth - item.depth) for item in self._ancestors),
-        }
+        })
 
     # -- invoke / invokeOutcome --------------------------------------------
 
@@ -1018,7 +1044,7 @@ class NativeWorkflowContext:
         if any(next_depth - item.depth > item.descendants for item in self._ancestors):
             return failure("WORKFLOW_DEPTH_LIMIT")
         managed = parent.managed
-        has_child_completion = not is_undefined(child_completion)
+        has_child_completion = not _absent(child_completion)
         if has_child_completion and (
             managed is None or is_undefined(region) or is_undefined(occurrence_id)
             or child_completion.get("observe") is not None
@@ -1036,7 +1062,7 @@ class NativeWorkflowContext:
                 return managed_failure(admitted["code"])
             scope = admitted["scope"]
         else:
-            if not is_undefined(max_local_work) or not is_undefined(actor_projections) or not is_undefined(region):
+            if not _absent(max_local_work) or not _absent(actor_projections) or not _absent(region):
                 return managed_failure("WORKFLOW_CONTROL_REQUIRED")
             refused = self._budget.reserve(0, 1)
             if refused is not None:
@@ -1048,7 +1074,7 @@ class NativeWorkflowContext:
         frame: ScopeFrames | None = None
         if managed is not None and scope is not None:
             frame = managed.frames(scope)
-        if scope is not None and frame is not None and (is_undefined(region) or has_child_completion):
+        if scope is not None and frame is not None and (_absent(region) or has_child_completion):
             scope.bound = frame
         if scope is not None and scope.actor is not None and frame is not None:
             scope.actor["frame"] = frame
@@ -1075,8 +1101,8 @@ class NativeWorkflowContext:
                 if has_child_completion:
                     final = await managed.complete(scope, result, child_completion, [], max_descendant_depth, local=True)
                     return managed.close(scope, final["result"], final.get("frame"), final.get("resolution"), final.get("chain") or frame)
-                region_arg = scope.resolved if not is_undefined(region) else UNDEFINED
-                chain_arg = scope.bound if not is_undefined(region) else frame
+                region_arg = scope.resolved if not _absent(region) else UNDEFINED
+                chain_arg = scope.bound if not _absent(region) else frame
                 return managed.close(scope, result, UNDEFINED, region_arg, chain_arg)
             return result
         finally:
@@ -1144,7 +1170,10 @@ _declared_child_runners: "WeakKeyDictionary[Any, Any]" = WeakKeyDictionary()
 
 
 def _declared_root_gate(root: Any) -> Any:
-    life = scope_lifetimes.get(root)
+    try:
+        life = scope_lifetimes.get(root)
+    except TypeError:
+        life = None
     if life is None or not life.admissible():
         return _resolved(managed_failure("WORKFLOW_SCOPE_CLOSED"))
     return None
@@ -1185,7 +1214,10 @@ def execute_declared_region(root: Any, occurrence_id: str) -> Any:
 
 def guard_live_memory(root: Any, work: int, action: Any, project_context: bool = False) -> Any:
     """同步本地 Memory 通过实际受控作用域扣账（:767-791）。"""
-    life = scope_lifetimes.get(root)
+    try:
+        life = scope_lifetimes.get(root)
+    except TypeError:
+        life = None
     if life is None or not life.admissible() or life.managed is None or life.scope is None:
         return None
     reserved = life.managed.reserve_call(life.scope, 1, work + (life.managed.progress_scan_cost if project_context else 0))
@@ -1255,7 +1287,7 @@ class StandardWorkflowSession:
     def __init__(self, limits: Any, control: Any = UNDEFINED) -> None:
         # 同一时点读取不可变快照；验证、余额和祖先深度必须使用同一份值。
         self._limits = {"maxCalls": limits["maxCalls"], "maxSteps": limits["maxSteps"], "maxDepth": limits["maxDepth"]}
-        self._control = None if is_undefined(control) else snapshot_control(control)
+        self._control = None if _absent(control) else snapshot_control(control)
         self._budget = RootBudget(self._limits, self._control)
         self._started = False
         self._admission_only = False
@@ -1288,7 +1320,7 @@ class StandardWorkflowSession:
             if self._limits["maxDepth"] > 2**31 - 1:
                 return failure("WORKFLOW_INVALID_LIMIT")
             return await self._run_managed(action, completion)
-        if not is_undefined(completion):
+        if not _absent(completion):
             return managed_failure("WORKFLOW_CONTROL_REQUIRED")
         refused = self._budget.reserve(0, 1)
         if refused is not None:

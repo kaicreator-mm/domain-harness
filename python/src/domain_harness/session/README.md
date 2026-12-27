@@ -1,0 +1,140 @@
+# domain_harness.session — 会话和预算（W02 · Issue #1968）
+
+移植 TS 基线 `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5` 的五个文件：
+
+- `workflow-managed-contract.ts` → `_types.py`（纯类型）
+- `workflow-resource-control.ts` → `_resource.py`（账本/票据/时钟）
+- `workflow-managed-runtime.ts` → `_runtime.py`（ManagedRuntime）
+- `workflow-managed-node.ts` → `_node.py`（节点准入与执行）
+- `native-workflow-composition.ts` → `_composition.py`（组合层与根导出）
+
+根导出恰为 API.tsv W02 的 22 项：运行值 4（`NativeWorkflowContext`、`StandardWorkflowSession`、
+`route_workflow_outcome`、`run_recognition_handling`），类型 18。资源原语、ManagedRuntime、
+节点执行器为内部接缝，通过 `domain_harness.session` 的私有子模块提供，不进入
+`domain_harness` 顶层包根导出。依赖方向仅指向已完成前置（`base`/`actor`/`decision`），未新增
+第三方运行依赖。
+
+## 验证入口
+
+```
+python -m pytest -q python/tests/session/
+```
+
+实测（3.13.12，Windows）：`python/tests/session/` 309 passed、0 警告、约 5s；
+`python/validation/oracle/` 238 passed；整树一次收集全绿。
+
+## TS 参照与手工期望交叉核对
+
+- 参照：`python/tests/session/reference/ts-record-a|b.jsonl`（160 条，a/b 逐字节相同，
+  sha256 `5cbfb4284fddc9f25493df779eec7827b08cea45ac6079b28cc796a17ad236cc`）。
+- 手工期望协议在正式工位按四步提交重走（草稿区的首录未保留）：
+  - 提交 B（首录）`f90bc95c`：初版手工期望 + 首次录制，`manual_mismatch` 如实列出 **37 条**；
+  - 提交 C（修正）`a674ce69`：只替换 `manual/expectations.json` 为修正版（37 条 `note` 追加
+    `CORRECTION:`，写明原值与依据），参照文件不动；
+  - 提交 D（重录）`2dcca338`：以修正版手工期望重录，`manual_mismatch` 清空。
+  - 不提交的比对脚本证明：B 与 D 两份 `ts-record-a.jsonl` 的 `expected` **逐条完全相同
+    （160/160）**，差异恰好只在那 37 条的 `manual`/`digest`。
+- 活文件 ↔ 记录内嵌 manual 的精确交叉核对：`test_reference_integrity.py::
+  test_live_manual_file_equals_embedded_manual_exactly`（逐条结构完全相等含 note、键集合不多
+  不少、条数 = manual_total、重算不符清单 = manual_mismatch），并附四种负例自证
+  （改 value / 改 note / 删顶层键 / 多顶层键都必须失败）。
+
+## 失败通道（三通道分开）
+
+- `failure(code)`（组合层，`native-workflow-composition.ts:33-35`）：FAILED，message 固定
+  `Workflow could not complete`。
+- `managed_failure(code)`（运行时，`workflow-managed-runtime.ts:21-23`）：FAILED，message 固定
+  `Managed workflow did not complete`。
+- `stale()`（节点，`workflow-managed-node.ts:16`）与生命周期 `checked`
+  （`native-workflow-composition.ts:144`）：UNKNOWN，message 分别为
+  `Managed node result not accepted` / `Managed result not accepted`；
+  运行时 `unknown(code)` 为 `Managed workflow result not accepted`。
+- 同步异常（`throw Error('X')`）只出现在构造期参数错误与结构性误用；业务结果一律走六态。
+  任何取消、超时、停止、未验证结果或异常都不得变成 COMPLETE。
+
+## 关键语义核对
+
+- 根 charge（`managed_root_charge`，runtime:159-165）：`work = 4 + 3*EVENT_SCAN_WORK +
+  finalCalls + kScan(maxItems) + (8+reads)*fScan(maxItems) + floor(maxEvents/4)`；
+  `EVENT_SCAN_WORK = 33024`。最小根（maxItems 0/maxEvents 100/无 observer/无 reads）work = 99111。
+- 借用 charge（runtime:563-567 默认分支）：无 completion/actor/region 时 calls=0、steps=1、
+  `work = 4 + 3*E + 4*frameChainCost(parent)`（maxItems 0 时 99080）；节点 charge
+  （node:108-122）无 knowledge/context/terminalReads、有 cleanup 时 N=5、work=132188。
+  父子竞争最后一份局部预算：所有祖先局部余额与根余额同步检查后才统一扣除——只有一方成功，
+  失败方无任何扣账（resource-control:207-265）。
+- `reserve_call`（runtime:631-646）：扣费 `{calls, steps:calls, work: units + 4*calls*frameChainCost}`，
+  扣费后立即关票据再取帧；不可用 → `WORKFLOW_STOPPED`；帧取不到 → `WORKFLOW_CURRENTNESS`。
+- 观察记录的 `outcome` 一律经 `redact`（runtime:53-59）：非成功改为
+  `WORKFLOW_NON_SUCCESS / Workflow result not accepted`，不泄漏业务值与错误文本。
+- 关闭唯一裁定顺序（runtime:734-768）：候选交付 → 事件额度 → criticalFailed → 当前性 →
+  第二张事件 → 持久钩子 → 关票据 → closed 记录（reason = OBSERVER_FAILED / ACCEPTED / NOT_ACCEPTED）。
+- `after_join`（composition:186-191）：已脱离调用方的操作把 COMPLETE 改为
+  `WORKFLOW_UNJOINED_WORK`；先等待真实结算再保留原非成功。
+- 会话构造复制 limits 三字段（composition:820-826），构造后改写原对象不能越过已复制的上限。
+
+## 与 TS 的已解释差异（含两端行号）
+
+1. **run 先置 started 再校验限额**（TS `native-workflow-composition.ts:848-856`）：
+   非法限额之后的第二次 `run` 返回 `WORKFLOW_ALREADY_RUN`，不是 `INVALID_LIMIT`。
+   Controller 勘误 (1)；Python 照 TS 实现（`_composition.py` `StandardWorkflowSession.run`）。
+2. **WorkflowClock 无 `now` 注入点**（TS `workflow-resource-control.ts:277/:308` 硬编码
+   `performance.now()`）。Controller 勘误 (2)：Python 的 `WorkflowClock`（内部、非根导出）
+   提供仅关键字参数 `now=`，缺省为 `time.perf_counter()*1000` 毫秒单调钟，缺省行为与 TS
+   一致；这是 Python 特有测试接缝，不是公共合同，未写进任何 `TypedDict`/公开签名。
+   覆盖注入时钟的测试：`test_resource_primitives.py`（published wait 暂停 active、wall 不暂停、
+   结算窗口不重置、stop/finish 一次性、外部取消、0 限额截止）。
+3. **路由缺键抛 `TypeError`**（V8 文案 `exits[outcome.status] is not a function`），不是
+   `KeyError`。Controller 勘误 (3)；Python 复刻同文案（`_composition.py`
+   `route_workflow_outcome`），参照按原样录制。
+4. **`elapsedMs`**：`captureFlow`（runtime:307-344）对 scope/node/model 记录写入真实时钟差值。
+   参照投影剔除该键（非确定性）；Python 实现保留行为（内部字段），测试不对其断言。
+5. **`safeDetail` 的 Python 拒绝面**（node:22-65）：JS 的 Proxy/访问器属性/包装对象在 Python
+   无对应物；Python 对 `dict`/`list` 之外的容器、循环引用、非 `str` 键、`float('nan')`/`inf`
+   返回 `WORKFLOW_PROJECTION_INVALID`（`_node.py` `safe_detail`）。
+6. **异步回调判定**：TS `types.isAsyncFunction` 只识别原生 async 函数；Python 用
+   `inspect.iscoroutinefunction` 判定 async 函数、`inspect.isawaitable` 判定 Promise 等价物
+   （runtime:376-387 `guarded`、evidence/observe 交付、完成观察、终止读取 action）。
+   `route_workflow_outcome`/完成观察/终止读取对同步返回与 awaitable 一律分流等待。
+7. **`Object.freeze`**：TS 冻结快照对象；Python `remaining()` 返回 `MappingProxyType`
+   （写入抛 `TypeError`，对应 TS 冻结对象的写入 TypeError），ManagedScope 等内部可变结构不冻结。
+8. **`WeakMap` 键语义**：TS 按对象身份；`LocalWorkQuota` 用 `@dataclass(frozen=True, eq=False)`
+   保持身份哈希——若用默认值相等语义，配额在 `WeakKeyDictionary` 中塌缩为同一键。
+9. **`WorkflowTerminalContext.read`** 对同步返回与 awaitable 均接受（TS `await action(signal)`
+   对非 Promise 直接放行）；`close()` 用在途 Future 全量等待，不靠超时丢弃任务（node §「不靠
+   取消 await 推定底层动作已终止」）。
+10. **`Object.keys` 顺序**：观察记录/元数据构造顺序与 TS 字段书写顺序一致，Python dict 保持
+    插入序；`json_stringify`（会话内部）以 `base._utf.json_quote` 保证字符串序列化与
+    ES2019 `JSON.stringify` 一致（deliver 的 65536 字节检查口径）。
+11. **未移植的内部入口**：`region_operation`/`managed_model_call`/`borrow_*`/`guard_live_memory`/
+    `execute_declared_*`/`create_admission_bound_session` 等内部接线按源码移植（非根导出），
+    供 W03/I02/M01/D03 按前置方向导入；其中持久模式的实际存储语义属 D03，本模块只提供
+    登记表与接纳边界钩子。
+
+## 参照未覆盖的时间敏感行为（由注入时钟的 Python 测试覆盖）
+
+参照只能确定性录制；下列行为在参照中以确定性形态出现或完全由 Python 测试覆盖：
+
+| 行为 | 参照形态 | Python 测试 |
+|---|---|---|
+| active 截止（真实流逝） | 0 限额构造期触发（`session-resource/deadline-active-zero`） | `test_resource_primitives.py::test_clock_zero_active_deadline_stops_at_construction`（注入 now） |
+| wall 截止（真实流逝） | 0 限额构造期触发（`session-resource/deadline-wall-zero`） | `test_clock_wall_deadline_fires_even_when_active_paused`（注入 now） |
+| published wait 暂停 active | 未收录（依赖真实流逝） | `test_clock_wall_deadline_fires_even_when_active_paused` |
+| 结算窗口不重置 / finish 一次 | 未收录 | `test_clock_settlement_window_is_not_reset_and_finish_is_once` |
+| 外部信号取消 / 0 限额 | `session-resource/clock-limit-invalid-negative`（仅非法限额） | `test_clock_external_cancel_and_zero_limits` |
+| `elapsedMs` 元数据 | 投影剔除（`execution-flow-complete-root` 等） | 不断言（内部字段，非合同） |
+| 真实挂钟下的 wall 超时传播 | 未收录 | `test_semantics_managed.py` 截止用例以 0/真实短窗双形态覆盖构造期与运行期传播（`run_managed` → `WORKFLOW_STOPPED`） |
+
+## 类型化边界的拒绝（L2 §1「应拒绝的调用」）
+
+- `route_workflow_outcome` 的 `exits` 缺键/非调用：TS 因 JS 宽松对象而运行期抛 TypeError；
+  Python 对 dict 缺键同样抛 `TypeError`（复刻 V8 文案），handler 非可调用同样抛。
+- `safe_detail` 见差异 5。
+- `remaining()` 写入：TS 冻结对象抛 TypeError；Python `MappingProxyType` 同样抛 TypeError。
+- `leaf` 钩子非可调用、`node` 必填回调非可调用：两端一致在准入处拒绝（node:91-100）。
+
+## 实测数字
+
+- `python -m pytest -q python/tests/session/` → **309 passed**（含 160 条参照重放），0 警告。
+- `python -m pytest -q python/validation/oracle/` → **238 passed**。
+- 整树一次收集 → 全绿（基线 da526054 的 4459 + 本任务 309）。
+- Python 3.12 任务入口 → 通过（见下方 3.12 一节）。

@@ -84,9 +84,13 @@ def lease_scan_work(max_bindings: int) -> int:
     return 1 + 4 * max_bindings
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class LocalWorkQuota:
-    """局部预算配额对象：按对象身份登记在账本上（TS 冻结对象 ``{kind}``）。"""
+    """局部预算配额对象：按对象身份登记在账本上（TS 冻结对象 ``{kind}``）。
+
+    eq=False 保持对象身份哈希：TS WeakMap 按身份键控，若用默认值相等语义，
+    所有配额在 Python WeakKeyDictionary 里会塌缩成同一键并使父链自引用。
+    """
 
     kind: str = "workflow-local-work"
 

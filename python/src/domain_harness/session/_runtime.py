@@ -1358,7 +1358,9 @@ class ManagedRuntime:
         if policy.get("observe") is not None:
             terminal = self.terminal(scope, frame)
             try:
-                observed = await policy["observe"](value["value"], terminal["context"])
+                observed = policy["observe"](value["value"], terminal["context"])
+                if inspect.isawaitable(observed):
+                    observed = await observed
                 unjoined = await terminal["close"]()
                 if unjoined or not is_managed_outcome(observed) or observed["status"] != "COMPLETE":
                     return {"result": managed_failure("WORKFLOW_COMPLETION_OBSERVATION")}
@@ -1473,7 +1475,9 @@ class ManagedRuntime:
             if release_future is not None:
                 pending.add(release_future)
             try:
-                raw_value = await action(controller.signal)
+                raw_value = action(controller.signal)
+                if inspect.isawaitable(raw_value):
+                    raw_value = await raw_value
                 value = snapshot_outcome(raw_value)
                 current = self.check_frames(scope, chain) if chain is not None else (frame is not None and self.check(frame))
                 if not is_managed_outcome(raw_value) or (not actual_observation and not current) or controller.signal.aborted or left() <= 0:
