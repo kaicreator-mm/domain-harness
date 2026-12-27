@@ -1,0 +1,6597 @@
+{
+  "standard-evidence/limit-maxitems-zero-nonempty": {
+    "note": "standard-evidence.ts:94 validLimit(0,4096) \u4e3a\u771f\u4f46 requirements.length 1 > 0 -> LIMIT\uff08\u5148\u4e8e dense/scope/policy \u68c0\u67e5\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/limit-maxitems-4097": {
+    "note": "standard-evidence.ts:94 MAX_ITEMS=4096\uff0c4097 \u8d85\u51fa [0,4096] -> LIMIT\uff08\u5148\u4e8e dense/scope/policy \u68c0\u67e5\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/limit-maxitems-negative": {
+    "note": "standard-evidence.ts:94 Number.isSafeInteger(-1) \u4e14 >=0 \u4e0d\u6210\u7acb -> LIMIT\uff08\u5148\u4e8e dense/scope/policy \u68c0\u67e5\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/limit-maxitems-float": {
+    "note": "standard-evidence.ts:94 1.5 \u4e0d\u662f\u6574\u6570 -> LIMIT\uff08\u5148\u4e8e dense/scope/policy \u68c0\u67e5\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/limit-maxitems-missing-undefined": {
+    "note": "standard-evidence.ts:94 \u5b9e\u53c2\u7f3a\u7701\u5373 undefined\uff0cNumber.isSafeInteger(undefined)=false -> LIMIT\uff08\u5148\u4e8e dense/scope/policy \u68c0\u67e5\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/limit-requirements-over-maxitems": {
+    "note": "standard-evidence.ts:94 requirements.length 2 > maxItems 1 -> LIMIT\uff08\u5148\u4e8e dense/scope/policy \u68c0\u67e5\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/limit-observations-over-maxitems": {
+    "note": "standard-evidence.ts:94 observations.length 2 > maxItems 1 -> LIMIT\uff08\u5148\u4e8e dense/scope/policy \u68c0\u67e5\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/limit-revisions-over-maxitems": {
+    "note": "standard-evidence.ts:94 context.revisions.size 3 > maxItems 2 -> LIMIT\uff08\u5148\u4e8e dense/scope/policy \u68c0\u67e5\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/observation-key-not-declared-invalid": {
+    "note": "standard-evidence.ts:95-108 \u89c2\u5bdf\u952e y \u4e0d\u5728 grouped\uff0c!bucket -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/known-missing-value-invalid": {
+    "note": "standard-evidence.ts:95-108 state=known \u65e0\u81ea\u6709 value \u5c5e\u6027 -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/known-undefined-value-invalid": {
+    "note": "standard-evidence.ts:95-108 state=known \u4e14 value === undefined -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/empty-accepts-invalid": {
+    "note": "standard-evidence.ts:95-108 !req.accepts.length -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/accepts-recommendation-invalid": {
+    "note": "standard-evidence.ts:95-108 origins.slice(0,4) \u4e0d\u542b recommendation -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/accepts-five-invalid": {
+    "note": "standard-evidence.ts:95-108 accepts.length > 4 -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/accepts-duplicate-invalid": {
+    "note": "standard-evidence.ts:95-108 !distinct(accepts) -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/accepts-non-string-invalid": {
+    "note": "standard-evidence.ts:95-108 includes \u4e25\u683c\u76f8\u7b49\uff0c7 \u4e0d\u5c5e\u4e8e\u524d 4 \u7c7b\u6765\u6e90 -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/blank-context-scope-invalid": {
+    "note": "standard-evidence.ts:95-108 nonempty('   ')=false -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/asof-nan-invalid": {
+    "note": "standard-evidence.ts:95-108 Number.isFinite(NaN)=false -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/asof-null-invalid": {
+    "note": "standard-evidence.ts:95-108 null !== undefined \u4e14 Number.isFinite(null)=false -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/validity-from-ge-until-invalid": {
+    "note": "standard-evidence.ts:95-108 validity.from >= validity.until -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/validity-nonfinite-invalid": {
+    "note": "standard-evidence.ts:95-108 Number.isFinite(NaN)=false -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/origin-unknown-invalid": {
+    "note": "standard-evidence.ts:95-108 'whisper' \u4e0d\u5728 origins -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/source-blank-id-invalid": {
+    "note": "standard-evidence.ts:95-108 nonempty('  ')=false -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/state-bogus-invalid": {
+    "note": "standard-evidence.ts:95-108 'maybe' \u4e0d\u5728\u4e09\u6001\u5185 -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/sparse-requirements-invalid": {
+    "note": "standard-evidence.ts:95-108 !dense(requirements)\uff08ts:95\uff09 -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/sparse-observations-invalid": {
+    "note": "standard-evidence.ts:95-108 !dense(observations) -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/sparse-accepts-invalid": {
+    "note": "standard-evidence.ts:95-108 !dense(accepts) -> INVALID_EVIDENCE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_EVIDENCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/policy-async-equal-not-invoked": {
+    "note": "standard-evidence.ts:97 types.isAsyncFunction(policy.equal) \u5728\u4efb\u4f55\u8c03\u7528\u524d\u8fd4\u56de POLICY_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "POLICY_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": []
+  },
+  "standard-evidence/policy-async-rank-not-invoked": {
+    "note": "standard-evidence.ts:97 async rank \u540c\u6837\u5728\u8c03\u7528\u524d\u62d2\u7edd",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "POLICY_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": []
+  },
+  "standard-evidence/policy-rank-nan-fails": {
+    "note": "standard-evidence.ts:68-72,124 rank \u8fd4\u56de NaN\uff0cNumber.isFinite=false -> POLICY_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "POLICY_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "rank",
+        1
+      ]
+    ]
+  },
+  "standard-evidence/policy-rank-infinity-fails": {
+    "note": "standard-evidence.ts:68-72,124 rank \u8fd4\u56de Infinity\uff0cNumber.isFinite=false -> POLICY_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "POLICY_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "rank",
+        1
+      ]
+    ]
+  },
+  "standard-evidence/policy-rank-promise-rejected-fails": {
+    "note": "standard-evidence.ts:68-72,124 synchronous(Promise)=false\uff08\u62d2\u7edd\u53ea\u88ab\u89c2\u5bdf\uff09 -> POLICY_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "POLICY_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "rank",
+        1
+      ]
+    ]
+  },
+  "standard-evidence/policy-rank-promise-resolved-fails": {
+    "note": "standard-evidence.ts:68-72,124 synchronous(Promise)=false -> POLICY_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "POLICY_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "rank",
+        1
+      ]
+    ]
+  },
+  "standard-evidence/policy-rank-bool-true-fails": {
+    "note": "standard-evidence.ts:68-72,124 Number.isFinite(true)=false\uff08\u5e03\u5c14\u4e0d\u662f number\uff09 -> POLICY_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "POLICY_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "rank",
+        1
+      ]
+    ]
+  },
+  "standard-evidence/policy-rank-throw-fails": {
+    "note": "standard-evidence.ts:68-72,124 rank \u629b\u51fa\u7684\u4e1a\u52a1\u5f02\u5e38\u88ab ts:143 catch \u6355\u83b7 -> POLICY_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "POLICY_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "rank",
+        1
+      ]
+    ]
+  },
+  "standard-evidence/policy-equal-nonboolean-fails": {
+    "note": "standard-evidence.ts:132-135 equal \u8fd4\u56de 1\uff0ctypeof !== 'boolean' \u629b EVIDENCE_POLICY_RESULT -> POLICY_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "POLICY_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "equal",
+        1
+      ]
+    ]
+  },
+  "standard-evidence/policy-equal-promise-rejected-fails": {
+    "note": "standard-evidence.ts:132-135 synchronous(Promise)=false \u629b EVIDENCE_POLICY_RESULT -> POLICY_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "POLICY_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "equal",
+        1
+      ]
+    ]
+  },
+  "standard-evidence/policy-equal-throw-fails": {
+    "note": "standard-evidence.ts:132-135 equal \u629b\u51fa\u7684\u4e1a\u52a1\u5f02\u5e38\u88ab ts:143 catch \u6355\u83b7 -> POLICY_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "POLICY_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "equal",
+        1
+      ]
+    ]
+  },
+  "standard-evidence/observation-without-source-throws": {
+    "note": "standard-evidence.ts:94-105 const \u89e3\u6784\u5728\u8bfb item.source \u540e\u7acb\u5373\u8bfb source.validity\uff0cTypeError \u5411\u5916\u4f20\u64ad\uff08\u4e0d\u5728 catch \u5185\uff09",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'validity')",
+        "fields": []
+      }
+    }
+  },
+  "standard-evidence/observation-null-source-throws": {
+    "note": "standard-evidence.ts:94-105 null.validity \u540c\u6837\u629b TypeError\uff0cTypeError \u5411\u5916\u4f20\u64ad\uff08\u4e0d\u5728 catch \u5185\uff09",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'validity')",
+        "fields": []
+      }
+    }
+  },
+  "standard-evidence/context-without-revisions-throws": {
+    "note": "standard-evidence.ts:94-105 context.revisions.size \u5728\u6761\u6570\u68c0\u67e5\u4e2d\u8bfb\u53d6\uff0cTypeError \u5411\u5916\u4f20\u64ad\uff08\u4e0d\u5728 catch \u5185\uff09",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'size')",
+        "fields": []
+      }
+    }
+  },
+  "standard-evidence/requirements-undefined-throws": {
+    "note": "standard-evidence.ts:94-105 requirements.length \u5728 LIMIT \u68c0\u67e5\u4e2d\u8bfb\u53d6\uff0cTypeError \u5411\u5916\u4f20\u64ad\uff08\u4e0d\u5728 catch \u5185\uff09",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'length')",
+        "fields": []
+      }
+    }
+  },
+  "standard-evidence/accepts-missing-throws": {
+    "note": "standard-evidence.ts:94-105 req.accepts.length \u5728\u9700\u6c42\u6821\u9a8c\u4e2d\u8bfb\u53d6\uff0cTypeError \u5411\u5916\u4f20\u64ad\uff08\u4e0d\u5728 catch \u5185\uff09",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'length')",
+        "fields": []
+      }
+    }
+  },
+  "standard-evidence/falsy-values-resolved-distinctly": {
+    "note": "standard-evidence.ts:136-141 false/0 \u662f\u5408\u6cd5\u5df2\u77e5\u503c\uff0c\u6bcf\u952e\u5355\u4e2a\u5df2\u77e5\u503c\u4e0d\u8c03\u7528 equal",
+    "kind": "return",
+    "effects": []
+  },
+  "standard-evidence/status-matrix-missing-unknown-na-conflict": {
+    "note": "standard-evidence.ts:131-136 conflict \u952e equal(key,1,2) \u9996\u6b21\u4e0d\u7b49\u5373\u505c\uff08some \u77ed\u8def\uff09\uff0c\u8ba1\u6570 1",
+    "kind": "return",
+    "effects": [
+      [
+        "equal",
+        1
+      ]
+    ]
+  },
+  "standard-evidence/recommendation-in-proposals-never-adjudicates": {
+    "note": "standard-evidence.ts:118,122 proposals=default+recommendation \u7684\u5df2\u77e5\u89c2\u5bdf\uff1b\u9009\u62e9\u5faa\u73af\u8df3\u8fc7 recommendation \u4e14 origin \u4e0d\u88ab\u63a5\u53d7 -> NO_ACCEPTED_ORIGIN",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "items",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "x"
+                        }
+                      ],
+                      [
+                        "evidence",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ],
+                      [
+                        "proposals",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 2,
+                            "items": [
+                              [
+                                0,
+                                {
+                                  "t": "obj",
+                                  "v": [
+                                    [
+                                      "key",
+                                      {
+                                        "t": "str",
+                                        "v": "x"
+                                      }
+                                    ],
+                                    [
+                                      "origin",
+                                      {
+                                        "t": "str",
+                                        "v": "default"
+                                      }
+                                    ],
+                                    [
+                                      "source",
+                                      {
+                                        "t": "obj",
+                                        "v": [
+                                          [
+                                            "id",
+                                            {
+                                              "t": "str",
+                                              "v": "owner"
+                                            }
+                                          ],
+                                          [
+                                            "scope",
+                                            {
+                                              "t": "str",
+                                              "v": "tenant-a"
+                                            }
+                                          ],
+                                          [
+                                            "revision",
+                                            {
+                                              "t": "str",
+                                              "v": "r1"
+                                            }
+                                          ]
+                                        ]
+                                      }
+                                    ],
+                                    [
+                                      "state",
+                                      {
+                                        "t": "str",
+                                        "v": "known"
+                                      }
+                                    ],
+                                    [
+                                      "value",
+                                      {
+                                        "t": "num",
+                                        "v": "3ff0000000000000"
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ],
+                              [
+                                1,
+                                {
+                                  "t": "obj",
+                                  "v": [
+                                    [
+                                      "key",
+                                      {
+                                        "t": "str",
+                                        "v": "x"
+                                      }
+                                    ],
+                                    [
+                                      "origin",
+                                      {
+                                        "t": "str",
+                                        "v": "recommendation"
+                                      }
+                                    ],
+                                    [
+                                      "source",
+                                      {
+                                        "t": "obj",
+                                        "v": [
+                                          [
+                                            "id",
+                                            {
+                                              "t": "str",
+                                              "v": "owner"
+                                            }
+                                          ],
+                                          [
+                                            "scope",
+                                            {
+                                              "t": "str",
+                                              "v": "tenant-a"
+                                            }
+                                          ],
+                                          [
+                                            "revision",
+                                            {
+                                              "t": "str",
+                                              "v": "r1"
+                                            }
+                                          ]
+                                        ]
+                                      }
+                                    ],
+                                    [
+                                      "state",
+                                      {
+                                        "t": "str",
+                                        "v": "known"
+                                      }
+                                    ],
+                                    [
+                                      "value",
+                                      {
+                                        "t": "num",
+                                        "v": "4000000000000000"
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "unknown"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NO_ACCEPTED_ORIGIN"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": []
+  },
+  "standard-evidence/conflicting-known-tie-selects-all": {
+    "note": "standard-evidence.ts:131-136 equal \u9996\u4e2a\u4e0d\u7b49\u5373\u505c\uff1brank \u7f3a\u7701 0\uff0c\u4e24\u4e2a\u5e76\u5217\u90fd\u8fdb evidence",
+    "kind": "return",
+    "effects": [
+      [
+        "equal",
+        1
+      ]
+    ]
+  },
+  "standard-evidence/rank-disambiguates-higher-source": {
+    "note": "standard-evidence.ts:121-127 rank \u6309 source.id \u53d6 2/1\uff0cowner \u80dc\u51fa",
+    "kind": "return",
+    "effects": [
+      [
+        "rank",
+        2
+      ]
+    ]
+  },
+  "standard-evidence/rank-tie-keeps-both-conflict": {
+    "note": "standard-evidence.ts:125-127 rank \u540c\u5206\u5e76\u5217\uff0c\u4e24\u503c\u4e92\u4e0d\u7b49 -> conflict",
+    "kind": "return",
+    "effects": [
+      [
+        "rank",
+        2
+      ],
+      [
+        "equal",
+        1
+      ]
+    ]
+  },
+  "standard-evidence/first-known-value-returned-on-agreement": {
+    "note": "standard-evidence.ts:131-141 equal(true) \u540e\u65e0\u66f4\u591a\u5df2\u77e5\u503c -> resolved \u53d6\u7b2c\u4e00\u4e2a\u503c",
+    "kind": "return",
+    "effects": [
+      [
+        "equal",
+        1
+      ]
+    ]
+  },
+  "standard-evidence/unknown-and-known-selected-explicit-unknown": {
+    "note": "standard-evidence.ts:137 \u5df2\u77e5\u503c\u5b58\u5728\u4f46\u9009\u4e2d\u9879\u542b unknown -> EXPLICIT_UNKNOWN\uff08\u672a\u77e5\u4e0d\u8986\u76d6\u5df2\u77e5\uff09",
+    "kind": "return",
+    "effects": []
+  },
+  "standard-evidence/missing-key-no-observation": {
+    "note": "standard-evidence.ts:140 \u8be5\u952e\u65e0\u4efb\u4f55\u89c2\u5bdf -> missing/NO_OBSERVATION",
+    "kind": "return",
+    "effects": []
+  },
+  "standard-evidence/limit-maxitems-4096-empty-complete": {
+    "note": "standard-evidence.ts:97 \u7a7a\u8f93\u5165\u4e0e maxItems=4096 \u5408\u6cd5 -> complete \u4e14 items \u4e3a\u7a7a",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "items",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-explicit-chain-plus-undeclared": {
+    "note": "standard-evidence.ts:171-176 \u5931\u6548=changed \u222a \u65e0\u58f0\u660e\u952e \u222a \u4e0b\u6e38\u540e\u4ee3\uff1bstale/retained \u6309 keys \u539f\u987a\u5e8f",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "stale",
+          {
+            "t": "arr",
+            "v": {
+              "n": 5,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "str",
+                    "v": "source"
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "str",
+                    "v": "derived"
+                  }
+                ],
+                [
+                  2,
+                  {
+                    "t": "str",
+                    "v": "candidate"
+                  }
+                ],
+                [
+                  3,
+                  {
+                    "t": "str",
+                    "v": "untracked"
+                  }
+                ],
+                [
+                  4,
+                  {
+                    "t": "str",
+                    "v": "dependent"
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "retained",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "str",
+                    "v": "independent"
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-empty-changed-retains-all": {
+    "note": "standard-evidence.ts:172 changed \u4e3a\u7a7a\u65f6\u4e0d\u505a\u4fdd\u5b88\u5931\u6548\uff0c\u672a\u58f0\u660e\u952e\u4fdd\u7559",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "stale",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "retained",
+          {
+            "t": "arr",
+            "v": {
+              "n": 6,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "str",
+                    "v": "source"
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "str",
+                    "v": "derived"
+                  }
+                ],
+                [
+                  2,
+                  {
+                    "t": "str",
+                    "v": "candidate"
+                  }
+                ],
+                [
+                  3,
+                  {
+                    "t": "str",
+                    "v": "independent"
+                  }
+                ],
+                [
+                  4,
+                  {
+                    "t": "str",
+                    "v": "untracked"
+                  }
+                ],
+                [
+                  5,
+                  {
+                    "t": "str",
+                    "v": "dependent"
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-partial-change-propagates-downstream": {
+    "note": "standard-evidence.ts:175 \u62d3\u6251\u5e8f\u4f20\u64ad\uff1ac \u5931\u6548\u6cbf c->d \u4f20\u9012\uff0ca/b \u4e0d\u53d7\u5f71\u54cd",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "stale",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "str",
+                    "v": "c"
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "str",
+                    "v": "d"
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "retained",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "str",
+                    "v": "a"
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "str",
+                    "v": "b"
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-cycle-two": {
+    "note": "standard-evidence.ts:156-166 a<->b \u6709\u73af\uff0cdependencyOrder \u8fd4\u56de undefined -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-self-loop": {
+    "note": "standard-evidence.ts:156-166 a->a \u81ea\u73af -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-duplicate-declaration": {
+    "note": "standard-evidence.ts:156-166 \u540c\u4e00\u952e\u58f0\u660e\u4e24\u6b21 -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-duplicate-parent": {
+    "note": "standard-evidence.ts:156-166 dependsOn \u542b\u91cd\u590d\u7236\u952e -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-undeclared-key-in-declaration": {
+    "note": "standard-evidence.ts:156-166 \u58f0\u660e\u952e\u4e0d\u5728 keys \u5185 -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-unknown-parent": {
+    "note": "standard-evidence.ts:156-166 dependsOn \u5f15\u7528\u672a\u77e5\u952e -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-changed-not-in-keys": {
+    "note": "standard-evidence.ts:156-166 changed \u952e\u4e0d\u5728 keys \u5185 -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-duplicate-keys": {
+    "note": "standard-evidence.ts:156-166 keys \u542b\u91cd\u590d -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-blank-key": {
+    "note": "standard-evidence.ts:156-166 keys \u542b\u7a7a\u767d\u952e -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-empty-changed-key-not-in-keys": {
+    "note": "standard-evidence.ts:156-166 changed=['missing'] \u4e0d\u5728 keys -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-sparse-declarations-invalid": {
+    "note": "standard-evidence.ts:156-166 !dense(declarations) -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-sparse-depends-on-invalid": {
+    "note": "standard-evidence.ts:156-166 !dense(dependsOn) -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-limit-maxdependencies-zero-with-edge": {
+    "note": "standard-evidence.ts:154-165 \u8fb9\u6570 1 > maxDependencies 0 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-limit-keys-over-maxitems": {
+    "note": "standard-evidence.ts:154-165 keys.length 2 > maxItems 1 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-limit-cumulative-edges": {
+    "note": "standard-evidence.ts:154-165 \u7d2f\u8ba1\u8fb9\u6570 2 > maxDependencies 1\uff08\u9010\u58f0\u660e\u7d2f\u52a0\uff0c\u5148\u4e8e\u8be5\u58f0\u660e\u7684\u5f62\u72b6\u6821\u9a8c\uff09 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-limit-maxitems-invalid-negative": {
+    "note": "standard-evidence.ts:154-165 maxItems=-1 \u975e\u6cd5 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-limit-maxdependencies-invalid-negative": {
+    "note": "standard-evidence.ts:154-165 maxDependencies=-1 \u975e\u6cd5 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-limit-changed-over-maxitems": {
+    "note": "standard-evidence.ts:154-165 changed.length 2 > maxItems 1 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-limit-declarations-over-maxitems": {
+    "note": "standard-evidence.ts:154-165 declarations.length 2 > maxItems 1 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-limit-maxitems-exact": {
+    "note": "standard-evidence.ts:154-155 keys/changed \u5747\u6070\u597d\u7b49\u4e8e maxItems=1 \u4ecd\u5408\u6cd5",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "stale",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "str",
+                    "v": "a"
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "retained",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "standard-evidence/invalidate-long-chain-order-preserved": {
+    "note": "standard-evidence.ts:176 \u94fe\u5f0f\u4f20\u64ad\u8986\u76d6\u5168\u90e8\u952e\u4e14\u6309 keys \u539f\u987a\u5e8f\u8f93\u51fa",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "stale",
+          {
+            "t": "arr",
+            "v": {
+              "n": 5,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "str",
+                    "v": "a"
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "str",
+                    "v": "b"
+                  }
+                ],
+                [
+                  2,
+                  {
+                    "t": "str",
+                    "v": "c"
+                  }
+                ],
+                [
+                  3,
+                  {
+                    "t": "str",
+                    "v": "d"
+                  }
+                ],
+                [
+                  4,
+                  {
+                    "t": "str",
+                    "v": "e"
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "retained",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/empty-decisions-zero-limits-ready": {
+    "note": "standard-decision.ts:89 \u7a7a\u96c6\u5408\u5408\u6cd5\u4e14\u65e0 eligible -> ready",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "ready"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/priority-order-first-of-ties-next": {
+    "note": "standard-decision.ts:84-89 best \u53d6\u4e25\u683c\u66f4\u9ad8\u4f18\u5148\u7ea7\uff08\u540c\u5206\u4fdd\u7b2c\u4e00\u4e2a\uff09\uff1bdone/unused/optional \u4e0d\u8fdb\u5165\u5019\u9009",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 6,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "low"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "high"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  2,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "tie"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  3,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "done"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "satisfied"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "SATISFIED"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  4,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "unused"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "skipped"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NOT_APPLICABLE"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  5,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "optional"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "skipped"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NOT_REQUIRED"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "next"
+          }
+        ],
+        [
+          "key",
+          {
+            "t": "str",
+            "v": "high"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/same-priority-input-order-first": {
+    "note": "standard-decision.ts:85-87 \u540c\u4f18\u5148\u7ea7\u53d6\u8f93\u5165\u987a\u5e8f\u7b2c\u4e00\u4e2a eligible",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 3,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "tie"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "high"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  2,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "low"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "next"
+          }
+        ],
+        [
+          "key",
+          {
+            "t": "str",
+            "v": "tie"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/dependency-blocks-higher-priority": {
+    "note": "standard-decision.ts:66-78 \u4f9d\u8d56\u672a\u5c31\u7eea\u5373 blocked\uff0c\u4e0e\u81ea\u8eab satisfied/\u4f18\u5148\u7ea7\u65e0\u5173\uff1bblockedBy \u6309 dependsOn \u987a\u5e8f",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 3,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "grand"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "blocked"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "DEPENDENCY"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 1,
+                            "items": [
+                              [
+                                0,
+                                {
+                                  "t": "str",
+                                  "v": "child"
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "child"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "blocked"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "DEPENDENCY"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 1,
+                            "items": [
+                              [
+                                0,
+                                {
+                                  "t": "str",
+                                  "v": "parent"
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  2,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "parent"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "next"
+          }
+        ],
+        [
+          "key",
+          {
+            "t": "str",
+            "v": "parent"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/parent-satisfied-unblocks-grand": {
+    "note": "standard-decision.ts:79-80 \u7236\u94fe\u5168\u90e8 satisfied \u540e grand \u8fdb\u5165 eligible",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 3,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "grand"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "child"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "satisfied"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "SATISFIED"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  2,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "parent"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "satisfied"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "SATISFIED"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "next"
+          }
+        ],
+        [
+          "key",
+          {
+            "t": "str",
+            "v": "grand"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/all-satisfied-ready": {
+    "note": "standard-decision.ts:92 \u65e0 eligible/conflict/unresolved/blocked -> ready",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "a"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "satisfied"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "SATISFIED"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "b"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "satisfied"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "SATISFIED"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "ready"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/skipped-parent-blocks-child": {
+    "note": "standard-decision.ts:71-78 \u8df3\u8fc7\u4e0d\u7b49\u4e8e\u6ee1\u8db3\uff1aapplicable=no \u7684\u7236\u952e\u4e0d\u8fdb available",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "parent"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "skipped"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NOT_APPLICABLE"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "child"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "blocked"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "DEPENDENCY"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 1,
+                            "items": [
+                              [
+                                0,
+                                {
+                                  "t": "str",
+                                  "v": "parent"
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "blocked"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/optional-parent-satisfied-feeds-child": {
+    "note": "standard-decision.ts:73-75 required=no \u4e14 satisfied=yes \u4e14\u65e0\u963b\u585e\u65f6\u52a0\u5165 available",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "parent"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "skipped"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NOT_REQUIRED"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "child"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "next"
+          }
+        ],
+        [
+          "key",
+          {
+            "t": "str",
+            "v": "child"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/optional-parent-unsatisfied-blocks-child": {
+    "note": "standard-decision.ts:73-78 required=no \u4f46 satisfied=no \u4e0d\u8fdb available",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "parent"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "skipped"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NOT_REQUIRED"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "child"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "blocked"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "DEPENDENCY"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 1,
+                            "items": [
+                              [
+                                0,
+                                {
+                                  "t": "str",
+                                  "v": "parent"
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "blocked"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/unknown-applicability-unresolved": {
+    "note": "standard-decision.ts:69,77 uncertain\uff1a\u503c\u4e3a conflict \u624d\u8bb0 conflict\uff0c\u5426\u5219 unresolved\uff08\u672a\u77e5\u4e0d\u80fd\u4f2a\u9020 ready\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "x"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "unresolved"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "APPLICABILITY"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "unresolved"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/conflict-applicability-conflict": {
+    "note": "standard-decision.ts:69,77 uncertain\uff1a\u503c\u4e3a conflict \u624d\u8bb0 conflict\uff0c\u5426\u5219 unresolved\uff08\u672a\u77e5\u4e0d\u80fd\u4f2a\u9020 ready\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "x"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "conflict"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "APPLICABILITY"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "conflict"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/unknown-necessity-unresolved": {
+    "note": "standard-decision.ts:69,77 uncertain\uff1a\u503c\u4e3a conflict \u624d\u8bb0 conflict\uff0c\u5426\u5219 unresolved\uff08\u672a\u77e5\u4e0d\u80fd\u4f2a\u9020 ready\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "x"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "unresolved"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NECESSITY"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "unresolved"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/conflict-necessity-conflict": {
+    "note": "standard-decision.ts:69,77 uncertain\uff1a\u503c\u4e3a conflict \u624d\u8bb0 conflict\uff0c\u5426\u5219 unresolved\uff08\u672a\u77e5\u4e0d\u80fd\u4f2a\u9020 ready\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "x"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "conflict"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NECESSITY"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "conflict"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/unknown-satisfaction-unresolved": {
+    "note": "standard-decision.ts:69,77 uncertain\uff1a\u503c\u4e3a conflict \u624d\u8bb0 conflict\uff0c\u5426\u5219 unresolved\uff08\u672a\u77e5\u4e0d\u80fd\u4f2a\u9020 ready\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "x"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "unresolved"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "SATISFACTION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "unresolved"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/conflict-satisfaction-conflict-status": {
+    "note": "standard-decision.ts:69,77 uncertain\uff1a\u503c\u4e3a conflict \u624d\u8bb0 conflict\uff0c\u5426\u5219 unresolved\uff08\u672a\u77e5\u4e0d\u80fd\u4f2a\u9020 ready\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "x"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "conflict"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "SATISFACTION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "conflict"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/required-unknown-with-satisfied-yes-unresolved": {
+    "note": "standard-decision.ts:69,77 uncertain\uff1a\u503c\u4e3a conflict \u624d\u8bb0 conflict\uff0c\u5426\u5219 unresolved\uff08\u672a\u77e5\u4e0d\u80fd\u4f2a\u9020 ready\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "x"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "unresolved"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NECESSITY"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "unresolved"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/not-applicable-dominates-other-uncertainty": {
+    "note": "standard-decision.ts:71 applicable=no \u6700\u5148\u77ed\u8def\uff0crequired/satisfied \u4e0d\u518d\u6c42\u503c -> ready",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "x"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "skipped"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NOT_APPLICABLE"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "ready"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/blocked-by-lists-unavailable-parents-in-order": {
+    "note": "standard-decision.ts:67 blockedBy \u6309 dependsOn \u987a\u5e8f\u4fdd\u7559\u672a\u5c31\u7eea\u7236\u952e",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 4,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "p1"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "skipped"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NOT_APPLICABLE"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "p2"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "satisfied"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "SATISFIED"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  2,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "p3"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "skipped"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NOT_APPLICABLE"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  3,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "child"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "blocked"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "DEPENDENCY"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 2,
+                            "items": [
+                              [
+                                0,
+                                {
+                                  "t": "str",
+                                  "v": "p1"
+                                }
+                              ],
+                              [
+                                1,
+                                {
+                                  "t": "str",
+                                  "v": "p3"
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "blocked"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/satisfied-but-blocked-is-blocked": {
+    "note": "standard-decision.ts:78 satisfied=yes \u4f46\u4f9d\u8d56\u672a\u5c31\u7eea\u4ecd blocked\uff1b\u7236\u952e eligible \u6210\u4e3a next",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "child"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "blocked"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "DEPENDENCY"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 1,
+                            "items": [
+                              [
+                                0,
+                                {
+                                  "t": "str",
+                                  "v": "parent"
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "parent"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "next"
+          }
+        ],
+        [
+          "key",
+          {
+            "t": "str",
+            "v": "parent"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/eligible-beats-ready-status-selection": {
+    "note": "standard-decision.ts:89 \u5b58\u5728 eligible \u5373\u8fd4\u56de next\uff0c\u4e0e satisfied \u884c\u5171\u5b58",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "done"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "satisfied"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "SATISFIED"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "ask"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "next"
+          }
+        ],
+        [
+          "key",
+          {
+            "t": "str",
+            "v": "ask"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/duplicate-decision-invalid": {
+    "note": "standard-decision.ts:48-49 byKey.has(key) \u91cd\u590d -> INVALID_DECISION",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DECISION"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/priority-infinity-invalid": {
+    "note": "standard-decision.ts:48-49 Number.isFinite(Infinity)=false -> INVALID_DECISION",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DECISION"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/priority-nan-invalid": {
+    "note": "standard-decision.ts:48-49 Number.isFinite(NaN)=false -> INVALID_DECISION",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DECISION"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/blank-key-invalid": {
+    "note": "standard-decision.ts:48-49 !key.trim() -> INVALID_DECISION",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DECISION"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/unknown-condition-invalid": {
+    "note": "standard-decision.ts:48-49 'maybe' \u4e0d\u5728\u56db\u6001 -> INVALID_DECISION",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DECISION"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/priority-missing-invalid": {
+    "note": "standard-decision.ts:48-49 priority \u7f3a\u5931\u5373 undefined\uff0cisFinite=false -> INVALID_DECISION",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DECISION"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/sparse-decisions-invalid": {
+    "note": "standard-decision.ts:48-49 !dense(decisions)\uff08ts:43\uff09 -> INVALID_DECISION",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DECISION"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/dependency-cycle-two-invalid": {
+    "note": "standard-decision.ts:57-62 a<->b \u6709\u73af -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/self-dependency-invalid": {
+    "note": "standard-decision.ts:57-62 a->a \u81ea\u73af -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/duplicate-depends-on-invalid": {
+    "note": "standard-decision.ts:57-62 dependsOn \u542b\u91cd\u590d -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/unknown-depends-on-invalid": {
+    "note": "standard-decision.ts:57-62 dependsOn \u5f15\u7528\u672a\u77e5\u952e -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/sparse-depends-on-invalid": {
+    "note": "standard-decision.ts:57-62 !dense(dependsOn)\uff08\u7a7a\u6d1e\u4e0b\u6807\u4e0d\u662f\u81ea\u6709\u5c5e\u6027\uff09 -> INVALID_DEPENDENCY",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_DEPENDENCY"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/limit-decisions-over-maxitems": {
+    "note": "standard-decision.ts:42,55-56 decisions.length 2 > maxItems 1 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/limit-maxitems-negative": {
+    "note": "standard-decision.ts:42,55-56 maxItems=-1 \u975e\u6cd5 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/limit-maxdependencies-negative": {
+    "note": "standard-decision.ts:42,55-56 maxDependencies=-1 \u975e\u6cd5 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/limit-cumulative-edges": {
+    "note": "standard-decision.ts:42,55-56 \u7d2f\u8ba1\u8fb9\u6570 2 > maxDependencies 1 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/limit-maxitems-exact-one-decision": {
+    "note": "standard-decision.ts:42 decisions.length \u6070\u597d\u7b49\u4e8e maxItems=1 \u5408\u6cd5",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "a"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "next"
+          }
+        ],
+        [
+          "key",
+          {
+            "t": "str",
+            "v": "a"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/empty-decisions-standard-limits-ready": {
+    "note": "standard-decision.ts:89-93 \u7a7a\u51b3\u7b56\u96c6\u76f4\u63a5 ready",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "ready"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-decision/higher-priority-eligible-beats-lower": {
+    "note": "standard-decision.ts:85-87 \u4e25\u683c\u66f4\u9ad8\u7684 priority \u80dc\u51fa",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "rows",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "a"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "key",
+                        {
+                          "t": "str",
+                          "v": "b"
+                        }
+                      ],
+                      [
+                        "disposition",
+                        {
+                          "t": "str",
+                          "v": "eligible"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "NEEDS_DECISION"
+                        }
+                      ],
+                      [
+                        "blockedBy",
+                        {
+                          "t": "arr",
+                          "v": {
+                            "n": 0,
+                            "items": []
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "next"
+          }
+        ],
+        [
+          "key",
+          {
+            "t": "str",
+            "v": "b"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/source-failed-failure": {
+    "note": "standard-candidates.ts:80 source.status='failed' -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "SOURCE_FAILED"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/stale-scope-source": {
+    "note": "standard-candidates.ts:79 source.scope !== current.scope -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "STALE_SOURCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/stale-revision-source": {
+    "note": "standard-candidates.ts:79 source.revision !== current.revision -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "STALE_SOURCE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/stale-candidate-entry": {
+    "note": "standard-candidates.ts:98-99 \u5019\u9009 scope \u4e0d\u7b26 -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "STALE_CANDIDATE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/duplicate-entry-id-invalid": {
+    "note": "standard-candidates.ts:96 ids.has(id) \u91cd\u590d -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_CANDIDATE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/entry-id-constructor-invalid": {
+    "note": "semantic-data.ts:10 opaqueId \u6392\u9664 'constructor' -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_CANDIDATE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/entry-id-prototype-invalid": {
+    "note": "semantic-data.ts:10 opaqueId \u6392\u9664 'prototype' -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_CANDIDATE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/entry-id-blank-invalid": {
+    "note": "semantic-data.ts:10 id \u542b\u7a7a\u683c\u4e0d\u5339\u914d\u6b63\u5219 -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_CANDIDATE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/entry-missing-value-invalid": {
+    "note": "standard-candidates.ts:96 \u7f3a\u81ea\u6709 value \u5c5e\u6027 -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_CANDIDATE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/sparse-entries-invalid": {
+    "note": "standard-candidates.ts:96 Object.hasOwn(entries,1)=false\uff08\u7a7a\u6d1e\uff09 -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_CANDIDATE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/null-entry-invalid": {
+    "note": "standard-candidates.ts:96 !entry\uff08null \u4e3a\u5047\u503c\uff09 -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_CANDIDATE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/label-blank-invalid": {
+    "note": "standard-candidates.ts:83 text('  ')=false -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_CANDIDATE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/labels-duplicate-invalid": {
+    "note": "standard-candidates.ts:83 \u6807\u7b7e\u91cd\u590d -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_CANDIDATE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/scope-blank-invalid": {
+    "note": "standard-candidates.ts:78 text(' ')=false -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_CANDIDATE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/entries-dict-not-array-invalid": {
+    "note": "standard-candidates.ts:94-94 select \u629b DH_STD_QUERY_INVALID_INPUT\uff0c\u88ab catch \u6620\u5c04\u4e3a\u5f53\u524d\u5931\u8d25\u7801 INVALID_CANDIDATE -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "INVALID_CANDIDATE"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/projection-priority-infinite-failure": {
+    "note": "standard-candidates.ts:115 Number.isFinite(Infinity)=false -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "PROJECTION_FAILED"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/projection-priority-string-failure": {
+    "note": "standard-candidates.ts:115 typeof priority !== 'number' -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "PROJECTION_FAILED"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/projection-cells-wrong-length-failure": {
+    "note": "standard-candidates.ts:118 cells.length !== labels.length -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "PROJECTION_FAILED"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/projection-recommended-without-reason-failure": {
+    "note": "standard-candidates.ts:117 recommended===true \u5fc5\u987b\u5e26 reason -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "PROJECTION_FAILED"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/projection-blank-label-failure": {
+    "note": "standard-candidates.ts:115 text('  ')=false -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "PROJECTION_FAILED"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/projection-cells-oversize-failure": {
+    "note": "standard-candidates.ts:120 Buffer.byteLength('\u5b57'.repeat(400))=1200 > 1024 -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "PROJECTION_FAILED"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/assessment-unknown-reason-blank-failure": {
+    "note": "standard-candidates.ts:104 text('  ')=false -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "ASSESSMENT_FAILED"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/assessment-status-bogus-failure": {
+    "note": "standard-candidates.ts:104 'maybe' \u4e0d\u5728 excluded/unknown -> \u5931\u8d25\u5bf9\u8c61",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "ASSESSMENT_FAILED"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/assessment-non-object-failure": {
+    "note": "standard-candidates.ts:56-66,84-85,100-107 record(7)=false -> ASSESSMENT_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "ASSESSMENT_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "assess",
+        1
+      ]
+    ],
+    "events": []
+  },
+  "standard-candidates/assessment-array-failure": {
+    "note": "standard-candidates.ts:56-66,84-85,100-107 record([])=false -> ASSESSMENT_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "ASSESSMENT_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "assess",
+        1
+      ]
+    ],
+    "events": []
+  },
+  "standard-candidates/limit-entries-4097": {
+    "note": "standard-candidates.ts:77,82,132 entries.length 4097 > 4096 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/limit-labels-33": {
+    "note": "standard-candidates.ts:77,82,132 comparisonLabels.length 33 > 32 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/maxreturned-257-limit": {
+    "note": "standard-candidates.ts:77,82,132 validLimit(257, 256)=false -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/maxvisited-4097-limit": {
+    "note": "standard-candidates.ts:77,82,132 validLimit(4097, 4096)=false -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/json-bytes-exact-65537-limit": {
+    "note": "standard-candidates.ts:77,82,132 Buffer.byteLength(JSON.stringify({options, comparison}))=65537 > 65536 -> LIMIT",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "LIMIT"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "assess",
+        256
+      ],
+      [
+        "project",
+        256
+      ]
+    ]
+  },
+  "standard-candidates/assess-failed-stops-before-projection": {
+    "note": "standard-candidates.ts:56-66,84-85,100-107 assess \u8fd4\u56de failed\uff0c\u6295\u5f71\u4ece\u4e0d\u542f\u52a8\uff08effect-counter \u53ea\u8bb0\u5f55\u88ab\u89e6\u53d1\u7684\u540d\u79f0\uff0c\u65e0 0 \u8ba1\u6570\u6761\u76ee\uff09 -> ASSESSMENT_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "ASSESSMENT_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "assess",
+        2
+      ]
+    ],
+    "events": []
+  },
+  "standard-candidates/assess-throw-failure": {
+    "note": "standard-candidates.ts:56-66,84-85,100-107 assess \u629b\u51fa\u4e1a\u52a1\u5f02\u5e38\u88ab catch \u6355\u83b7 -> ASSESSMENT_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "ASSESSMENT_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "assess",
+        1
+      ]
+    ],
+    "events": []
+  },
+  "standard-candidates/project-throw-failure": {
+    "note": "standard-candidates.ts:56-66,84-85,100-107 project \u629b\u51fa\u4e1a\u52a1\u5f02\u5e38\u88ab catch \u6355\u83b7\uff08\u4e24\u5019\u9009\u5747\u5148\u7ecf assess\uff09 -> PROJECTION_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "PROJECTION_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "assess",
+        2
+      ],
+      [
+        "project",
+        2
+      ]
+    ],
+    "events": [
+      [
+        0,
+        "project",
+        {
+          "t": "str",
+          "v": "good"
+        }
+      ],
+      [
+        1,
+        "project",
+        {
+          "t": "str",
+          "v": "bad"
+        }
+      ]
+    ]
+  },
+  "standard-candidates/assess-async-not-invoked": {
+    "note": "standard-candidates.ts:56-66,84-85,100-107 isAsyncFunction(assess) \u5728\u8c03\u7528\u524d\u62d2\u7edd -> ASSESSMENT_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "ASSESSMENT_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [],
+    "events": []
+  },
+  "standard-candidates/project-async-not-invoked": {
+    "note": "standard-candidates.ts:56-66,84-85,100-107 isAsyncFunction(project) \u5728\u8c03\u7528\u524d\u62d2\u7edd -> PROJECTION_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "PROJECTION_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [],
+    "events": []
+  },
+  "standard-candidates/assess-returns-rejected-promise-failure": {
+    "note": "standard-candidates.ts:56-66,84-85,100-107 record(Promise)=false\uff08\u62d2\u7edd\u53ea\u88ab\u89c2\u5bdf\uff09 -> ASSESSMENT_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "ASSESSMENT_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "assess",
+        1
+      ]
+    ],
+    "events": []
+  },
+  "standard-candidates/project-returns-rejected-promise-failure": {
+    "note": "standard-candidates.ts:56-66,84-85,100-107 record(Promise)=false\uff08\u8be5\u5019\u9009\u5148\u7ecf assess\uff09 -> PROJECTION_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "failed"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "str",
+            "v": "PROJECTION_FAILED"
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "assess",
+        1
+      ],
+      [
+        "project",
+        1
+      ]
+    ],
+    "events": []
+  },
+  "standard-candidates/entries-missing-throws": {
+    "note": "standard-candidates.ts:76-82 source.entries.length \u5728\u6761\u6570\u68c0\u67e5\u4e2d\u8bfb\u53d6\uff0cTypeError \u5411\u5916\u4f20\u64ad",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'length')",
+        "fields": []
+      }
+    }
+  },
+  "standard-candidates/comparisonlabels-missing-throws": {
+    "note": "standard-candidates.ts:76-82 labels.length \u5728 LIMIT \u68c0\u67e5\u4e2d\u8bfb\u53d6\uff0cTypeError \u5411\u5916\u4f20\u64ad",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'length')",
+        "fields": []
+      }
+    }
+  },
+  "standard-candidates/empty-entries-complete-empty": {
+    "note": "standard-candidates.ts:133-135 \u7a7a\u5019\u9009\u96c6\u4e14 complete -> status empty\uff1bcomparison \u4ecd\u643a\u5e26\u6807\u7b7e\u884c",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "empty"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "scope",
+          {
+            "t": "str",
+            "v": "tenant-a"
+          }
+        ],
+        [
+          "revision",
+          {
+            "t": "str",
+            "v": "r2"
+          }
+        ],
+        [
+          "visited",
+          {
+            "t": "num",
+            "v": "0000000000000000"
+          }
+        ],
+        [
+          "entries",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "options",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "comparison",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "label",
+                        {
+                          "t": "str",
+                          "v": "Value"
+                        }
+                      ],
+                      [
+                        "cells",
+                        {
+                          "t": "obj",
+                          "v": []
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "issues",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "incompleteReasons",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/exact-budget-complete-recommended": {
+    "note": "standard-candidates.ts:129 complete \u65f6\u4fdd\u7559 recommended: true\uff1b\u9884\u7b97\u6070\u597d\u7528\u6ee1\u4ecd complete",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "available"
+          }
+        ],
+        [
+          "complete",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "scope",
+          {
+            "t": "str",
+            "v": "tenant-a"
+          }
+        ],
+        [
+          "revision",
+          {
+            "t": "str",
+            "v": "r2"
+          }
+        ],
+        [
+          "visited",
+          {
+            "t": "num",
+            "v": "3ff0000000000000"
+          }
+        ],
+        [
+          "entries",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "id",
+                        {
+                          "t": "str",
+                          "v": "one"
+                        }
+                      ],
+                      [
+                        "scope",
+                        {
+                          "t": "str",
+                          "v": "tenant-a"
+                        }
+                      ],
+                      [
+                        "revision",
+                        {
+                          "t": "str",
+                          "v": "r2"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "num",
+                          "v": "3ff0000000000000"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "options",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "id",
+                        {
+                          "t": "str",
+                          "v": "one"
+                        }
+                      ],
+                      [
+                        "label",
+                        {
+                          "t": "str",
+                          "v": "one"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "DOMAIN_PREFERENCE"
+                        }
+                      ],
+                      [
+                        "recommended",
+                        {
+                          "t": "bool",
+                          "v": true
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "comparison",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "label",
+                        {
+                          "t": "str",
+                          "v": "Value"
+                        }
+                      ],
+                      [
+                        "cells",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "one",
+                              {
+                                "t": "str",
+                                "v": "1"
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "issues",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "incompleteReasons",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "standard-candidates/assessment-unknown-marks-incomplete": {
+    "note": "standard-candidates.ts:108-111 unknown \u8bc4\u4f30\u8bb0\u5165 issues \u5e76\u8ffd\u52a0 ASSESSMENT_UNKNOWN\uff0ccomplete=false",
+    "kind": "return",
+    "effects": [
+      [
+        "assess",
+        3
+      ],
+      [
+        "project",
+        2
+      ]
+    ]
+  },
+  "standard-candidates/maxreturned-exact-256-available": {
+    "note": "standard-candidates.ts:91-92 maxReturned=256 \u6070\u597d\u88ab 256 \u4e2a\u5019\u9009\u586b\u6ee1\u4e14\u672b\u5143\u7d20\u89e6\u53d1\uff0c\u4ecd complete",
+    "kind": "return",
+    "effects": [
+      [
+        "assess",
+        256
+      ],
+      [
+        "project",
+        256
+      ]
+    ]
+  },
+  "standard-candidates/json-bytes-exact-65536-boundary-available": {
+    "note": "standard-candidates.ts:132 \u5224\u636e\u662f\u4e25\u683c\u5927\u4e8e\uff1a\u6070\u597d 65536 \u5b57\u8282\u4ecd\u63a5\u53d7",
+    "kind": "return",
+    "effects": [
+      [
+        "assess",
+        256
+      ],
+      [
+        "project",
+        256
+      ]
+    ]
+  },
+  "standard-candidates/available-sorted-stable-and-issues": {
+    "note": "standard-candidates.ts:113-131 \u6295\u5f71\u6309\u8bbf\u95ee\u987a\u5e8f\u8c03\u7528\uff08low/high/tie\uff09\uff0c\u6309 priority \u964d\u5e8f\u7a33\u5b9a\u6392\u5e8f\uff1bbad \u88ab excluded \u8bb0\u5165 issues",
+    "kind": "return",
+    "effects": [
+      [
+        "assess",
+        4
+      ],
+      [
+        "project",
+        3
+      ]
+    ],
+    "events": [
+      [
+        0,
+        "project",
+        {
+          "t": "str",
+          "v": "low"
+        }
+      ],
+      [
+        1,
+        "project",
+        {
+          "t": "str",
+          "v": "high"
+        }
+      ],
+      [
+        2,
+        "project",
+        {
+          "t": "str",
+          "v": "tie"
+        }
+      ]
+    ]
+  }
+}

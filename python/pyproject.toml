@@ -7,13 +7,14 @@ name = "domain-harness"
 version = "0.1.0"
 description = "DomainHarness Python core SDK (v0.1.0)"
 requires-python = ">=3.12"
-# A02 keeps runtime dependencies empty: A02 base value protocol uses stdlib only.
-# YAML candidate for B02 (registered, NOT a runtime dependency of A02):
-#   PyYAML == 6.0.5 (requires_python >=3.10), restricted SafeLoader to be configured by B02.
-#   Verified on PyPI JSON (https://pypi.org/pypi/PyYAML/json) on 2026-12-26:
-#   cp312 and cp313 wheels exist for Windows x86_64/ARM64 and Linux manylinux x86_64/aarch64.
+# L2 §1: A02 registers the YAML runtime dependency after locking the compatible version and
+# platform artifacts; B02 configures the restricted loader on top of it (scalar parsing,
+# duplicate keys, aliases).
+#   PyYAML == 6.0.5 (requires_python >=3.10). Version and artifacts verified on PyPI JSON
+#   (https://pypi.org/pypi/PyYAML/json) on 2026-12-26: cp312 and cp313 wheels exist for
+#   Windows x86_64/ARM64 and Linux manylinux x86_64/aarch64.
 #   Full artifact names and sha256 digests are recorded in src/domain_harness/base/README.md.
-dependencies = []
+dependencies = ["PyYAML==6.0.5"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "build>=1.2", "hatchling>=1.27"]

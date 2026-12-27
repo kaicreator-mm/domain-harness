@@ -1,0 +1,122 @@
+{
+  "base-number-to-string/1e-6": {
+    "note": "ECMA-262 Number::toString notation selection: shortest round-trip digits s=1 (k=1), decimal point n=-5. Rule '-6 < n <= 0' holds -> fixed point '0.' + 5 zeros + digits = 0.000001. 1e-6 is exactly the fixed-point lower boundary; one decade down (1e-7, n=-6) the rule fails and exponential notation applies.",
+    "kind": "return",
+    "value": { "t": "str", "v": "0.000001" }
+  },
+  "base-number-to-string/-1e-6": {
+    "note": "Sign rule: x < 0 -> '-' + Number::toString(-x). Magnitude formats like 1e-6: s=1 (k=1), n=-5, rule '-6 < n <= 0' -> fixed point.",
+    "kind": "return",
+    "value": { "t": "str", "v": "-0.000001" }
+  },
+  "base-number-to-string/9.999999e-7": {
+    "note": "Shortest round-trip digits s=9999999 (k=7, no 6-digit decimal is within half an ulp of this double), decimal point n=-6 (9.999999e-7 = 9999999 * 10^(n-7)). Rule '-6 < n <= 0' fails (n=-6 is not > -6) -> exponential: digits 9.999999, e = n-1 = -7 -> 9.999999e-7. Sits just below the 1e-6 fixed-point boundary.",
+    "kind": "return",
+    "value": { "t": "str", "v": "9.999999e-7" }
+  },
+  "base-number-to-string/-9.999999e-7": {
+    "note": "Sign rule plus exponential formatting as for 9.999999e-7 (s=9999999, k=7, n=-6, e=-7).",
+    "kind": "return",
+    "value": { "t": "str", "v": "-9.999999e-7" }
+  },
+  "base-number-to-string/1.5e-6": {
+    "note": "Shortest round-trip digits s=15 (k=2), decimal point n=-5 (1.5e-6 = 15 * 10^(n-2)). Rule '-6 < n <= 0' holds -> fixed point 0.0000015.",
+    "kind": "return",
+    "value": { "t": "str", "v": "0.0000015" }
+  },
+  "base-number-to-string/-1.5e-6": {
+    "note": "Sign rule plus fixed-point formatting as for 1.5e-6 (s=15, k=2, n=-5).",
+    "kind": "return",
+    "value": { "t": "str", "v": "-0.0000015" }
+  },
+  "base-number-to-string/1e-7": {
+    "note": "Shortest round-trip digits s=1 (k=1), decimal point n=-6. Rule '-6 < n <= 0' fails (n=-6 is not > -6) -> exponential '1e-7' (e = n-1 = -7). This is the exponential side of the lower boundary; 1e-6 (n=-5) still prints fixed-point.",
+    "kind": "return",
+    "value": { "t": "str", "v": "1e-7" }
+  },
+  "base-number-to-string/-1e-7": {
+    "note": "Sign rule plus exponential formatting as for 1e-7 (s=1, k=1, n=-6, e=-7).",
+    "kind": "return",
+    "value": { "t": "str", "v": "-1e-7" }
+  },
+  "base-number-to-string/1e-5": {
+    "note": "Shortest round-trip digits s=1 (k=1), decimal point n=-4. Rule '-6 < n <= 0' holds -> fixed point 0.00001. Comfortably inside the fixed-point range, guarding against off-by-more-than-one boundary mutations.",
+    "kind": "return",
+    "value": { "t": "str", "v": "0.00001" }
+  },
+  "base-number-to-string/-1e-5": {
+    "note": "Sign rule plus fixed-point formatting as for 1e-5 (s=1, k=1, n=-4).",
+    "kind": "return",
+    "value": { "t": "str", "v": "-0.00001" }
+  },
+  "base-number-to-string/1e20": {
+    "note": "Shortest round-trip digits s=1 (k=1), decimal point n=21 (1e20 = 2^20 * 5^20 is exact, 5^20 = 95367431640625 < 2^53). Rule 'k <= n <= 21' holds -> digits + 20 zeros = 100000000000000000000. 1e20 is exactly the fixed-point upper boundary; 1e21 (n=22) switches to exponential.",
+    "kind": "return",
+    "value": { "t": "str", "v": "100000000000000000000" }
+  },
+  "base-number-to-string/-1e20": {
+    "note": "Sign rule plus fixed-point formatting as for 1e20 (s=1, k=1, n=21).",
+    "kind": "return",
+    "value": { "t": "str", "v": "-100000000000000000000" }
+  },
+  "base-number-to-string/1.5e20": {
+    "note": "Shortest round-trip digits s=15 (k=2), decimal point n=21 (1.5e20 = 3 * 2^19 * 5^20 is exact; no 1-digit decimal rounds to this double). Rule 'k <= n <= 21' holds -> digits + 19 zeros.",
+    "kind": "return",
+    "value": { "t": "str", "v": "150000000000000000000" }
+  },
+  "base-number-to-string/-1.5e20": {
+    "note": "Sign rule plus fixed-point formatting as for 1.5e20 (s=15, k=2, n=21).",
+    "kind": "return",
+    "value": { "t": "str", "v": "-150000000000000000000" }
+  },
+  "base-number-to-string/123456789012345680000": {
+    "note": "Shortest round-trip digits of the nearest double are s=12345678901234568 (k=17), decimal point n=21. Rule 'k <= n <= 21' holds -> digits + 4 zeros = 123456789012345680000 (k=17 < n=21 exercises the trailing-zero branch with multi-digit s, unlike 1e20).",
+    "kind": "return",
+    "value": { "t": "str", "v": "123456789012345680000" }
+  },
+  "base-number-to-string/-123456789012345680000": {
+    "note": "Sign rule plus fixed-point formatting as for 123456789012345680000 (s=12345678901234568, k=17, n=21).",
+    "kind": "return",
+    "value": { "t": "str", "v": "-123456789012345680000" }
+  },
+  "base-number-to-string/1e21": {
+    "note": "Shortest round-trip digits s=1 (k=1), decimal point n=22. Both fixed-point rules ('k <= n <= 21' and '0 < n <= 21') fail -> exponential '1e+21' (e = n-1 = 21, '+' sign, no leading zero). This is the exponential side of the upper boundary; 1e20 (n=21) still prints fixed-point.",
+    "kind": "return",
+    "value": { "t": "str", "v": "1e+21" }
+  },
+  "base-number-to-string/-1e21": {
+    "note": "Sign rule plus exponential formatting as for 1e21 (s=1, k=1, n=22, e=21).",
+    "kind": "return",
+    "value": { "t": "str", "v": "-1e+21" }
+  },
+  "base-number-to-string/neg-zero": {
+    "note": "ECMA-262 Number::toString: for -0 the algorithm returns '0' before any sign handling (String(-0) === '0'; the wire carries the distinct -0 bit pattern 8000000000000000, so the Python side must also drop the sign at zero).",
+    "kind": "return",
+    "value": { "t": "str", "v": "0" }
+  },
+  "base-number-to-string/zero": {
+    "note": "ECMA-262 Number::toString: for +0 returns '0' (s=1, k=1, n=1 path never reached; zero is decided first).",
+    "kind": "return",
+    "value": { "t": "str", "v": "0" }
+  },
+  "base-number-to-string/5e-324": {
+    "note": "Smallest positive subnormal (2^-1074, exact). Shortest round-trip digits s=5 (k=1), decimal point n=-323. All fixed-point rules fail by far -> exponential with e = n-1 = -324, lowercase 'e', '-' sign, no zero padding: 5e-324.",
+    "kind": "return",
+    "value": { "t": "str", "v": "5e-324" }
+  },
+  "base-number-to-string/-5e-324": {
+    "note": "Sign rule plus exponential formatting as for 5e-324 (s=5, k=1, n=-323, e=-324).",
+    "kind": "return",
+    "value": { "t": "str", "v": "-5e-324" }
+  },
+  "base-number-to-string/1.7976931348623157e308": {
+    "note": "Largest finite double ((2^53-1) * 2^971, exact). Shortest round-trip digits s=17976931348623157 (k=17), decimal point n=309. All fixed-point rules fail -> exponential: digits 1.7976931348623157, e = n-1 = 308 -> 1.7976931348623157e+308.",
+    "kind": "return",
+    "value": { "t": "str", "v": "1.7976931348623157e+308" }
+  },
+  "base-number-to-string/-1.7976931348623157e308": {
+    "note": "Sign rule plus exponential formatting as for 1.7976931348623157e308 (s=17976931348623157, k=17, n=309, e=308).",
+    "kind": "return",
+    "value": { "t": "str", "v": "-1.7976931348623157e+308" }
+  }
+}
