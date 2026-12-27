@@ -103,6 +103,14 @@
   - 后续提交（见 git log）：为两条预算用例的 note 补上依据文件引用并重录（a/b sha256
     `f39e5d6da9329b96f53db77cf94448eb251fb7b353efa42622d806bc2cfda1f1`，`expected` 与
     提交 D 逐条相同，仅该两条 `manual`/`digest` 变化，`manual_mismatch` 保持为空）。
+- 第二轮（VAL-N01-1，回应独立 Validation「202 当成功」注入未被覆盖）按同一协议重走：
+  提交 A′ `3fc195fe`（场景补 `external-transport/response/status-202`——`status-204`
+  已在参照中——+ 初版手工期望，note 引用 `standard-workflow-http.ts:10-12`，先于录制）；
+  提交 B′ `668cbec5`（首录 179 条：a/b sha256
+  `d9d460e0456153ea3b02bab04a253d899c989c49577c6b2fa2a7346cb607331c`，`manual_mismatch`
+  为空，一次命中）。族直方图：external-endpoint 59 / external-transport 41 /
+  external-run 62 / external-boundary 17。原有 178 条的 `expected` 与提交
+  `7f2961fc` 终版逐条相同（比对脚本输出见汇报）。
 - **草稿区首录没有保留**（草稿历史里修正与场景修复混在同一提交，不符合手工期望协议）；
   正式工位按协议顺序重新走了一遍四步提交，首录使用初版手工期望与最终版场景。比对脚本
   证明提交 B 与提交 D 的 178 条记录 `expected` 逐条相同（178/178），仅被修正条目的
@@ -117,25 +125,25 @@
 ## 验证入口与实测数字（合并树 `dd67d36b`，解释器 3.13.12 / 3.12.13）
 
 - 任务入口 `python -B -m pytest -q -p no:cacheprovider python/tests/external/`：
-  **235 passed、0 警告**（3.13.12 与 3.12.13 同数）。按文件实测条数（`--collect-only -q`）：
+  **238 passed、0 警告**（3.13.12 与 3.12.13 同数）。按文件实测条数（`--collect-only -q`）：
 
   | 文件 | 条数 |
   |---|---|
-  | `test_reference.py`（178 条逐条重放 + 套件级覆盖断言） | 183 |
+  | `test_reference.py`（179 条逐条重放 + 套件级覆盖断言） | 184 |
   | `test_reference_integrity.py`（双录一致、manifest、活文件交叉核对 + 四负例） | 13 |
   | `test_surface.py`（API.tsv/成员/签名/TypedDict/Protocol/根公开面） | 9 |
-  | `test_behavior.py`（按族语义与变异敏感断言） | 23 |
+  | `test_behavior.py`（按族语义与变异敏感断言；含 VAL-N01-1 的 202/204 边界与传输前取消） | 25 |
   | `test_typing.py`（assert_type 样例与负形状） | 7 |
-  | 合计 | **235** |
+  | 合计 | **238** |
 
 - oracle `python/validation/oracle/`：**238 passed**。
-- 整树一次收集 `python`：**5509 passed、0 警告**（版本分支 `a9592cd8` 基线 5274 +
-  本模块 235）；3.13 与 3.12 各跑一次，同数。
+- 整树一次收集 `python`：**5512 passed、0 警告**（版本分支 `a9592cd8` 基线 5274 +
+  本模块 238）；3.13 与 3.12 各跑一次，同数。
 - Python 3.12 环境：`uv venv --python 3.12`，装 pytest/pyyaml/build/hatchling
   （B01 wheel 测试声明的 dev extra）。
 - 门禁：`python/` 无警告过滤记号；写集内无占位符记号（整词匹配）。
 
-### 变异自证（9 处实现变异，逐处被下列测试捕获后恢复）
+### 变异自证（11 处实现变异，逐处被下列测试捕获后恢复）
 
 | # | 变异 | 捕获用例 |
 |---|---|---|
@@ -148,3 +156,5 @@
 | 7 | COMPLETE 不再要求自有 value | `test_reference.py[external-endpoint/child/outcome-complete-no-value]`、`[external-run/reply/outcome-complete-no-value]` |
 | 8 | null options 报 CONFIG 而非 V8 TypeError | `test_reference.py[external-endpoint/ctor/options-null]` |
 | 9 | REPLY_UNPROVEN 改 FAILED 六态 | `test_reference.py[external-run/reply/contract-mismatch]` |
+| 10 | WFH:11 判定放宽为 `200 <= status < 300`（VAL-N01-1） | `test_reference.py[external-transport/response/status-202]`、`[status-201]`、`[status-204]`、`test_behavior.py::test_http_transport_202_and_204_are_2xx_but_not_success_no_retry` |
+| 11 | 只删传输前的 root.signal.aborted 检查（EW:81 第一析取支） | `test_behavior.py::test_invoke_pre_transport_cancelled_root_yields_stale_with_zero_transport_calls`（应答后复核仍在，其余用例不受影响——冗余防线，与 Validation 记录一致） |
