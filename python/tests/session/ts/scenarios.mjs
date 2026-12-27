@@ -1505,6 +1505,20 @@ export const scenarios = [
         control: { observe: 'null' },
         rootOps: [],
       })),
+      // HYG2-A1（CTRL-OBS-10 追加裁定）：`limits.maxWallMs: null` 是已提供的非法限额
+      // （resource-control.ts:293-294 `maxWallMs !== undefined && !valid(...)`，Node W1/R5 实测
+      // `Invalid workflow clock limit`）→ composition.ts:877 捕获 → WORKFLOW_INVALID_LIMIT；
+      // 不得静默当作无 wall 放行。键缺失对照组：无 maxWallMs → 无 wall 照常完成（R6）。
+      makeCase('session-runtime', 'hyg2-wallms-null-run-invalid-limit', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, maxWallMs: null } },
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-wallms-absent-no-wall-completes', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: (() => { const l = { ...CONTROL.limits }; delete l.maxWallMs; return l; })() },
+        rootOps: [],
+      })),
     ],
   },
   {
