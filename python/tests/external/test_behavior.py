@@ -517,6 +517,101 @@ def test_http_transport_headers_omitted_and_null_are_empty_spread() -> None:
     assert all(d["headers"] == {"content-type": "application/json"} for d in details)
 
 
+def test_http_transport_202_and_204_are_2xx_but_not_success_no_retry() -> None:
+    """2xx 但非 200 的边界（VAL-N01-1）：202 / 204 → UNKNOWN/WORKFLOW_HTTP_UNPROVEN，
+    transport 恰被调用 1 次（无自动重试）。自证：把判定改成 ``200 <= status < 300``
+    时本用例与参照 ``external-transport/response/status-202`` 必须失败。"""
+    for status, body in ((202, "accepted"), (204, "")):
+
+        async def main() -> dict[str, Any]:
+            calls: list[Any] = []
+            harness = await ExternalHarness({"kind": "raw", "status": status, "body": body}, None).start()
+            try:
+                element = HttpElement(dict(HTTP_LIMITS))
+                transport = http_workflow_transport(element, f"http://127.0.0.1:{harness.port}/workflow")
+
+                async def counting(q: Any, signal: Any) -> Any:
+                    calls.append(q)
+                    return await transport(q, signal)
+
+                async def run() -> dict[str, Any]:
+                    session = StandardWorkflowSession(dict(LIMITS))
+                    external = ExternalWorkflowElement(ID, counting)
+                    return await session.run(
+                        lambda root: external.invoke(root, {"t": 1}, lambda: True, lambda v, r: True)
+                    )
+
+                outcome = await run()
+                return outcome, calls
+            finally:
+                await harness.close()
+
+        outcome, calls = asyncio.run(main())
+        # WFH:11 抛 WORKFLOW_HTTP_UNPROVEN，经 EW:89 catch-all 收敛为 UNKNOWN/TRANSPORT_UNPROVEN
+        # （与参照 external-run/http/non-200 的投影一致）。
+        assert outcome["status"] == "UNKNOWN", (status, outcome)
+        assert outcome["reason"]["code"] == "WORKFLOW_TRANSPORT_UNPROVEN", (status, outcome)
+        assert len(calls) == 1, (status, len(calls))
+
+    # 直连形态同样抛 WORKFLOW_HTTP_UNPROVEN。
+    async def direct(route: dict[str, Any]) -> Any:
+        harness = await ExternalHarness(route, None).start()
+        try:
+            element = HttpElement(dict(HTTP_LIMITS))
+            transport = http_workflow_transport(element, f"http://127.0.0.1:{harness.port}/workflow")
+            return await transport({"k": 1}, None)
+        finally:
+            await harness.close()
+
+    for route in ({"kind": "raw", "status": 202, "body": "accepted"},
+                  {"kind": "raw", "status": 204, "body": ""}):
+        with pytest.raises(Exception, match="WORKFLOW_HTTP_UNPROVEN"):
+            asyncio.run(direct(route))
+
+
+class _StubRoot:
+    """鸭子类型根上下文：signal 可预置 abort，invoke_outcome 无预算直接执行 action。
+
+    用于直接钉住 invoke 的传输前取消检查（EW:81 第一析取支）——真实 W02 会话里该检查
+    被准入（admissible → WORKFLOW_SCOPE_CLOSED）遮蔽（另见
+    test_invoke_pre_aborted_root_yields_failed_scope_closed_without_side_effects）。
+    """
+
+    def __init__(self, aborted: bool) -> None:
+        from .driver import FakeAbortController
+
+        controller = FakeAbortController()
+        if aborted:
+            controller.abort()
+        self.signal = controller.signal
+        self.run_id = "run-stub-1"
+        self.scope_id = "scope-stub-1"
+
+    async def invoke_outcome(self, action: Any) -> dict[str, Any]:
+        return await action()
+
+
+def test_invoke_pre_transport_cancelled_root_yields_stale_with_zero_transport_calls() -> None:
+    """根在传输之前已取消（信号检查 EW:81 第一析取支）→ UNKNOWN/WORKFLOW_CALL_STALE，
+    transport 调用次数为 0。自证：只删传输前那处的 ``root.signal.aborted or``
+    （保留应答后的复核）时本用例必须失败（复核在传输之后才执行）。"""
+    calls: list[Any] = []
+
+    def counting(q: dict[str, Any], signal: Any) -> dict[str, Any]:
+        calls.append(q)
+        return _echo_transport()(q, signal)
+
+    external = ExternalWorkflowElement(ID, counting)
+    outcome = asyncio.run(external.invoke(_StubRoot(aborted=True), {"t": 1}, lambda: True, lambda v, r: True))
+    assert outcome["status"] == "UNKNOWN"
+    assert outcome["reason"]["code"] == "WORKFLOW_CALL_STALE"
+    assert outcome["reason"]["message"] == "WORKFLOW_CALL_STALE"
+    assert calls == []
+    # 对照：同一 stub root 不取消时走完整流程（证明失败不是 stub 自身造成的）。
+    outcome_ok = asyncio.run(external.invoke(_StubRoot(aborted=False), {"t": 1}, lambda: True, lambda v, r: True))
+    assert outcome_ok["status"] == "COMPLETE" and len(calls) == 1
+
+
 def test_http_transport_timeout_preserves_uncertainty_no_retry() -> None:
     calls: list[Any] = []
 

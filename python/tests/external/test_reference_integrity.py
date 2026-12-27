@@ -28,12 +28,12 @@ from .helpers import (
 REFERENCE_DIR = EXTERNAL_MANIFEST_PATH.parent
 EXPECTED_FAMILIES = {
     "external-endpoint": 59,
-    "external-transport": 40,
+    "external-transport": 41,
     "external-run": 62,
     "external-boundary": 17,
 }
 EXPECTED_CASES = sum(EXPECTED_FAMILIES.values())
-EXPECTED_MANUAL_TOTAL = 178
+EXPECTED_MANUAL_TOTAL = 179
 
 # 协议四步的提交（正式工位 task/python-v0.1.0-N01 分支）。
 COMMIT_A_INITIAL_EXPECTATIONS = "245ce859"

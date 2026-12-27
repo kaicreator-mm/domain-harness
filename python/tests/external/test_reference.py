@@ -20,7 +20,7 @@ BY_CASE = {r.case: r for r in RECORDS}
 
 FAMILY_CASE_COUNTS = {
     "external-endpoint": 59,
-    "external-transport": 40,
+    "external-transport": 41,
     "external-run": 62,
     "external-boundary": 17,
 }
@@ -43,8 +43,11 @@ REQUIRED_CASES = {
     "external-run/reply/parentscope-mismatch",
     # childRun == parentRun（自指回执）
     "external-run/reply/childrun-equals-parentrun",
-    # 非 200 / 非法 JSON / 响应丢失（直连与端到端两侧）
+    # 非 200 / 非法 JSON / 响应丢失（直连与端到端两侧；2xx 但非 200 的 202/201/204 边界）
     "external-transport/response/status-500",
+    "external-transport/response/status-202",
+    "external-transport/response/status-201",
+    "external-transport/response/status-204",
     "external-run/http/non-200",
     "external-transport/response/invalid-json",
     "external-run/http/invalid-json",
@@ -73,8 +76,8 @@ def test_python_candidate_matches_ts_reference_record(record) -> None:
 
 
 def test_reference_suite_matrix_matches_scenarios() -> None:
-    assert len(RECORDS) == 178
-    assert len({r.case for r in RECORDS}) == 178
+    assert len(RECORDS) == 179
+    assert len({r.case for r in RECORDS}) == 179
     families = collections.Counter(r.scenario for r in RECORDS)
     assert dict(families) == FAMILY_CASE_COUNTS
     assert all(r.expected.kind == "return" for r in RECORDS), "runners project, never raise"
