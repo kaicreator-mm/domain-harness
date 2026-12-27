@@ -1,6 +1,6 @@
 {
   "session-route/complete-sync": {
-    "note": "native-workflow-composition.ts:53-57 Promise.resolve().then 调 exits.COMPLETE(outcome)，handler 记录并返回 'done:1'",
+    "note": "native-workflow-composition.ts:53-57 Promise.resolve().then \u8c03 exits.COMPLETE(outcome)\uff0chandler \u8bb0\u5f55\u5e76\u8fd4\u56de 'done:1'",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16,7 +16,7 @@
     }
   },
   "session-route/reject-sync": {
-    "note": "native-workflow-composition.ts:53-57 Promise.resolve().then 调 exits.REJECT(outcome)，handler 记录并返回 'reject:NOT_AUTHORIZED'",
+    "note": "native-workflow-composition.ts:53-57 Promise.resolve().then \u8c03 exits.REJECT(outcome)\uff0chandler \u8bb0\u5f55\u5e76\u8fd4\u56de 'reject:NOT_AUTHORIZED'",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -32,7 +32,7 @@
     }
   },
   "session-route/ask-sync": {
-    "note": "native-workflow-composition.ts:53-57 Promise.resolve().then 调 exits.ASK(outcome)，handler 记录并返回 'ask:NEED_INPUT'",
+    "note": "native-workflow-composition.ts:53-57 Promise.resolve().then \u8c03 exits.ASK(outcome)\uff0chandler \u8bb0\u5f55\u5e76\u8fd4\u56de 'ask:NEED_INPUT'",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -48,7 +48,7 @@
     }
   },
   "session-route/wait-sync": {
-    "note": "native-workflow-composition.ts:53-57 Promise.resolve().then 调 exits.WAIT(outcome)，handler 记录并返回 'wait:WAIT_APPROVAL'",
+    "note": "native-workflow-composition.ts:53-57 Promise.resolve().then \u8c03 exits.WAIT(outcome)\uff0chandler \u8bb0\u5f55\u5e76\u8fd4\u56de 'wait:WAIT_APPROVAL'",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -64,7 +64,7 @@
     }
   },
   "session-route/unknown-sync": {
-    "note": "native-workflow-composition.ts:53-57 Promise.resolve().then 调 exits.UNKNOWN(outcome)，handler 记录并返回 'unknown:NOT_PROVEN'",
+    "note": "native-workflow-composition.ts:53-57 Promise.resolve().then \u8c03 exits.UNKNOWN(outcome)\uff0chandler \u8bb0\u5f55\u5e76\u8fd4\u56de 'unknown:NOT_PROVEN'",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -80,7 +80,7 @@
     }
   },
   "session-route/failed-sync": {
-    "note": "native-workflow-composition.ts:53-57 Promise.resolve().then 调 exits.FAILED(outcome)，handler 记录并返回 'failed:BIZ_FAILED'",
+    "note": "native-workflow-composition.ts:53-57 Promise.resolve().then \u8c03 exits.FAILED(outcome)\uff0chandler \u8bb0\u5f55\u5e76\u8fd4\u56de 'failed:BIZ_FAILED'",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -96,7 +96,7 @@
     }
   },
   "session-route/handler-async-complete": {
-    "note": "native-workflow-composition.ts:53-57 handler 返回 Promise，由返回的 Promise 链等待，结果 done:3",
+    "note": "native-workflow-composition.ts:53-57 handler \u8fd4\u56de Promise\uff0c\u7531\u8fd4\u56de\u7684 Promise \u94fe\u7b49\u5f85\uff0c\u7ed3\u679c done:3",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -112,7 +112,7 @@
     }
   },
   "session-route/handler-throws": {
-    "note": "native-workflow-composition.ts:56 handler 同步抛错 → then 回调抛出 → 拒绝传播到调用方 CORRECTION: JS Error 的 name 是原型非可枚举属性，err TV 的 fields 只收自有可枚举键 → fields []（原值把 name 写成了自有字段）",
+    "note": "native-workflow-composition.ts:56 handler \u540c\u6b65\u629b\u9519 \u2192 then \u56de\u8c03\u629b\u51fa \u2192 \u62d2\u7edd\u4f20\u64ad\u5230\u8c03\u7528\u65b9 CORRECTION: JS Error \u7684 name \u662f\u539f\u578b\u975e\u53ef\u679a\u4e3e\u5c5e\u6027\uff0cerr TV \u7684 fields \u53ea\u6536\u81ea\u6709\u53ef\u679a\u4e3e\u952e \u2192 fields []\uff08\u539f\u503c\u628a name \u5199\u6210\u4e86\u81ea\u6709\u5b57\u6bb5\uff09",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -125,7 +125,7 @@
     "effects": []
   },
   "session-route/missing-key-unknown": {
-    "note": "native-workflow-composition.ts:56 exits 无 UNKNOWN 键 → exits[status] 为 undefined，调用抛 TypeError（V8 文案，语言差异：Python 侧按 KeyError/TypeError 语义另证） CORRECTION: 同上：fields []（原值把 name 写成了自有字段）",
+    "note": "native-workflow-composition.ts:56 exits \u65e0 UNKNOWN \u952e \u2192 exits[status] \u4e3a undefined\uff0c\u8c03\u7528\u629b TypeError\uff08V8 \u6587\u6848\uff0c\u8bed\u8a00\u5dee\u5f02\uff1aPython \u4fa7\u6309 KeyError/TypeError \u8bed\u4e49\u53e6\u8bc1\uff09 CORRECTION: \u540c\u4e0a\uff1afields []\uff08\u539f\u503c\u628a name \u5199\u6210\u4e86\u81ea\u6709\u5b57\u6bb5\uff09",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -138,7 +138,7 @@
     "effects": []
   },
   "session-route/missing-key-failed": {
-    "note": "native-workflow-composition.ts:56 exits 仅 REJECT，outcome FAILED 查不到键 → TypeError；无默认分支，绝不回退成功 CORRECTION: 同上：fields []（原值把 name 写成了自有字段）",
+    "note": "native-workflow-composition.ts:56 exits \u4ec5 REJECT\uff0coutcome FAILED \u67e5\u4e0d\u5230\u952e \u2192 TypeError\uff1b\u65e0\u9ed8\u8ba4\u5206\u652f\uff0c\u7edd\u4e0d\u56de\u9000\u6210\u529f CORRECTION: \u540c\u4e0a\uff1afields []\uff08\u539f\u503c\u628a name \u5199\u6210\u4e86\u81ea\u6709\u5b57\u6bb5\uff09",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -151,7 +151,7 @@
     "effects": []
   },
   "session-route/partial-exits-sufficient": {
-    "note": "native-workflow-composition.ts:56 只查 outcome.status 对应键；REJECT 存在即路由成功，缺失键不影响",
+    "note": "native-workflow-composition.ts:56 \u53ea\u67e5 outcome.status \u5bf9\u5e94\u952e\uff1bREJECT \u5b58\u5728\u5373\u8def\u7531\u6210\u529f\uff0c\u7f3a\u5931\u952e\u4e0d\u5f71\u54cd",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -167,7 +167,7 @@
     }
   },
   "session-route/outcome-via-input-tv": {
-    "note": "输入 TV 携带 outcome {COMPLETE,12}；handler 收到完整 outcome 并返回 done:12",
+    "note": "\u8f93\u5165 TV \u643a\u5e26 outcome {COMPLETE,12}\uff1bhandler \u6536\u5230\u5b8c\u6574 outcome \u5e76\u8fd4\u56de done:12",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -183,7 +183,7 @@
     }
   },
   "session-route/invoke-wraps-outcome-object": {
-    "note": "native-workflow-composition.ts:606-619 invoke 只处理普通值：action 返回的业务 Outcome 对象被原样包成 COMPLETE.value，不用本方法传播业务 FAILED（cross-version-foundation.test.ts:164-168 同型） CORRECTION: result 槽位是根会话结果（默认 COMPLETE null）；被包裹的业务 Outcome 对象在 steps[0].value（原值把它误填进 result）",
+    "note": "native-workflow-composition.ts:606-619 invoke \u53ea\u5904\u7406\u666e\u901a\u503c\uff1aaction \u8fd4\u56de\u7684\u4e1a\u52a1 Outcome \u5bf9\u8c61\u88ab\u539f\u6837\u5305\u6210 COMPLETE.value\uff0c\u4e0d\u7528\u672c\u65b9\u6cd5\u4f20\u64ad\u4e1a\u52a1 FAILED\uff08cross-version-foundation.test.ts:164-168 \u540c\u578b\uff09 CORRECTION: result \u69fd\u4f4d\u662f\u6839\u4f1a\u8bdd\u7ed3\u679c\uff08\u9ed8\u8ba4 COMPLETE null\uff09\uff1b\u88ab\u5305\u88f9\u7684\u4e1a\u52a1 Outcome \u5bf9\u8c61\u5728 steps[0].value\uff08\u539f\u503c\u628a\u5b83\u8bef\u586b\u8fdb result\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -294,7 +294,7 @@
     ]
   },
   "session-route/invoke-outcome-preserves-reject": {
-    "note": "native-workflow-composition.ts:625-640 invokeOutcome 直接采用业务六态；plain 会话 lifetime.checked 原样返回（:139-141 非 managed 不变换） CORRECTION: 本用例的拒绝动词是 businessStop(REJECT)（码 BUSINESS_REJECT）；result 仍是根默认 COMPLETE null（原值用了旧计划常量且把 REJECT 误填进 result）",
+    "note": "native-workflow-composition.ts:625-640 invokeOutcome \u76f4\u63a5\u91c7\u7528\u4e1a\u52a1\u516d\u6001\uff1bplain \u4f1a\u8bdd lifetime.checked \u539f\u6837\u8fd4\u56de\uff08:139-141 \u975e managed \u4e0d\u53d8\u6362\uff09 CORRECTION: \u672c\u7528\u4f8b\u7684\u62d2\u7edd\u52a8\u8bcd\u662f businessStop(REJECT)\uff08\u7801 BUSINESS_REJECT\uff09\uff1bresult \u4ecd\u662f\u6839\u9ed8\u8ba4 COMPLETE null\uff08\u539f\u503c\u7528\u4e86\u65e7\u8ba1\u5212\u5e38\u91cf\u4e14\u628a REJECT \u8bef\u586b\u8fdb result\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -386,7 +386,7 @@
     ]
   },
   "session-route/leaf-end-throw-preserves-reject": {
-    "note": "native-workflow-composition.ts:730-738 end 抛错仅当结果缺失或 COMPLETE 才改 HOOK_END_FAILED；非成功结果保留（composition.test.ts:227-245）",
+    "note": "native-workflow-composition.ts:730-738 end \u629b\u9519\u4ec5\u5f53\u7ed3\u679c\u7f3a\u5931\u6216 COMPLETE \u624d\u6539 HOOK_END_FAILED\uff1b\u975e\u6210\u529f\u7ed3\u679c\u4fdd\u7559\uff08composition.test.ts:227-245\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -464,7 +464,7 @@
     }
   },
   "session-route/leaf-end-throw-preserves-ask": {
-    "note": "native-workflow-composition.ts:730-738 end 抛错仅当结果缺失或 COMPLETE 才改 HOOK_END_FAILED；非成功结果保留（composition.test.ts:227-245）",
+    "note": "native-workflow-composition.ts:730-738 end \u629b\u9519\u4ec5\u5f53\u7ed3\u679c\u7f3a\u5931\u6216 COMPLETE \u624d\u6539 HOOK_END_FAILED\uff1b\u975e\u6210\u529f\u7ed3\u679c\u4fdd\u7559\uff08composition.test.ts:227-245\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -542,7 +542,7 @@
     }
   },
   "session-route/leaf-end-throw-preserves-wait": {
-    "note": "native-workflow-composition.ts:730-738 end 抛错仅当结果缺失或 COMPLETE 才改 HOOK_END_FAILED；非成功结果保留（composition.test.ts:227-245）",
+    "note": "native-workflow-composition.ts:730-738 end \u629b\u9519\u4ec5\u5f53\u7ed3\u679c\u7f3a\u5931\u6216 COMPLETE \u624d\u6539 HOOK_END_FAILED\uff1b\u975e\u6210\u529f\u7ed3\u679c\u4fdd\u7559\uff08composition.test.ts:227-245\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -620,7 +620,7 @@
     }
   },
   "session-route/leaf-end-throw-preserves-unknown": {
-    "note": "native-workflow-composition.ts:730-738 end 抛错仅当结果缺失或 COMPLETE 才改 HOOK_END_FAILED；非成功结果保留（composition.test.ts:227-245）",
+    "note": "native-workflow-composition.ts:730-738 end \u629b\u9519\u4ec5\u5f53\u7ed3\u679c\u7f3a\u5931\u6216 COMPLETE \u624d\u6539 HOOK_END_FAILED\uff1b\u975e\u6210\u529f\u7ed3\u679c\u4fdd\u7559\uff08composition.test.ts:227-245\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -698,7 +698,7 @@
     }
   },
   "session-route/leaf-end-throw-preserves-failed": {
-    "note": "native-workflow-composition.ts:730-738 end 抛错仅当结果缺失或 COMPLETE 才改 HOOK_END_FAILED；非成功结果保留（composition.test.ts:227-245）",
+    "note": "native-workflow-composition.ts:730-738 end \u629b\u9519\u4ec5\u5f53\u7ed3\u679c\u7f3a\u5931\u6216 COMPLETE \u624d\u6539 HOOK_END_FAILED\uff1b\u975e\u6210\u529f\u7ed3\u679c\u4fdd\u7559\uff08composition.test.ts:227-245\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -776,7 +776,7 @@
     }
   },
   "session-recognition/success-sync-value-passing": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；recognize 返回 2，handle plus(+1)=3（language-native-recognition-handling.test.ts:11-18）",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1brecognize \u8fd4\u56de 2\uff0chandle plus(+1)=3\uff08language-native-recognition-handling.test.ts:11-18\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -825,7 +825,7 @@
     }
   },
   "session-recognition/success-async-both": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；两角色回调经 turns 异步，仍按序 complete",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1b\u4e24\u89d2\u8272\u56de\u8c03\u7ecf turns \u5f02\u6b65\uff0c\u4ecd\u6309\u5e8f complete",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -874,7 +874,7 @@
     }
   },
   "session-recognition/recognize-reject-not-handled": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；识别非 COMPLETE 原样返回，handle 副作用为 0（recognition-handling.test.ts:20-32）",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1b\u8bc6\u522b\u975e COMPLETE \u539f\u6837\u8fd4\u56de\uff0chandle \u526f\u4f5c\u7528\u4e3a 0\uff08recognition-handling.test.ts:20-32\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -930,7 +930,7 @@
     }
   },
   "session-recognition/handle-reject-passthrough": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；处理非 COMPLETE 也原样返回，身份与码保持",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1b\u5904\u7406\u975e COMPLETE \u4e5f\u539f\u6837\u8fd4\u56de\uff0c\u8eab\u4efd\u4e0e\u7801\u4fdd\u6301",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -986,7 +986,7 @@
     }
   },
   "session-recognition/recognize-ask-not-handled": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；识别非 COMPLETE 原样返回，handle 副作用为 0（recognition-handling.test.ts:20-32）",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1b\u8bc6\u522b\u975e COMPLETE \u539f\u6837\u8fd4\u56de\uff0chandle \u526f\u4f5c\u7528\u4e3a 0\uff08recognition-handling.test.ts:20-32\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1042,7 +1042,7 @@
     }
   },
   "session-recognition/handle-ask-passthrough": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；处理非 COMPLETE 也原样返回，身份与码保持",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1b\u5904\u7406\u975e COMPLETE \u4e5f\u539f\u6837\u8fd4\u56de\uff0c\u8eab\u4efd\u4e0e\u7801\u4fdd\u6301",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1098,7 +1098,7 @@
     }
   },
   "session-recognition/recognize-wait-not-handled": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；识别非 COMPLETE 原样返回，handle 副作用为 0（recognition-handling.test.ts:20-32）",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1b\u8bc6\u522b\u975e COMPLETE \u539f\u6837\u8fd4\u56de\uff0chandle \u526f\u4f5c\u7528\u4e3a 0\uff08recognition-handling.test.ts:20-32\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1154,7 +1154,7 @@
     }
   },
   "session-recognition/handle-wait-passthrough": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；处理非 COMPLETE 也原样返回，身份与码保持",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1b\u5904\u7406\u975e COMPLETE \u4e5f\u539f\u6837\u8fd4\u56de\uff0c\u8eab\u4efd\u4e0e\u7801\u4fdd\u6301",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1210,7 +1210,7 @@
     }
   },
   "session-recognition/recognize-unknown-not-handled": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；识别非 COMPLETE 原样返回，handle 副作用为 0（recognition-handling.test.ts:20-32）",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1b\u8bc6\u522b\u975e COMPLETE \u539f\u6837\u8fd4\u56de\uff0chandle \u526f\u4f5c\u7528\u4e3a 0\uff08recognition-handling.test.ts:20-32\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1266,7 +1266,7 @@
     }
   },
   "session-recognition/handle-unknown-passthrough": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；处理非 COMPLETE 也原样返回，身份与码保持",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1b\u5904\u7406\u975e COMPLETE \u4e5f\u539f\u6837\u8fd4\u56de\uff0c\u8eab\u4efd\u4e0e\u7801\u4fdd\u6301",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1322,7 +1322,7 @@
     }
   },
   "session-recognition/recognize-failed-not-handled": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；识别非 COMPLETE 原样返回，handle 副作用为 0（recognition-handling.test.ts:20-32）",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1b\u8bc6\u522b\u975e COMPLETE \u539f\u6837\u8fd4\u56de\uff0chandle \u526f\u4f5c\u7528\u4e3a 0\uff08recognition-handling.test.ts:20-32\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1378,7 +1378,7 @@
     }
   },
   "session-recognition/handle-failed-passthrough": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；处理非 COMPLETE 也原样返回，身份与码保持",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1b\u5904\u7406\u975e COMPLETE \u4e5f\u539f\u6837\u8fd4\u56de\uff0c\u8eab\u4efd\u4e0e\u7801\u4fdd\u6301",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1434,7 +1434,7 @@
     }
   },
   "session-recognition/recognize-throws": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；recognize 抛错由 child borrow catch 转 failure（composition:681-682），handle 不进入",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1brecognize \u629b\u9519\u7531 child borrow catch \u8f6c failure\uff08composition:681-682\uff09\uff0chandle \u4e0d\u8fdb\u5165",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1490,7 +1490,7 @@
     }
   },
   "session-recognition/handle-throws": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；handle 抛错同样转 WORKFLOW_EXECUTION_FAILED",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1bhandle \u629b\u9519\u540c\u6837\u8f6c WORKFLOW_EXECUTION_FAILED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1546,7 +1546,7 @@
     }
   },
   "session-recognition/budget-steps-zero": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；maxSteps=0 根 start reserve(0,1) 即 STEP_BUDGET（composition:859-860, resource-control:232）",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1bmaxSteps=0 \u6839 start reserve(0,1) \u5373 STEP_BUDGET\uff08composition:859-860, resource-control:232\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1602,7 +1602,7 @@
     }
   },
   "session-recognition/budget-calls-zero": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；maxCalls=0 通过根 start，recognize 的 invokeOutcome reserve(1,1) CALL_BUDGET",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1bmaxCalls=0 \u901a\u8fc7\u6839 start\uff0crecognize \u7684 invokeOutcome reserve(1,1) CALL_BUDGET",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1658,7 +1658,7 @@
     }
   },
   "session-recognition/budget-depth-zero": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；maxDepth=0 时 child(0) 深度检查 1-0>0 → DEPTH_LIMIT（composition:655）",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1bmaxDepth=0 \u65f6 child(0) \u6df1\u5ea6\u68c0\u67e5 1-0>0 \u2192 DEPTH_LIMIT\uff08composition:655\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1714,7 +1714,7 @@
     }
   },
   "session-recognition/budget-calls-one": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；maxCalls=1 识别消耗后，处理 invokeOutcome CALL_BUDGET，handle 未进入",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1bmaxCalls=1 \u8bc6\u522b\u6d88\u8017\u540e\uff0c\u5904\u7406 invokeOutcome CALL_BUDGET\uff0chandle \u672a\u8fdb\u5165",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1770,7 +1770,7 @@
     }
   },
   "session-recognition/budget-steps-four": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；maxSteps=4 时 child2 借用后剩 0，处理 invokeOutcome STEP_BUDGET",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1bmaxSteps=4 \u65f6 child2 \u501f\u7528\u540e\u5269 0\uff0c\u5904\u7406 invokeOutcome STEP_BUDGET",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1826,7 +1826,7 @@
     }
   },
   "session-recognition/budget-negative-invalid": {
-    "note": "composition:850-851 maxCalls=-1 非法 → run 校验 INVALID_LIMIT，业务不执行",
+    "note": "composition:850-851 maxCalls=-1 \u975e\u6cd5 \u2192 run \u6821\u9a8c INVALID_LIMIT\uff0c\u4e1a\u52a1\u4e0d\u6267\u884c",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1882,7 +1882,7 @@
     }
   },
   "session-recognition/budget-nan-invalid": {
-    "note": "composition:850-851 maxSteps=NaN 非法 → INVALID_LIMIT",
+    "note": "composition:850-851 maxSteps=NaN \u975e\u6cd5 \u2192 INVALID_LIMIT",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1938,7 +1938,7 @@
     }
   },
   "session-recognition/independent-sessions-isolated": {
-    "note": "native-workflow-composition.ts:933-943 根额度 2 call/5 step/1 depth：root start -1 step、child1 -1、invokeOutcome -1call-1step、child2 -1、invokeOutcome -1call-1step；A 的 recognize 让出 8 个微任务，独立 Session B 全程完成后再回到 A，A 处理时 CALL_BUDGET",
+    "note": "native-workflow-composition.ts:933-943 \u6839\u989d\u5ea6 2 call/5 step/1 depth\uff1aroot start -1 step\u3001child1 -1\u3001invokeOutcome -1call-1step\u3001child2 -1\u3001invokeOutcome -1call-1step\uff1bA \u7684 recognize \u8ba9\u51fa 8 \u4e2a\u5fae\u4efb\u52a1\uff0c\u72ec\u7acb Session B \u5168\u7a0b\u5b8c\u6210\u540e\u518d\u56de\u5230 A\uff0cA \u5904\u7406\u65f6 CALL_BUDGET",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2023,7 +2023,7 @@
     }
   },
   "session-context/root-remaining-after-start": {
-    "note": "composition:859-864 根启动 budget.reserve(0,1) 只扣 1 步；remaining:594-600 返回冻结快照",
+    "note": "composition:859-864 \u6839\u542f\u52a8 budget.reserve(0,1) \u53ea\u6263 1 \u6b65\uff1bremaining:594-600 \u8fd4\u56de\u51bb\u7ed3\u5feb\u7167",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2101,7 +2101,7 @@
     }
   },
   "session-context/invoke-consumes-refusal-does-not": {
-    "note": "composition:606-619 invoke 副作用前 reserve(1,1)；拒绝不消耗（remaining-language 测试 :35-39）",
+    "note": "composition:606-619 invoke \u526f\u4f5c\u7528\u524d reserve(1,1)\uff1b\u62d2\u7edd\u4e0d\u6d88\u8017\uff08remaining-language \u6d4b\u8bd5 :35-39\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2280,7 +2280,7 @@
     }
   },
   "session-context/invoke-async-action-value": {
-    "note": "composition:613 await action() 后包 COMPLETE",
+    "note": "composition:613 await action() \u540e\u5305 COMPLETE",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2351,7 +2351,7 @@
     }
   },
   "session-context/depth-min-ancestor-chain": {
-    "note": "composition:594-600 maxDescendantDepth=min(祖先 descendants-(depth-item.depth))；child 上下文祖先含自身 {depth,descendants}（remaining 测试 :45-73） CORRECTION: 嵌套 child 借用的结果步骤在子完成时追加：完整序列 5 snapshot + 5 child 步 = 11 条（原值漏列 child 结果步骤）",
+    "note": "composition:594-600 maxDescendantDepth=min(\u7956\u5148 descendants-(depth-item.depth))\uff1bchild \u4e0a\u4e0b\u6587\u7956\u5148\u542b\u81ea\u8eab {depth,descendants}\uff08remaining \u6d4b\u8bd5 :45-73\uff09 CORRECTION: \u5d4c\u5957 child \u501f\u7528\u7684\u7ed3\u679c\u6b65\u9aa4\u5728\u5b50\u5b8c\u6210\u65f6\u8ffd\u52a0\uff1a\u5b8c\u6574\u5e8f\u5217 5 snapshot + 5 child \u6b65 = 11 \u6761\uff08\u539f\u503c\u6f0f\u5217 child \u7ed3\u679c\u6b65\u9aa4\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2761,7 +2761,7 @@
     }
   },
   "session-context/child-depth-invalid-nan": {
-    "note": "composition:653 validLimit(NaN) false → INVALID_LIMIT，输入 TV 携带该值；fx denied=0",
+    "note": "composition:653 validLimit(NaN) false \u2192 INVALID_LIMIT\uff0c\u8f93\u5165 TV \u643a\u5e26\u8be5\u503c\uff1bfx denied=0",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2839,7 +2839,7 @@
     }
   },
   "session-context/child-depth-invalid-inf": {
-    "note": "composition:653 validLimit(Infinity) false → INVALID_LIMIT，输入 TV 携带该值；fx denied=0",
+    "note": "composition:653 validLimit(Infinity) false \u2192 INVALID_LIMIT\uff0c\u8f93\u5165 TV \u643a\u5e26\u8be5\u503c\uff1bfx denied=0",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2917,7 +2917,7 @@
     }
   },
   "session-context/child-depth-invalid-neg-inf": {
-    "note": "composition:653 validLimit(-Infinity) false → INVALID_LIMIT，输入 TV 携带该值；fx denied=0",
+    "note": "composition:653 validLimit(-Infinity) false \u2192 INVALID_LIMIT\uff0c\u8f93\u5165 TV \u643a\u5e26\u8be5\u503c\uff1bfx denied=0",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2995,7 +2995,7 @@
     }
   },
   "session-context/child-depth-invalid-negative": {
-    "note": "composition:653 validLimit(-1) false → INVALID_LIMIT，输入 TV 携带该值；fx denied=0",
+    "note": "composition:653 validLimit(-1) false \u2192 INVALID_LIMIT\uff0c\u8f93\u5165 TV \u643a\u5e26\u8be5\u503c\uff1bfx denied=0",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3073,7 +3073,7 @@
     }
   },
   "session-context/child-depth-invalid-fraction": {
-    "note": "composition:653 validLimit(0.5) false → INVALID_LIMIT，输入 TV 携带该值；fx denied=0",
+    "note": "composition:653 validLimit(0.5) false \u2192 INVALID_LIMIT\uff0c\u8f93\u5165 TV \u643a\u5e26\u8be5\u503c\uff1bfx denied=0",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3151,7 +3151,7 @@
     }
   },
   "session-context/child-depth-invalid-over-safe-integer": {
-    "note": "composition:653 validLimit(2^53) false → INVALID_LIMIT，输入 TV 携带该值；fx denied=0",
+    "note": "composition:653 validLimit(2^53) false \u2192 INVALID_LIMIT\uff0c\u8f93\u5165 TV \u643a\u5e26\u8be5\u503c\uff1bfx denied=0",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3229,7 +3229,7 @@
     }
   },
   "session-context/run-limit-maxcalls-invalid-nan": {
-    "note": "composition:850-851 限额校验 [maxCalls,NaN] 非法 → INVALID_LIMIT，root 回调不进入",
+    "note": "composition:850-851 \u9650\u989d\u6821\u9a8c [maxCalls,NaN] \u975e\u6cd5 \u2192 INVALID_LIMIT\uff0croot \u56de\u8c03\u4e0d\u8fdb\u5165",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3277,7 +3277,7 @@
     }
   },
   "session-context/run-limit-maxcalls-invalid-inf": {
-    "note": "composition:850-851 限额校验 [maxCalls,Infinity] 非法 → INVALID_LIMIT，root 回调不进入",
+    "note": "composition:850-851 \u9650\u989d\u6821\u9a8c [maxCalls,Infinity] \u975e\u6cd5 \u2192 INVALID_LIMIT\uff0croot \u56de\u8c03\u4e0d\u8fdb\u5165",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3325,7 +3325,7 @@
     }
   },
   "session-context/run-limit-maxcalls-invalid-neg-inf": {
-    "note": "composition:850-851 限额校验 [maxCalls,-Infinity] 非法 → INVALID_LIMIT，root 回调不进入",
+    "note": "composition:850-851 \u9650\u989d\u6821\u9a8c [maxCalls,-Infinity] \u975e\u6cd5 \u2192 INVALID_LIMIT\uff0croot \u56de\u8c03\u4e0d\u8fdb\u5165",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3373,7 +3373,7 @@
     }
   },
   "session-context/run-limit-maxcalls-invalid-negative": {
-    "note": "composition:850-851 限额校验 [maxCalls,-1] 非法 → INVALID_LIMIT，root 回调不进入",
+    "note": "composition:850-851 \u9650\u989d\u6821\u9a8c [maxCalls,-1] \u975e\u6cd5 \u2192 INVALID_LIMIT\uff0croot \u56de\u8c03\u4e0d\u8fdb\u5165",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3421,7 +3421,7 @@
     }
   },
   "session-context/run-limit-maxcalls-invalid-fraction": {
-    "note": "composition:850-851 限额校验 [maxCalls,0.5] 非法 → INVALID_LIMIT，root 回调不进入",
+    "note": "composition:850-851 \u9650\u989d\u6821\u9a8c [maxCalls,0.5] \u975e\u6cd5 \u2192 INVALID_LIMIT\uff0croot \u56de\u8c03\u4e0d\u8fdb\u5165",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3469,7 +3469,7 @@
     }
   },
   "session-context/run-limit-maxcalls-invalid-over-safe-integer": {
-    "note": "composition:850-851 限额校验 [maxCalls,2^53] 非法 → INVALID_LIMIT，root 回调不进入",
+    "note": "composition:850-851 \u9650\u989d\u6821\u9a8c [maxCalls,2^53] \u975e\u6cd5 \u2192 INVALID_LIMIT\uff0croot \u56de\u8c03\u4e0d\u8fdb\u5165",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3517,7 +3517,7 @@
     }
   },
   "session-context/run-limit-maxsteps-invalid-nan": {
-    "note": "composition:850-851 maxSteps=NaN → INVALID_LIMIT",
+    "note": "composition:850-851 maxSteps=NaN \u2192 INVALID_LIMIT",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3565,7 +3565,7 @@
     }
   },
   "session-context/run-limit-maxdepth-invalid-nan": {
-    "note": "composition:850-851 maxDepth=NaN → INVALID_LIMIT",
+    "note": "composition:850-851 maxDepth=NaN \u2192 INVALID_LIMIT",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3613,7 +3613,7 @@
     }
   },
   "session-context/limits-nan-bypass-after-construct-denied": {
-    "note": "composition:820-826 构造期复制 limits 快照，后续把 NaN 改成 1 不能绕过（composition.test.ts:247-259）",
+    "note": "composition:820-826 \u6784\u9020\u671f\u590d\u5236 limits \u5feb\u7167\uff0c\u540e\u7eed\u628a NaN \u6539\u6210 1 \u4e0d\u80fd\u7ed5\u8fc7\uff08composition.test.ts:247-259\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3661,7 +3661,7 @@
     }
   },
   "session-context/limits-widen-after-construct-denied": {
-    "note": "composition:820-826 构造后扩大预算不越原始上限：1 call 用尽后第二次 CALL_BUDGET（composition.test.ts:261-276）",
+    "note": "composition:820-826 \u6784\u9020\u540e\u6269\u5927\u9884\u7b97\u4e0d\u8d8a\u539f\u59cb\u4e0a\u9650\uff1a1 call \u7528\u5c3d\u540e\u7b2c\u4e8c\u6b21 CALL_BUDGET\uff08composition.test.ts:261-276\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3768,7 +3768,7 @@
     }
   },
   "session-context/depth-widen-after-construct-denied": {
-    "note": "composition:820-826 深度快照 maxDepth=0：child(99) 深度检查 DEPTH_LIMIT",
+    "note": "composition:820-826 \u6df1\u5ea6\u5feb\u7167 maxDepth=0\uff1achild(99) \u6df1\u5ea6\u68c0\u67e5 DEPTH_LIMIT",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3846,7 +3846,7 @@
     }
   },
   "session-context/limits-shrink-after-construct-ignored": {
-    "note": "composition:820-826 构造后缩小原对象不影响已复制的快照：child(0)+invoke 正常完成（composition.test.ts:284-292） CORRECTION: child 内 invoke 步骤先行入列：steps [invoke C(1), child C(child)]（原值漏列 invoke 步骤）",
+    "note": "composition:820-826 \u6784\u9020\u540e\u7f29\u5c0f\u539f\u5bf9\u8c61\u4e0d\u5f71\u54cd\u5df2\u590d\u5236\u7684\u5feb\u7167\uff1achild(0)+invoke \u6b63\u5e38\u5b8c\u6210\uff08composition.test.ts:284-292\uff09 CORRECTION: child \u5185 invoke \u6b65\u9aa4\u5148\u884c\u5165\u5217\uff1asteps [invoke C(1), child C(child)]\uff08\u539f\u503c\u6f0f\u5217 invoke \u6b65\u9aa4\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3960,7 +3960,7 @@
     ]
   },
   "session-context/leaf-hooks-budget-calls-short": {
-    "note": "composition:704-716 start 前一次性预留 1+start+end=3 calls；maxCalls=2 → CALL_BUDGET，三个 Hook 都不进入（composition.test.ts:345-352）",
+    "note": "composition:704-716 start \u524d\u4e00\u6b21\u6027\u9884\u7559 1+start+end=3 calls\uff1bmaxCalls=2 \u2192 CALL_BUDGET\uff0c\u4e09\u4e2a Hook \u90fd\u4e0d\u8fdb\u5165\uff08composition.test.ts:345-352\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4038,7 +4038,7 @@
     }
   },
   "session-context/leaf-hooks-budget-steps-short": {
-    "note": "composition:714-716 reserve(3,3)：maxSteps 3-根1=2 < 3 → STEP_BUDGET，不进入任何 Hook",
+    "note": "composition:714-716 reserve(3,3)\uff1amaxSteps 3-\u68391=2 < 3 \u2192 STEP_BUDGET\uff0c\u4e0d\u8fdb\u5165\u4efb\u4f55 Hook",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4116,7 +4116,7 @@
     }
   },
   "session-context/leaf-start-throw-still-runs-end": {
-    "note": "composition:719-740 start 抛错进 catch → EXECUTION_FAILED，finally 中仍等待已预留的 end；end 也抛错但结果非 COMPLETE，保留更早失败（composition.test.ts:356-358）",
+    "note": "composition:719-740 start \u629b\u9519\u8fdb catch \u2192 EXECUTION_FAILED\uff0cfinally \u4e2d\u4ecd\u7b49\u5f85\u5df2\u9884\u7559\u7684 end\uff1bend \u4e5f\u629b\u9519\u4f46\u7ed3\u679c\u975e COMPLETE\uff0c\u4fdd\u7559\u66f4\u65e9\u5931\u8d25\uff08composition.test.ts:356-358\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4194,7 +4194,7 @@
     }
   },
   "session-context/leaf-end-throw-after-complete": {
-    "note": "composition:732-738 run COMPLETE 后 end 抛错 → 结果改 HOOK_END_FAILED（composition.test.ts:81-88）",
+    "note": "composition:732-738 run COMPLETE \u540e end \u629b\u9519 \u2192 \u7ed3\u679c\u6539 HOOK_END_FAILED\uff08composition.test.ts:81-88\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4272,7 +4272,7 @@
     }
   },
   "session-context/leaf-end-throw-after-unknown-kept": {
-    "note": "composition:732-738 run 返回 UNKNOWN 时 end 抛错不覆盖更早非成功（composition.test.ts:90-95）",
+    "note": "composition:732-738 run \u8fd4\u56de UNKNOWN \u65f6 end \u629b\u9519\u4e0d\u8986\u76d6\u66f4\u65e9\u975e\u6210\u529f\uff08composition.test.ts:90-95\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4350,7 +4350,7 @@
     }
   },
   "session-context/leaf-hooks-count-two-of-three": {
-    "note": "composition:713-716 只预留 1+start=2 calls（无 end）；start+run 正常完成，余额 calls 4-2=2、steps 7-1-2=4",
+    "note": "composition:713-716 \u53ea\u9884\u7559 1+start=2 calls\uff08\u65e0 end\uff09\uff1bstart+run \u6b63\u5e38\u5b8c\u6210\uff0c\u4f59\u989d calls 4-2=2\u3001steps 7-1-2=4",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4457,7 +4457,7 @@
     }
   },
   "session-context/leaf-async-hooks-ordered": {
-    "note": "composition:719-737 start/end 为异步时逐个 await，事件顺序 start→run→end；结果保持 run 的 COMPLETE(7)",
+    "note": "composition:719-737 start/end \u4e3a\u5f02\u6b65\u65f6\u9010\u4e2a await\uff0c\u4e8b\u4ef6\u987a\u5e8f start\u2192run\u2192end\uff1b\u7ed3\u679c\u4fdd\u6301 run \u7684 COMPLETE(7)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4528,7 +4528,7 @@
     }
   },
   "session-context/unjoined-child-work-not-masked": {
-    "note": "composition:186-191,686-687 子作用域带在途操作返回 → afterJoin 把 COMPLETE 候选改 UNKNOWN WORKFLOW_UNJOINED_WORK；后台 invoke 自身正常结算 9（scope 测试 :110-131）",
+    "note": "composition:186-191,686-687 \u5b50\u4f5c\u7528\u57df\u5e26\u5728\u9014\u64cd\u4f5c\u8fd4\u56de \u2192 afterJoin \u628a COMPLETE \u5019\u9009\u6539 UNKNOWN WORKFLOW_UNJOINED_WORK\uff1b\u540e\u53f0 invoke \u81ea\u8eab\u6b63\u5e38\u7ed3\u7b97 9\uff08scope \u6d4b\u8bd5 :110-131\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4657,7 +4657,7 @@
     }
   },
   "session-context/unjoined-root-work-not-masked": {
-    "note": "composition:186-191,872 根带在途操作返回 → UNKNOWN WORKFLOW_UNJOINED_WORK（scope 测试 :57-81）",
+    "note": "composition:186-191,872 \u6839\u5e26\u5728\u9014\u64cd\u4f5c\u8fd4\u56de \u2192 UNKNOWN WORKFLOW_UNJOINED_WORK\uff08scope \u6d4b\u8bd5 :57-81\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4728,7 +4728,7 @@
     }
   },
   "session-context/retained-child-closed-all-methods-denied": {
-    "note": "composition:650-653,710 borrow 返回前 lifetime.close() 置 STOPPING/CLOSED；保留上下文的 invoke/invokeOutcome/child/leaf 全部 WORKFLOW_SCOPE_CLOSED，fx 全 0；根仍可用（scope 测试 :31-55） CORRECTION: run 返回后根生命周期同样已 close：post[5] 根 invoke 也是 SCOPE_CLOSED（原值误判根仍可用）；invoke fx 计两次尝试（kept 与根各一次）",
+    "note": "composition:650-653,710 borrow \u8fd4\u56de\u524d lifetime.close() \u7f6e STOPPING/CLOSED\uff1b\u4fdd\u7559\u4e0a\u4e0b\u6587\u7684 invoke/invokeOutcome/child/leaf \u5168\u90e8 WORKFLOW_SCOPE_CLOSED\uff0cfx \u5168 0\uff1b\u6839\u4ecd\u53ef\u7528\uff08scope \u6d4b\u8bd5 :31-55\uff09 CORRECTION: run \u8fd4\u56de\u540e\u6839\u751f\u547d\u5468\u671f\u540c\u6837\u5df2 close\uff1apost[5] \u6839 invoke \u4e5f\u662f SCOPE_CLOSED\uff08\u539f\u503c\u8bef\u5224\u6839\u4ecd\u53ef\u7528\uff09\uff1binvoke fx \u8ba1\u4e24\u6b21\u5c1d\u8bd5\uff08kept \u4e0e\u6839\u5404\u4e00\u6b21\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5044,7 +5044,7 @@
     ]
   },
   "session-context/retained-root-closed-after-run": {
-    "note": "composition:872 run 返回前 close 根生命周期；会话结束后保留根上下文一律 SCOPE_CLOSED（scope 测试 :52-54）",
+    "note": "composition:872 run \u8fd4\u56de\u524d close \u6839\u751f\u547d\u5468\u671f\uff1b\u4f1a\u8bdd\u7ed3\u675f\u540e\u4fdd\u7559\u6839\u4e0a\u4e0b\u6587\u4e00\u5f8b SCOPE_CLOSED\uff08scope \u6d4b\u8bd5 :52-54\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5204,7 +5204,7 @@
     }
   },
   "session-context/ancestor-stop-fences-descendants": {
-    "note": "composition:172-181 根 close 先停止准入再等待真实结算；子中已进入 start 的 leaf：run 被 SCOPE_CLOSED 拒绝（run fx 0），end 仍执行（:729-737 总是等待 end）；根 UNKNOWN 保留（scope 测试 :83-108）",
+    "note": "composition:172-181 \u6839 close \u5148\u505c\u6b62\u51c6\u5165\u518d\u7b49\u5f85\u771f\u5b9e\u7ed3\u7b97\uff1b\u5b50\u4e2d\u5df2\u8fdb\u5165 start \u7684 leaf\uff1arun \u88ab SCOPE_CLOSED \u62d2\u7edd\uff08run fx 0\uff09\uff0cend \u4ecd\u6267\u884c\uff08:729-737 \u603b\u662f\u7b49\u5f85 end\uff09\uff1b\u6839 UNKNOWN \u4fdd\u7559\uff08scope \u6d4b\u8bd5 :83-108\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5322,7 +5322,7 @@
     }
   },
   "session-context/work-plain-session-invalid": {
-    "note": "composition:544-546 work() 非正整数 units 或非 managed → 一律 managedFailure WORKFLOW_INVALID_LIMIT（runtime 系 message）；action 不执行",
+    "note": "composition:544-546 work() \u975e\u6b63\u6574\u6570 units \u6216\u975e managed \u2192 \u4e00\u5f8b managedFailure WORKFLOW_INVALID_LIMIT\uff08runtime \u7cfb message\uff09\uff1baction \u4e0d\u6267\u884c",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5400,7 +5400,7 @@
     }
   },
   "session-context/work-managed-ok": {
-    "note": "composition:544-553 managed work：reserve(1,units) → reserveCall work=units+4*1*1=7；余额 calls 10-1-1=8、steps 12-2-1=9",
+    "note": "composition:544-553 managed work\uff1areserve(1,units) \u2192 reserveCall work=units+4*1*1=7\uff1b\u4f59\u989d calls 10-1-1=8\u3001steps 12-2-1=9",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5507,7 +5507,7 @@
     }
   },
   "session-context/work-invalid-units-zero": {
-    "note": "composition:546 units=0 非正整数 → managedFailure INVALID_LIMIT，action 不执行",
+    "note": "composition:546 units=0 \u975e\u6b63\u6574\u6570 \u2192 managedFailure INVALID_LIMIT\uff0caction \u4e0d\u6267\u884c",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5585,7 +5585,7 @@
     }
   },
   "session-context/work-invalid-units-negative": {
-    "note": "composition:546 units=-2 非正整数 → managedFailure INVALID_LIMIT，action 不执行",
+    "note": "composition:546 units=-2 \u975e\u6b63\u6574\u6570 \u2192 managedFailure INVALID_LIMIT\uff0caction \u4e0d\u6267\u884c",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5663,7 +5663,7 @@
     }
   },
   "session-context/work-invalid-units-fraction": {
-    "note": "composition:546 units=1.5 非正整数 → managedFailure INVALID_LIMIT，action 不执行",
+    "note": "composition:546 units=1.5 \u975e\u6b63\u6574\u6570 \u2192 managedFailure INVALID_LIMIT\uff0caction \u4e0d\u6267\u884c",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5741,7 +5741,7 @@
     }
   },
   "session-context/scope-identity-root-vs-child": {
-    "note": "composition:539-541 runId 沿生命周期继承相同；scopeId 取 managed scope id 或生命周期 id，子与根不同；plain close 不取消信号 → aborted=false",
+    "note": "composition:539-541 runId \u6cbf\u751f\u547d\u5468\u671f\u7ee7\u627f\u76f8\u540c\uff1bscopeId \u53d6 managed scope id \u6216\u751f\u547d\u5468\u671f id\uff0c\u5b50\u4e0e\u6839\u4e0d\u540c\uff1bplain close \u4e0d\u53d6\u6d88\u4fe1\u53f7 \u2192 aborted=false",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5931,7 +5931,7 @@
     }
   },
   "session-resource/deadline-active-zero": {
-    "note": "resource-control:293-301,320-331 maxActiveMs=0 构造期 check() 即 stop(\"active-timeout\")；runtime:544 reserveScope available false → WORKFLOW_STOPPED（composition:884-885 → managedFailure）",
+    "note": "resource-control:293-301,320-331 maxActiveMs=0 \u6784\u9020\u671f check() \u5373 stop(\"active-timeout\")\uff1bruntime:544 reserveScope available false \u2192 WORKFLOW_STOPPED\uff08composition:884-885 \u2192 managedFailure\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5979,7 +5979,7 @@
     }
   },
   "session-resource/deadline-wall-zero": {
-    "note": "resource-control:326-327 maxWallMs=0 → wall 剩余 ≤0 → stop(\"wall-timeout\")；同上 WORKFLOW_STOPPED",
+    "note": "resource-control:326-327 maxWallMs=0 \u2192 wall \u5269\u4f59 \u22640 \u2192 stop(\"wall-timeout\")\uff1b\u540c\u4e0a WORKFLOW_STOPPED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6027,7 +6027,7 @@
     }
   },
   "session-resource/clock-limit-invalid-negative": {
-    "note": "resource-control:293-295 maxActiveMs=-1 → 构造抛 RangeError；composition:877-878 捕获 → managedFailure WORKFLOW_INVALID_LIMIT",
+    "note": "resource-control:293-295 maxActiveMs=-1 \u2192 \u6784\u9020\u629b RangeError\uff1bcomposition:877-878 \u6355\u83b7 \u2192 managedFailure WORKFLOW_INVALID_LIMIT",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6075,7 +6075,7 @@
     }
   },
   "session-resource/root-admission-calls-budget": {
-    "note": "runtime:557-558 根 charge calls=1 > maxCalls=0 → resource-control:231 CALL_BUDGET；composition:885 managedFailure 原码",
+    "note": "runtime:557-558 \u6839 charge calls=1 > maxCalls=0 \u2192 resource-control:231 CALL_BUDGET\uff1bcomposition:885 managedFailure \u539f\u7801",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6123,7 +6123,7 @@
     }
   },
   "session-resource/invoke-calls-budget-managed": {
-    "note": "runtime:631-646 根准入后 calls 余额 0；invoke reserveCall(1,1) work=5 → CALL_BUDGET 三连；根仍 COMPLETE",
+    "note": "runtime:631-646 \u6839\u51c6\u5165\u540e calls \u4f59\u989d 0\uff1binvoke reserveCall(1,1) work=5 \u2192 CALL_BUDGET \u4e09\u8fde\uff1b\u6839\u4ecd COMPLETE",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6273,7 +6273,7 @@
     }
   },
   "session-resource/root-admission-steps-budget": {
-    "note": "runtime:557-558 根 charge steps=2 > maxSteps=1 → STEP_BUDGET",
+    "note": "runtime:557-558 \u6839 charge steps=2 > maxSteps=1 \u2192 STEP_BUDGET",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6321,7 +6321,7 @@
     }
   },
   "session-resource/invoke-steps-budget-managed": {
-    "note": "maxSteps=2：根准入扣 2 步后余额 0；invoke 的 steps 1 > 0 → STEP_BUDGET（resource-control:232）",
+    "note": "maxSteps=2\uff1a\u6839\u51c6\u5165\u6263 2 \u6b65\u540e\u4f59\u989d 0\uff1binvoke \u7684 steps 1 > 0 \u2192 STEP_BUDGET\uff08resource-control:232\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6399,7 +6399,7 @@
     }
   },
   "session-resource/root-admission-work-budget-short-by-one": {
-    "note": "runtime:159-165 根 charge work=99111（4+3*33024+1+1+8+25）；maxWork=99110 短 1 → WORK_BUDGET",
+    "note": "runtime:159-165 \u6839 charge work=99111\uff084+3*33024+1+1+8+25\uff09\uff1bmaxWork=99110 \u77ed 1 \u2192 WORK_BUDGET",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6447,7 +6447,7 @@
     }
   },
   "session-resource/invoke-work-budget-after-exact-root": {
-    "note": "runtime:159-165 maxWork=99111 根准入恰好用尽（work 余额 0）；runtime:631-646 invoke work=5 > 0 → WORK_BUDGET",
+    "note": "runtime:159-165 maxWork=99111 \u6839\u51c6\u5165\u6070\u597d\u7528\u5c3d\uff08work \u4f59\u989d 0\uff09\uff1bruntime:631-646 invoke work=5 > 0 \u2192 WORK_BUDGET",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6525,7 +6525,7 @@
     }
   },
   "session-resource/child-events-budget-after-root": {
-    "note": "maxEvents=5：根扣 3 剩 2；child 默认 charge events=3（runtime:567）> 2 → EVENT_BUDGET",
+    "note": "maxEvents=5\uff1a\u6839\u6263 3 \u5269 2\uff1bchild \u9ed8\u8ba4 charge events=3\uff08runtime:567\uff09> 2 \u2192 EVENT_BUDGET",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6603,7 +6603,7 @@
     }
   },
   "session-resource/parent-child-compete-last-local-budget": {
-    "note": "runtime:563-567 child 默认 charge work=99080；admitNode 节点 charge work=132188（node:108-122，含 cleanup）；local=99079 → 父准入 LOCAL_WORK_BUDGET（resource-control:241）；local=231267 → 子准入成功但局部余额 132187 < 132188 节点原子拒绝（fx run 0）；local=231268 → 精确成功 node=6（input 3*2）；根 invoke 7；快照 {3,3,3} CORRECTION: 步骤顺序：node 步骤在借用完成前入列 → [borrow FAIL, node FAIL, borrow C(0), borrow C(0), node C(6), invoke C(7), remaining]；validate 因根完成而触发",
+    "note": "runtime:563-567 child \u9ed8\u8ba4 charge work=99080\uff1badmitNode \u8282\u70b9 charge work=132188\uff08node:108-122\uff0c\u542b cleanup\uff09\uff1blocal=99079 \u2192 \u7236\u51c6\u5165 LOCAL_WORK_BUDGET\uff08resource-control:241\uff09\uff1blocal=231267 \u2192 \u5b50\u51c6\u5165\u6210\u529f\u4f46\u5c40\u90e8\u4f59\u989d 132187 < 132188 \u8282\u70b9\u539f\u5b50\u62d2\u7edd\uff08fx run 0\uff09\uff1blocal=231268 \u2192 \u7cbe\u786e\u6210\u529f node=6\uff08input 3*2\uff09\uff1b\u6839 invoke 7\uff1b\u5feb\u7167 {3,3,3} CORRECTION: \u6b65\u9aa4\u987a\u5e8f\uff1anode \u6b65\u9aa4\u5728\u501f\u7528\u5b8c\u6210\u524d\u5165\u5217 \u2192 [borrow FAIL, node FAIL, borrow C(0), borrow C(0), node C(6), invoke C(7), remaining]\uff1bvalidate \u56e0\u6839\u5b8c\u6210\u800c\u89e6\u53d1",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7130,7 +7130,7 @@
     ]
   },
   "session-resource/nested-local-cap-inherits-ancestor": {
-    "note": "outer local=99085：准入扣 99080 剩 5；inner local=198160 的祖先链余额 5 < 99080 → LOCAL_WORK_BUDGET（resource-control:223-241 祖先链同步检查）；outer.work(1) work=5 恰好通过",
+    "note": "outer local=99085\uff1a\u51c6\u5165\u6263 99080 \u5269 5\uff1binner local=198160 \u7684\u7956\u5148\u94fe\u4f59\u989d 5 < 99080 \u2192 LOCAL_WORK_BUDGET\uff08resource-control:223-241 \u7956\u5148\u94fe\u540c\u6b65\u68c0\u67e5\uff09\uff1bouter.work(1) work=5 \u6070\u597d\u901a\u8fc7",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7266,7 +7266,7 @@
     }
   },
   "session-resource/already-run-twice": {
-    "note": "composition:848-849 started 先置位；第二/三次 run 均 ALREADY_RUN（composition.test.ts:149-156） CORRECTION: composition:848 ALREADY_RUN 走 composition failure()（plain message），非 managedFailure（原值 message 用错）",
+    "note": "composition:848-849 started \u5148\u7f6e\u4f4d\uff1b\u7b2c\u4e8c/\u4e09\u6b21 run \u5747 ALREADY_RUN\uff08composition.test.ts:149-156\uff09 CORRECTION: composition:848 ALREADY_RUN \u8d70 composition failure()\uff08plain message\uff09\uff0c\u975e managedFailure\uff08\u539f\u503c message \u7528\u9519\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7396,7 +7396,7 @@
     ]
   },
   "session-resource/unjoined-root-work-managed": {
-    "note": "managed close（composition:172-181）对在途操作 stopAdmission(true) 取消准入，等待真实结算；根结果经 afterJoin → UNKNOWN WORKFLOW_UNJOINED_WORK",
+    "note": "managed close\uff08composition:172-181\uff09\u5bf9\u5728\u9014\u64cd\u4f5c stopAdmission(true) \u53d6\u6d88\u51c6\u5165\uff0c\u7b49\u5f85\u771f\u5b9e\u7ed3\u7b97\uff1b\u6839\u7ed3\u679c\u7ecf afterJoin \u2192 UNKNOWN WORKFLOW_UNJOINED_WORK",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7467,7 +7467,7 @@
     }
   },
   "session-node/success-minimal-projection": {
-    "note": "node:87-127 最小节点（before+cleanup）N=5、F=2 → work=132188、calls=steps=5、events=4；executeNode 事件序列 enter(2)/actual(3)/candidate(4)/disposition(5)；runtime:236-251 disposition acceptance=accepted；close 记录 ACCEPTED(7) CORRECTION: result 是根结果 COMPLETE null；disposition 记录 reason=WORKFLOW_NODE_CANDIDATE（runtime:151 reason 取自最终 result 的 COMPLETE）；未启用 control.executionFlow → flow {disabled,[]}（原值漏了 executionFlow 选项）",
+    "note": "node:87-127 \u6700\u5c0f\u8282\u70b9\uff08before+cleanup\uff09N=5\u3001F=2 \u2192 work=132188\u3001calls=steps=5\u3001events=4\uff1bexecuteNode \u4e8b\u4ef6\u5e8f\u5217 enter(2)/actual(3)/candidate(4)/disposition(5)\uff1bruntime:236-251 disposition acceptance=accepted\uff1bclose \u8bb0\u5f55 ACCEPTED(7) CORRECTION: result \u662f\u6839\u7ed3\u679c COMPLETE null\uff1bdisposition \u8bb0\u5f55 reason=WORKFLOW_NODE_CANDIDATE\uff08runtime:151 reason \u53d6\u81ea\u6700\u7ec8 result \u7684 COMPLETE\uff09\uff1b\u672a\u542f\u7528 control.executionFlow \u2192 flow {disabled,[]}\uff08\u539f\u503c\u6f0f\u4e86 executionFlow \u9009\u9879\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7799,7 +7799,7 @@
     ]
   },
   "session-node/success-with-context-cleanup-views": {
-    "note": "node:115-116 context 预付 16640 → work=148829；node:218-224 before/run 视图（progress 父作用域），runtime:833-838 completion 视图；余额 calls 10-1-6=3、steps 12-2-6=4、work 2000000-99111-148829=1752060、events 100-3-4=93",
+    "note": "node:115-116 context \u9884\u4ed8 16640 \u2192 work=148829\uff1bnode:218-224 before/run \u89c6\u56fe\uff08progress \u7236\u4f5c\u7528\u57df\uff09\uff0cruntime:833-838 completion \u89c6\u56fe\uff1b\u4f59\u989d calls 10-1-6=3\u3001steps 12-2-6=4\u3001work 2000000-99111-148829=1752060\u3001events 100-3-4=93",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8208,7 +8208,7 @@
     }
   },
   "session-node/before-reject-preserves-outcome": {
-    "note": "node:229-230 before 非 COMPLETE → result=pre，抛 PRE_REJECT；未进入段发 pre-reject 记录（enterRecord=false）；node:247-248 catch 保持非 COMPLETE → REJECT 保留；cleanup 以 unsettled 尝试运行 CORRECTION: result 是根结果 COMPLETE null；节点 REJECT 保留在 steps 与 disposition（acceptance rejected）；根照常 ACCEPTED",
+    "note": "node:229-230 before \u975e COMPLETE \u2192 result=pre\uff0c\u629b PRE_REJECT\uff1b\u672a\u8fdb\u5165\u6bb5\u53d1 pre-reject \u8bb0\u5f55\uff08enterRecord=false\uff09\uff1bnode:247-248 catch \u4fdd\u6301\u975e COMPLETE \u2192 REJECT \u4fdd\u7559\uff1bcleanup \u4ee5 unsettled \u5c1d\u8bd5\u8fd0\u884c CORRECTION: result \u662f\u6839\u7ed3\u679c COMPLETE null\uff1b\u8282\u70b9 REJECT \u4fdd\u7559\u5728 steps \u4e0e disposition\uff08acceptance rejected\uff09\uff1b\u6839\u7167\u5e38 ACCEPTED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8506,7 +8506,7 @@
     ]
   },
   "session-node/run-throws-exception-actual": {
-    "note": "node:238-245 run 抛错 → actual {kind:exception, code:WORKFLOW_EXECUTION_FAILED}，结果 EXECUTION_FAILED；after 收到 exception 尝试；project 保留 receipt CORRECTION: run 抛错 → 节点 EXECUTION_FAILED（actual-exception）；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:238-245 run \u629b\u9519 \u2192 actual {kind:exception, code:WORKFLOW_EXECUTION_FAILED}\uff0c\u7ed3\u679c EXECUTION_FAILED\uff1bafter \u6536\u5230 exception \u5c1d\u8bd5\uff1bproject \u4fdd\u7559 receipt CORRECTION: run \u629b\u9519 \u2192 \u8282\u70b9 EXECUTION_FAILED\uff08actual-exception\uff09\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8827,7 +8827,7 @@
     ]
   },
   "session-node/run-returns-reject-preserved": {
-    "note": "node:239-246 run 返回业务 REJECT → 完整保留（candidate/当前性检查只针对 COMPLETE） CORRECTION: 节点业务 REJECT 保留；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:239-246 run \u8fd4\u56de\u4e1a\u52a1 REJECT \u2192 \u5b8c\u6574\u4fdd\u7559\uff08candidate/\u5f53\u524d\u6027\u68c0\u67e5\u53ea\u9488\u5bf9 COMPLETE\uff09 CORRECTION: \u8282\u70b9\u4e1a\u52a1 REJECT \u4fdd\u7559\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9141,7 +9141,7 @@
     ]
   },
   "session-node/after-throws-post-failed": {
-    "note": "node:254-258 after 抛错 → post=failed，rejectIfComplete(WORKFLOW_POST_FAILED) CORRECTION: after 抛错 → WORKFLOW_POST_FAILED；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:254-258 after \u629b\u9519 \u2192 post=failed\uff0crejectIfComplete(WORKFLOW_POST_FAILED) CORRECTION: after \u629b\u9519 \u2192 WORKFLOW_POST_FAILED\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9253,7 +9253,7 @@
     ]
   },
   "session-node/cleanup-throws-cleanup-failed": {
-    "note": "node:261-263 cleanup 抛错 → rejectIfComplete(WORKFLOW_CLEANUP_FAILED) CORRECTION: cleanup 抛错 → WORKFLOW_CLEANUP_FAILED；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:261-263 cleanup \u629b\u9519 \u2192 rejectIfComplete(WORKFLOW_CLEANUP_FAILED) CORRECTION: cleanup \u629b\u9519 \u2192 WORKFLOW_CLEANUP_FAILED\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9365,7 +9365,7 @@
     ]
   },
   "session-node/project-throw-invalid-projection": {
-    "note": "node:265-277 project 抛错 → defaultProjection{effect:unknown} + rejectIfComplete(PROJECT_INVALID)；disposition effect=unknown CORRECTION: project 抛错 → PROJECT_INVALID，defaultProjection effect unknown；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:265-277 project \u629b\u9519 \u2192 defaultProjection{effect:unknown} + rejectIfComplete(PROJECT_INVALID)\uff1bdisposition effect=unknown CORRECTION: project \u629b\u9519 \u2192 PROJECT_INVALID\uff0cdefaultProjection effect unknown\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9679,7 +9679,7 @@
     ]
   },
   "session-node/project-effect-unknown-rejected": {
-    "note": "node:278 effect=unknown → rejectIfComplete(WORKFLOW_EFFECT_UNKNOWN) CORRECTION: effect unknown → EFFECT_UNKNOWN；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:278 effect=unknown \u2192 rejectIfComplete(WORKFLOW_EFFECT_UNKNOWN) CORRECTION: effect unknown \u2192 EFFECT_UNKNOWN\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9993,7 +9993,7 @@
     ]
   },
   "session-node/project-async-guard-rejected": {
-    "note": "node:266-267 async project → Error(WORKFLOW_ASYNC_PROJECT) → defaultProjection + PROJECT_INVALID CORRECTION: async project → WORKFLOW_ASYNC_PROJECT → PROJECT_INVALID；async 分支不经过 project fx（harness 只在同步分支计数）；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:266-267 async project \u2192 Error(WORKFLOW_ASYNC_PROJECT) \u2192 defaultProjection + PROJECT_INVALID CORRECTION: async project \u2192 WORKFLOW_ASYNC_PROJECT \u2192 PROJECT_INVALID\uff1basync \u5206\u652f\u4e0d\u7ecf\u8fc7 project fx\uff08harness \u53ea\u5728\u540c\u6b65\u5206\u652f\u8ba1\u6570\uff09\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10303,7 +10303,7 @@
     ]
   },
   "session-node/project-invalid-effect-rejected": {
-    "note": "node:269-271 effect 不在白名单 → WORKFLOW_PROJECT_INVALID → defaultProjection（effect unknown） CORRECTION: effect 越界 → PROJECT_INVALID；越界分支同样不经过 project fx；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:269-271 effect \u4e0d\u5728\u767d\u540d\u5355 \u2192 WORKFLOW_PROJECT_INVALID \u2192 defaultProjection\uff08effect unknown\uff09 CORRECTION: effect \u8d8a\u754c \u2192 PROJECT_INVALID\uff1b\u8d8a\u754c\u5206\u652f\u540c\u6837\u4e0d\u7ecf\u8fc7 project fx\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10613,7 +10613,7 @@
     ]
   },
   "session-node/project-oversize-detail-rejected": {
-    "note": "node:274-276 safeDetail 超 64KiB → LIMIT；effect/receipt 保留在 disposition（workflow-managed-scope.test.ts:89-104），result → PROJECT_INVALID CORRECTION: safeDetail LIMIT → PROJECT_INVALID，disposition 保留 effect committed + receipt；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:274-276 safeDetail \u8d85 64KiB \u2192 LIMIT\uff1beffect/receipt \u4fdd\u7559\u5728 disposition\uff08workflow-managed-scope.test.ts:89-104\uff09\uff0cresult \u2192 PROJECT_INVALID CORRECTION: safeDetail LIMIT \u2192 PROJECT_INVALID\uff0cdisposition \u4fdd\u7559 effect committed + receipt\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10934,7 +10934,7 @@
     ]
   },
   "session-node/context-oversize-rejected-before-callbacks": {
-    "note": "node:181-193 context 100×1024 字节合计 > 65536 → WORKFLOW_CONTEXT_LIMIT 抛出；result 已是初始 NODE_INVALID（node:142,247-248），before/run 均不进入 CORRECTION: context 超限 → 初始 NODE_INVALID 保留；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:181-193 context 100\u00d71024 \u5b57\u8282\u5408\u8ba1 > 65536 \u2192 WORKFLOW_CONTEXT_LIMIT \u629b\u51fa\uff1bresult \u5df2\u662f\u521d\u59cb NODE_INVALID\uff08node:142,247-248\uff09\uff0cbefore/run \u5747\u4e0d\u8fdb\u5165 CORRECTION: context \u8d85\u9650 \u2192 \u521d\u59cb NODE_INVALID \u4fdd\u7559\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11022,7 +11022,7 @@
     ]
   },
   "session-node/knowledge-non-complete-preserved": {
-    "note": "node:196-199 knowledge 回调返回 REJECT → result=observed 原样保留（preEntered 前抛出，不进 before） CORRECTION: knowledge 回调 REJECT 保留；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:196-199 knowledge \u56de\u8c03\u8fd4\u56de REJECT \u2192 result=observed \u539f\u6837\u4fdd\u7559\uff08preEntered \u524d\u629b\u51fa\uff0c\u4e0d\u8fdb before\uff09 CORRECTION: knowledge \u56de\u8c03 REJECT \u4fdd\u7559\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11114,7 +11114,7 @@
     ]
   },
   "session-node/knowledge-unresolved-requirement": {
-    "note": "node:202-206 观察键无 requirement → resolveEvidence INVALID_EVIDENCE 不完整 → WORKFLOW_KNOWLEDGE CORRECTION: requirement 不满足 → node:206 抛错被 node:247-248 捕获，result 保持初始 WORKFLOW_NODE_INVALID（只有已赋值的业务非成功才保留）；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:202-206 \u89c2\u5bdf\u952e\u65e0 requirement \u2192 resolveEvidence INVALID_EVIDENCE \u4e0d\u5b8c\u6574 \u2192 WORKFLOW_KNOWLEDGE CORRECTION: requirement \u4e0d\u6ee1\u8db3 \u2192 node:206 \u629b\u9519\u88ab node:247-248 \u6355\u83b7\uff0cresult \u4fdd\u6301\u521d\u59cb WORKFLOW_NODE_INVALID\uff08\u53ea\u6709\u5df2\u8d4b\u503c\u7684\u4e1a\u52a1\u975e\u6210\u529f\u624d\u4fdd\u7559\uff09\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11206,7 +11206,7 @@
     ]
   },
   "session-node/knowledge-resolves-and-runs": {
-    "note": "帧 revisions {s1:r1} 与观察 source 匹配 → resolved；run mirror×2 of input 2 = 4",
+    "note": "\u5e27 revisions {s1:r1} \u4e0e\u89c2\u5bdf source \u5339\u914d \u2192 resolved\uff1brun mirror\u00d72 of input 2 = 4",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11277,7 +11277,7 @@
     }
   },
   "session-node/required-knowledge-without-knowledge-fn": {
-    "note": "node:93-94 requiredKnowledge 非空而 knowledge 非函数 → 准入 WORKFLOW_NODE_INVALID，扣费前拒绝 CORRECTION: 准入拒绝 → WORKFLOW_NODE_INVALID；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:93-94 requiredKnowledge \u975e\u7a7a\u800c knowledge \u975e\u51fd\u6570 \u2192 \u51c6\u5165 WORKFLOW_NODE_INVALID\uff0c\u6263\u8d39\u524d\u62d2\u7edd CORRECTION: \u51c6\u5165\u62d2\u7edd \u2192 WORKFLOW_NODE_INVALID\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11365,7 +11365,7 @@
     ]
   },
   "session-node/id-empty-invalid": {
-    "note": "node:91 boundedText(id) 空串非法 → WORKFLOW_NODE_INVALID CORRECTION: 空 id → WORKFLOW_NODE_INVALID；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:91 boundedText(id) \u7a7a\u4e32\u975e\u6cd5 \u2192 WORKFLOW_NODE_INVALID CORRECTION: \u7a7a id \u2192 WORKFLOW_NODE_INVALID\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11453,7 +11453,7 @@
     ]
   },
   "session-node/goal-oversize-invalid": {
-    "note": "node:91 goal 1025 字符 > 1024 → WORKFLOW_NODE_INVALID CORRECTION: goal 超长 → WORKFLOW_NODE_INVALID；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "node:91 goal 1025 \u5b57\u7b26 > 1024 \u2192 WORKFLOW_NODE_INVALID CORRECTION: goal \u8d85\u957f \u2192 WORKFLOW_NODE_INVALID\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11541,7 +11541,7 @@
     ]
   },
   "session-node/run-stale-after-fact-bump": {
-    "note": "node:246 run 返回 COMPLETE 后 current() 因 epoch 递增失效 → stale()（UNKNOWN WORKFLOW_CURRENTNESS, message \"Managed node result not accepted\"，node:16）；disposition acceptance=stale；根完成用新帧仍 COMPLETE（runtime:801,843） CORRECTION: harness 动词修正后：run 返回 COMPLETE(2) 但 epoch 已递增 → stale()（UNKNOWN WORKFLOW_CURRENTNESS \"Managed node result not accepted\"）；disposition acceptance stale、reason WORKFLOW_NODE_OBSERVATION（值非 COMPLETE）；根完成用新帧 factRevision=1 → close 记录 factRevision 1",
+    "note": "node:246 run \u8fd4\u56de COMPLETE \u540e current() \u56e0 epoch \u9012\u589e\u5931\u6548 \u2192 stale()\uff08UNKNOWN WORKFLOW_CURRENTNESS, message \"Managed node result not accepted\"\uff0cnode:16\uff09\uff1bdisposition acceptance=stale\uff1b\u6839\u5b8c\u6210\u7528\u65b0\u5e27\u4ecd COMPLETE\uff08runtime:801,843\uff09 CORRECTION: harness \u52a8\u8bcd\u4fee\u6b63\u540e\uff1arun \u8fd4\u56de COMPLETE(2) \u4f46 epoch \u5df2\u9012\u589e \u2192 stale()\uff08UNKNOWN WORKFLOW_CURRENTNESS \"Managed node result not accepted\"\uff09\uff1bdisposition acceptance stale\u3001reason WORKFLOW_NODE_OBSERVATION\uff08\u503c\u975e COMPLETE\uff09\uff1b\u6839\u5b8c\u6210\u7528\u65b0\u5e27 factRevision=1 \u2192 close \u8bb0\u5f55 factRevision 1",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11855,7 +11855,7 @@
     ]
   },
   "session-node/after-terminal-read-ok": {
-    "note": "node:252-259 终止窗口 read 消耗 terminalReads=1 → COMPLETE(1)；窗口 close 无异常 → post=passed；R=1 → work=132191",
+    "note": "node:252-259 \u7ec8\u6b62\u7a97\u53e3 read \u6d88\u8017 terminalReads=1 \u2192 COMPLETE(1)\uff1b\u7a97\u53e3 close \u65e0\u5f02\u5e38 \u2192 post=passed\uff1bR=1 \u2192 work=132191",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11926,7 +11926,7 @@
     }
   },
   "session-node/after-terminal-read-denied": {
-    "note": "runtime:859-864 terminalReads=0 → read 拒绝 TERMINAL_READ_DENIED；node:255-257 采纳为结果；close 报告 invalid → post=unknown CORRECTION: terminalReads=0 → read 拒绝 → 节点 TERMINAL_READ_DENIED，post unknown；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
+    "note": "runtime:859-864 terminalReads=0 \u2192 read \u62d2\u7edd TERMINAL_READ_DENIED\uff1bnode:255-257 \u91c7\u7eb3\u4e3a\u7ed3\u679c\uff1bclose \u62a5\u544a invalid \u2192 post=unknown CORRECTION: terminalReads=0 \u2192 read \u62d2\u7edd \u2192 \u8282\u70b9 TERMINAL_READ_DENIED\uff0cpost unknown\uff1bresult \u662f\u6839\u7ed3\u679c COMPLETE null\uff08\u539f\u503c\u628a\u8282\u70b9\u5931\u8d25\u8bef\u586b\u8fdb result \u69fd\u4f4d\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -12244,7 +12244,7 @@
     ]
   },
   "session-node/model-decision-ok-and-invalid-action": {
-    "note": "runtime:670-688 modelDecision：action 白名单外 → MODEL_DECISION_INVALID（先校验后扣费，无记录）；合法 not-needed → 交付 model 记录（seq 2）后复核 → COMPLETE(undefined)；flow: open(1), model(2), candidate(3), closed(4) CORRECTION: 未启用 control.executionFlow → flow {disabled,[]}（原值按已启用推导）；record-model-decision 走 runtime.model_decision，MODEL_DECISION_INVALID 同 managedFailure message",
+    "note": "runtime:670-688 modelDecision\uff1aaction \u767d\u540d\u5355\u5916 \u2192 MODEL_DECISION_INVALID\uff08\u5148\u6821\u9a8c\u540e\u6263\u8d39\uff0c\u65e0\u8bb0\u5f55\uff09\uff1b\u5408\u6cd5 not-needed \u2192 \u4ea4\u4ed8 model \u8bb0\u5f55\uff08seq 2\uff09\u540e\u590d\u6838 \u2192 COMPLETE(undefined)\uff1bflow: open(1), model(2), candidate(3), closed(4) CORRECTION: \u672a\u542f\u7528 control.executionFlow \u2192 flow {disabled,[]}\uff08\u539f\u503c\u6309\u5df2\u542f\u7528\u63a8\u5bfc\uff09\uff1brecord-model-decision \u8d70 runtime.model_decision\uff0cMODEL_DECISION_INVALID \u540c managedFailure message",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -12386,7 +12386,7 @@
     ]
   },
   "session-node/model-decision-invalid-reason": {
-    "note": "runtime:672 boundedText(reason) 空串 → MODEL_DECISION_INVALID",
+    "note": "runtime:672 boundedText(reason) \u7a7a\u4e32 \u2192 MODEL_DECISION_INVALID",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -12464,7 +12464,7 @@
     }
   },
   "session-node/model-decision-oversize-utf8-reason": {
-    "note": "runtime:672 reason \"é\"×600 = 1200 UTF-8 字节 > 1024（长度 600 ≤ 1024）→ MODEL_DECISION_INVALID",
+    "note": "runtime:672 reason \"\u00e9\"\u00d7600 = 1200 UTF-8 \u5b57\u8282 > 1024\uff08\u957f\u5ea6 600 \u2264 1024\uff09\u2192 MODEL_DECISION_INVALID",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -12542,7 +12542,7 @@
     }
   },
   "session-node/record-decision-captures-seq": {
-    "note": "runtime:348-364 合法 decision 记录 seq=sequence()=2 → COMPLETE(2)；factRevision=last.epoch=0；flow: open(1), decision(2), candidate(3), closed(4) CORRECTION: candidate 记录自身不带 candidateSeq（runtime:690-697 只有 closed 记录携带）→ candidate(3) metadata.candidateSeq=null；closed(4) 仍为 3",
+    "note": "runtime:348-364 \u5408\u6cd5 decision \u8bb0\u5f55 seq=sequence()=2 \u2192 COMPLETE(2)\uff1bfactRevision=last.epoch=0\uff1bflow: open(1), decision(2), candidate(3), closed(4) CORRECTION: candidate \u8bb0\u5f55\u81ea\u8eab\u4e0d\u5e26 candidateSeq\uff08runtime:690-697 \u53ea\u6709 closed \u8bb0\u5f55\u643a\u5e26\uff09\u2192 candidate(3) metadata.candidateSeq=null\uff1bclosed(4) \u4ecd\u4e3a 3",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -12958,7 +12958,7 @@
     ]
   },
   "session-node/record-decision-invalid-field-drops-flow": {
-    "note": "runtime:354-355 verification 不在白名单 → 流标 dropped，返回 ok(undefined)；之后 candidate/closed 均不再入流",
+    "note": "runtime:354-355 verification \u4e0d\u5728\u767d\u540d\u5355 \u2192 \u6d41\u6807 dropped\uff0c\u8fd4\u56de ok(undefined)\uff1b\u4e4b\u540e candidate/closed \u5747\u4e0d\u518d\u5165\u6d41",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13127,7 +13127,7 @@
     }
   },
   "session-node/concurrent-nodes-distinct-progress": {
-    "note": "两个节点并发准入各自 instanceId（node:134-135）；completion 视图 progress 收两条 accepted（runtime:230-234,833-838）；余额 calls 16-1-10=5、steps 20-2-10=8、work 2000000-99111-2*132188=1636513、events 100-3-8=88 CORRECTION: nodes-parallel 未给 run 动词 → 默认 mirror（结果 = input 1/2，非 ×2）；events 100-3-8=89（原值算成 88）；node 实际回调 effect 计数翻倍",
+    "note": "\u4e24\u4e2a\u8282\u70b9\u5e76\u53d1\u51c6\u5165\u5404\u81ea instanceId\uff08node:134-135\uff09\uff1bcompletion \u89c6\u56fe progress \u6536\u4e24\u6761 accepted\uff08runtime:230-234,833-838\uff09\uff1b\u4f59\u989d calls 16-1-10=5\u3001steps 20-2-10=8\u3001work 2000000-99111-2*132188=1636513\u3001events 100-3-8=88 CORRECTION: nodes-parallel \u672a\u7ed9 run \u52a8\u8bcd \u2192 \u9ed8\u8ba4 mirror\uff08\u7ed3\u679c = input 1/2\uff0c\u975e \u00d72\uff09\uff1bevents 100-3-8=89\uff08\u539f\u503c\u7b97\u6210 88\uff09\uff1bnode \u5b9e\u9645\u56de\u8c03 effect \u8ba1\u6570\u7ffb\u500d",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13432,7 +13432,7 @@
     ]
   },
   "session-runtime/completion-required-missing": {
-    "note": "composition:881 有 control 而 completion 缺失 → WORKFLOW_COMPLETION_REQUIRED，业务不进入",
+    "note": "composition:881 \u6709 control \u800c completion \u7f3a\u5931 \u2192 WORKFLOW_COMPLETION_REQUIRED\uff0c\u4e1a\u52a1\u4e0d\u8fdb\u5165",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13480,7 +13480,7 @@
     }
   },
   "session-runtime/completion-invalid-goal-empty": {
-    "note": "runtime:123-129 runtime:124 boundedText(goal) 空串 → validManagedCompletion 失败 → composition:881 COMPLETION_REQUIRED",
+    "note": "runtime:123-129 runtime:124 boundedText(goal) \u7a7a\u4e32 \u2192 validManagedCompletion \u5931\u8d25 \u2192 composition:881 COMPLETION_REQUIRED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13528,7 +13528,7 @@
     }
   },
   "session-runtime/completion-invalid-goal-oversize": {
-    "note": "runtime:123-129 runtime:124 goal 1025 字符 > 1024 → validManagedCompletion 失败 → composition:881 COMPLETION_REQUIRED",
+    "note": "runtime:123-129 runtime:124 goal 1025 \u5b57\u7b26 > 1024 \u2192 validManagedCompletion \u5931\u8d25 \u2192 composition:881 COMPLETION_REQUIRED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13576,7 +13576,7 @@
     }
   },
   "session-runtime/completion-invalid-validate-async": {
-    "note": "runtime:123-129 runtime:128 validate 为 async 函数 → validManagedCompletion 失败 → composition:881 COMPLETION_REQUIRED",
+    "note": "runtime:123-129 runtime:128 validate \u4e3a async \u51fd\u6570 \u2192 validManagedCompletion \u5931\u8d25 \u2192 composition:881 COMPLETION_REQUIRED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13624,7 +13624,7 @@
     }
   },
   "session-runtime/completion-invalid-required-without-observe": {
-    "note": "runtime:123-129 runtime:126 requiredKnowledge 非空但无 observe → validManagedCompletion 失败 → composition:881 COMPLETION_REQUIRED",
+    "note": "runtime:123-129 runtime:126 requiredKnowledge \u975e\u7a7a\u4f46\u65e0 observe \u2192 validManagedCompletion \u5931\u8d25 \u2192 composition:881 COMPLETION_REQUIRED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13672,7 +13672,7 @@
     }
   },
   "session-runtime/completion-invalid-terminal-reads-negative": {
-    "note": "runtime:123-129 runtime:125 terminalReads=-1 非法 → validManagedCompletion 失败 → composition:881 COMPLETION_REQUIRED",
+    "note": "runtime:123-129 runtime:125 terminalReads=-1 \u975e\u6cd5 \u2192 validManagedCompletion \u5931\u8d25 \u2192 composition:881 COMPLETION_REQUIRED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13720,7 +13720,7 @@
     }
   },
   "session-runtime/managed-maxdepth-oversize-invalid": {
-    "note": "composition:854-855 managed 路径 maxDepth 2147483648 > 2^31-1 → composition failure INVALID_LIMIT（plain message）",
+    "note": "composition:854-855 managed \u8def\u5f84 maxDepth 2147483648 > 2^31-1 \u2192 composition failure INVALID_LIMIT\uff08plain message\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13768,7 +13768,7 @@
     }
   },
   "session-runtime/control-invalid-maxitems-oversize": {
-    "note": "runtime:110-120,284 knowledge.maxItems=4097 → ManagedRuntime 构造 RangeError → composition:877-878 managedFailure INVALID_LIMIT",
+    "note": "runtime:110-120,284 knowledge.maxItems=4097 \u2192 ManagedRuntime \u6784\u9020 RangeError \u2192 composition:877-878 managedFailure INVALID_LIMIT",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13816,7 +13816,7 @@
     }
   },
   "session-runtime/validate-reject-preserved": {
-    "note": "runtime:840-844 validate 返回 REJECT → snapshotOutcome 原样返回 → close 保留（六态不串改）",
+    "note": "runtime:840-844 validate \u8fd4\u56de REJECT \u2192 snapshotOutcome \u539f\u6837\u8fd4\u56de \u2192 close \u4fdd\u7559\uff08\u516d\u6001\u4e0d\u4e32\u6539\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13864,7 +13864,7 @@
     }
   },
   "session-runtime/validate-unknown-preserved": {
-    "note": "runtime:842 同上，UNKNOWN 保留",
+    "note": "runtime:842 \u540c\u4e0a\uff0cUNKNOWN \u4fdd\u7559",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13912,7 +13912,7 @@
     }
   },
   "session-runtime/validate-throws-invalid": {
-    "note": "runtime:844 validate 抛错 → WORKFLOW_COMPLETION_INVALID",
+    "note": "runtime:844 validate \u629b\u9519 \u2192 WORKFLOW_COMPLETION_INVALID",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13960,7 +13960,7 @@
     }
   },
   "session-runtime/validate-captures-completion-view": {
-    "note": "runtime:833-838 completion 视图：factRevision=0、progress=[]、remaining={calls 9, steps 10, depth 3, work 1900889, events 97, localWork 同 work}（root charge 99111）",
+    "note": "runtime:833-838 completion \u89c6\u56fe\uff1afactRevision=0\u3001progress=[]\u3001remaining={calls 9, steps 10, depth 3, work 1900889, events 97, localWork \u540c work}\uff08root charge 99111\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -14101,7 +14101,7 @@
     }
   },
   "session-runtime/business-reject-through-completion": {
-    "note": "runtime:794-797 非 COMPLETE 直接返回（不调 validate）；close :747 当前性检查跳过 → 六态原样发布；close 记录 reason=NOT_ACCEPTED，outcome 经 redact → WORKFLOW_NON_SUCCESS",
+    "note": "runtime:794-797 \u975e COMPLETE \u76f4\u63a5\u8fd4\u56de\uff08\u4e0d\u8c03 validate\uff09\uff1bclose :747 \u5f53\u524d\u6027\u68c0\u67e5\u8df3\u8fc7 \u2192 \u516d\u6001\u539f\u6837\u53d1\u5e03\uff1bclose \u8bb0\u5f55 reason=NOT_ACCEPTED\uff0coutcome \u7ecf redact \u2192 WORKFLOW_NON_SUCCESS",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -14245,7 +14245,7 @@
     }
   },
   "session-runtime/business-ask-through-completion": {
-    "note": "runtime:794-797 非 COMPLETE 直接返回（不调 validate）；close :747 当前性检查跳过 → 六态原样发布；close 记录 reason=NOT_ACCEPTED，outcome 经 redact → WORKFLOW_NON_SUCCESS",
+    "note": "runtime:794-797 \u975e COMPLETE \u76f4\u63a5\u8fd4\u56de\uff08\u4e0d\u8c03 validate\uff09\uff1bclose :747 \u5f53\u524d\u6027\u68c0\u67e5\u8df3\u8fc7 \u2192 \u516d\u6001\u539f\u6837\u53d1\u5e03\uff1bclose \u8bb0\u5f55 reason=NOT_ACCEPTED\uff0coutcome \u7ecf redact \u2192 WORKFLOW_NON_SUCCESS",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -14389,7 +14389,7 @@
     }
   },
   "session-runtime/business-wait-through-completion": {
-    "note": "runtime:794-797 非 COMPLETE 直接返回（不调 validate）；close :747 当前性检查跳过 → 六态原样发布；close 记录 reason=NOT_ACCEPTED，outcome 经 redact → WORKFLOW_NON_SUCCESS",
+    "note": "runtime:794-797 \u975e COMPLETE \u76f4\u63a5\u8fd4\u56de\uff08\u4e0d\u8c03 validate\uff09\uff1bclose :747 \u5f53\u524d\u6027\u68c0\u67e5\u8df3\u8fc7 \u2192 \u516d\u6001\u539f\u6837\u53d1\u5e03\uff1bclose \u8bb0\u5f55 reason=NOT_ACCEPTED\uff0coutcome \u7ecf redact \u2192 WORKFLOW_NON_SUCCESS",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -14533,7 +14533,7 @@
     }
   },
   "session-runtime/business-unknown-through-completion": {
-    "note": "runtime:794-797 非 COMPLETE 直接返回（不调 validate）；close :747 当前性检查跳过 → 六态原样发布；close 记录 reason=NOT_ACCEPTED，outcome 经 redact → WORKFLOW_NON_SUCCESS",
+    "note": "runtime:794-797 \u975e COMPLETE \u76f4\u63a5\u8fd4\u56de\uff08\u4e0d\u8c03 validate\uff09\uff1bclose :747 \u5f53\u524d\u6027\u68c0\u67e5\u8df3\u8fc7 \u2192 \u516d\u6001\u539f\u6837\u53d1\u5e03\uff1bclose \u8bb0\u5f55 reason=NOT_ACCEPTED\uff0coutcome \u7ecf redact \u2192 WORKFLOW_NON_SUCCESS",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -14677,7 +14677,7 @@
     }
   },
   "session-runtime/business-failed-through-completion": {
-    "note": "runtime:794-797 非 COMPLETE 直接返回（不调 validate）；close :747 当前性检查跳过 → 六态原样发布；close 记录 reason=NOT_ACCEPTED，outcome 经 redact → WORKFLOW_NON_SUCCESS",
+    "note": "runtime:794-797 \u975e COMPLETE \u76f4\u63a5\u8fd4\u56de\uff08\u4e0d\u8c03 validate\uff09\uff1bclose :747 \u5f53\u524d\u6027\u68c0\u67e5\u8df3\u8fc7 \u2192 \u516d\u6001\u539f\u6837\u53d1\u5e03\uff1bclose \u8bb0\u5f55 reason=NOT_ACCEPTED\uff0coutcome \u7ecf redact \u2192 WORKFLOW_NON_SUCCESS",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -14821,7 +14821,7 @@
     }
   },
   "session-runtime/evidence-required-emit-throws": {
-    "note": "runtime:708-724 evidence.emit 抛错（required）→ open 的 deliver false → composition:901 ROOT_ADMISSION",
+    "note": "runtime:708-724 evidence.emit \u629b\u9519\uff08required\uff09\u2192 open \u7684 deliver false \u2192 composition:901 ROOT_ADMISSION",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -14869,7 +14869,7 @@
     }
   },
   "session-runtime/evidence-optional-emit-throws": {
-    "note": "runtime:722 emit 失败时 requiredOk=false（与 required 无关）→ open false → ROOT_ADMISSION CORRECTION: runtime:722 可选证据失败时 requiredOk=!required=true → deliver 仍成功 → open 通过 → 根 COMPLETE；scope.delivery=failed 但本投影未选 dispositions（原值按 required 语义误推 ROOT_ADMISSION）",
+    "note": "runtime:722 emit \u5931\u8d25\u65f6 requiredOk=false\uff08\u4e0e required \u65e0\u5173\uff09\u2192 open false \u2192 ROOT_ADMISSION CORRECTION: runtime:722 \u53ef\u9009\u8bc1\u636e\u5931\u8d25\u65f6 requiredOk=!required=true \u2192 deliver \u4ecd\u6210\u529f \u2192 open \u901a\u8fc7 \u2192 \u6839 COMPLETE\uff1bscope.delivery=failed \u4f46\u672c\u6295\u5f71\u672a\u9009 dispositions\uff08\u539f\u503c\u6309 required \u8bed\u4e49\u8bef\u63a8 ROOT_ADMISSION\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -14958,7 +14958,7 @@
     ]
   },
   "session-runtime/evidence-required-emit-non-complete": {
-    "note": "runtime:720 emit 返回 REJECT → 视为失败 → ROOT_ADMISSION",
+    "note": "runtime:720 emit \u8fd4\u56de REJECT \u2192 \u89c6\u4e3a\u5931\u8d25 \u2192 ROOT_ADMISSION",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -15006,7 +15006,7 @@
     }
   },
   "session-runtime/evidence-required-late-failure": {
-    "note": "open 交付成功（emit 1），candidate 交付失败（emit 2）→ close :744 COMPLETE 转 WORKFLOW_EVIDENCE_FAILED",
+    "note": "open \u4ea4\u4ed8\u6210\u529f\uff08emit 1\uff09\uff0ccandidate \u4ea4\u4ed8\u5931\u8d25\uff08emit 2\uff09\u2192 close :744 COMPLETE \u8f6c WORKFLOW_EVIDENCE_FAILED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -15084,7 +15084,7 @@
     }
   },
   "session-runtime/observe-throws-diagnostic-reason": {
-    "note": "runtime:711-715 observe 抛错只置 diagnostic，交付仍成功 → COMPLETE；close 记录 reason=WORKFLOW_OBSERVER_FAILED（:762-763）",
+    "note": "runtime:711-715 observe \u629b\u9519\u53ea\u7f6e diagnostic\uff0c\u4ea4\u4ed8\u4ecd\u6210\u529f \u2192 COMPLETE\uff1bclose \u8bb0\u5f55 reason=WORKFLOW_OBSERVER_FAILED\uff08:762-763\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -15251,7 +15251,7 @@
     }
   },
   "session-runtime/observe-async-diagnostic-reason": {
-    "note": "runtime:712 async observe → 视为失败置 diagnostic → 同上",
+    "note": "runtime:712 async observe \u2192 \u89c6\u4e3a\u5931\u8d25\u7f6e diagnostic \u2192 \u540c\u4e0a",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -15418,7 +15418,7 @@
     }
   },
   "session-runtime/execution-flow-disabled": {
-    "note": "runtime:304 无 executionFlow 选项 → status disabled, records []",
+    "note": "runtime:304 \u65e0 executionFlow \u9009\u9879 \u2192 status disabled, records []",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -15514,7 +15514,7 @@
     }
   },
   "session-runtime/execution-flow-complete-root": {
-    "note": "runtime:303-306,342 根 closed（带 outcome）→ status complete；记录 open(1)/candidate(2)/closed(3)，closed 带 elapsedMs（投影剔除） CORRECTION: candidate 记录自身不带 candidateSeq（原值写成 2）",
+    "note": "runtime:303-306,342 \u6839 closed\uff08\u5e26 outcome\uff09\u2192 status complete\uff1b\u8bb0\u5f55 open(1)/candidate(2)/closed(3)\uff0cclosed \u5e26 elapsedMs\uff08\u6295\u5f71\u5254\u9664\uff09 CORRECTION: candidate \u8bb0\u5f55\u81ea\u8eab\u4e0d\u5e26 candidateSeq\uff08\u539f\u503c\u5199\u6210 2\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -15924,7 +15924,7 @@
     ]
   },
   "session-runtime/execution-flow-overflow-incomplete": {
-    "note": "runtime:309-310 maxRecords=2：open(1)/candidate(2) 入流后 closed 触发 flowDropped → status 永远 incomplete CORRECTION: candidate 记录自身不带 candidateSeq（原值写成 2）",
+    "note": "runtime:309-310 maxRecords=2\uff1aopen(1)/candidate(2) \u5165\u6d41\u540e closed \u89e6\u53d1 flowDropped \u2192 status \u6c38\u8fdc incomplete CORRECTION: candidate \u8bb0\u5f55\u81ea\u8eab\u4e0d\u5e26 candidateSeq\uff08\u539f\u503c\u5199\u6210 2\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16159,7 +16159,7 @@
     ]
   },
   "session-runtime/invoke-currentness-lost-midflow": {
-    "note": "runtime:631-646 准入扣费后 frames() 取不到帧（current 翻 false）→ WORKFLOW_CURRENTNESS；runtime:747 close 的当前性检查不适用于 FAILED CORRECTION: currentOk 翻 false 后根完成同样过不了当前性（runtime:820 check() false）→ 根结果 WORKFLOW_CURRENTNESS 而非 COMPLETE（原值漏推完成段）",
+    "note": "runtime:631-646 \u51c6\u5165\u6263\u8d39\u540e frames() \u53d6\u4e0d\u5230\u5e27\uff08current \u7ffb false\uff09\u2192 WORKFLOW_CURRENTNESS\uff1bruntime:747 close \u7684\u5f53\u524d\u6027\u68c0\u67e5\u4e0d\u9002\u7528\u4e8e FAILED CORRECTION: currentOk \u7ffb false \u540e\u6839\u5b8c\u6210\u540c\u6837\u8fc7\u4e0d\u4e86\u5f53\u524d\u6027\uff08runtime:820 check() false\uff09\u2192 \u6839\u7ed3\u679c WORKFLOW_CURRENTNESS \u800c\u975e COMPLETE\uff08\u539f\u503c\u6f0f\u63a8\u5b8c\u6210\u6bb5\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16254,7 +16254,7 @@
     ]
   },
   "session-runtime/root-admission-current-false": {
-    "note": "runtime:390-414 capture: guarded(current) !== true → 帧 undefined → composition:901 ROOT_ADMISSION",
+    "note": "runtime:390-414 capture: guarded(current) !== true \u2192 \u5e27 undefined \u2192 composition:901 ROOT_ADMISSION",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16302,7 +16302,7 @@
     }
   },
   "session-runtime/knowledge-frame-invalid-epoch": {
-    "note": "runtime:397 epoch 非安全整数 → 帧 undefined → ROOT_ADMISSION",
+    "note": "runtime:397 epoch \u975e\u5b89\u5168\u6574\u6570 \u2192 \u5e27 undefined \u2192 ROOT_ADMISSION",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16350,7 +16350,7 @@
     }
   },
   "session-runtime/completion-observe-terminal-read-ok": {
-    "note": "runtime:806-818 completion observe 经终止窗口 read 一次（terminalReads=1）→ 观察解析 satisfied → validate ok → COMPLETE('final')；root charge reads=1 observer → work 99166 CORRECTION: 完成发布的是业务 outcome（COMPLETE undefined → value null），观察值 final 只进入证据解析（原值把观察值误当结果）；fx 含 root-enter",
+    "note": "runtime:806-818 completion observe \u7ecf\u7ec8\u6b62\u7a97\u53e3 read \u4e00\u6b21\uff08terminalReads=1\uff09\u2192 \u89c2\u5bdf\u89e3\u6790 satisfied \u2192 validate ok \u2192 COMPLETE('final')\uff1broot charge reads=1 observer \u2192 work 99166 CORRECTION: \u5b8c\u6210\u53d1\u5e03\u7684\u662f\u4e1a\u52a1 outcome\uff08COMPLETE undefined \u2192 value null\uff09\uff0c\u89c2\u5bdf\u503c final \u53ea\u8fdb\u5165\u8bc1\u636e\u89e3\u6790\uff08\u539f\u503c\u628a\u89c2\u5bdf\u503c\u8bef\u5f53\u7ed3\u679c\uff09\uff1bfx \u542b root-enter",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16413,7 +16413,7 @@
     ]
   },
   "session-runtime/completion-observe-read-denied": {
-    "note": "runtime:809-814 read 被拒（terminalReads=0）→ observe 返回 FAILED → COMPLETION_OBSERVATION；charge work 99112",
+    "note": "runtime:809-814 read \u88ab\u62d2\uff08terminalReads=0\uff09\u2192 observe \u8fd4\u56de FAILED \u2192 COMPLETION_OBSERVATION\uff1bcharge work 99112",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16461,7 +16461,7 @@
     }
   },
   "session-runtime/completion-observation-invalid-key": {
-    "note": "runtime:820-823 观察 key 空串 → WORKFLOW_CURRENTNESS（managedFailure）",
+    "note": "runtime:820-823 \u89c2\u5bdf key \u7a7a\u4e32 \u2192 WORKFLOW_CURRENTNESS\uff08managedFailure\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16509,7 +16509,7 @@
     }
   },
   "session-runtime/completion-knowledge-missing": {
-    "note": "runtime:825-831 resolveEvidence 无观察 → missing → WORKFLOW_COMPLETION_KNOWLEDGE",
+    "note": "runtime:825-831 resolveEvidence \u65e0\u89c2\u5bdf \u2192 missing \u2192 WORKFLOW_COMPLETION_KNOWLEDGE",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16557,7 +16557,7 @@
     }
   },
   "session-runtime/invalid-root-outcome-object": {
-    "note": "runtime:48-52 snapshotOutcome(42) → WORKFLOW_INVALID_OUTCOME → close 发布 FAILED",
+    "note": "runtime:48-52 snapshotOutcome(42) \u2192 WORKFLOW_INVALID_OUTCOME \u2192 close \u53d1\u5e03 FAILED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16605,7 +16605,7 @@
     }
   },
   "session-runtime/child-invalid-outcome-object": {
-    "note": "composition:686 非 managed outcome → managedFailure WORKFLOW_INVALID_OUTCOME",
+    "note": "composition:686 \u975e managed outcome \u2192 managedFailure WORKFLOW_INVALID_OUTCOME",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16683,7 +16683,7 @@
     }
   },
   "session-runtime/borrow-unregistered-root-scope-closed": {
-    "note": "composition:214-219 scopeBorrowers 无登记 → WORKFLOW_SCOPE_CLOSED（managedFailure）",
+    "note": "composition:214-219 scopeBorrowers \u65e0\u767b\u8bb0 \u2192 WORKFLOW_SCOPE_CLOSED\uff08managedFailure\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16771,7 +16771,7 @@
     }
   },
   "session-runtime/borrow-plain-root-with-local-control-required": {
-    "note": "composition:664 非 managed 携带 maxLocalWork → managedFailure WORKFLOW_CONTROL_REQUIRED",
+    "note": "composition:664 \u975e managed \u643a\u5e26 maxLocalWork \u2192 managedFailure WORKFLOW_CONTROL_REQUIRED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16847,5 +16847,1834 @@
         ]
       ]
     }
+  },
+  "session-node/id-bytes-128-exact-passes": {
+    "note": "packages/domain-harness/src/workflow-managed-node.ts:91 id 128 \u5b57\u8282\uff082 ASCII + 42 CJK\uff09\u6070\u597d\u7b49\u4e8e\u4e0a\u9650 \u2192 \u51c6\u5165\u901a\u8fc7\uff0crun mirror \u8fd4\u56de ok(1)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "node"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "num",
+                          "v": "3ff0000000000000"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-node/id-bytes-129-over-invalid": {
+    "note": "packages/domain-harness/src/workflow-managed-node.ts:91 id 129 \u5b57\u8282 > 128 \u2192 \u51c6\u5165 WORKFLOW_NODE_INVALID\uff0c\u4e1a\u52a1\u56de\u8c03\u4e0d\u8fdb\u5165",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "node"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "WORKFLOW_NODE_INVALID"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "Managed workflow did not complete"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-node/receipt-bytes-128-exact-committed": {
+    "note": "packages/domain-harness/src/workflow-managed-node.ts:271 receiptId 128 \u5b57\u8282\uff082 ASCII + 42 CJK\uff09\u6070\u597d\u7b49\u4e8e\u4e0a\u9650 \u2192 project \u901a\u8fc7\uff0c\u8282\u70b9\u5b8c\u6210 ok(2)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "num",
+                  "v": "4000000000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "node"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "num",
+                          "v": "4000000000000000"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-node/receipt-bytes-129-over-project-invalid": {
+    "note": "packages/domain-harness/src/workflow-managed-node.ts:271 receiptId 129 \u5b57\u8282 > 128 \u2192 WORKFLOW_PROJECT_INVALID\uff08effect \u843d defaultProjection unknown\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "node"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "WORKFLOW_PROJECT_INVALID"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "Managed workflow did not complete"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-node/model-decision-reason-1024-bytes-exact": {
+    "note": "packages/domain-harness/src/workflow-managed-runtime.ts:671 reason 1024 \u5b57\u8282\u6070\u597d\u7b49\u4e8e\u4e0a\u9650 \u2192 modelDecision COMPLETE(undefined)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "record-model-decision"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "null",
+                          "v": null
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-node/model-decision-reason-1025-bytes-over": {
+    "note": "packages/domain-harness/src/workflow-managed-runtime.ts:671 reason 1025 \u5b57\u8282 > 1024 \u2192 WORKFLOW_MODEL_DECISION_INVALID",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "record-model-decision"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "WORKFLOW_MODEL_DECISION_INVALID"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "Managed workflow did not complete"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-node/model-decision-reason-cjk-1024-bytes-exact": {
+    "note": "packages/domain-harness/src/workflow-managed-runtime.ts:671 reason 341 CJK + 1 ASCII = 1024 \u5b57\u8282\uff08342 \u7801\u5143 \u22641024\uff09\u2192 COMPLETE(undefined)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "record-model-decision"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "null",
+                          "v": null
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-node/model-decision-reason-cjk-1025-bytes-over": {
+    "note": "packages/domain-harness/src/workflow-managed-runtime.ts:671 reason 341 CJK + 2 ASCII = 1025 \u5b57\u8282 \u2192 WORKFLOW_MODEL_DECISION_INVALID",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "record-model-decision"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "WORKFLOW_MODEL_DECISION_INVALID"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "Managed workflow did not complete"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-model/retry-success-after-retryable-failure": {
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:349-352 initial \u5931\u8d25 retryable \u2192 retry \u5408\u6cd5\uff08\u540c profile\uff09\u2192 ok('v2')\uff1b\u6bcf\u6b21\u8c03\u7528 charge calls=1/steps=1\uff08composition:353-356\uff09\uff0c\u4f59\u989d 8/9 \u4e0e 7/8",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 4,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "PROVIDER_5XX"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "provider down"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "remaining"
+                        }
+                      ],
+                      [
+                        "calls",
+                        {
+                          "t": "num",
+                          "v": "4020000000000000"
+                        }
+                      ],
+                      [
+                        "steps",
+                        {
+                          "t": "num",
+                          "v": "4022000000000000"
+                        }
+                      ],
+                      [
+                        "maxDescendantDepth",
+                        {
+                          "t": "num",
+                          "v": "4008000000000000"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  2,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "str",
+                          "v": "v2"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  3,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "remaining"
+                        }
+                      ],
+                      [
+                        "calls",
+                        {
+                          "t": "num",
+                          "v": "401c000000000000"
+                        }
+                      ],
+                      [
+                        "steps",
+                        {
+                          "t": "num",
+                          "v": "4020000000000000"
+                        }
+                      ],
+                      [
+                        "maxDescendantDepth",
+                        {
+                          "t": "num",
+                          "v": "4008000000000000"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "model-action-initial",
+        1
+      ],
+      [
+        "model-action-retry",
+        1
+      ],
+      [
+        "model-prepare",
+        2
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-model/fallback-success-on-different-profile": {
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:350-351 fallback \u8981\u6c42\u4e0d\u540c profile \u2192 p2 \u6210\u529f ok('fb')",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "PROVIDER_5XX"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "provider down"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "str",
+                          "v": "fb"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "model-action-fallback",
+        1
+      ],
+      [
+        "model-action-initial",
+        1
+      ],
+      [
+        "model-prepare",
+        2
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-model/retry-requires-failed-retryable-previous": {
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:350-351 \u524d\u6b21 state=failed \u4f46 retryable=false \u2192 retry \u975e\u6cd5 MODEL_ATTEMPT_INVALID",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "NO_RETRY"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "not retryable"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "MODEL_ATTEMPT_INVALID"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "Managed workflow did not complete"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "model-action-initial",
+        1
+      ],
+      [
+        "model-prepare",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-model/retry-requires-same-profile": {
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:351 retry \u5fc5\u987b\u540c\u4e00 profile\uff08p1\u2192p2 \u975e\u6cd5\uff09\u2192 MODEL_ATTEMPT_INVALID",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "PROVIDER_5XX"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "provider down"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "MODEL_ATTEMPT_INVALID"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "Managed workflow did not complete"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "model-action-initial",
+        1
+      ],
+      [
+        "model-prepare",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-model/fallback-requires-different-profile": {
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:351 fallback \u5fc5\u987b\u4e0d\u540c profile\uff08p1\u2192p1 \u975e\u6cd5\uff09\u2192 MODEL_ATTEMPT_INVALID",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "PROVIDER_5XX"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "provider down"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "MODEL_ATTEMPT_INVALID"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "Managed workflow did not complete"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "model-action-initial",
+        1
+      ],
+      [
+        "model-prepare",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-model/initial-rejected-with-history": {
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:351 \u975e\u91cd\u8bd5/\u56de\u9000\u65f6\u8981\u6c42\u65e0\u5386\u53f2\uff08previous !== undefined \u5373\u975e\u6cd5\uff09\u2192 MODEL_ATTEMPT_INVALID",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "PROVIDER_5XX"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "provider down"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "MODEL_ATTEMPT_INVALID"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "Managed workflow did not complete"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "model-action-initial",
+        1
+      ],
+      [
+        "model-prepare",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-model/invalid-request-zero-max-output-tokens": {
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:344-346 maxOutputTokens < 1 \u2192 MODEL_INVALID_REQUEST\uff08\u5148\u6821\u9a8c\u540e\u6263\u8d39\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "MODEL_INVALID_REQUEST"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "Managed workflow did not complete"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
+  },
+  "session-model/output-overrun-stops-clock": {
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:382-385 MODEL_OUTPUT_OVERRUN \u2192 clock.stop('cancelled') \u5e76\u539f\u6837\u8fd4\u56de FAILED\uff1b\u65f6\u949f\u5df2\u505c \u2192 \u540e\u7eed invoke WORKFLOW_SCOPE_CLOSED\u3001\u6839\u5b8c\u6210 UNKNOWN/WORKFLOW_STOPPED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "UNKNOWN"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_STOPPED"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Managed workflow result not accepted"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "MODEL_OUTPUT_OVERRUN"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "Model output overrun"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "invoke"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "WORKFLOW_SCOPE_CLOSED"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "Managed workflow did not complete"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "model-action-initial",
+        1
+      ],
+      [
+        "model-prepare",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ]
+    ]
   }
 }

@@ -520,6 +520,47 @@ async function runOp(op, env, steps) {
       steps.push({ op: 'run-again', ...projOutcome(result) });
       return;
     }
+    case 'model': {
+      // profile 按 id 缓存：TS 以引用相等判断「同一 profile」（composition:351），
+      // 真实调用方复用同一 profile 对象；driver 必须镜像该身份语义。
+      let profile = env.modelProfiles.get(op.profile.id);
+      if (profile === undefined) {
+        profile = {
+          id: op.profile.id, protocol: op.profile.protocol, endpoint: 'https://example.invalid/v1',
+          model: op.profile.model,
+          credential: () => 'test-credential',
+          features: { tools: false, jsonSchema: false, toolsWithJsonSchema: false },
+          limits: { requestBytes: op.profile.requestBytes, responseBytes: op.profile.responseBytes,
+            maxOutputTokens: op.profile.maxOutputTokens, timeoutMs: 30000 },
+        };
+        env.modelProfiles.set(op.profile.id, profile);
+      }
+      const request = {
+        system: 'test', input: [], tools: [], output: { kind: 'text' },
+        maxOutputTokens: op.request.maxOutputTokens, requestKey: op.request.key,
+        action: op.request.action, reason: op.request.reason,
+      };
+      const usage = op.usage ?? { input: null, output: null, total: null, kind: 'unavailable' };
+      async function actionFn(id, attempt, check, signal, stamp, prepared) {
+        env.fx.effect(`model-action-${op.request.action}`);
+        if (op.actionVerbs) {
+          const verb = op.actionVerbs[Math.min(attempt - 1, op.actionVerbs.length - 1)];
+          if (verb.v === 'ok') return { outcome: ok(verb.value), usage, retryable: false };
+          if (verb.v === 'overrun') return { outcome: stop('FAILED', 'MODEL_OUTPUT_OVERRUN', 'Model output overrun'), usage, retryable: false };
+          return { outcome: stop('FAILED', verb.code, verb.message), usage, retryable: verb.retryable === true };
+        }
+        return { outcome: ok(null), usage, retryable: false };
+      }
+      const result = await env.api.managedModelCall(ctx, profile, request,
+        (stampText, outputTokens) => {
+          env.fx.effect('model-prepare');
+          env.log.log('model-prepare', { outputTokens });
+          return ok(null);
+        },
+        actionFn);
+      steps.push({ op: 'model', ...projOutcome(result) });
+      return;
+    }
     case 'scope-info': {
       steps.push({
         op: 'scope-info',
@@ -543,6 +584,7 @@ async function execPlainOrManaged(api, plan, log, fx) {
   const env = {
     api, state, views, fx, log,
     retained: new Map(), fired: new Map(), session: undefined, root: undefined, ctxRef: undefined,
+    modelProfiles: new Map(),
   };
   // 构造期快照语义：会话复制 seed 值；随后只改写运行时副本，计划本体保持构造期种子，
   // 因此参照序列化（doubles.plan）可以复现（R151：构造后改写不能越过已复制的上限）。
@@ -1192,6 +1234,38 @@ export const scenarios = [
           input: { rule: 'route-rule', version: 'v1', applicability: 'always', selected: 'path-a', reason: 'policy match', verification: 'bogus' },
         }],
       })),
+      makeCase('session-node', 'id-bytes-128-exact-passes', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        rootOps: [{ op: 'node', input: 1, id: 'xx' + '漢'.repeat(42), project: { effect: 'none' } }],
+      })),
+      makeCase('session-node', 'id-bytes-129-over-invalid', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        rootOps: [{ op: 'node', input: 1, id: 'xx' + '漢'.repeat(42) + 'y', project: { effect: 'none' } }],
+      })),
+      makeCase('session-node', 'receipt-bytes-128-exact-committed', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        rootOps: [{ op: 'node', input: 2, project: { effect: 'committed', receiptId: 'rr' + '漢'.repeat(42), detail: null } }],
+      })),
+      makeCase('session-node', 'receipt-bytes-129-over-project-invalid', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        rootOps: [{ op: 'node', input: 2, project: { effect: 'committed', receiptId: 'rrr' + '漢'.repeat(42), detail: null } }],
+      })),
+      makeCase('session-node', 'model-decision-reason-1024-bytes-exact', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        rootOps: [{ op: 'record-model-decision', reason: 'x'.repeat(1024), action: 'not-needed' }],
+      })),
+      makeCase('session-node', 'model-decision-reason-1025-bytes-over', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        rootOps: [{ op: 'record-model-decision', reason: 'x'.repeat(1025), action: 'not-needed' }],
+      })),
+      makeCase('session-node', 'model-decision-reason-cjk-1024-bytes-exact', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        rootOps: [{ op: 'record-model-decision', reason: '漢'.repeat(341) + 'x', action: 'unavailable' }],
+      })),
+      makeCase('session-node', 'model-decision-reason-cjk-1025-bytes-over', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        rootOps: [{ op: 'record-model-decision', reason: '漢'.repeat(341) + 'xx', action: 'unavailable' }],
+      })),
       makeCase('session-node', 'concurrent-nodes-distinct-progress', managed({
         exec: 'plain', limits: { maxCalls: 16, maxSteps: 20, maxDepth: 3 },
         rootOps: [{ op: 'nodes-parallel', items: [{ id: 'n1', input: 1 }, { id: 'n2', input: 2 }] }],
@@ -1369,6 +1443,77 @@ export const scenarios = [
         exec: 'plain', limits: { maxCalls: 2, maxSteps: 4, maxDepth: 2 },
         rootOps: [{ op: 'borrow-workflow-scope', depth: 0, local: 5, ops: [], return: { v: 'ok', value: 1 } }],
       }),
+    ],
+  },
+  {
+    name: 'session-model',
+    doubles,
+    cases: [
+      makeCase('session-model', 'retry-success-after-retryable-failure', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: { maxCalls: 8, maxRetries: 4, maxOutputTokens: 100 } } },
+        rootOps: [
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'initial', maxOutputTokens: 16, reason: 'need completion' }, actionVerbs: [{ v: 'fail', code: 'PROVIDER_5XX', message: 'provider down', retryable: true }] },
+          { op: 'snapshot' },
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'retry', maxOutputTokens: 16, reason: 'retry after provider outage' }, actionVerbs: [{ v: 'ok', value: 'v2' }] },
+          { op: 'snapshot' },
+        ],
+      })),
+      makeCase('session-model', 'fallback-success-on-different-profile', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: { maxCalls: 8, maxRetries: 4, maxOutputTokens: 100 } } },
+        rootOps: [
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'initial', maxOutputTokens: 16, reason: 'need completion' }, actionVerbs: [{ v: 'fail', code: 'PROVIDER_5XX', message: 'provider down', retryable: true }] },
+          { op: 'model', profile: { id: 'p2', protocol: 'anthropic-messages', model: 'model-p2', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'fallback', maxOutputTokens: 16, reason: 'fall back to secondary' }, actionVerbs: [{ v: 'ok', value: 'fb' }] },
+        ],
+      })),
+      makeCase('session-model', 'retry-requires-failed-retryable-previous', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: { maxCalls: 8, maxRetries: 4, maxOutputTokens: 100 } } },
+        rootOps: [
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'initial', maxOutputTokens: 16, reason: 'need completion' }, actionVerbs: [{ v: 'fail', code: 'NO_RETRY', message: 'not retryable', retryable: false }] },
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'retry', maxOutputTokens: 16, reason: 'retry' }, actionVerbs: [{ v: 'ok', value: 'v2' }] },
+        ],
+      })),
+      makeCase('session-model', 'retry-requires-same-profile', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: { maxCalls: 8, maxRetries: 4, maxOutputTokens: 100 } } },
+        rootOps: [
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'initial', maxOutputTokens: 16, reason: 'need completion' }, actionVerbs: [{ v: 'fail', code: 'PROVIDER_5XX', message: 'provider down', retryable: true }] },
+          { op: 'model', profile: { id: 'p2', protocol: 'anthropic-messages', model: 'model-p2', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'retry', maxOutputTokens: 16, reason: 'retry on p2' }, actionVerbs: [{ v: 'ok', value: 'v2' }] },
+        ],
+      })),
+      makeCase('session-model', 'fallback-requires-different-profile', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: { maxCalls: 8, maxRetries: 4, maxOutputTokens: 100 } } },
+        rootOps: [
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'initial', maxOutputTokens: 16, reason: 'need completion' }, actionVerbs: [{ v: 'fail', code: 'PROVIDER_5XX', message: 'provider down', retryable: true }] },
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'fallback', maxOutputTokens: 16, reason: 'fallback on p1' }, actionVerbs: [{ v: 'ok', value: 'fb' }] },
+        ],
+      })),
+      makeCase('session-model', 'initial-rejected-with-history', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: { maxCalls: 8, maxRetries: 4, maxOutputTokens: 100 } } },
+        rootOps: [
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'initial', maxOutputTokens: 16, reason: 'need completion' }, actionVerbs: [{ v: 'fail', code: 'PROVIDER_5XX', message: 'provider down', retryable: true }] },
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'initial', maxOutputTokens: 16, reason: 'initial again' }, actionVerbs: [{ v: 'ok', value: 'v2' }] },
+        ],
+      })),
+      makeCase('session-model', 'invalid-request-zero-max-output-tokens', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: { maxCalls: 8, maxRetries: 4, maxOutputTokens: 100 } } },
+        rootOps: [
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'initial', maxOutputTokens: 0, reason: 'need completion' }, actionVerbs: [{ v: 'ok', value: 'v2' }] },
+        ],
+      })),
+      makeCase('session-model', 'output-overrun-stops-clock', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: { maxCalls: 8, maxRetries: 4, maxOutputTokens: 100 } } },
+        rootOps: [
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'initial', maxOutputTokens: 16, reason: 'need completion' }, actionVerbs: [{ v: 'overrun' }] },
+          { op: 'invoke', verb: { v: 'ok', value: 1 } },
+        ],
+      })),
     ],
   },
 ];
