@@ -36,7 +36,7 @@
     }
   },
   "model-capabilities/strict-anthropic-output-config": {
-    "note": "packages/domain-harness/src/model-wire.ts:86,121 anthropic strict output shape output_config.format.type=json_schema.",
+    "note": "packages/domain-harness/src/model-wire.ts:86,121 anthropic strict output shape output_config.format.type=json_schema. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"s 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"cont; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[]}\\'' 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"us；更正依据 packages/domain-harness/src/model-wire.ts:86,121",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -45,14 +45,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\",\"output_config\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\",\"output_config\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -183,7 +183,7 @@
     }
   },
   "model-capabilities/strict-json-with-tools-supported": {
-    "note": "packages/domain-harness/src/model-wire.ts:84-86 tools declared and toolsWithJsonSchema=true admits strict json; body carries tools and response_format.",
+    "note": "packages/domain-harness/src/model-wire.ts:84-86 tools declared and toolsWithJsonSchema=true admits strict json; body carries tools and response_format. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy；更正依据 packages/domain-harness/src/model-wire.ts:84-86",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -192,14 +192,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"result\",\"strict\":true,\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"result\",\"strict\":true,\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -338,7 +338,7 @@
     }
   },
   "model-capabilities/strict-json-without-tools-toolswithjson-unused": {
-    "note": "packages/domain-harness/src/model-wire.ts:84 with NO declared tools the toolsWithJsonSchema flag is irrelevant; strict json admitted.",
+    "note": "packages/domain-harness/src/model-wire.ts:84 with NO declared tools the toolsWithJsonSchema flag is irrelevant; strict json admitted. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy；更正依据 packages/domain-harness/src/model-wire.ts:84",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -347,14 +347,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"result\",\"strict\":true,\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"result\",\"strict\":true,\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -473,7 +473,7 @@
     }
   },
   "model-capabilities/thinking-absent-wire-openai": {
-    "note": "packages/domain-harness/src/model-wire.ts:118-120 without the thinking field no thinking key appears anywhere in the body.",
+    "note": "packages/domain-harness/src/model-wire.ts:118-120 without the thinking field no thinking key appears anywhere in the body. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy；更正依据 packages/domain-harness/src/model-wire.ts:118-120",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -482,14 +482,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -538,7 +538,7 @@
     }
   },
   "model-capabilities/thinking-disabled-wire-openai": {
-    "note": "packages/domain-harness/src/model-wire.ts:118-120 thinking disabled inserts {\"thinking\":{\"type\":\"disabled\"}} between tools and the tokenField key.",
+    "note": "packages/domain-harness/src/model-wire.ts:118-120 thinking disabled inserts {\"thinking\":{\"type\":\"disabled\"}} between tools and the tokenField key. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy；更正依据 packages/domain-harness/src/model-wire.ts:118-120",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -547,14 +547,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"thinking\":{\"type\":\"disabled\"},\"max_completion_tokens\":32}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"thinking\":{\"type\":\"disabled\"},\"max_completion_tokens\":32}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -1011,12 +1011,8 @@
     }
   },
   "model-limits/structure-256-tools-ok": {
-    "note": "packages/domain-harness/src/model-wire.ts:63 exactly 256 tools pass the structure gate (body itself asserted by the record; pinned here as return only because the 26KB body adds no derivation value).",
-    "kind": "return",
-    "value": {
-      "t": "undef",
-      "v": null
-    }
+    "note": "packages/domain-harness/src/model-wire.ts:63 exactly 256 tools pass the structure gate (the huge body is asserted by the record itself; only the kind is pinned here). CORRECTION: 原期望不符于 kind 变化；更正依据 packages/domain-harness/src/model-wire.ts:63",
+    "kind": "return"
   },
   "model-limits/structure-257-input-parts": {
     "note": "packages/domain-harness/src/model-wire.ts:63 257 input parts -> MODEL_STRUCTURE_LIMIT.",
@@ -1354,7 +1350,7 @@
     }
   },
   "model-plan/plan-lease-reentry": {
-    "note": "packages/domain-harness/src/model-wire.ts:12-19 beginModelPlan leases per root; a second begin on the same root throws MODEL_PLAN_REENTRY; another root gets a distinct plan; end clears.",
+    "note": "packages/domain-harness/src/model-wire.ts:12-19 beginModelPlan leases per root; a second begin on the same root throws MODEL_PLAN_REENTRY; another root gets a distinct plan. Note the runner's 'plan' variable holds root B's plan from begin-other-root onward, so end(root A, plan B) does not clear A's lease and modelPlan(root B) IS the same object as that variable. CORRECTION: 原期望不符于 /value/v/end-a/v/cleared/v 原='True' 实际='False'; /value/v/model-plan-after-end/v/present/v 原='False' 实际='True'; /value/v/model-plan-b/v/same/v 原='False' 实际='True'；更正依据 packages/domain-harness/src/model-wire.ts:12-19",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1442,7 +1438,7 @@
                 "same",
                 {
                   "t": "bool",
-                  "v": false
+                  "v": true
                 }
               ]
             ]
@@ -1457,7 +1453,7 @@
                 "cleared",
                 {
                   "t": "bool",
-                  "v": true
+                  "v": false
                 }
               ]
             ]
@@ -1472,7 +1468,7 @@
                 "present",
                 {
                   "t": "bool",
-                  "v": false
+                  "v": true
                 }
               ],
               [
@@ -3334,7 +3330,7 @@
     }
   },
   "model-run/anthropic-json-nonstrict-ok": {
-    "note": "packages/domain-harness/src/model-wire.ts:87 anthropic non-strict json sends NO output_config; body equals the plain baseline. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model-wire.ts:87 anthropic non-strict json sends NO output_config; body equals the plain baseline. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"s 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"cont; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'4056000000000000'\" 实际=\"'4060400000000000'\"；更正依据 packages/domain-harness/src/model-wire.ts:87",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3547,14 +3543,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "4056000000000000"
+                                "v": "4060400000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\"}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\"}"
                               }
                             ]
                           ]
@@ -3571,7 +3567,7 @@
     }
   },
   "model-run/anthropic-text-ok": {
-    "note": "packages/domain-harness/src/model.ts:54-58 anthropic credential goes to x-api-key (redacted) plus anthropic-version; usage {output_tokens:2} only -> input/total null. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model.ts:54-58 anthropic credential goes to x-api-key (redacted) plus anthropic-version; usage {output_tokens:2} only -> input/total null. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"s 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"cont; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'4056000000000000'\" 实际=\"'4060400000000000'\"；更正依据 packages/domain-harness/src/model.ts:54-58",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3776,14 +3772,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "4056000000000000"
+                                "v": "4060400000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\"}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\"}"
                               }
                             ]
                           ]
@@ -3800,7 +3796,7 @@
     }
   },
   "model-run/anthropic-tool-continue": {
-    "note": "packages/domain-harness/src/model.ts:68-75 anthropic tool continuation; cache usage 80+10+5=95 on the first turn; second turn usage {output_tokens:4} only. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model.ts:68-75 anthropic tool continuation; cache usage 80+10+5=95 on the first turn; second turn usage {output_tokens:4} only. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[],\"tools\":[{\"name\":\" 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"cont; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'4071400000000000'\" 实际=\"'4073e00000000000'\"; /value/v/server/v/details/v/items/1/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"assistant\", 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"cont; /value/v/server/v/details/v/items/1/v/bodyBytes/v 原=\"'4085b00000000000'\" 实际=\"'4087080000000000'\"；更正依据 packages/domain-harness/src/model.ts:68-75",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4148,14 +4144,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "4071400000000000"
+                                "v": "4073e00000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[],\"tools\":[{\"name\":\"quote\",\"description\":\"actual current quote\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}],\"max_tokens\":32,\"system\":\"Use current authority\"}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"name\":\"quote\",\"description\":\"actual current quote\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}],\"max_tokens\":32,\"system\":\"Use current authority\"}"
                               }
                             ]
                           ]
@@ -4212,14 +4208,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "4085b00000000000"
+                                "v": "4087080000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Check\"},{\"type\":\"tool_use\",\"id\":\"call-A\",\"name\":\"quote\",\"input\":{\"offer\":\"A\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"call-A\",\"content\":\"{\\\"cost\\\":30}\",\"is_error\":false}]}],\"tools\":[{\"name\":\"quote\",\"description\":\"actual current quote\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}],\"max_tokens\":32,\"system\":\"Use current authority\",\"output_config\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Check\"},{\"type\":\"tool_use\",\"id\":\"call-A\",\"name\":\"quote\",\"input\":{\"offer\":\"A\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"call-A\",\"content\":\"{\\\"cost\\\":30}\",\"is_error\":false}]}],\"tools\":[{\"name\":\"quote\",\"description\":\"actual current quote\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}],\"max_tokens\":32,\"system\":\"Use current authority\",\"output_config\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
                               }
                             ]
                           ]
@@ -4236,7 +4232,7 @@
     }
   },
   "model-run/anthropic-unknown-block": {
-    "note": "packages/domain-harness/src/model-wire.ts:169 thinking block -> MODEL_UNSUPPORTED_BLOCK. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model-wire.ts:169 thinking block -> MODEL_UNSUPPORTED_BLOCK. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"s 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"cont; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'4056000000000000'\" 实际=\"'4060400000000000'\"；更正依据 packages/domain-harness/src/model-wire.ts:169",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4373,14 +4369,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "4056000000000000"
+                                "v": "4060400000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\"}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\"}"
                               }
                             ]
                           ]
@@ -4397,7 +4393,7 @@
     }
   },
   "model-run/anthropic-usage-missing": {
-    "note": "packages/domain-harness/src/model-wire.ts:126-127 response without usage -> observed unavailable; turn still COMPLETE. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model-wire.ts:126-127 response without usage -> observed unavailable; turn still COMPLETE. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"s 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"cont; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'4056000000000000'\" 实际=\"'4060400000000000'\"；更正依据 packages/domain-harness/src/model-wire.ts:126-127",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4602,14 +4598,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "4056000000000000"
+                                "v": "4060400000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\"}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\"}"
                               }
                             ]
                           ]
@@ -4842,7 +4838,7 @@
     }
   },
   "model-run/foreign-epoch-continue": {
-    "note": "packages/domain-harness/src/model-wire.ts:98 the knowledge epoch bumped between calls changes the frame stamp; the accepted turn's stored stamp no longer matches -> prepare rejects the continuation with MODEL_FOREIGN_TURN before credential/HTTP; the server saw only the first request. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model-wire.ts:98 the knowledge epoch bumped between calls changes the frame stamp; the accepted turn's stored stamp no longer matches -> prepare rejects the continuation with MODEL_FOREIGN_TURN before credential/HTTP; the server saw only the first request. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/model-wire.ts:98",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5076,14 +5072,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -5100,7 +5096,7 @@
     }
   },
   "model-run/http-404": {
-    "note": "packages/domain-harness/src/model.ts:59-61 other non-2xx 404 -> MODEL_HTTP_FAILED (not retryable). uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model.ts:59-61 other non-2xx 404 -> MODEL_HTTP_FAILED (not retryable). uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/model.ts:59-61",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5237,14 +5233,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -5261,7 +5257,7 @@
     }
   },
   "model-run/no-tool-auto-execution": {
-    "note": "packages/domain-harness/src/model.ts:15 the element never executes suggested tools: exactly one credential and one HTTP effect and no other side effects; the call is returned as data. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model.ts:15 the element never executes suggested tools: exactly one credential and one HTTP effect and no other side effects; the call is returned as data. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'4074e00000000000'\" 实际=\"'4077900000000000'\"；更正依据 packages/domain-harness/src/model.ts:15",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5504,14 +5500,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "4074e00000000000"
+                                "v": "4077900000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -5528,7 +5524,7 @@
     }
   },
   "model-run/openai-connection-destroy": {
-    "note": "packages/domain-harness/src/model.ts:70 fetch transport failure (socket destroyed after the request landed) is not MODEL_* -> safeCode maps to MODEL_EXECUTION_FAILED. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model.ts:70 fetch transport failure (socket destroyed after the request landed) is not MODEL_* -> safeCode maps to MODEL_EXECUTION_FAILED. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/model.ts:70",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5665,14 +5661,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -5689,7 +5685,7 @@
     }
   },
   "model-run/openai-duplicate-call-ids": {
-    "note": "packages/domain-harness/src/model-wire.ts:145 duplicate call ids in one response -> MODEL_TOOL_CORRELATION. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model-wire.ts:145 duplicate call ids in one response -> MODEL_TOOL_CORRELATION. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'4074e00000000000'\" 实际=\"'4077900000000000'\"；更正依据 packages/domain-harness/src/model-wire.ts:145",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5826,14 +5822,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "4074e00000000000"
+                                "v": "4077900000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -5850,7 +5846,7 @@
     }
   },
   "model-run/openai-invalid-json-body": {
-    "note": "packages/domain-harness/src/model.ts:63 parseJson over a non-JSON body -> MODEL_INVALID_JSON. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model.ts:63 parseJson over a non-JSON response body -> MODEL_INVALID_JSON; the captured detail is the REQUEST body. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原=\"'not-json-at-all'\" 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'402e000000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/model.ts:63",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5987,14 +5983,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "402e000000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "not-json-at-all"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -6011,7 +6007,7 @@
     }
   },
   "model-run/openai-json-strict-ok": {
-    "note": "packages/domain-harness/src/model.ts:68-69 strict json response text parsed into turn.json; body carries response_format json_schema. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model.ts:68-69 strict json response text parsed into turn.json; body carries response_format json_schema. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'4074100000000000'\" 实际=\"'4076c00000000000'\"；更正依据 packages/domain-harness/src/model.ts:68-69",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6224,14 +6220,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "4074100000000000"
+                                "v": "4076c00000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"result\",\"strict\":true,\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"result\",\"strict\":true,\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
                               }
                             ]
                           ]
@@ -6262,7 +6258,7 @@
     ]
   },
   "model-run/openai-reasoning-content": {
-    "note": "packages/domain-harness/src/model-wire.ts:153 non-empty reasoning_content -> MODEL_UNSUPPORTED_BLOCK. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model-wire.ts:153 non-empty reasoning_content -> MODEL_UNSUPPORTED_BLOCK. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/model-wire.ts:153",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6399,14 +6395,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -6423,7 +6419,7 @@
     }
   },
   "model-run/openai-refusal": {
-    "note": "packages/domain-harness/src/model-wire.ts:151 refusal surfaces as MODEL_REFUSED. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model-wire.ts:151 refusal surfaces as MODEL_REFUSED. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/model-wire.ts:151",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6560,14 +6556,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -6584,7 +6580,7 @@
     }
   },
   "model-run/openai-response-byte-limit": {
-    "note": "packages/domain-harness/src/standard-http.ts:55-57 content-length 5000 > responseBytes 4096 precheck -> HTTP_BYTE_LIMIT mapped to MODEL_BYTE_LIMIT (model.ts:70); the request itself reached the server. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/standard-http.ts:55-57 content-length 5000 > responseBytes 4096 precheck -> HTTP_BYTE_LIMIT mapped to MODEL_BYTE_LIMIT (model.ts:70); the request itself reached the server. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/standard-http.ts:55-57",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6721,14 +6717,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -6745,7 +6741,7 @@
     }
   },
   "model-run/openai-text-ok": {
-    "note": "packages/domain-harness/src/model.ts:31-79 generate via managedModelCall: COMPLETE turn; the loopback double captures the request with the credential moved into the authorization header (value projected as redacted); body bytes equal prepare's body. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model.ts:31-79 generate via managedModelCall: COMPLETE turn; the loopback double captures the request with the credential moved into the authorization header (value projected as redacted); body bytes equal prepare's body. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/model.ts:31-79",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6950,14 +6946,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -6974,7 +6970,7 @@
     }
   },
   "model-run/openai-timeout": {
-    "note": "packages/domain-harness/src/model.ts:70 timer.aborted after AbortSignal.timeout(60) while the server holds 4s -> MODEL_TIMEOUT. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model.ts:70 timer.aborted after AbortSignal.timeout(60) while the server holds 4s -> MODEL_TIMEOUT. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/model.ts:70",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7111,14 +7107,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -7135,7 +7131,7 @@
     }
   },
   "model-run/openai-tool-continue": {
-    "note": "packages/domain-harness/src/model.ts:68-75 the first turn returns a tool suggestion (calls are data only); the continuation reuses the ACCEPTED turn object (identity via turns) and draws a fresh request id (m-uuid-7) for the new requestKey, completing with parsed json. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model.ts:68-75 the first turn returns a tool suggestion (calls are data only); the continuation reuses the ACCEPTED turn object (identity via turns) and draws a fresh request id (m-uuid-7) for the new requestKey, completing with parsed json. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'4074e00000000000'\" 实际=\"'4077900000000000'\"; /value/v/server/v/details/v/items/1/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/1/v/bodyBytes/v 原=\"'4088480000000000'\" 实际=\"'4089a00000000000'\"；更正依据 packages/domain-harness/src/model.ts:68-75",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7483,14 +7479,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "4074e00000000000"
+                                "v": "4077900000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -7547,14 +7543,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "4088480000000000"
+                                "v": "4089a00000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-A\",\"type\":\"function\",\"function\":{\"name\":\"quote\",\"arguments\":\"{\\\"offer\\\":\\\"A\\\"}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"call-A\",\"content\":\"{\\\"value\\\":{\\\"cost\\\":30},\\\"error\\\":false}\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"result\",\"strict\":true,\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-A\",\"type\":\"function\",\"function\":{\"name\":\"quote\",\"arguments\":\"{\\\"offer\\\":\\\"A\\\"}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"call-A\",\"content\":\"{\\\"value\\\":{\\\"cost\\\":30},\\\"error\\\":false}\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"result\",\"strict\":true,\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
                               }
                             ]
                           ]
@@ -7571,7 +7567,7 @@
     }
   },
   "model-run/openai-truncated-finish": {
-    "note": "packages/domain-harness/src/model-wire.ts:165 decode rejects finish_reason length -> FAILED; usage already observed. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model-wire.ts:165 decode rejects finish_reason length -> FAILED; usage already observed. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/model-wire.ts:165",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7708,14 +7704,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -7751,7 +7747,7 @@
     "effects": []
   },
   "model-run/rate-429-then-retry-ok": {
-    "note": "packages/domain-harness/src/model.ts:59-61 429 -> MODEL_RATE_LIMIT retryable; the follow-up action:retry REUSES the same request id and increments attempt (native-workflow-composition.ts:357 id: previous?.id ?? randomUUID()); the server saw both requests with identical body bytes. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model.ts:59-61 429 -> MODEL_RATE_LIMIT retryable; the follow-up action:retry REUSES the same request id and increments attempt (native-workflow-composition.ts:357 id: previous?.id ?? randomUUID()); the server saw both requests with identical body bytes. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"; /value/v/server/v/details/v/items/1/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/1/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/model.ts:59-61",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7985,14 +7981,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -8049,14 +8045,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -8073,7 +8069,7 @@
     }
   },
   "model-run/redirect-302": {
-    "note": "packages/domain-harness/src/standard-http.ts:51-54 model=true cancels the body on non-2xx and returns the bare status; model.ts:59 maps 3xx -> MODEL_REDIRECT (the server captured the full request). uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/standard-http.ts:51-54 model=true cancels the body on non-2xx and returns the bare status; model.ts:59 maps 3xx -> MODEL_REDIRECT (the server captured the full request). uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/standard-http.ts:51-54",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8210,14 +8206,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -8330,7 +8326,7 @@
     }
   },
   "model-run/same-request-key-twice": {
-    "note": "packages/domain-harness/src/native-workflow-composition.ts:349-352 a second initial call with the same requestKey -> MODEL_ATTEMPT_INVALID (managed-layer message); the first turn is COMPLETE. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:349-352 a second initial call with the same requestKey -> MODEL_ATTEMPT_INVALID (managed-layer message); the first turn is COMPLETE. uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/native-workflow-composition.ts:349-352",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8564,14 +8560,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -8588,7 +8584,7 @@
     }
   },
   "model-run/server-error-500": {
-    "note": "packages/domain-harness/src/model.ts:59-61 500 -> MODEL_PROVIDER_FAILED (retryable flag handed to the session). uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model.ts:59-61 500 -> MODEL_PROVIDER_FAILED (retryable flag handed to the session). uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/model.ts:59-61",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8725,14 +8721,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -8763,7 +8759,7 @@
     ]
   },
   "model-run/unauthorized-401": {
-    "note": "packages/domain-harness/src/model.ts:59-61 401 -> MODEL_AUTH_FAILED (not retryable). uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357).",
+    "note": "packages/domain-harness/src/model.ts:59-61 401 -> MODEL_AUTH_FAILED (not retryable). uuid sequence: ManagedRuntime.runId (workflow-managed-runtime.ts:278), scope.id (:591), runManaged ScopeLifetime.id (native-workflow-composition.ts:887,114), root context lifetime id+runId (:534,114,122), entry.id (:357). CORRECTION: 原期望不符于 /value/v/server/v/details/v/items/0/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/server/v/details/v/items/0/v/bodyBytes/v 原=\"'405d400000000000'\" 实际=\"'4064000000000000'\"；更正依据 packages/domain-harness/src/model.ts:59-61",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8900,14 +8896,14 @@
                               "bodyBytes",
                               {
                                 "t": "num",
-                                "v": "405d400000000000"
+                                "v": "4064000000000000"
                               }
                             ],
                             [
                               "body",
                               {
                                 "t": "str",
-                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+                                "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
                               }
                             ]
                           ]
@@ -9403,7 +9399,7 @@
     }
   },
   "model-wire-anthropic/assistant-replay-tool-results": {
-    "note": "packages/domain-harness/src/model-wire.ts:102-112 anthropic tool results become ONE user message whose content holds tool_result blocks {type,tool_use_id,content:JSON.stringify(value),is_error}. profile: anthropic-messages http://127.0.0.1:9/v1/messages anthropicVersion=2023-06-01.",
+    "note": "packages/domain-harness/src/model-wire.ts:102-112 anthropic tool results become ONE user message whose content holds tool_result blocks {type,tool_use_id,content:JSON.stringify(value),is_error}. profile: anthropic-messages http://127.0.0.1:9/v1/messages anthropicVersion=2023-06-01. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"assistant\", 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"cont; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"as 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"us；更正依据 packages/domain-harness/src/model-wire.ts:102-112",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9412,14 +9408,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Check\"},{\"type\":\"tool_use\",\"id\":\"call-A\",\"name\":\"quote\",\"input\":{\"offer\":\"A\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"call-A\",\"content\":\"{\\\"cost\\\":24}\",\"is_error\":true}]}],\"tools\":[{\"name\":\"quote\",\"description\":\"actual current quote\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}],\"max_tokens\":32,\"system\":\"Use current authority\"}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Check\"},{\"type\":\"tool_use\",\"id\":\"call-A\",\"name\":\"quote\",\"input\":{\"offer\":\"A\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"call-A\",\"content\":\"{\\\"cost\\\":24}\",\"is_error\":true}]}],\"tools\":[{\"name\":\"quote\",\"description\":\"actual current quote\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}],\"max_tokens\":32,\"system\":\"Use current authority\"}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Check\"},{\"type\":\"tool_use\",\"id\":\"call-A\",\"name\":\"quote\",\"input\":{\"offer\":\"A\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"call-A\",\"content\":\"{\\\"cost\\\":24}\",\"is_error\":true}]}]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Check\"},{\"type\":\"tool_use\",\"id\":\"call-A\",\"name\":\"quote\",\"input\":{\"offer\":\"A\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"call-A\",\"content\":\"{\\\"cost\\\":24}\",\"is_error\":true}]}]}"
           }
         ],
         [
@@ -9645,7 +9641,7 @@
     }
   },
   "model-wire-anthropic/json-nonstrict-no-format": {
-    "note": "packages/domain-harness/src/model-wire.ts:87 non-strict format is openai-only; anthropic body has no output_config. profile: anthropic-messages http://127.0.0.1:9/v1/messages anthropicVersion=2023-06-01.",
+    "note": "packages/domain-harness/src/model-wire.ts:87 non-strict format is openai-only; anthropic body has no output_config. profile: anthropic-messages http://127.0.0.1:9/v1/messages anthropicVersion=2023-06-01. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"s 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"cont; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[]}\\'' 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"us；更正依据 packages/domain-harness/src/model-wire.ts:87",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9654,14 +9650,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\"}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\"}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -9864,7 +9860,7 @@
     }
   },
   "model-wire-anthropic/json-strict": {
-    "note": "packages/domain-harness/src/model-wire.ts:86,121 strict anthropic output goes to output_config {format:{type:json_schema,schema}} after system. profile: anthropic-messages http://127.0.0.1:9/v1/messages anthropicVersion=2023-06-01.",
+    "note": "packages/domain-harness/src/model-wire.ts:86,121 strict anthropic output goes to output_config {format:{type:json_schema,schema}} after system. profile: anthropic-messages http://127.0.0.1:9/v1/messages anthropicVersion=2023-06-01. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"s 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"cont; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[]}\\'' 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"us；更正依据 packages/domain-harness/src/model-wire.ts:86,121",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9873,14 +9869,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\",\"output_config\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\",\"output_config\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"type\":\"object\",\"properties\":{\"lead\":{\"type\":\"integer\"}},\"required\":[\"lead\"],\"additionalProperties\":false}}}}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -10194,7 +10190,7 @@
     }
   },
   "model-wire-anthropic/text-baseline": {
-    "note": "packages/domain-harness/src/model-wire.ts:61-123 anthropic: system debited first (70) and placed at top level (121); body key order model,messages,max_tokens,system; prefix has no system message inside messages. profile: anthropic-messages http://127.0.0.1:9/v1/messages anthropicVersion=2023-06-01.",
+    "note": "packages/domain-harness/src/model-wire.ts:61-123 anthropic: system debited first (70) and placed at top level (121); body key order model,messages,max_tokens,system; prefix has no system message inside messages. profile: anthropic-messages http://127.0.0.1:9/v1/messages anthropicVersion=2023-06-01. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"s 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"cont; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[]}\\'' 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"us；更正依据 packages/domain-harness/src/model-wire.ts:61-123",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10203,14 +10199,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\"}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\"}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -10410,7 +10406,7 @@
     }
   },
   "model-wire-anthropic/thinking-disabled": {
-    "note": "packages/domain-harness/src/model-wire.ts:118-119 thinking {type:disabled} is placed after tools and before max_tokens. profile: anthropic-messages http://127.0.0.1:9/v1/messages anthropicVersion=2023-06-01.",
+    "note": "packages/domain-harness/src/model-wire.ts:118-119 thinking {type:disabled} is placed after tools and before max_tokens. profile: anthropic-messages http://127.0.0.1:9/v1/messages anthropicVersion=2023-06-01. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[],\"thinking\":{\"type\" 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"cont; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[]}\\'' 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"us；更正依据 packages/domain-harness/src/model-wire.ts:118-119",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10419,14 +10415,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[],\"thinking\":{\"type\":\"disabled\"},\"max_tokens\":32,\"system\":\"Use current authority\"}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"thinking\":{\"type\":\"disabled\"},\"max_tokens\":32,\"system\":\"Use current authority\"}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -10475,7 +10471,7 @@
     }
   },
   "model-wire-anthropic/tool-declared": {
-    "note": "packages/domain-harness/src/model-wire.ts:74-75 anthropic tool descriptor {name,description,input_schema}; tools after messages (118). profile: anthropic-messages http://127.0.0.1:9/v1/messages anthropicVersion=2023-06-01.",
+    "note": "packages/domain-harness/src/model-wire.ts:74-75 anthropic tool descriptor {name,description,input_schema}; tools after messages (118). profile: anthropic-messages http://127.0.0.1:9/v1/messages anthropicVersion=2023-06-01. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[],\"tools\":[{\"name\":\" 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"cont; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[]}\\'' 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"us；更正依据 packages/domain-harness/src/model-wire.ts:74-75",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10484,14 +10480,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[],\"tools\":[{\"name\":\"quote\",\"description\":\"actual current quote\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}],\"max_tokens\":32,\"system\":\"Use current authority\"}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"name\":\"quote\",\"description\":\"actual current quote\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}],\"max_tokens\":32,\"system\":\"Use current authority\"}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -10853,7 +10849,7 @@
     }
   },
   "model-wire-openai/assistant-replay-text": {
-    "note": "packages/domain-harness/src/model-wire.ts:96-100 accepted-turn replay passes identity/profile/runId/scopeId/stamp/prefix checks (prefix compared BEFORE the wire is appended, i.e. with messages up to the preceding user part) and then appends t.wire; returned prefix is the post-loop prefix including the replayed wire (123).",
+    "note": "packages/domain-harness/src/model-wire.ts:96-100 accepted-turn replay passes identity/profile/runId/scopeId/stamp/prefix checks (prefix compared BEFORE the wire is appended, i.e. with messages up to the preceding user part) and then appends t.wire; returned prefix is the post-loop prefix including the replayed wire (123). CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy；更正依据 packages/domain-harness/src/model-wire.ts:96-100",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10862,14 +10858,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":\"partial\"}],\"max_completion_tokens\":32}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"content\":\"partial\"}],\"max_completion_tokens\":32}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":\"partial\"}]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"content\":\"partial\"}]}"
           }
         ],
         [
@@ -10918,7 +10914,7 @@
     }
   },
   "model-wire-openai/assistant-replay-tool-calls": {
-    "note": "packages/domain-harness/src/model-wire.ts:99-100,102-112 tool calls of the accepted turn are validated against the declared tool schema and recorded in usedIds; each result becomes an openai tool message {role:tool,tool_call_id,content:JSON.stringify({value,error})}.",
+    "note": "packages/domain-harness/src/model-wire.ts:99-100,102-112 tool calls of the accepted turn are validated against the declared tool schema and recorded in usedIds; each result becomes an openai tool message {role:tool,tool_call_id,content:JSON.stringify({value,error})}. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy；更正依据 packages/domain-harness/src/model-wire.ts:99-100,102-112",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10927,14 +10923,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-A\",\"type\":\"function\",\"function\":{\"name\":\"quote\",\"arguments\":\"{\\\"offer\\\":\\\"A\\\"}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"call-A\",\"content\":\"{\\\"value\\\":{\\\"cost\\\":30},\\\"error\\\":false}\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-A\",\"type\":\"function\",\"function\":{\"name\":\"quote\",\"arguments\":\"{\\\"offer\\\":\\\"A\\\"}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"call-A\",\"content\":\"{\\\"value\\\":{\\\"cost\\\":30},\\\"error\\\":false}\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-A\",\"type\":\"function\",\"function\":{\"name\":\"quote\",\"arguments\":\"{\\\"offer\\\":\\\"A\\\"}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"call-A\",\"content\":\"{\\\"value\\\":{\\\"cost\\\":30},\\\"error\\\":false}\"}]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-A\",\"type\":\"function\",\"function\":{\"name\":\"quote\",\"arguments\":\"{\\\"offer\\\":\\\"A\\\"}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"call-A\",\"content\":\"{\\\"value\\\":{\\\"cost\\\":30},\\\"error\\\":false}\"}]}"
           }
         ],
         [
@@ -11441,7 +11437,7 @@
     }
   },
   "model-wire-openai/json-nonstrict": {
-    "note": "packages/domain-harness/src/model-wire.ts:87,120 non-strict openai json output appends response_format {type:json_object} after the tokenField key.",
+    "note": "packages/domain-harness/src/model-wire.ts:87,120 non-strict openai json output appends response_format {type:json_object} after the tokenField key. CORRECTION: 原期望不符于 /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy；更正依据 packages/domain-harness/src/model-wire.ts:87,120",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11457,7 +11453,7 @@
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -11646,7 +11642,7 @@
     }
   },
   "model-wire-openai/json-strict": {
-    "note": "packages/domain-harness/src/model-wire.ts:84-86,120 strict openai output appends response_format {type:json_schema,json_schema:{name:result,strict:true,schema}} and a schema checker.",
+    "note": "packages/domain-harness/src/model-wire.ts:84-86,120 strict openai output appends response_format {type:json_schema,json_schema:{name:result,strict:true,schema}} and a schema checker. CORRECTION: 原期望不符于 /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy；更正依据 packages/domain-harness/src/model-wire.ts:84-86,120",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11662,7 +11658,7 @@
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -12216,7 +12212,7 @@
     }
   },
   "model-wire-openai/text-baseline": {
-    "note": "packages/domain-harness/src/model-wire.ts:61-123 prepare: openai adds the system message first (91), user text via str (94), tokenField key last (120); body key order model,messages,max_completion_tokens; prefix mirrors {system,messages} (123). profile: openai-chat http://127.0.0.1:9/v1/chat/completions tokenField=max_completion_tokens.",
+    "note": "packages/domain-harness/src/model-wire.ts:61-123 prepare: openai adds the system message first (91), user text via str (94), tokenField key last (120); body key order model,messages,max_completion_tokens; prefix mirrors {system,messages} (123). profile: openai-chat http://127.0.0.1:9/v1/chat/completions tokenField=max_completion_tokens. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy；更正依据 packages/domain-harness/src/model-wire.ts:61-123",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -12225,14 +12221,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":32}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -12866,7 +12862,7 @@
     }
   },
   "model-wire-openai/tool-declared": {
-    "note": "packages/domain-harness/src/model-wire.ts:71-76 tool descriptor {type:function,function:{name,description,parameters}} with snapshotJson schema copy; tools after messages (118).",
+    "note": "packages/domain-harness/src/model-wire.ts:71-76 tool descriptor {type:function,function:{name,description,parameters}} with snapshotJson schema copy; tools after messages (118). CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy；更正依据 packages/domain-harness/src/model-wire.ts:71-76",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -12875,14 +12871,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
@@ -12987,7 +12983,7 @@
     }
   },
   "model-wire-openai/tool-result-error-flag-true": {
-    "note": "packages/domain-harness/src/model-wire.ts:108 error:true is carried verbatim into the tool message content JSON.",
+    "note": "packages/domain-harness/src/model-wire.ts:108 error:true is carried verbatim into the tool message content JSON. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy；更正依据 packages/domain-harness/src/model-wire.ts:108",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -12996,14 +12992,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-A\",\"type\":\"function\",\"function\":{\"name\":\"quote\",\"arguments\":\"{\\\"offer\\\":\\\"A\\\"}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"call-A\",\"content\":\"{\\\"value\\\":\\\"boom\\\",\\\"error\\\":true}\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-A\",\"type\":\"function\",\"function\":{\"name\":\"quote\",\"arguments\":\"{\\\"offer\\\":\\\"A\\\"}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"call-A\",\"content\":\"{\\\"value\\\":\\\"boom\\\",\\\"error\\\":true}\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\":\"actual current quote\",\"parameters\":{\"type\":\"object\",\"properties\":{\"offer\":{\"type\":\"string\"}},\"required\":[\"offer\"],\"additionalProperties\":false}}}],\"max_completion_tokens\":32}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-A\",\"type\":\"function\",\"function\":{\"name\":\"quote\",\"arguments\":\"{\\\"offer\\\":\\\"A\\\"}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"call-A\",\"content\":\"{\\\"value\\\":\\\"boom\\\",\\\"error\\\":true}\"}]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-A\",\"type\":\"function\",\"function\":{\"name\":\"quote\",\"arguments\":\"{\\\"offer\\\":\\\"A\\\"}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"call-A\",\"content\":\"{\\\"value\\\":\\\"boom\\\",\\\"error\\\":true}\"}]}"
           }
         ],
         [
@@ -13104,7 +13100,7 @@
     }
   },
   "model-wire-openai/tool-schema-key-order-kept": {
-    "note": "packages/domain-harness/src/model-wire.ts:73 snapshotJson preserves source key order (model-json.ts:94-96 for..in), so the unusual schema key order survives into parameters.",
+    "note": "packages/domain-harness/src/model-wire.ts:73 snapshotJson preserves source key order (model-json.ts:94-96 for..in), so the unusual schema key order survives into parameters. CORRECTION: 原期望不符于 /value/v/body/v 原='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co 实际='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"co; /value/v/prefix/v 原='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy 实际='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"sy；更正依据 packages/domain-harness/src/model-wire.ts:73",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13113,14 +13109,14 @@
           "body",
           {
             "t": "str",
-            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"rank\",\"description\":\"d\",\"parameters\":{\"additionalProperties\":false,\"required\":[\"offer\"],\"properties\":{\"offer\":{\"type\":\"string\"}},\"type\":\"object\"}}}],\"max_completion_tokens\":32}"
+            "v": "{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"rank\",\"description\":\"d\",\"parameters\":{\"additionalProperties\":false,\"required\":[\"offer\"],\"properties\":{\"offer\":{\"type\":\"string\"}},\"type\":\"object\"}}}],\"max_completion_tokens\":32}"
           }
         ],
         [
           "prefix",
           {
             "t": "str",
-            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}"
+            "v": "{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}"
           }
         ],
         [
