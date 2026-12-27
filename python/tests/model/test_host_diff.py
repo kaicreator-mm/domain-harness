@@ -323,6 +323,9 @@ URL_CASES = [
     ("https://api.example.com/v1/chat/completions/\U0001F600", "https://api.example.com/v1/chat/completions/%F0%9F%98%80"),
     ("https://api.example.com/v1/chat/completions/\U0001F600", "https://api.example.com/v1/chat/completions/%F0%9F%98%80"),
     ("https://api.example.com/v1/a^b/chat/completions", "https://api.example.com/v1/a^b/chat/completions"),
+    # ^ in a slow-branch segment (the path contains % so the trivial shortcut does not fire)
+    ("https://api.example.com/v1/%2e%2e/a^b/chat/completions", "https://api.example.com/a^b/chat/completions"),
+    ("https://api.example.com/v1/%2e/../a%2eb/chat/completions", "https://api.example.com/a%2eb/chat/completions"),
     ("https://api.example.com/v1/a|b/chat/completions", "https://api.example.com/v1/a|b/chat/completions"),
     ("https://api.example.com/v1/a'b/chat/completions", "https://api.example.com/v1/a'b/chat/completions"),
     ("https://api.example.com/v1/a[b]/chat/completions", "https://api.example.com/v1/a[b]/chat/completions"),
