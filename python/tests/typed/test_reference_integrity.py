@@ -25,10 +25,10 @@ EXPECTED_FAMILIES = {
     "typed-decision-id": 16,
     "typed-decision-semantics": 9,
     "typed-decision-effects": 6,
-    "typed-decision-request": 18,
+    "typed-decision-request": 19,
 }
 EXPECTED_CASES = sum(EXPECTED_FAMILIES.values())
-EXPECTED_MANUAL_TOTAL = 92
+EXPECTED_MANUAL_TOTAL = 93
 
 
 def _whitelist() -> dict[str, set[str]]:

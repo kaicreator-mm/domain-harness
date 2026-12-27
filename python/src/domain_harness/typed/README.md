@@ -61,7 +61,11 @@ Workflow 预算与记录，不增加模型 token 账本。
    （`aborted` 属性 + 一次性 `add_event_listener`，与 W01/W02 `SessionAbortSignal` 同一表面）。
    元素从不抢跑协程取消适配器：适配器遵守取消信号自行收敛后按 `timer.aborted` 分类；
    适配器若无视信号晚到，晚到值被丢弃仍按超时处置（有专项测试）。未触发的到时回调在结算后
-   `cancel()`（不影响已发生的中止；TS 侧定时器自然走完，观察等价）。
+   `cancel()`（不影响已发生的中止；TS 侧定时器自然走完，观察等价）。结算后组合信号还会
+   `unsubscribe()`——从提供监听 API 的部件（长生命周期的根信号）上退订注册的回调，对齐
+   TS 原生 `AbortSignal.any` 内部弱引用、不在被组合信号上累积监听的语义（监听注册与退订
+   共用同一绑定方法引用，部件按恒等移除；无监听 API 的部件本就只做属性查询；取消传播
+   语义不变——「同一根连续 decide 监听数不增长」有专项测试与无退订变异自证）。
 3. **`scoreSemantics?: string`**（:41 可选属性）：Python Protocol 声明为 `str | None`，
    未声明以 `None` 或省略属性表示（`getattr` 缺省一致处理）。
 4. **构造期异常**（:59 `Error('TYPED_DECISION_ADAPTER_INVALID')`）：Python 抛
@@ -91,8 +95,9 @@ Workflow 预算与记录，不增加模型 token 账本。
 
 ## TS 参照与手工期望
 
-- 场景套件 `python/tests/typed/ts/scenarios.mjs`（7 族 92 条；r2 新增 `typed-decision-id` 族
-  16 条 id 边界用例与「超时后根取消」结算用例）、替身白名单 `ts/doubles.json`
+- 场景套件 `python/tests/typed/ts/scenarios.mjs`（7 族 93 条；r2 新增 `typed-decision-id` 族
+  16 条 id 边界用例与「超时后根取消」结算用例；fix 轮补「缺 `context` 键」请求用例）、
+  替身白名单 `ts/doubles.json`
   （7 个 A01 内置替身，实际使用 `effect-counter`/`recording-log`）、薄录制器 `ts/record.mjs`
   （`--sdk`/`DH_TS_SDK` 必填，无本机默认路径；每次录制重算 `families` 直方图）。
 - 第一轮：提交 A = `2ed3edd9`（6 族 75 条场景 + 手工期望）、提交 B = `7cbd7df6`
@@ -105,20 +110,31 @@ Workflow 预算与记录，不增加模型 token 账本。
   `e71c008ff8f715f821211e1a93a8044dcd91fef2cf3cbc1754957455d5a1e886`；`manifest.json`
   `equal:true`、`manual_total:92`、`manual_mismatch:[]`、`families` = 按记录统计的族直方图
   `{valid:10, unknown:12, adapter:21, id:16, semantics:9, effects:6, request:18}`）。
+- fix 轮按两步协议补 1 条：**A′** = `ff23143a`（缺 `context` 键场景 + 初版期望，现有 92 条
+  条目零改动）→ **B′** = `d3575c4a`（首录 93 条，首录零不符，无 C′/D′；a/b SHA-256
+  `5ca8069233958d8ac58b8e88418c6806dbd5033f088f6422d93f371a01a8ef5b`；原有 92 条按 id 逐条
+  逐字节相同、相对顺序不变；`families.request` 18→19）。该用例与 `context-undefined` 的
+  六态/计数/记录序列完全相同（Node 实测一致）：缺键走 `:74`（快照放行、`r.context` 读出
+  undefined），值为 undefined 走快照层 `model-json.ts:81`，期望照实相同、`note` 注明路径依据。
 - 交叉核对：`test_reference_integrity.py::test_live_manual_file_equals_embedded_manual_exactly`
   逐条结构完全相等（含 `note`）、键集合不多不少、条数 = `manual_total`、重算不符清单 =
   `manual_mismatch`；四种负例自证（改 value、改 note、删顶层键、多顶层键）都必须失败。
 
 ## 验证入口与实测数字
 
-- 任务入口：`python -m pytest -q -p no:cacheprovider python/tests/typed/` → **224 passed、0 警告**
+- 任务入口：`python -m pytest -q -p no:cacheprovider python/tests/typed/` → **234 passed、0 警告**
   （Python 3.13.12 与 3.12.13 双环境同数）。
 - oracle：`python -m pytest -q -p no:cacheprovider python/validation/oracle/` → **238 passed**。
-- 整树一次收集（合并 HYG1 后，基线 `a9592cd8` = 5274）：`python -m pytest -q -p no:cacheprovider
-  python` → **5498 passed、0 警告**（5274 + 本模块 224；3.13 与 3.12 同数）。
-- 变异自证：`test_semantics.py` 共 13 个刻意做错的子类——第一轮 9 个（放宽语义/放行未知候选/
+- 整树一次收集（基线 `941738ff` = 5498）：`python -m pytest -q -p no:cacheprovider
+  python` → **5508 passed、0 警告**（5498 + 本模块 234；3.13 与 3.12 同数）。
+- 变异自证：`test_semantics.py` 共 18 个刻意做错的子类——第一轮 9 个（放宽语义/放行未知候选/
   放宽 abstain/跳过响应快照/放弃新鲜度/改坏 catch 优先级/无视控制层拒绝/漏写 verification/
-  丢失超时上限）+ 第二轮 4 个（码点长度 `CodePointStripId`、裁剪后长度 `TrimmedLengthId`、
-  超时优先 `TimeoutFirst`、缺 context 分支 `NoContextCheck`）与隔离三向
-  （`AliasingProjection`/`AliasingResult`/`UnfrozenLimits`），正确实现满足冻结期望、
+  丢失超时上限）+ 第二轮 7 个（码点长度 `CodePointStripId`、裁剪后长度 `TrimmedLengthId`、
+  超时优先 `TimeoutFirst`、缺 context 分支 `NoContextCheck`，与隔离三向
+  `AliasingProjection`/`AliasingResult`/`UnfrozenLimits`）+ fix 轮 2 个（畸形宿主 outcome
+  读法 `KeyErrorStatusRead`、监听泄漏 `LeakyCombinedSignal`），正确实现满足冻结期望、
   变异实现必然偏离——对应测试族能识别该错误实现。
+- 宿主 selected 六态畸形路径（fix 轮，Node 实测）：缺 `status` 键与原始值返回
+  （字符串/数字/布尔，属性读出 undefined）→ `FAILED/TYPED_DECISION_CONTROL_REQUIRED`；
+  `null`/`undefined` → 属性读取抛 `TypeError`（V8 文案）并向外传播（直通宿主整体 throw、
+  W02 形态宿主由 `invoke_outcome` 收敛）。
