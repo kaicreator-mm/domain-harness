@@ -9648,5 +9648,502 @@
         ]
       ]
     }
+  },
+  "files/read-yaml/r8-dac-content-then-yaml": {
+    "note": "standard-files.ts:96-104 隐式文档内行首 '%' 不是指令：lexer.js parseStream（:245-278）只在 'stream' 态切 directive token，内容后的 '%YAML 1.2' 行走 parseDocument 的 plain scalar 路径 -> resolve-flow-scalar.js:43-68 plainValue :54 case '%' -> :68 onError BAD_SCALAR_START（另有 parser 层 MISSING_CHAR）-> standard-files.ts:101 errors 非空 -> FAILED。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r8-dac-content-then-tag": {
+    "note": "standard-files.ts:96-104 同上：'%TAG' 行在文档内容之后同为 plain scalar 起点 -> BAD_SCALAR_START（resolve-flow-scalar.js:54/:68）-> FAILED。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r8-dac-content-then-yaml-tab": {
+    "note": "standard-files.ts:96-104 同上；tab 分隔的指令样行在内容之后仍走 plain scalar -> BAD_SCALAR_START -> FAILED。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r8-dac-blank-line-then-yaml": {
+    "note": "standard-files.ts:96-104 空行不重开指令位置（lexer 'stream' 态只在流首与显式 '...' 之后恢复）-> 同 BAD_SCALAR_START -> FAILED。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r8-dac-dots-merged-scalar": {
+    "note": "standard-files.ts:96-104 plain scalar '1 ...' 之后（无显式 '...' 文档结束）的 '%YAML 1.2' 行仍非指令位置 -> BAD_SCALAR_START -> FAILED（标量本身 '1 ...' 合法，失败来自指令样行）。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r8-cons-explicit-doc-end": {
+    "note": "standard-files.ts:96-104 显式 '...'（lexer.js:292-307）回到 'stream' 态 -> 行首 '%' 合法指令（parseStream :253-271 切片）-> 指令合法、第二文档被 parseDocument 单文档语义忽略 -> SUCCEEDED {\"a\":1}。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r8-cons-block-scalar": {
+    "note": "standard-files.ts:96-104 块标量内容由 fetch_literal 的 scan_block_scalar 消费，不经过行首指示符分发，'%' 行是数据 -> SUCCEEDED {\"a\":\"%YAML 1.2\\n\"}。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "str",
+                  "v": "%YAML 1.2\n"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r8-cons-comment": {
+    "note": "standard-files.ts:96-104 '%YAML 1.2' 在 '# ' 注释内（lexer 注释 token）-> 不是指令也不是 plain scalar 起点 -> SUCCEEDED {\"a\":1}。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r8-cons-multidoc-no-directive": {
+    "note": "standard-files.ts:96-104 多文档无指令：parseDocument 只返回首个文档 -> SUCCEEDED {\"a\":1}。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r8-cons-stream-start-multidoc": {
+    "note": "standard-files.ts:96-104 流首指令合法（directives.js:63 口径）-> parseDocument 首文档语义 -> SUCCEEDED {\"a\":1}。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r8-cons-no-docstart-after": {
+    "note": "standard-files.ts:96-104 指令行无后续 '---'：TS 同为 BAD_SCALAR_START（内容后 '%' 非 plain scalar 起点，resolve-flow-scalar.js:54/:68）-> FAILED。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r8-cons-unknown-after-content": {
+    "note": "standard-files.ts:96-104 内容后的未知指令样行：TS 仍是 BAD_SCALAR_START（'%'-行根本没进 Directives.add）-> FAILED。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r8-cons-inline-percent": {
+    "note": "standard-files.ts:96-104 plain scalar 值不能以 '%' 开头（保留指示符）：resolve-flow-scalar.js:54/:68 BAD_SCALAR_START（值位置，line 1 col 4）-> FAILED。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r8-edge-docstart-resets": {
+    "note": "standard-files.ts:96-104 '---'（doc-start）之后指令位置不重开：'%' 行是文档值位置的 plain scalar -> BAD_SCALAR_START -> FAILED（显式 '...' 才重开）。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
   }
 }
