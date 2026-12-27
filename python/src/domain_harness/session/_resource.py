@@ -20,6 +20,8 @@ from domain_harness.base._sentinel import is_undefined
 __all__ = [
     "EVENT_SCAN_WORK",
     "Admission",
+    "SessionAbortController",
+    "SessionAbortSignal",
     "LocalWorkQuota",
     "ResourceCharge",
     "ResourceTicket",
@@ -368,6 +370,48 @@ def _perf_ms() -> float:
     return time.perf_counter() * 1000.0
 
 
+class SessionAbortSignal:
+    """``AbortSignal`` 等价物，额外保留 ``reason``（TS ``controller.abort(reason)``、
+    ``signal.reason``；actor 协议只要求 aborted 与一次性监听，reason 是本模块语义所需）。"""
+
+    def __init__(self) -> None:
+        self._aborted = False
+        self.reason: Any = None
+        self._listeners: list[tuple[Any, bool]] = []
+
+    @property
+    def aborted(self) -> bool:
+        return self._aborted
+
+    def add_event_listener(self, event: str, listener: Any, *, once: bool = False) -> None:
+        if any(existing is listener for existing, _ in self._listeners):
+            return
+        self._listeners.append((listener, bool(once)))
+
+    def remove_event_listener(self, event: str, listener: Any) -> None:
+        self._listeners = [(cb, once) for cb, once in self._listeners if cb is not listener]
+
+    def _fire(self, reason: Any) -> None:
+        if self._aborted:
+            return
+        self._aborted = True
+        self.reason = reason
+        for cb, once in list(self._listeners):
+            if once:
+                self.remove_event_listener("abort", cb)
+            cb()
+
+
+class SessionAbortController:
+    """TS ``AbortController``：``abort(reason)`` 只触发一次并保留 reason。"""
+
+    def __init__(self) -> None:
+        self.signal = SessionAbortSignal()
+
+    def abort(self, reason: Any = None) -> None:
+        self.signal._fire(reason)
+
+
 class WorkflowClock:
     """私有根时钟（workflow-resource-control.ts:275-381）。
 
@@ -387,9 +431,7 @@ class WorkflowClock:
         now: Callable[[], float] | None = None,
     ) -> None:
         self._now: Callable[[], float] = _perf_ms if now is None else now
-        from domain_harness.actor._protocol import AbortController
-
-        self._controller = AbortController()
+        self._controller = SessionAbortController()
         self._started = self._now()
         self._last = self._started
         self._active = 0.0
@@ -485,7 +527,7 @@ class WorkflowClock:
         self._clear_timer()
         if self._external is not None:
             self._external.remove_event_listener("abort", self._cancel)
-        self._controller.abort()
+        self._controller.abort(reason)
 
     def begin_settlement(self) -> int:
         """同一终止窗口不因后续读取或重试而重置（:363-366）。"""

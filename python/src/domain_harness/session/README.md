@@ -25,8 +25,14 @@ python -m pytest -q python/tests/session/
 
 ## TS 参照与手工期望交叉核对
 
-- 参照：`python/tests/session/reference/ts-record-a|b.jsonl`（160 条，a/b 逐字节相同，
-  sha256 `5cbfb4284fddc9f25493df779eec7827b08cea45ac6079b28cc796a17ad236cc`）。
+- 参照：`python/tests/session/reference/ts-record-a|b.jsonl`（176 条 = 首轮 160 + 本轮 16，
+  a/b 逐字节相同，sha256 `fd1b9acec7a9ec9c8b8c90918007bbd753e8749a55f039f9d56035e32e4e4a1c`）。
+  本轮新增（R2 协议）：A′ `ca73ea78`（16 条新用例 + 初版手工期望，先于录制；其后的
+  `359e8b32`/`d3730145` 为 A′ 格式修正）→ B′ `a3c27844`（首录，`manual_mismatch` 如实列出 9 条）
+  → 场景修正 `14987a0d`（session-model 计划补 model 限额；2 条 CORRECTION）→ D′ `6ca1350d`
+  （重录，`manual_mismatch` 清空）。不提交的比对脚本证明：B′↔D′ 的 `expected` 除 7 条
+  session-model 条目（随场景修正——计划补上 model 限额后行为如实变化）外逐条相同
+  （169/176），首轮 160 条与 `2dcca338` 逐条相同（160/160）。
 - 手工期望协议在正式工位按四步提交重走（草稿区的首录未保留）：
   - 提交 B（首录）`f90bc95c`：初版手工期望 + 首次录制，`manual_mismatch` 如实列出 **37 条**；
   - 提交 C（修正）`a674ce69`：只替换 `manual/expectations.json` 为修正版（37 条 `note` 追加
@@ -102,7 +108,18 @@ python -m pytest -q python/tests/session/
 9. **`WorkflowTerminalContext.read`** 对同步返回与 awaitable 均接受（TS `await action(signal)`
    对非 Promise 直接放行）；`close()` 用在途 Future 全量等待，不靠超时丢弃任务（node §「不靠
    取消 await 推定底层动作已终止」）。
-10. **`Object.keys` 顺序**：观察记录/元数据构造顺序与 TS 字段书写顺序一致，Python dict 保持
+10. **字节边界口径修正（R2）**：`node id` / `receiptId` / 模型 `reason` 的上限是**原始 UTF-8 字节**
+    （node.ts:91/:271、runtime.ts:671，如 1023 字符 reason 应交付）；`boundedText` 的长度是
+    **UTF-16 码元数**（runtime.ts:28 `s.length`，astral 字符按 2 码元计）——两把尺子独立生效
+    （如 512 个 emoji 的 goal 恰好 1024 码元通过）。`admit_node` 对缺失的
+    `knowledge.maxItems` 照 TS 在准入拒绝（node.ts:93 `valid(undefined)`），先于扣账。
+    非绑定 `initial()` 返回 awaitable 照 TS 判非法（node.ts:173-174 accept 同步快照）。
+    持久 finish 语义（runtime.ts:752-760）：外层守卫 `check(frame)` 不带 resolution；
+    durable child/actor/region 未登记 finisher 时经 `?.()` 得 undefined →
+    `WORKFLOW_DURABLE_ADMISSION`，绝不虚报 COMPLETE。
+    `json_stringify` 对 NaN/±Infinity 一律 `null`（JS `JSON.stringify` 语义）。
+    abort 链路保留 reason（`signal.reason`：`workflow-scope-stopped` / 时钟原因）。
+12. **`Object.keys` 顺序**：观察记录/元数据构造顺序与 TS 字段书写顺序一致，Python dict 保持
     插入序；`json_stringify`（会话内部）以 `base._utf.json_quote` 保证字符串序列化与
     ES2019 `JSON.stringify` 一致（deliver 的 65536 字节检查口径）。
 11. **未移植的内部入口**：`region_operation`/`managed_model_call`/`borrow_*`/`guard_live_memory`/
@@ -123,6 +140,8 @@ python -m pytest -q python/tests/session/
 | 外部信号取消 / 0 限额 | `session-resource/clock-limit-invalid-negative`（仅非法限额） | `test_clock_external_cancel_and_zero_limits` |
 | `elapsedMs` 元数据 | 投影剔除（`execution-flow-complete-root` 等） | 不断言（内部字段，非合同） |
 | 真实挂钟下的 wall 超时传播 | 未收录 | `test_semantics_managed.py` 截止用例以 0/真实短窗双形态覆盖构造期与运行期传播（`run_managed` → `WORKFLOW_STOPPED`） |
+| idle（无活动叶子且无已发布等待）时 active 继续累计（VAL-W02-1） | 未收录 | `test_resource_primitives.py::test_clock_idle_without_published_wait_keeps_accruing_active`（注入 now） |
+| 模型重试/回退状态机（RV-W02-4） | `session-model/*` 8 条（retry/fallback/attempt-invalid/overrun） | `test_r2_fixes.py::test_model_retry_*` / `test_model_fallback_*`（引用身份语义） |
 
 ## 类型化边界的拒绝（L2 §1「应拒绝的调用」）
 

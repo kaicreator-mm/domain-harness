@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import asyncio
 import inspect
 import math
 import uuid
@@ -119,7 +120,8 @@ def safe_detail(value: Any, limit: int) -> Any:
 
 
 def _string_bytes(text: str) -> int:
-    return utf8_byte_length(json_quote(text))
+    """TS ``Buffer.byteLength(text)``：原始 UTF-8 字节，不含引号（node.ts:91/:271、runtime.ts:671）。"""
+    return utf8_byte_length(text)
 
 
 @dataclass
@@ -174,9 +176,9 @@ def admit_node(
         or not isinstance(options, dict)
         or not isinstance(node_knowledge, dict)
         or not bounded_text(node_id)
-        or utf8_byte_length(json_quote(node_id)) > 128
+        or utf8_byte_length(node_id) > 128
         or not bounded_text(node_goal)
-        or not valid_limit(node_knowledge.get("maxItems", 0), 4096)
+        or not valid_limit(node_knowledge.get("maxItems"), 4096)  # 缺失即 None → 非法（node.ts:93）
         or not isinstance(required, list)
         or len(required) > node_knowledge.get("maxItems", 0)
         or (len(required) > 0 and not callable(definition.get("knowledge")))
@@ -393,7 +395,16 @@ async def execute_node(
             raise RuntimeError("WORKFLOW_NODE_FRAME")
         if binding is not None and not current():
             raise RuntimeError("WORKFLOW_CURRENTNESS")
-        assembled = snapshot_outcome(await _maybe(runtime.guarded(initial) if binding is not None else initial()))
+        # TS：accept(binding ? runtime.guarded(initial) : initial()) —— accept 是同步快照，
+        # 非绑定 initial() 返回 Promise 时 snapshotOutcome 判非法（node.ts:173-174）；
+        # 引擎侧 runtime.sync()（runtime.ts:34-38）只观察拒绝不等待——Python 以 ensure_future
+        # 消费协程，避免「coroutine never awaited」告警。
+        raw_initial = runtime.guarded(initial) if binding is not None else initial()
+        if inspect.isawaitable(raw_initial):
+            task = asyncio.ensure_future(raw_initial)
+            task.add_done_callback(lambda done: done.exception())
+            raw_initial = task
+        assembled = snapshot_outcome(raw_initial)
         if assembled["status"] != "COMPLETE":
             result = assembled
             raise RuntimeError("WORKFLOW_INPUT")
@@ -573,7 +584,7 @@ async def execute_node(
                         or value.get("effect") not in ("none", "committed", "unknown", "not-applicable")
                         or (
                             value.get("receiptId") is not None
-                            and (not bounded_text(value["receiptId"]) or utf8_byte_length(json_quote(value["receiptId"])) > 128)
+                            and (not bounded_text(value["receiptId"]) or utf8_byte_length(value["receiptId"]) > 128)
                         )
                     ):
                         raise RuntimeError("WORKFLOW_PROJECT_INVALID")

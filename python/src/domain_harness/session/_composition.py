@@ -14,12 +14,12 @@ import uuid
 from typing import Any, Callable
 from weakref import WeakKeyDictionary
 
-from domain_harness.actor._protocol import AbortController
 from domain_harness.base import UNDEFINED, is_safe_integer
 from domain_harness.base._sentinel import is_undefined
 
 from ._node import NodeAdmission, admit_node, execute_node, safe_detail
-from ._resource import WorkflowResourceLedger
+from ._resource import SessionAbortController, WorkflowResourceLedger
+from ._runtime import json_stringify  # model_call 的 stamp 与观察元数据序列化
 from ._runtime import (
     ManagedRuntime,
     ManagedScope,
@@ -165,10 +165,11 @@ class ScopeLifetime:
         self.managed = managed
         self.scope = scope
         self.run_id = managed.run_id if managed is not None else (parent.run_id if parent is not None else allocate_native_root_id())
-        self._controller = AbortController()
+        self._controller = SessionAbortController()
         self.signal = self._controller.signal
         self.upstream = parent.signal if parent is not None else (managed.signal if managed is not None else None)
-        self._abort = lambda: self._controller.abort()
+        # TS composition:119 `abort = () => controller.abort(this.upstream?.reason)` —— 转发上游 reason
+        self._abort = lambda: self._controller.abort(getattr(self.upstream, "reason", None))
         if self.upstream is not None and self.upstream.aborted:
             self._abort()
         elif self.upstream is not None:
@@ -258,7 +259,7 @@ class ScopeLifetime:
         if self.state == "OPEN":
             self.state = "STOPPING"
         if cancel:
-            self._controller.abort()
+            self._controller.abort("workflow-scope-stopped")
 
     async def close(self) -> bool:
         """先停止准入，等待全部在途操作真实结算（:172-183）。"""

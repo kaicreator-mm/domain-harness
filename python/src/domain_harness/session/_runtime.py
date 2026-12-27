@@ -16,10 +16,10 @@ from domain_harness.base import UNDEFINED, is_safe_integer
 from domain_harness.base._sentinel import is_undefined
 from domain_harness.base._utf import json_quote, utf8_byte_length
 from domain_harness.decision import EvidenceObservation, resolve_evidence
-from domain_harness.actor._protocol import AbortController
 
 from ._resource import (
     EVENT_SCAN_WORK,
+    SessionAbortController,
     WorkflowClock,
     WorkflowResourceLedger,
     frame_scan_work,
@@ -82,8 +82,14 @@ def valid_limit_31(n: Any, max_value: int = 2**31 - 1) -> bool:
 
 
 def bounded_text(s: Any) -> bool:
-    """TS ``boundedText``：非空字符串且长度不超过 1024（workflow-managed-runtime.ts:28）。"""
-    return isinstance(s, str) and 0 < len(s) <= 1024
+    """TS ``boundedText``：``s.length``（UTF-16 码元数）> 0 且 <= 1024（runtime.ts:28）。
+
+    Python ``len(str)`` 是码点数；astral 字符（如 emoji）一个码点占两个码元，必须按码元计数。
+    """
+    if not isinstance(s, str):
+        return False
+    units = len(s.encode("utf-16-le")) // 2
+    return 0 < units <= 1024
 
 
 def is_managed_outcome(value: Any) -> bool:
@@ -130,12 +136,9 @@ def json_stringify(value: Any) -> str:
     if isinstance(value, int):
         return str(value)
     if isinstance(value, float):
-        if value != value:
+        # JS JSON.stringify：NaN 与 ±Infinity 一律为 null（含嵌套位置）。
+        if not math.isfinite(value):
             return "null"
-        if value == float("inf"):
-            return "1e+999"
-        if value == float("-inf"):
-            return "-1e+999"
         if value == int(value) and abs(value) < 1e21:
             return str(int(value))
         return repr(value)
@@ -1095,7 +1098,7 @@ class ManagedRuntime:
         if (
             not self.available()
             or not bounded_text(reason)
-            or utf8_byte_length(json_quote(reason)) > 1024
+            or utf8_byte_length(reason) > 1024
             or action not in ("not-needed", "unavailable")
         ):
             return managed_failure("WORKFLOW_MODEL_DECISION_INVALID")
@@ -1260,7 +1263,7 @@ class ManagedRuntime:
                 and frame is not None
                 and not self._critical_failed
                 and self.available()
-                and self.check(frame, None if is_undefined(resolution) else resolution)
+                and self.check(frame)
             )
         ):
             try:
@@ -1271,11 +1274,15 @@ class ManagedRuntime:
             except Exception:
                 result = managed_failure("WORKFLOW_DURABLE_ADMISSION")
         # 上方已执行完整原生最终证明；持久 Region 仅支持无副作用的已登记能力。
-        if durable_child_or_actor_or_region and result["status"] == "COMPLETE" and self._finish_durable_child is not None:
+        if durable_child_or_actor_or_region and result["status"] == "COMPLETE":
+            # TS :759 `!this.#finishDurableChild?.(...)`：未登记的 finisher 经 `?.()` 得
+            # undefined、取反为真 → WORKFLOW_DURABLE_ADMISSION（绝不能虚报 COMPLETE）。
             try:
-                if not self._finish_durable_child(
+                finisher = self._finish_durable_child
+                outcome = None if finisher is None else finisher(
                     scope.id, result, lambda: chain is not None and self.check_frames(scope, chain, resolution if not is_undefined(resolution) else None)
-                ):
+                )
+                if not outcome:
                     result = managed_failure("WORKFLOW_DURABLE_ADMISSION")
             except Exception:
                 result = managed_failure("WORKFLOW_DURABLE_ADMISSION")
@@ -1432,7 +1439,7 @@ class ManagedRuntime:
 
     def terminal(self, scope: ManagedScope, frame: dict | None = None, chain: ScopeFrames | None = None, actual_observation: bool = False) -> dict:
         """终止观察窗口（workflow-managed-runtime.ts:848-891）。"""
-        controller = AbortController()
+        controller = SessionAbortController()
         pending: set[Any] = set()
         state = {"open": True, "invalid": False}
         clock_reason = self.clock.reason
@@ -1451,7 +1458,7 @@ class ManagedRuntime:
             import asyncio
 
             loop = asyncio.get_running_loop()
-            timeout_handle = loop.call_later(max(1, math.ceil(remaining_ms)) / 1000.0, lambda: controller.abort())
+            timeout_handle = loop.call_later(max(1, math.ceil(remaining_ms)) / 1000.0, lambda: controller.abort('settlement-timeout'))
         except RuntimeError:
             timeout_handle = None
 
@@ -1500,7 +1507,7 @@ class ManagedRuntime:
             if timeout_handle is not None:
                 timeout_handle.cancel()
             expired = controller.signal.aborted or left() <= 0
-            controller.abort()
+            controller.abort('terminal-closed')
             return len(work) > 0 or state["invalid"] or expired
 
         return {"context": {"signal": controller.signal, "read": read}, "close": close}
