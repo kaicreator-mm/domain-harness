@@ -93,11 +93,16 @@ TS 的 `Object.freeze`（对象）/冻结数组在 Python 表达为 `MappingProx
 显式 JSON `null` **原样返回**（它是调用方显式提供的值）。判断「有没有」只用
 `not is_undefined(v)`；`null` 必须走进后续校验并被拒，或在 TS 同一个 `catch` 对应的
 `except` 里变成相同失败码（如 `projectPrefill: null` 调用时抛 `TypeError` →
-`PREFILL_FAILED`，`invalidate: null` 传入 `#invalidate` 后抛 →
-`INTERACTION_DECISION_FAILED`）。`?? default`（如 `minLength ?? 0`）移植为
+`PREFILL_FAILED`，`invalidate: null` 传入 `#invalidate` 后 `null.includes` 抛
+`TypeError` → `INTERACTION_DECISION_FAILED`——零记录时 `map` 不执行 `includes`，
+与 TS 实测一致为 `COMPLETE`）。`?? default`（如 `minLength ?? 0`）移植为
 `_nullish(v, default)`：undefined 与 null 都取默认（`interaction-protocol.ts:143`）。
 TS 显式 falsy 判断（如 SC:71 `!binding.candidates`）移植为 `_js_falsy(v)`
 （undefined/null/false/0/NaN/空串为 falsy；空数组/空对象为 truthy）。
+同一口径用于 `#wait` 的 `returned !== undefined`（SI:110）：onPrompt 的 Python
+回调正常完成返回 `UNDEFINED`（对应 JS void → undefined）；显式返回 `None`
+（= JS `null`）即触发 `INTERACTION_ASYNC_NOTIFICATION`（由
+`test_on_prompt_returning_null_ends_with_notification_failed` 钉住）。
 
 ## 已解释差异（TS 宽松、Python 类型拒绝/等价构造）
 
@@ -139,16 +144,19 @@ TS 显式 falsy 判断（如 SC:71 `!binding.candidates`）移植为 `_js_falsy(
     INVALID_PROMPT，推导笔误）→ B″ `d04a0bec`（226 条，零不符，
     `53dd93b2…`；原 217 条按 id 逐条逐字节相同、相对顺序不变，9 条新记录插在各自族内）。
     剩余 3 处分歧（read_response `?? 0`、onPrompt 返回 null、invalidate null）写成
-    Python 语义测试（见 `test_semantics.py` 的 null 注入用例），期望从 TS 源码行推导。
+    Python 语义测试（期望从 TS 源码行推导，dist@7775242a 实测核对）：
+    `test_semantics.py::test_read_response_treats_null_bounds_as_nullish_defaults`（#5）、
+    `::test_on_prompt_returning_null_ends_with_notification_failed`（#9）、
+    `::test_invalidate_null_raises_decision_failed_after_publish`（#10）。
 - 手工期望：`python/tests/interaction/manual/expectations.json`（210 + 7 + 9 = 226 条，逐条 `note`
   带源码行号），活文件 ↔ 记录内嵌 `manual` 的精确交叉核对与四种负例自证见
   `test_reference_integrity.py`。
 - 验证入口：`python -m pytest -q python/tests/interaction/`——3.13 与 3.12 均
-  **295 passed、0 警告**（`--collect-only` 按文件：`test_reference.py` 231、
-  `test_reference_integrity.py` 12、`test_surface.py` 18、`test_semantics.py` 25、
+  **298 passed、0 警告**（`--collect-only` 按文件：`test_reference.py` 231、
+  `test_reference_integrity.py` 12、`test_surface.py` 18、`test_semantics.py` 28、
   `test_typing.py` 9）；oracle `python -m pytest -q python/validation/oracle/`
-  **238 passed、0 警告**；整树一次收集 3.13 与 3.12 均 **5569 passed、0 警告**
-  （5274 + 295；3.12 venv 需 `build` + `hatchling>=1.27` 才能跑整树 wheel 测试）。
+  **238 passed、0 警告**；整树一次收集 3.13 与 3.12 均 **5572 passed、0 警告**
+  （5274 + 298；3.12 venv 需 `build` + `hatchling>=1.27` 才能跑整树 wheel 测试）。
 
 ## 变异自证（改坏实现 → 失败的测试，实测）
 
@@ -163,9 +171,13 @@ TS 显式 falsy 判断（如 SC:71 `!binding.candidates`）移植为 `_js_falsy(
 | M10 invalidate 列表过滤反置 | `[interaction-submit/invalidate-listed-key-only]`、`[interaction-submit/two-rounds-monotonic-revision]` 等 4 |
 | M11 `read_response` 漏 revise 空 values 拒绝 | `[protocol-boundary/read-response-revise-empty-values]` |
 | M12 `_get` 改回 `.get`（缺失与 null 合并） | 9 条 null 负例全部失败（`make-prompt-*-null`、`build-choice-comparison-null-*`、`prefill-*-null-*`） |
-| M13 `_value_matches` 去掉 `?? 0`/`?? MAX_BYTES` | `[read-response-string-*-bounds]` 与 null 注入用例失败 |
+| M13 `_value_matches` 去掉 `?? 0`/`?? MAX_BYTES`（null 界兜底） | `test_read_response_treats_null_bounds_as_nullish_defaults` |
 
-另 2 个锚点变异（cancel 先清 pending 的次序、current() 忽略 captured）在本测试集下
-语义等价、无可观察差异，不计入上表；行尾卫生变异（`str.strip()`/`len()` 回退）
-由上文 `test_str_uses_ecmascript_trim_character_set` /
+| M14 `#wait` 改回 `returned is not None` | `test_on_prompt_returning_null_ends_with_notification_failed` |
+| M15 `#resolve` 改回 `invalidate is not None` | `test_invalidate_null_raises_decision_failed_after_publish` |
+
+另 4 个锚点变异（cancel 先清 pending 的次序、current() 忽略 captured、
+revise 改列表失效、run_in 改判）在本测试集下语义等价、无可观察差异，不计入上表；
+行尾卫生变异（`str.strip()`/`len()` 回退）由上文
+`test_str_uses_ecmascript_trim_character_set` /
 `test_value_matches_counts_utf16_units_not_code_points` 捕获。
