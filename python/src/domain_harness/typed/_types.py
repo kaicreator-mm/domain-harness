@@ -5,7 +5,7 @@
 （它会让运行时标记退化为字符串）。根窄 Protocol ``DecisionHost`` 只含本元素使用的三个
 宿主成员（L2 §1：依赖只指向已完成前置，本模块不导入 ``domain_harness.session``）。
 """
-from typing import Any, Awaitable, Literal, NotRequired, Protocol, TypeAlias, TypedDict
+from typing import Any, Awaitable, Literal, NotRequired, Protocol, TypeAlias, TypedDict, runtime_checkable
 
 from domain_harness.actor._outcome import StandardWorkflowOutcome
 
@@ -61,6 +61,7 @@ class TypedDecisionLimits(TypedDict):
     timeoutMs: int
 
 
+@runtime_checkable
 class TypedDecisionAdapter(Protocol):
     """可信宿主提供的真实推理适配器，必须在取消后有界结算自身操作（:33-43）。
 
@@ -92,6 +93,7 @@ class TypedDecisionSignal(Protocol):
         ...
 
 
+@runtime_checkable
 class DecisionHost(Protocol):
     """W02 ``NativeWorkflowContext`` 的窄视图：本元素只使用这三个成员。
 

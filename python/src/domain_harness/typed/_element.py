@@ -6,6 +6,7 @@
 不是 ``UNKNOWN``。任何取消、超时、陈旧、未验证结果或异常都不得变成 ``COMPLETE``。
 """
 import asyncio
+import inspect
 import uuid
 from dataclasses import dataclass
 from typing import Any, Callable
@@ -334,7 +335,10 @@ class TypedDecisionElement:
         signal = _CombinedSignal(root.signal, timer)
         try:
             # 不以抢跑协程代替真实结算；宿主适配器必须遵循取消信号合同（:89）。
-            raw = await adapter.infer(projection, signal)
+            # JS ``await`` 对普通值原样通过：Python 对应「非 awaitable 的 infer 返回值不解包等待」。
+            raw = adapter.infer(projection, signal)
+            if inspect.isawaitable(raw):
+                raw = await raw
             if root.signal.aborted:
                 result = _stop("FAILED", TYPED_DECISION_CANCELLED)
             elif timer.aborted:
