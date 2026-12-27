@@ -944,3 +944,212 @@ def test_mutation_uncapped_timeout_is_detected() -> None:
 
     assert build(TypedDecisionElement) == "rejected"
     assert build(UncappedTimeout) == "constructed"
+
+
+# ---------------------------------------------------------------- 第二轮修正的专项与变异（r2）
+
+def test_timeout_then_root_cancel_settles_as_cancelled() -> None:
+    """VAL-M02-1：超时先触发、随后根取消、适配器无视信号正常返回——结算时两个取消源都已发生。"""
+    host = Host()
+
+    def infer(projection: Any, signal: Any) -> Any:
+        async def _wait() -> Any:
+            await _wait_aborted(signal)   # 30ms 定时器先触发
+            host.signal._fire()           # 随后根取消
+            return {"kind": "abstain"}    # 适配器无视信号、自行收敛正常返回
+        return _wait()
+
+    adapter = Adapter(infer, limits={"requestBytes": 4096, "responseBytes": 1024, "timeoutMs": 30})
+    result = run_with_adapter(TypedDecisionElement, host, adapter)
+    assert result["outcome"] == _stop("FAILED", TYPED_DECISION_CANCELLED)
+    assert result["counts"] == {"infer": 1, "current": 2, "recordDecision": 2,
+                                "invokeOutcome": 1, "applyAction": 0}
+    assert result["records"][1]["reason"] == TYPED_DECISION_CANCELLED
+    assert result["records"][1]["outcomeStatus"] == "FAILED"
+
+
+class TimeoutFirst(TypedDecisionElement):
+    """VAL-M02-1 变异：结算优先级改回「超时优先于取消」。"""
+
+    def _post_inference_result(self, root: Any, timer: Any, current: Any) -> dict[str, Any] | None:
+        if timer.aborted:
+            return _stop("FAILED", TYPED_DECISION_TIMEOUT)
+        if root.signal.aborted:
+            return _stop("FAILED", TYPED_DECISION_CANCELLED)
+        if not self._is_fresh(current):
+            return _stop("UNKNOWN", TYPED_DECISION_STALE)
+        return None
+
+
+def _run_timeout_then_cancel(element_cls: Any) -> dict[str, Any]:
+    host = Host()
+
+    def infer(projection: Any, signal: Any) -> Any:
+        async def _wait() -> Any:
+            await _wait_aborted(signal)
+            host.signal._fire()
+            return {"kind": "abstain"}
+        return _wait()
+
+    adapter = Adapter(infer, limits={"requestBytes": 4096, "responseBytes": 1024, "timeoutMs": 30})
+    return run_with_adapter(element_cls, host, adapter)
+
+
+def test_mutation_timeout_first_is_detected() -> None:
+    real = _run_timeout_then_cancel(TypedDecisionElement)
+    assert real["outcome"] == _stop("FAILED", TYPED_DECISION_CANCELLED)
+    mutated = _run_timeout_then_cancel(TimeoutFirst)
+    assert mutated["outcome"] == _stop("FAILED", TYPED_DECISION_TIMEOUT)
+    assert mutated["outcome"] != real["outcome"]
+
+
+def test_request_missing_context_key_is_request_invalid() -> None:
+    """RV-M02-2：缺 ``context`` 键（TS :74 唯一可达路径）→ REQUEST_INVALID；null 仍合法（既有用例）。"""
+    request = {key: value for key, value in REQUEST.items() if key != "context"}
+    host = Host()
+    result = run_with_adapter(TypedDecisionElement, host, Adapter(), request)
+    assert result["outcome"] == _stop("FAILED", TYPED_DECISION_REQUEST_INVALID)
+    assert result["counts"]["current"] == 1 and result["counts"]["infer"] == 0
+    assert len(result["records"]) == 0
+
+
+class NoContextCheck(TypedDecisionElement):
+    """RV-M02-2 变异：删掉「context 键必须存在」分支（只吞缺键失败，其余分支照常）。"""
+
+    def _validate_request(self, r: Any) -> None:
+        try:
+            super()._validate_request(r)
+        except ValueError:
+            if isinstance(r, dict) and "context" in r:
+                raise
+
+
+def test_mutation_no_context_check_is_detected() -> None:
+    request = {key: value for key, value in REQUEST.items() if key != "context"}
+    real = run_with_adapter(TypedDecisionElement, Host(), Adapter(), request)
+    assert real["outcome"] == _stop("FAILED", TYPED_DECISION_REQUEST_INVALID)
+    mutated = run_with_adapter(NoContextCheck, Host(), Adapter(), request)
+    # 错误实现把缺键投影的 context 当 undefined 带给适配器并正常弃权 → COMPLETE
+    assert mutated["outcome"]["status"] == "COMPLETE"
+    assert mutated["outcome"] != real["outcome"]
+
+
+def test_projection_and_result_and_limits_are_isolated_new_objects() -> None:
+    """RV-M02-4：投影/结果/限额都是新建对象——改动互不回流（TS ``snapshotJson`` 全量复制语义）。"""
+    host = Host()
+    raw = {"kind": "choice", "candidateId": "read"}
+    captured: dict[str, Any] = {}
+
+    def infer(projection: Any, signal: Any) -> Any:
+        captured["projection"] = projection
+        return raw
+
+    adapter = Adapter(infer)
+    request = {**REQUEST}
+    element = TypedDecisionElement(adapter)
+    outcome = asyncio.run(element.decide(host, request, lambda: True))
+    assert outcome == {"status": "COMPLETE", "value": {"kind": "choice", "candidateId": "read"}}
+
+    # 适配器篡改投影：不影响调用方请求与元素的快照（verification 元数据仍用原值）
+    captured["projection"]["goal"] = "tampered"
+    captured["projection"]["candidates"].append({"id": "ghost", "definition": "x"})
+    assert request["goal"] == "preview"
+    assert len(request["candidates"]) == 2
+    assert host.records[1]["rule"] == "preview"
+
+    # 适配器篡改自己返回的原始对象：不影响已返回的结果
+    raw["candidateId"] = "tampered"
+    assert outcome["value"]["candidateId"] == "read"
+    raw["candidateId"] = "read"  # adapter returns the same object each call - restore to continue
+
+    # 调用方篡改返回结果：不影响宿主记录
+    outcome["value"]["candidateId"] = "also-tampered"
+    assert host.records[1]["selected"] == "read"
+
+    # 篡改过的请求对象不污染元素：同一元素对新请求照常裁决
+    request["decisionId"] = "   "
+    outcome2 = asyncio.run(element.decide(Host(), REQUEST, lambda: True))
+    assert outcome2["status"] == "COMPLETE"
+
+    # 改适配器 limits 不影响元素的冻结副本（若限额未复制，4 字节上限会令快照失败）
+    adapter.limits["requestBytes"] = 4
+    outcome3 = asyncio.run(element.decide(Host(), REQUEST, lambda: True))
+    assert outcome3["status"] == "COMPLETE"
+
+
+class AliasingProjection(TypedDecisionElement):
+    """RV-M02-4 变异：投影直接复用快照里的候选列表对象（不做新建复制）。"""
+
+    def _build_projection(self, r: Any) -> Any:
+        return {"decisionId": r["decisionId"], "goal": r["goal"],
+                "context": r.get("context", UNDEFINED), "candidates": r["candidates"]}
+
+
+def test_mutation_aliasing_projection_is_detected() -> None:
+    def infer(projection: Any, signal: Any) -> Any:
+        projection["candidates"].append({"id": "ghost", "definition": "x"})  # 篡改投影
+        return {"kind": "choice", "candidateId": "ghost"}
+
+    real = run_with_adapter(TypedDecisionElement, Host(), Adapter(infer))
+    assert real["outcome"] == _stop("UNKNOWN", TYPED_DECISION_INVALID_RESULT)  # 幽灵候选不进快照
+    mutated = run_with_adapter(AliasingProjection, Host(), Adapter(infer))
+    assert mutated["outcome"]["status"] == "COMPLETE"  # 别名使幽灵候选混入候选集
+    assert mutated["outcome"] != real["outcome"]
+
+
+class AliasingResult(TypedDecisionElement):
+    """RV-M02-4 变异：结果不经快照复制、直接别名适配器返回对象。"""
+
+    def _admit_result(self, raw: Any, r: Any) -> dict[str, Any] | None:
+        verdict = self._classify(raw, r["candidates"], self._adapter.scoreSemantics)
+        return {"status": "COMPLETE", "value": raw} if verdict is not None else verdict
+
+
+def test_mutation_aliasing_result_is_detected() -> None:
+    raw = {"kind": "choice", "candidateId": "read"}
+    real = run_with_adapter(TypedDecisionElement, Host(), Adapter(lambda projection, signal: raw))
+    assert real["outcome"]["value"]["candidateId"] == "read"
+    raw["candidateId"] = "tampered-after-return"
+    assert real["outcome"]["value"]["candidateId"] == "read"  # 快照副本隔离
+
+    raw2 = {"kind": "choice", "candidateId": "read"}
+    mutated = run_with_adapter(AliasingResult, Host(), Adapter(lambda projection, signal: raw2))
+    assert mutated["outcome"]["value"]["candidateId"] == "read"
+    raw2["candidateId"] = "tampered-after-return"
+    assert mutated["outcome"]["value"]["candidateId"] == "tampered-after-return"  # 别名回流
+
+
+class UnfrozenLimits(TypedDecisionElement):
+    """RV-M02-4 变异：limits 不做冻结复制、直接引用适配器字典。"""
+
+    def __init__(self, adapter: Any) -> None:
+        from domain_harness.typed._element import _FrozenAdapter, _declared_semantics, _is_positive
+        limits = adapter.limits
+        semantics = _declared_semantics(adapter)
+        if not self._is_id(adapter.id) or not self._is_id(adapter.revision) \
+                or not callable(getattr(adapter, "infer", None)) \
+                or not _is_positive(limits.get("requestBytes")) \
+                or not _is_positive(limits.get("responseBytes")) \
+                or not _is_positive(limits.get("timeoutMs")) \
+                or limits.get("timeoutMs") > 2147483647 \
+                or (semantics is not None and not self._is_id(semantics)):
+            raise TypedDecisionAdapterInvalidError()
+        self._adapter = _FrozenAdapter(
+            id=adapter.id, revision=adapter.revision, limits=limits,
+            infer=adapter.infer, scoreSemantics=semantics)
+
+
+def test_mutation_unfrozen_limits_is_detected() -> None:
+    adapter = Adapter()
+    element = UnfrozenLimits(adapter)
+    adapter.limits["requestBytes"] = 4
+    # 错误实现引用适配器限额：4 字节上限令快照失败
+    mutated = run_with_adapter(lambda a: element, Host(), Adapter(), REQUEST)
+    assert mutated["outcome"] == _stop("FAILED", TYPED_DECISION_REQUEST_INVALID)
+
+    fresh_adapter = Adapter()
+    real = run_with_adapter(TypedDecisionElement, Host(), fresh_adapter)
+    assert real["outcome"]["status"] == "COMPLETE"
+    fresh_adapter.limits["requestBytes"] = 4
+    still_ok = run_with_adapter(TypedDecisionElement, Host(), Adapter(), REQUEST)
+    assert still_ok["outcome"]["status"] == "COMPLETE"  # 正确实现的冻结副本不受影响

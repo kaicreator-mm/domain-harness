@@ -11,7 +11,7 @@ import uuid
 from dataclasses import dataclass
 from typing import Any, Callable
 
-from domain_harness.base import is_finite, is_safe_integer, snapshot_json, utf16_length
+from domain_harness.base import UNDEFINED, is_finite, is_safe_integer, snapshot_json, utf16_length
 from domain_harness.base._sentinel import is_undefined
 
 from ._types import DecisionHost, TypedDecisionProjection
@@ -231,12 +231,7 @@ class TypedDecisionElement:
         try:
             r = snapshot_json(request, adapter.limits.requestBytes)
             self._validate_request(r)
-            projection: TypedDecisionProjection = {
-                "decisionId": r["decisionId"],
-                "goal": r["goal"],
-                "context": r["context"],
-                "candidates": [{"id": c["id"], "definition": c["definition"]} for c in r["candidates"]],
-            }
+            projection = self._build_projection(r)
         except Exception:
             return _stop("FAILED", TYPED_DECISION_REQUEST_INVALID)
         return await root.invoke_outcome(lambda: self._settle(root, r, projection, current))
@@ -247,6 +242,19 @@ class TypedDecisionElement:
             return current() is True
         except Exception:
             return False
+
+    def _build_projection(self, r: Any) -> TypedDecisionProjection:
+        """隔离投影（:75-76）：只带 ``decisionId/goal/context/candidates[{id,definition}]`` 的全新对象。
+
+        TS ``context: r.context`` 在键缺失时读出 undefined——Python 用未定义哨兵镜像
+        （键存在时取值不变；null 是合法 JSON 值原样保留）。
+        """
+        return {
+            "decisionId": r["decisionId"],
+            "goal": r["goal"],
+            "context": r.get("context", UNDEFINED),
+            "candidates": [{"id": c["id"], "definition": c["definition"]} for c in r["candidates"]],
+        }
 
     def _validate_request(self, r: Any) -> None:
         """结构校验（:71-74）；任何不合法都抛 :class:`ValueError`，由 :meth:`decide` 统一捕获。
@@ -326,6 +334,17 @@ class TypedDecisionElement:
             return None
         return None
 
+    def _post_inference_result(self, root: DecisionHost, timer: Any,
+                               current: Callable[[], bool]) -> dict[str, Any] | None:
+        """推理后的结算优先级（:91-93）：根取消 > 超时 > 不新鲜；``None`` 表示继续结果裁决。"""
+        if root.signal.aborted:
+            return _stop("FAILED", TYPED_DECISION_CANCELLED)
+        if timer.aborted:
+            return _stop("FAILED", TYPED_DECISION_TIMEOUT)
+        if not self._is_fresh(current):
+            return _stop("UNKNOWN", TYPED_DECISION_STALE)
+        return None
+
     async def _settle(self, root: DecisionHost, r: Any, projection: TypedDecisionProjection,
                       current: Callable[[], bool]) -> dict[str, Any]:
         """在 ``invoke_outcome`` 内结算：复查 → selected 记录 → 有界推理 → 裁决 → verification 记录。"""
@@ -356,13 +375,8 @@ class TypedDecisionElement:
             raw = adapter.infer(projection, signal)
             if inspect.isawaitable(raw):
                 raw = await raw
-            if root.signal.aborted:
-                result = _stop("FAILED", TYPED_DECISION_CANCELLED)
-            elif timer.aborted:
-                result = _stop("FAILED", TYPED_DECISION_TIMEOUT)
-            elif not self._is_fresh(current):
-                result = _stop("UNKNOWN", TYPED_DECISION_STALE)
-            else:
+            result = self._post_inference_result(root, timer, current)
+            if result is None:
                 result = self._admit_result(raw, r) or _stop("UNKNOWN", TYPED_DECISION_INVALID_RESULT)
         except Exception:
             result = _stop("FAILED", self._failure_code(root.signal.aborted, timer.aborted))
