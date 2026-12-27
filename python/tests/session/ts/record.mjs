@@ -95,7 +95,12 @@ export async function main(argv = process.argv) {
 
   const manifestPath = join(outDir, 'manifest.json');
   const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8'))
-    : { protocol: 'dh-oracle/manifest/v1', ts_sha: tsSha, inventory_sha256: sha256(inventoryText), records: {}, families };
+    : { protocol: 'dh-oracle/manifest/v1', ts_sha: tsSha, inventory_sha256: sha256(inventoryText), records: {}, families: {} };
+  // families 必须在每次录制时按本次场景运行重算并写入，不能沿用 manifest 里的旧值：
+  // 旧实现「manifest 存在即跳过」让重录（B″/D′）残留了首轮 160 条的 6 族映射，与 176 条
+  // 记录的实际族直方图矛盾（RV2-W02-2）。dh_oracle.manifest 只重算 equal/manual_total/
+  // manual_mismatch 三个汇总键，不会修正 families，所以只能在这里保证它新鲜。
+  manifest.families = families;
   manifest.records[label] = { file: `ts-record-${label}.jsonl`, sha256: sha256(text), cases: lines.length };
   manifest.env = { ...(manifest.env ?? {}), [label]: env };
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);

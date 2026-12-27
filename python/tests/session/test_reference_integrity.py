@@ -64,6 +64,50 @@ def test_records_load_strictly_with_expected_families_and_sha() -> None:
     assert len({r.case for r in loaded}) == EXPECTED_CASES
 
 
+def _families_cross_check(manifest: dict[str, Any], loaded: list[Any]) -> None:
+    """manifest 的 ``families`` 必须与记录按 ``record.scenario`` 统计的族直方图逐项一致。
+
+    RV2-W02-2 的核心断言：录制器旧实现「manifest 存在即跳过 families」会让重录残留上一轮
+    的旧族映射（首轮 160 条的 6 族），与 176 条记录的实际直方图矛盾；此断言把 manifest 的
+    族映射、记录直方图、``EXPECTED_FAMILIES`` 常量与总数四方钉死为一致。
+    """
+    histogram: dict[str, int] = {}
+    for record in loaded:
+        histogram[record.scenario] = histogram.get(record.scenario, 0) + 1
+    families = manifest.get("families")
+    assert isinstance(families, dict), "manifest.families must be a JSON object"
+    assert families == histogram, (
+        "manifest.families must equal the per-scenario histogram of the records: "
+        f"manifest={families} records={histogram}"
+    )
+    assert sum(families.values()) == len(loaded) == EXPECTED_CASES, (
+        "manifest.families total must equal the record count and EXPECTED_CASES: "
+        f"sum={sum(families.values())} records={len(loaded)} expected={EXPECTED_CASES}"
+    )
+    assert EXPECTED_FAMILIES == histogram, (
+        "EXPECTED_FAMILIES constant must equal the recorded family histogram: "
+        f"constant={EXPECTED_FAMILIES} records={histogram}"
+    )
+
+
+def test_manifest_families_equal_record_histogram() -> None:
+    manifest = json.loads((REFERENCE_DIR / "manifest.json").read_text(encoding="utf-8"))
+    _families_cross_check(manifest, _loaded())
+
+
+def test_negative_stale_manifest_family_count_fails_cross_check() -> None:
+    """RV2-W02-2 负例自证：把 manifest 某个族计数改回陈旧值（session-node 28）必须失败。"""
+    manifest = json.loads((REFERENCE_DIR / "manifest.json").read_text(encoding="utf-8"))
+    mutated = dict(manifest)
+    mutated["families"] = dict(manifest["families"])
+    mutated["families"]["session-node"] = 28
+    try:
+        _families_cross_check(mutated, _loaded())
+    except AssertionError:
+        return
+    raise AssertionError("stale family count in manifest must fail the families cross check")
+
+
 def test_every_manual_expectation_matches_ts_reference() -> None:
     for record in _loaded():
         assert record.manual is not None, record.case

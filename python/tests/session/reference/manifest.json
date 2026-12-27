@@ -19,8 +19,9 @@
     "session-recognition": 22,
     "session-context": 40,
     "session-resource": 14,
-    "session-node": 28,
-    "session-runtime": 37
+    "session-node": 36,
+    "session-runtime": 37,
+    "session-model": 8
   },
   "env": {
     "a": {
