@@ -476,9 +476,9 @@ class WorkflowClock:
 
     def __init__(
         self,
-        max_active_ms: int,
-        max_wall_ms: int | None,
-        max_settlement_ms: int,
+        max_active_ms: Any,
+        max_wall_ms: Any,
+        max_settlement_ms: Any,
         external: Any = UNDEFINED,
         *,
         now: Callable[[], float] | None = None,
@@ -495,12 +495,15 @@ class WorkflowClock:
         self._settlement_start: float | None = None
         self._external = None if is_undefined(external) else external
         self._cancel = lambda: self.stop("cancelled")
+        # TS `maxWallMs !== undefined && !valid(maxWallMs, MAX_LIMIT)`（resource-control.ts:293-294，
+        # HYG2-A1）：只有 undefined（缺省）豁免；显式 null / 非法值一律 `Invalid workflow clock
+        # limit`（Node 实测 W1/W4）；`maxActiveMs`/`maxSettlementMs` 缺键得 undefined 同拒（R3/R4）。
         if not valid(max_active_ms, MAX_LIMIT) or not valid(max_settlement_ms, MAX_LIMIT) or (
-            max_wall_ms is not None and not valid(max_wall_ms, MAX_LIMIT)
+            not is_undefined(max_wall_ms) and not valid(max_wall_ms, MAX_LIMIT)
         ):
             raise ValueError("Invalid workflow clock limit")
         self._max_active_ms = max_active_ms
-        self._max_wall_ms = max_wall_ms
+        self._max_wall_ms = None if is_undefined(max_wall_ms) else max_wall_ms
         self._max_settlement_ms = max_settlement_ms
         if self._external is not None and self._external.aborted:
             self.stop("cancelled")

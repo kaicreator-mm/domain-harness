@@ -604,14 +604,19 @@ class ManagedRuntime:
                 return None
 
             install_admission_boundary(ledger, boundary)
-        limits = control["limits"]
+        # TS `const l = control.limits;`（runtime.ts:283）：control 为 null/undefined 或键缺失
+        # 时在对应位置抛 V8 同文案 TypeError（HYG2-A2；Node 实测 R0/R1）。
+        limits = js_prop(control, "limits")
         self._limits = limits
         if not valid_managed_control(control):
             raise ValueError("Invalid managed workflow options")
+        # TS `new WorkflowClock(l.maxActiveMs, l.maxWallMs, l.maxSettlementMs, …)`（:285）：
+        # 缺键读出 undefined / 显式 null → 时钟 `valid(...)` 假 → `Invalid workflow clock
+        # limit`（HYG2-A1/A2；Node 实测 R3-R5/R7）。
         self.clock = WorkflowClock(
-            limits["maxActiveMs"],
-            limits.get("maxWallMs"),
-            limits["maxSettlementMs"],
+            js_prop(limits, "maxActiveMs"),
+            js_prop(limits, "maxWallMs"),
+            js_prop(limits, "maxSettlementMs"),
             control.get("signal", UNDEFINED),
         )
 
@@ -995,10 +1000,14 @@ class ManagedRuntime:
         if has_region and (
             has_completion
             or parent is None
-            or not valid_limit_31(region["knowledge"].get("maxItems"), 4096)
+            # TS `region.knowledge.maxItems` / `region.knowledge.current` / `.equal`
+            # （runtime.ts:549-551）：knowledge 缺键/为 null 的属性读取抛 V8 同文案
+            # TypeError（HYG2-A3；Node 实测 G1/G2）；`{}` 与缺 `current`/`equal` 走
+            # valid/typeof 假 → WORKFLOW_INVALID_LIMIT（G3/G5）。
+            or not valid_limit_31(js_prop(js_prop(region, "knowledge"), "maxItems"), 4096)
             or not callable(region.get("current"))
-            or not callable(region["knowledge"].get("current"))
-            or not callable(region["knowledge"].get("equal"))
+            or not callable(js_prop(js_prop(region, "knowledge"), "current"))
+            or not callable(js_prop(js_prop(region, "knowledge"), "equal"))
         ):
             return {"code": "WORKFLOW_INVALID_LIMIT"}
         projections = actor_projections if has_actor else 0

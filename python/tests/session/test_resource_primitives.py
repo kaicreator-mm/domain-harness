@@ -237,7 +237,7 @@ class FakeNow:
 
 def test_clock_zero_active_deadline_stops_at_construction() -> None:
     now = FakeNow()
-    clock = WorkflowClock(30, None, 50, now=now)
+    clock = WorkflowClock(30, UNDEFINED, 50, now=now)
     assert clock.check() is True
     now.t = 40.0
     assert clock.check() is False
@@ -268,7 +268,7 @@ def test_clock_idle_without_published_wait_keeps_accruing_active() -> None:
     钉住 VAL-W02-1 的缺口：把 running 规则改成「空闲也暂停」时本用例必须失败。
     """
     now = FakeNow()
-    clock = WorkflowClock(900, None, 100, now=now)
+    clock = WorkflowClock(900, UNDEFINED, 100, now=now)
     assert clock.activity(0, 1) is True  # published wait → 暂停 active
     paused = clock.remaining()["activeMs"]
     now.t += 100.0
@@ -283,7 +283,7 @@ def test_clock_idle_without_published_wait_keeps_accruing_active() -> None:
 
 def test_clock_settlement_window_is_not_reset_and_finish_is_once() -> None:
     now = FakeNow()
-    clock = WorkflowClock(30, None, 50, now=now)
+    clock = WorkflowClock(30, UNDEFINED, 50, now=now)
     assert clock.settlement_remaining() == 50  # 未开始
     now.t = 10.0
     first = clock.begin_settlement()
@@ -304,23 +304,23 @@ def test_clock_external_cancel_and_zero_limits() -> None:
     from domain_harness.actor._protocol import AbortController
 
     controller = AbortController()
-    clock = WorkflowClock(1000, None, 100, controller.signal, now=FakeNow())
-    other = WorkflowClock(1000, None, 100, now=FakeNow())
+    clock = WorkflowClock(1000, UNDEFINED, 100, controller.signal, now=FakeNow())
+    other = WorkflowClock(1000, UNDEFINED, 100, now=FakeNow())
     controller.abort()
     assert clock.reason == "cancelled"
     assert clock.check() is False
     assert other.check() is True
     other.finish()
-    zero = WorkflowClock(0, None, 0, now=FakeNow())
+    zero = WorkflowClock(0, UNDEFINED, 0, now=FakeNow())
     assert zero.reason == "active-timeout"
     zero.finish()
     with pytest.raises(ValueError, match="Invalid workflow clock limit"):
-        WorkflowClock(-1, None, 100)
+        WorkflowClock(-1, UNDEFINED, 100)
 
 
 def test_clock_activity_bounds_and_running_rule() -> None:
     now = FakeNow()
-    clock = WorkflowClock(1000, None, 100, now=FakeNow())
+    clock = WorkflowClock(1000, UNDEFINED, 100, now=FakeNow())
     assert clock.activity(0, 0) is True  # 无活动叶子也无等待 → running
     assert clock.activity(1, 0) is True
     with pytest.raises(ValueError, match="Invalid workflow activity"):
@@ -331,7 +331,7 @@ def test_clock_activity_bounds_and_running_rule() -> None:
 
 def test_clock_signal_aborts_on_stop() -> None:
     now = FakeNow()
-    clock = WorkflowClock(1000, None, 100, now=FakeNow())
+    clock = WorkflowClock(1000, UNDEFINED, 100, now=FakeNow())
     assert clock.signal.aborted is False
     clock.stop("cancelled")
     assert clock.signal.aborted is True

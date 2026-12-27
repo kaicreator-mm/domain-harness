@@ -427,7 +427,7 @@ def test_interaction_cancel_propagates_reason_to_child_signal() -> None:
 def test_clock_stop_carries_reason_on_signal() -> None:
     from domain_harness.session._resource import WorkflowClock
 
-    clock = WorkflowClock(1000, None, 100, now=lambda: 0.0)
+    clock = WorkflowClock(1000, UNDEFINED, 100, now=lambda: 0.0)
     clock.stop("wall-timeout")
     assert clock.signal.reason == "wall-timeout"
 

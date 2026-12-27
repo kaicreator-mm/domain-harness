@@ -14,6 +14,7 @@ from typing import Any
 import pytest
 
 from domain_harness.base import UNDEFINED
+from domain_harness.base._sentinel import is_undefined
 from domain_harness.session._composition import RootBudget
 from domain_harness.session._resource import WorkflowResourceLedger
 from domain_harness.session._runtime import ManagedRuntime, snapshot_control, valid_managed_control
@@ -198,7 +199,9 @@ def test_vmc_rank_and_observe_null_rejected_missing_exempt() -> None:
 # ManagedRuntime 直构（runtime.ts:283-285）；executionFlow()（:304）；deliver（:711/:716-722）
 
 def _runtime_with(control: dict) -> ManagedRuntime:
-    return ManagedRuntime(control, WorkflowResourceLedger(10**6, 10**6, control["limits"]))
+    # 账本限额与 control 解耦（UNDEFINED 非托管）：本组用例构造期即拒绝，不发生 reserve；
+    # 不能先下标 control["limits"]——缺键/null 形态正是被测行为。
+    return ManagedRuntime(control, WorkflowResourceLedger(10**6, 10**6, UNDEFINED))
 
 
 def test_runtime_construction_rejects_null_observe_and_sections() -> None:
@@ -318,3 +321,133 @@ def test_session_constructor_null_control_raises_v8_typeerror() -> None:
     with pytest.raises(TypeError) as excinfo:
         StandardWorkflowSession({"maxCalls": 8, "maxSteps": 8, "maxDepth": 2}, None)
     assert str(excinfo.value) == "Cannot read properties of null (reading 'limits')"
+
+
+# ---------------------------------------------------------------------------
+# HYG2-A1/A2：宿主 limits 的 fail-open 与异常归属（runtime.ts:283-285、
+# resource-control.ts:293-294；Node 实测 W1-W4、R0-R7）
+
+def _clock(max_active_ms: Any, max_wall_ms: Any, max_settlement_ms: Any) -> Any:
+    from domain_harness.session._resource import WorkflowClock
+
+    return WorkflowClock(max_active_ms, max_wall_ms, max_settlement_ms)
+
+
+def test_clock_null_max_wall_ms_is_rejected_not_fail_open() -> None:
+    # resource-control.ts:293-294 `maxWallMs !== undefined && !valid(...)`（Node W1）：
+    # 显式 null 是已提供的非法限额 → `Invalid workflow clock limit`，不得当作无 wall 放行。
+    with pytest.raises(ValueError) as excinfo:
+        _clock(1000, None, 1000)
+    assert str(excinfo.value) == "Invalid workflow clock limit"
+
+
+def test_clock_string_max_wall_ms_rejected_and_undefined_absent() -> None:
+    # Node W4（'x' → RangeError）/W2（undefined → 无 wall，remaining 不带 wallMs）/W3（数值 → wallMs）。
+    with pytest.raises(ValueError):
+        _clock(1000, "x", 1000)
+    assert "wallMs" not in _clock(1000, UNDEFINED, 1000).remaining()
+    assert "wallMs" in _clock(1000, 5000, 1000).remaining()
+
+
+def test_runtime_null_or_missing_limits_key_raises_v8_typeerror() -> None:
+    # runtime.ts:283 `const l = control.limits` → validManagedControl :112（Node R0/R1）：
+    # control={limits:null} → TypeError reading 'maxNoProgress'（null）；
+    # limits 键缺失 → TypeError reading 'maxNoProgress'（undefined）。
+    limits_null = _control()
+    limits_null["limits"] = None
+    with pytest.raises(TypeError) as e1:
+        _runtime_with(limits_null)
+    assert str(e1.value) == "Cannot read properties of null (reading 'maxNoProgress')"
+    missing = _control()
+    del missing["limits"]
+    with pytest.raises(TypeError) as e2:
+        _runtime_with(missing)
+    assert str(e2.value) == "Cannot read properties of undefined (reading 'maxNoProgress')"
+
+
+def test_runtime_control_none_raises_v8_typeerror_reading_limits() -> None:
+    # runtime.ts:283（Node 批次 1 C7）：control 本身为 null → `control.limits` 读取抛 V8 同文案。
+    with pytest.raises(TypeError) as excinfo:
+        _runtime_with(None)  # type: ignore[arg-type]
+    assert str(excinfo.value) == "Cannot read properties of null (reading 'limits')"
+
+
+@pytest.mark.parametrize("removed_key", ["maxActiveMs", "maxSettlementMs", "maxWallMs"])
+def test_runtime_missing_clock_keys_reach_clock_validation(removed_key: str) -> None:
+    # runtime.ts:285 + resource-control.ts:293-295（Node R3/R4/R6）：缺键读出 undefined →
+    # 时钟校验假 → `Invalid workflow clock limit`（maxWallMs 缺失豁免，R6 构造成功）。
+    if removed_key == "maxWallMs":
+        limits = dict(_control()["limits"])
+        limits.pop("maxWallMs", None)
+        control = _control()
+        control["limits"] = limits
+        assert _runtime_with(control).run_id
+        return
+    control = _control()
+    del control["limits"][removed_key]
+    with pytest.raises(ValueError) as excinfo:
+        _runtime_with(control)
+    assert str(excinfo.value) == "Invalid workflow clock limit"
+
+
+def test_runtime_null_clock_values_reach_clock_validation() -> None:
+    # Node R5/R7：maxWallMs/maxActiveMs 显式 null → `Invalid workflow clock limit`（同上，null 形态）。
+    for key in ("maxWallMs", "maxActiveMs"):
+        control = _control()
+        control["limits"] = {**control["limits"], key: None}
+        with pytest.raises(ValueError) as excinfo:
+            _runtime_with(control)
+        assert str(excinfo.value) == "Invalid workflow clock limit"
+
+
+def test_session_run_null_max_wall_ms_fails_invalid_limit() -> None:
+    # 会话入口（composition.ts:877 捕获构造期异常 → WORKFLOW_INVALID_LIMIT）；键缺失对照组
+    # 见参照 session-runtime/hyg2-wallms-absent。
+    from domain_harness.session import StandardWorkflowSession
+
+    control = _control()
+    control["limits"] = {**control["limits"], "maxWallMs": None}
+
+    async def run() -> Any:
+        session = StandardWorkflowSession({"maxCalls": 10**6, "maxSteps": 10**6, "maxDepth": 2}, control)
+        return await session.run(lambda root: {"status": "COMPLETE", "value": 1}, {
+            "goal": "g", "requiredKnowledge": [], "terminalReads": 0,
+            "validate": lambda value, view: {"status": "COMPLETE", "value": None},
+        })
+
+    result = asyncio.run(run())
+    assert result == {"status": "FAILED", "reason": {"code": "WORKFLOW_INVALID_LIMIT", "message": "Managed workflow did not complete"}}
+
+
+# ---------------------------------------------------------------------------
+# HYG2-A3：reserve_scope 的 region.knowledge 缺键/为 null（runtime.ts:549-551；Node G1-G5）
+
+def _region_runtime() -> ManagedRuntime:
+    control = _control()
+    limits = {**control["limits"], "maxWork": 10**9, "maxEvents": 65536, "maxActiveScopes": 100}
+    return ManagedRuntime(control, WorkflowResourceLedger(10**6, 10**6, limits))
+
+
+@pytest.mark.parametrize("knowledge", [UNDEFINED, None], ids=["knowledge-missing", "knowledge-null"])
+def test_reserve_scope_region_knowledge_nullish_raises_v8_typeerror(knowledge: Any) -> None:
+    # runtime.ts:549 `region.knowledge.maxItems`（Node G1/G2）：knowledge 缺键 → undefined 读取、
+    # 显式 null → null 读取，均抛 V8 同文案 TypeError（旧实现 KeyError / None.get AttributeError）。
+    runtime = _region_runtime()
+    admitted = runtime.reserve_scope(UNDEFINED, {"goal": "g", "requiredKnowledge": [], "terminalReads": 0, "validate": lambda v, view: {"status": "COMPLETE", "value": None}})
+    scope = admitted["scope"]
+    suffix = "undefined" if is_undefined(knowledge) else "null"
+    with pytest.raises(TypeError) as excinfo:
+        runtime.reserve_scope("parent", UNDEFINED, scope, UNDEFINED, UNDEFINED, {"current": lambda: True} if is_undefined(knowledge) else {"knowledge": None, "current": lambda: True})
+    assert str(excinfo.value) == f"Cannot read properties of {suffix} (reading 'maxItems')"
+
+
+def test_reserve_scope_region_empty_knowledge_and_missing_current_invalid() -> None:
+    # Node G3/G5：knowledge={}（maxItems 缺失）与 knowledge 有效但缺 current → 都是
+    # WORKFLOW_INVALID_LIMIT（不崩溃）；有效 region → admitted（G4 对照）。
+    runtime = _region_runtime()
+    admitted = runtime.reserve_scope(UNDEFINED, {"goal": "g", "requiredKnowledge": [], "terminalReads": 0, "validate": lambda v, view: {"status": "COMPLETE", "value": None}})
+    scope = admitted["scope"]
+    assert runtime.reserve_scope("parent", UNDEFINED, scope, UNDEFINED, UNDEFINED, {"knowledge": {}, "current": lambda: True}) == {"code": "WORKFLOW_INVALID_LIMIT"}
+    assert runtime.reserve_scope("parent", UNDEFINED, scope, UNDEFINED, UNDEFINED, {"knowledge": {"maxItems": 4, "current": _kcurrent, "equal": lambda *a: True}}) == {"code": "WORKFLOW_INVALID_LIMIT"}
+    valid_region = {"knowledge": {"maxItems": 4, "current": _kcurrent, "equal": lambda *a: True}, "current": lambda: True}
+    assert "scope" in runtime.reserve_scope("parent", UNDEFINED, scope, UNDEFINED, UNDEFINED, valid_region)
