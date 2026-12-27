@@ -4,13 +4,13 @@
   "records": {
     "a": {
       "file": "ts-record-a.jsonl",
-      "sha256": "a6c44582d2dbe76f387ce1be50a64e52a32256733ac0638a0145f07b44c4c130",
-      "cases": 257
+      "sha256": "a87a619e62e94e2a65cb6c1979abe38bdca356fa93ccb3fc3f3ab170f2672f93",
+      "cases": 284
     },
     "b": {
       "file": "ts-record-b.jsonl",
-      "sha256": "a6c44582d2dbe76f387ce1be50a64e52a32256733ac0638a0145f07b44c4c130",
-      "cases": 257
+      "sha256": "a87a619e62e94e2a65cb6c1979abe38bdca356fa93ccb3fc3f3ab170f2672f93",
+      "cases": 284
     }
   },
   "families": {
@@ -21,7 +21,8 @@
     "model-limits": 13,
     "model-usage": 17,
     "model-plan": 6,
-    "model-run": 33
+    "model-run": 33,
+    "model-endpoint-host": 27
   },
   "env": {
     "a": {
@@ -36,6 +37,6 @@
     }
   },
   "equal": true,
-  "manual_total": 257,
+  "manual_total": 284,
   "manual_mismatch": []
 }

@@ -13,8 +13,8 @@ from dh_oracle.observe import observe
 from . import _driver
 from .conftest import ModelContext, REFERENCE_DIR, TS_SHA, WHITELIST_PATH
 
-EXPECTED_CASES = 257
-MANUAL_CASES = 257
+EXPECTED_CASES = 284
+MANUAL_CASES = 284
 
 _WHITELIST = records.load_doubles_whitelist(WHITELIST_PATH)
 RECORDS_A = records.load_records(REFERENCE_DIR / "ts-record-a.jsonl", whitelist=_WHITELIST)
@@ -48,6 +48,7 @@ def test_reference_counts_sha_scenarios_and_unique_cases() -> None:
         "model-usage": 17,
         "model-plan": 6,
         "model-run": 33,
+        "model-endpoint-host": 27,
     }
 
 
