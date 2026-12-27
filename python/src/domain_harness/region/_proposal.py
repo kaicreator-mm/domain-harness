@@ -162,14 +162,14 @@ def _binding(v: Any) -> Any:
 
 
 def node_proposal(v: Any, limits: Any) -> Any:
-    """``workflow-region-proposal.ts:74-83``。"""
+    """``workflow-region-proposal.ts:74-83``；input 键名逐个过 ``slotName``（:78）。"""
     o = _object(v)
     _fields(o, ("alias", "capability", "input"), ("initial",))
     input_obj = _object(o["input"])
     entries = list(input_obj.items())
     if len(entries) > limits["maxBindings"]:
         _reject()
-    input_frozen = freeze({key: _binding(value) for key, value in entries})
+    input_frozen = freeze({_slot_name(key): _binding(value) for key, value in entries})
     initial_raw = o.get("initial", UNDEFINED)
     if is_undefined(initial_raw):
         initial = None

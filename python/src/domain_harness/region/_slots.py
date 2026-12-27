@@ -375,7 +375,8 @@ class SlotLeaseScope:
         def action(frame: dict) -> dict:
             names = slot_declarations(declared, max_bindings, handles)
             state = {"open": True, "failed": False, "count": 0, "checking": False}
-            seen: list[Any] = []
+            # TS ``Set<SlotEntry>``（workflow-slots.ts:223,247）：按对象身份去重。
+            seen: dict[int, Any] = {}
             read_names: dict[str, None] = {}
 
             def read(name: str, slot: Any) -> dict:
@@ -397,8 +398,7 @@ class SlotLeaseScope:
                             or not self._usable(entry, slot, frame) or not _accepted(slot, entry.get("value")):
                         state["failed"] = True
                         return fail()
-                    if entry not in seen:
-                        seen.append(entry)
+                    seen[id(entry)] = entry
                     read_names[name] = None
                     return ok(entry.get("value"))
                 except Exception:
@@ -416,7 +416,8 @@ class SlotLeaseScope:
                 state["open"] = False
             fresh = self.frame()
             if state["failed"] or (require_all and len(read_names) != len(names)) \
-                    or not _same_frame(frame, fresh) or any(not self._usable(e, e.get("slot"), fresh) for e in seen):
+                    or not _same_frame(frame, fresh) \
+                    or any(not self._usable(e, e.get("slot"), fresh) for e in seen.values()):
                 return fail("WORKFLOW_SLOT_CURRENTNESS")
             return result
 

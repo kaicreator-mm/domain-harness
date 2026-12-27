@@ -101,13 +101,19 @@ def node_snapshot(node: Any) -> Any:
 
     ``requiredKnowledge`` 保持 ``list``（逐项冻结）：W02 的 ``admit_node`` 以
     ``isinstance(required, list)`` 校验节点声明，冻结数组语义由逐项 ``_Frozen`` 表达。
+    缺 ``key`` 静默为 undefined（``r.key``，:64-65）；缺 ``accepts`` 抛与 V8 同文案的
+    ``TypeError``（``[...r.accepts]`` 的 not-iterable）。
     """
     required = node.get("requiredKnowledge") if isinstance(node, dict) else None
     if not node or not _is_array(required) or len(required) > 4096:
         raise _RegionError("WORKFLOW_BINDING_INVALID")
-    frozen_required = [
-        freeze({"key": r["key"], "accepts": freeze(list(r["accepts"]))}) for r in required
-    ]
+    frozen_required = []
+    for r in required:
+        accepts = r.get("accepts", UNDEFINED)
+        if is_undefined(accepts):
+            raise TypeError("r.accepts is not iterable")
+        frozen_required.append(
+            freeze({"key": r.get("key", UNDEFINED), "accepts": freeze(list(accepts))}))
     return freeze({**node, "requiredKnowledge": frozen_required})
 
 
@@ -169,10 +175,18 @@ def _factory(binding: Any, kind: str, build: Callable[[Any], Any], replay: str) 
                 check_child = prepay_region_proofs(root, [proof], 15)
 
             def current(frame: dict) -> bool:
-                staged_ok = staged is None or leases.entries_current(staged, frame)
-                child_ok = child_proof is None or (check_child() is True if check_child is not None else False)
-                return leases.entries_current(inputs, frame) and bool(staged_ok) \
-                    and bool(known["check"]()) and bool(child_ok)
+                # TS ``&&`` 短路（workflow-capabilities.ts:81-82）：check_child() 消耗
+                # prepay_region_proofs 的 15 次配额，必须只在前序合取都通过时求值。
+                if not leases.entries_current(inputs, frame):
+                    return False
+                if staged is not None and not leases.entries_current(staged, frame):
+                    return False
+                if not known["check"]():
+                    return False
+                if child_proof is not None:
+                    if check_child is None or check_child() is not True:
+                        return False
+                return True
 
             def input_fn() -> dict:
                 # 每个声明输入必须存在；实际 token、值、来源在同一租约再次验证。

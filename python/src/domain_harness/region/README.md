@@ -123,44 +123,65 @@ I01（`decision` 的 `resolve_evidence` / `invalidate_evidence` / `opaque_id` / 
    超限回调内返回 Outcome `WORKFLOW_SLOT_LIMIT`，整体 Outcome 收敛为
    `WORKFLOW_SLOT_CURRENTNESS`。
 5. **M01 提案表的寿命（#1986 RV-M01-5，Controller 裁定为已解释差异）**：TS 的模型
-   提案表以 json 值对象为 WeakMap 键；Python（M01）的 JSON 值是 dict / list、无法
-   弱引用，提案寿命绑定在承载它的 `ModelTurn` 上（调用方保留 `turn.json` 而丢弃
-   turn 时，TS 的条目仍活、Python 的已清）。W03 在 `choose`（`source == 'model'`）
-   把模型产出的 json 交给 `consume_model_json`（`domain_harness.model._wire`）时，
-   登记侧（测试驱动与生产适配器）必须保留拿到提案时的那个 `ModelTurn` 对象本身
-   （不要只保留 `turn.json`）；`region_test_support` 把每次 `register_model_json`
-   的 turn 保存在 `RegionEnv.turns` 贯穿用例，`test_model_turn_lifetime_held_turn_
-   keeps_proposal_usable` 钉住「持有 turn 的正常路径可用」。
+   提案表以 json 值对象为 WeakMap 键；Python（M01）的登记表以**可弱引用的
+   `ModelTurn` dataclass**（`domain_harness.model.ModelTurn`）为弱引用锚——turn 被
+   回收（`del` + GC）后登记表条目随之消失，带模型标记的 JSON 不再被接纳
+   （`consume_model_json` 返回 False）。W03 在 `choose`（`source == 'model'`）把模型
+   产出的 json 交给 `consume_model_json` 时，登记侧（测试驱动与生产适配器）必须
+   保留拿到提案时的那个 `ModelTurn` 对象本身（不要只保留 `turn.json`）；
+   `region_test_support` 把每次 `register_model_json` 的**真 `ModelTurn`** 保存在
+   `RegionEnv.turns` 贯穿用例（该保留是**载重的**：去掉后区域运行中提案即失效，
+   `region-run/async-refresh-*` 之外的 `region-model/model-plan-success` 参照会失败）；
+   `test_model_turn_lifetime_held_turn_keeps_proposal_usable` 以真 `ModelTurn` 钉住
+   「持有 turn → 提案可用 / 释放 turn + `gc.collect()` → 提案失效」两个方向。
 6. **请求体 / 观察元数据的 JSON 字节口径（#1986 CTRL-OBS-9）**：W03 需要字节精确
    序列化处一律复用 session/base 的 JS 口径（`json_stringify` / `json_quote`），
    不另写 `json.dumps` / `repr`。
-7. **W02 节点绑定的混合接缝**：`execute_bound_node` 的 runner 读 `binding["input"]`
+7. **async 回调的同步前缀必须在租约内显式启动（RV-W03-1）**：JS async 函数一调用
+   就同步执行到首个 await；Python 协程创建不执行函数体——`refresh` 的写回调对协程
+   以 `send(None)` 在写租约内启动同步前缀（同步前缀 put 成功），挂起后的剩余部分经
+   `asyncio.ensure_future` 交给事件循环（挂起协程 `cr_await` 非空，直接 `await` 会
+   抛 "coroutine is being awaited already"）。async 函数在首个 await 前抛出等价于
+   rejected promise → `.catch(() => fail())` → `WORKFLOW_REGION_INVALID`；同步回调
+   的抛出无 catch、穿出 execute → `WORKFLOW_SLOT_CLOSED`（RV-W03-2）。其余回调
+   （`plan` / `admit` / `canSkip` / `canRebind` / `complete`）在 `withView` 内同步
+   调用、不在写租约内，`await` 后的时序与 TS 一致，无同类时序差。
+8. **W02 节点绑定的混合接缝**：`execute_bound_node` 的 runner 读 `binding["input"]`
    （dict 键），节点接纳/执行内部读属性（`binding.maxBindings` 等）；W03 以
    `_HybridBinding`（dict 子类 + 同名属性）同时满足两者。
-8. **`admit_node` 的 `requiredKnowledge` 须为 `list`**：W02 以
+9. **`admit_node` 的 `requiredKnowledge` 须为 `list`**：W02 以
    `isinstance(required, list)` 校验节点声明；`node_snapshot` 保持 `list`（逐项
    `_Frozen`），TS 的「冻结数组」语义由逐项冻结表达。
-9. **`predecessorFence` 复用 W02 的 `PredecessorFence` 数据类**：节点接纳以属性
-   （`.work` / `.check`）读取 fence，不自造 dict 形状。
-10. **TS `.trim()` / `.length` 口径**：ECMAScript trim 空白集合与 Python `strip()`
+10. **`predecessorFence` 复用 W02 的 `PredecessorFence` 数据类**：节点接纳以属性
+    （`.work` / `.check`）读取 fence，不自造 dict 形状。
+11. **TS `.trim()` / `.length` 口径**：ECMAScript trim 空白集合与 Python `strip()`
     互有出入（去 U+FEFF、留 U+0085 与 U+001C–U+001F）；字符串长度按 UTF-16 码元。
     语义测试钉住四类边界。
+12. **`read()` 的 `seen` 按身份去重**（RV-W03-7 对齐）：TS `Set<SlotEntry>` 按
+    对象身份（workflow-slots.ts:223,247）；Python 以 `id()` 键登记。内容相等的不同
+    entry 在值相等去重下会被误并（当前不可观察，按 TS 直接对齐）。
 
 ## 参照与手工期望交叉核对
 
 参照由 `python/tests/region/ts/record.mjs`（`--sdk` 必填或环境变量 `DH_TS_SDK`，
 无本机默认路径）在 Node v22.23.3 下两次独立录制：`reference/ts-record-a.jsonl` 与
-`ts-record-b.jsonl` 逐字节相同（sha256
-`1070ca10cd6320ca7ef5b62d592893dc73b4f4f3dfad404ec386088ca47c7343`），164 条、8 族
-（region-slot 23 / region-slot-write 15 / region-slot-read 35 / region-bind 17 /
-region-run 15 / region-proposal 45 / region-model 8 / region-failure-channels 6）。
+`ts-record-b.jsonl` 逐字节相同（sha256 见任务汇报；第二轮 B′ 录制为
+`895430f317f36d8b28c703dec1262e0b8ff44d0ad183a4a7daf125c2bb1dfcb2`），170 条、8 族
+（region-slot 23 / region-slot-write 16 / region-slot-read 35 / region-bind 17 /
+region-run 18 / region-proposal 47 / region-model 8 / region-failure-channels 6）。
 
-协议四步提交：**首录**（提交 `eaae3931`，使用初版手工期望，26 条不符原样保存在
+第一轮协议四步提交：**首录**（提交 `eaae3931`，使用初版手工期望，26 条不符原样保存在
 `manifest.json` 的 `manual_mismatch`）→ **CORRECTION**（提交 `84442cf8`，仅替换
 `manual/expectations.json`，26 条受影响条目的 `note` 末尾追加 `CORRECTION:` 说明原
-值形状错误、推导值不变与依据）→ **重录**（本 manifest，`manual_mismatch: []`）。
+值形状错误、推导值不变与依据）→ **重录**（提交 `60186dec`，`manual_mismatch: []`）。
 草稿区的首录没有保留在 git 历史里；正式工位按协议顺序重新走了一遍四步提交，首录
 使用初版手工期望与最终版场景。
+
+第二轮叠加（RV-W03-1..4）：提交 `5ab4569a`（A′：+6 场景与初版期望，先于录制）→
+提交 `3a625328`（B′：170 条重录；相对第一轮记录，原 164 条**逐条逐字节相同**、相对
+顺序不变）→ CORRECTION（`put-conflicts/twice` 的 note 机制归因更正：maxBindings=1
+下第二次 put 命中的是 `++count` LIMIT 分支而非 `values.has(name)`；期望值不变）→
+重录。第一轮 26 条 CORRECTION 与本轮 twice note CORRECTION 均为 note/形状修正。
 
 交叉核对（`python/tests/region/test_reference_integrity.py`）：
 
@@ -176,10 +197,9 @@ region-run 15 / region-proposal 45 / region-model 8 / region-failure-channels 6�
 
 ## 验证入口与实测数字
 
-- 任务入口：`python -m pytest -q python/tests/region/` → **230 passed, 0 warnings**
-  （Python 3.13.12；含 164 条参照、完整性、表面、语义、类型）。
+- 任务入口：`python -m pytest -q python/tests/region/` → 见任务汇报实测数字
+  （Python 3.13.12；含 170 条参照、完整性、表面、语义、类型）。
 - oracle：`python -m pytest -q python/validation/oracle/` → 238 passed。
-- 整树一次收集：`python -m pytest -q python` → 全绿、0 警告（基线 = 版本分支整树数
-  + 本模块 230）。
+- 整树一次收集：`python -m pytest -q python` → 全绿、0 警告。
 - Python 3.12：任务入口在 3.12 venv 复跑（见任务汇报实测数字）；写集无 3.13 专有
   标准库 API。

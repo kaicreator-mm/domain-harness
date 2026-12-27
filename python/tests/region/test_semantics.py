@@ -286,18 +286,33 @@ def test_node_proposal_initial_null_requires_region_capability() -> None:
 
 
 def test_model_turn_lifetime_held_turn_keeps_proposal_usable() -> None:
-    """RV-M01-5 寿命口径：持有拿到提案时的 ``ModelTurn`` 对象时，正常路径可用（正常路径钉住）。"""
+    """RV-M01-5 寿命口径（真 ``ModelTurn``，可弱引用）：持有拿到提案时的 turn → 提案可用；
+    ``del turn`` + ``gc.collect()`` 后登记表条目随之消失，带模型标记的 JSON 不再被接纳。"""
+    import gc
+
     import domain_harness.model._wire as wire
+    from domain_harness.model import ModelTurn
 
     root = object()
     plan = wire.begin_model_plan(root)
     raw = {"answer": 42}
-    turn = {"json": raw, "requestId": "req-1", "attempt": 1}
+    turn = ModelTurn(requestId="req-1", attempt=1, text="", json=raw)
     wire.register_model_json(turn, "run-1", "scope-1", plan)
     assert wire.is_model_json(raw) is True
     assert wire.consume_model_json(raw, "run-1", "scope-1", plan) is True
     assert wire.consumed_model_origin(raw) == {"requestId": "req-1", "attempt": 1}
     assert wire.consume_model_json(raw, "run-1", "scope-1", plan) is False  # 单次消费
+
+    # 第二个提案：释放 turn -> 弱引用锚消失 -> 登记表条目随之消失。
+    raw2 = {"answer": 43}
+    turn2 = ModelTurn(requestId="req-2", attempt=1, text="", json=raw2)
+    wire.register_model_json(turn2, "run-1", "scope-1", plan)
+    assert wire.is_model_json(raw2) is True
+    del turn2
+    gc.collect()
+    assert wire.is_model_json(raw2) is False
+    assert wire.consume_model_json(raw2, "run-1", "scope-1", plan) is False
+    assert wire.consumed_model_origin(raw2) is None
     wire.end_model_plan(root, plan)
 
 
@@ -433,3 +448,315 @@ def test_capability_identity_is_object_identity_not_name() -> None:
     assert capability_data(first) is not None
     assert capability_data(second) is not None
     assert capability_data(dict(first)) is None  # 伪造副本未登记
+
+
+# ---------------------------------------------------------------- RV-W03-1/2：async refresh 时序
+
+def _run_async_refresh_case(mode: str) -> str:
+    """驱动 async refresh 三个时序变体（Node 实测基准见 rev-probes/ts_probe.mjs B/B2/A）。"""
+    from .region_test_support import RegionEnv, completion
+    from dh_oracle.doubles import Context
+    import domain_harness.region as region_module
+
+    ctx = Context({"log": {"name": "recording-log"}, "fx": {"name": "effect-counter"}})
+    env = RegionEnv(region_module, ctx)
+    env.api = region_module
+
+    if mode == "sync-prefix":
+        async def refresh(input_value: Any, root: Any, previous: Any, writer: Any) -> dict:
+            a = writer["put"]("vehicle", env.integer, 7)
+            if a["status"] != "COMPLETE":
+                return a
+            b = writer["put"]("quote", env.integer, 5)
+            if b["status"] != "COMPLETE":
+                return b
+            return {"status": "COMPLETE", "value": {
+                "changed": [],
+                "dependencies": [{"key": "vehicle", "dependsOn": []}, {"key": "quote", "dependsOn": []}],
+                "observations": [
+                    {"key": "vehicle", "origin": "authority", "state": "known", "value": 7,
+                     "source": {"id": "vehicle", "scope": "shop", "revision": "1"}},
+                    {"key": "quote", "origin": "authority", "state": "known", "value": 5,
+                     "source": {"id": "quote", "scope": "shop", "revision": "1"}}],
+                "slotEvidence": {"vehicle": ["vehicle"], "quote": ["quote"]}}}
+    elif mode == "late-put":
+        async def refresh(input_value: Any, root: Any, previous: Any, writer: Any) -> dict:
+            await asyncio.sleep(0)  # TS await setImmediate：真正的挂起点
+            a = writer["put"]("vehicle", env.integer, 7)
+            if a["status"] != "COMPLETE":
+                return a
+            return {"status": "COMPLETE", "value": {
+                "changed": [], "dependencies": [{"key": "vehicle", "dependsOn": []}],
+                "observations": [
+                    {"key": "vehicle", "origin": "authority", "state": "known", "value": 7,
+                     "source": {"id": "vehicle", "scope": "shop", "revision": "1"}},
+                    {"key": "quote", "origin": "authority", "state": "known", "value": 5,
+                     "source": {"id": "quote", "scope": "shop", "revision": "1"}}],
+                "slotEvidence": {"vehicle": ["vehicle"], "quote": ["quote"]}}}
+    else:  # prefix-throw：async 函数在首个 await 前抛出（JS：rejected promise -> catch -> fail()）
+        async def refresh(input_value: Any, root: Any, previous: Any, writer: Any) -> dict:
+            raise RuntimeError("WORKFLOW_REGION_KNOWLEDGE")
+
+    d = env.region({
+        "refresh": refresh,
+        "plan": lambda view, root=None: {"status": "COMPLETE", "value": {
+            "source": "native", "proposal": {
+                "runId": view["runId"], "regionId": view["regionId"], "planRevision": 0,
+                "factRevision": view["factRevision"], "action": "finish", "edits": []}}},
+        "complete": lambda view, root=None: {"status": "COMPLETE", "value": 7}})
+    s = env.session()
+
+    async def action(root: Any) -> Any:
+        return await region_module.run_workflow_region(root, d, None)
+
+    r = asyncio.run(s.run(action, completion(lambda _v: True)))
+    return "COMPLETE" if r["status"] == "COMPLETE" else str(r["reason"]["code"])
+
+
+def test_async_refresh_sync_prefix_put_completes() -> None:
+    """RV-W03-1：async refresh 的同步前缀 put 在写租约开启期间执行并成功（TS B 探针 COMPLETE）。"""
+    assert _run_async_refresh_case("sync-prefix") == "COMPLETE"
+
+
+def test_async_refresh_put_after_await_fails_slot_closed() -> None:
+    """RV-W03-1 对应面：await 之后的 put 落在已关闭的写租约上 -> WORKFLOW_SLOT_CLOSED（TS B2）。"""
+    assert _run_async_refresh_case("late-put") == "WORKFLOW_SLOT_CLOSED"
+
+
+def test_async_refresh_sync_prefix_throw_maps_to_region_invalid() -> None:
+    """RV-W03-1 细节：async 函数在首个 await 前抛出在 JS 里是 rejected promise -> .catch ->
+    fail() -> e2e WORKFLOW_REGION_INVALID（Node 探针 P3 实测；不得吞成 SLOT_CLOSED）。"""
+    assert _run_async_refresh_case("prefix-throw") == "WORKFLOW_REGION_INVALID"
+
+
+def test_sync_refresh_throw_maps_to_slot_closed() -> None:
+    """RV-W03-2：同步 refresh 抛出无 catch 穿出 write 的 execute -> 映射为
+    WORKFLOW_SLOT_CLOSED（Node 探针 A / P4：FAILED/SLOT_CLOSED、trace 空）。"""
+    from .region_test_support import RegionEnv, completion
+    from dh_oracle.doubles import Context
+    import domain_harness.region as region_module
+
+    ctx = Context({"log": {"name": "recording-log"}, "fx": {"name": "effect-counter"}})
+    env = RegionEnv(region_module, ctx)
+    env.api = region_module
+    d = env.region({
+        "refresh": lambda input_value, root, previous, writer: (_ for _ in ()).throw(
+            RuntimeError("WORKFLOW_REGION_KNOWLEDGE")),
+        "plan": lambda view, root=None: {"status": "COMPLETE", "value": {
+            "source": "native", "proposal": {
+                "runId": view["runId"], "regionId": view["regionId"], "planRevision": 0,
+                "factRevision": view["factRevision"], "action": "finish", "edits": []}}},
+        "complete": lambda view, root=None: {"status": "COMPLETE", "value": 7}})
+    s = env.session()
+
+    async def action(root: Any) -> Any:
+        return await region_module.run_workflow_region(root, d, None)
+
+    r = asyncio.run(s.run(action, completion(lambda _v: True)))
+    assert r["status"] == "FAILED"
+    assert r["reason"]["code"] == "WORKFLOW_SLOT_CLOSED"
+    assert [x for x in env.trace if x.get("kind") == "region"] == []
+
+
+
+# ---------------------------------------------------------------- RV-W03-5：current 短路
+
+def test_current_short_circuits_child_check(monkeypatch: Any) -> None:
+    """RV-W03-5：``current()`` 按 TS ``&&`` 短路（workflow-capabilities.ts:81-82）——
+    entries 不当前时不得求值 ``check_child()``（每次消耗 prepay 15 次配额之一；
+    注入计数回调，变异「还原急切求值」必须让本测试失败）。"""
+    import domain_harness.region._capabilities as caps
+    from dh_oracle.doubles import Context
+
+    calls = {"check": 0}
+    real_prepay = caps.prepay_region_proofs
+
+    def counting_prepay(root: Any, proofs: Any, checks: int) -> Any:
+        plan = real_prepay(root, proofs, checks)
+        if plan is None:
+            return None
+        real_check = plan["check"]
+
+        def counting_check() -> bool:
+            calls["check"] += 1
+            return bool(real_check())
+
+        return {"work": plan["work"], "check": counting_check}
+
+    captured: dict[str, Any] = {}
+
+    def fake_execute(root: Any, definition: Any, options: Any, binding: Any) -> dict:
+        captured["binding"] = binding
+        captured["definition"] = definition
+        return {"status": "COMPLETE", "value": {}}
+
+    monkeypatch.setattr(caps, "prepay_region_proofs", counting_prepay)
+    monkeypatch.setattr(caps, "execute_bound_node", fake_execute)
+
+    from .region_test_support import RegionEnv, completion
+    import domain_harness.region as region_module
+    from domain_harness.region._capabilities import capability_data
+
+    ctx = Context({"log": {"name": "recording-log"}, "fx": {"name": "effect-counter"}})
+    env = RegionEnv(region_module, ctx)
+    env.api = region_module
+    integer = env.integer
+
+    cap = region_module.bind_workflow_region({
+        "id": "child", "description": "child", "inputs": {"value": integer},
+        "outputs": {"value": integer},
+        "input": lambda reader: {"status": "COMPLETE", "value": 0},
+        "node": {"id": "child", "goal": "child", "requiredKnowledge": [],
+                 "before": lambda *a: {"status": "COMPLETE", "value": None},
+                 "after": lambda *a: {"status": "COMPLETE", "value": None},
+                 "project": lambda *a: {"effect": "none", "detail": None}},
+        "output": lambda v, w: {"status": "COMPLETE", "value": None},
+        "create": lambda input_value=None: {"status": "COMPLETE",
+                                            "value": env.region({"capabilities": []})}})
+    data = capability_data(cap)
+    assert data is not None
+
+    class _FakeLeases:
+        def __init__(self) -> None:
+            self.entries_ok = False
+
+        def entries_current(self, entries: Any, frame: dict) -> bool:
+            return self.entries_ok
+
+    fake_leases = _FakeLeases()
+    invocation: dict[str, Any] = {
+        "root": None, "leases": fake_leases, "inputs": {}, "maxBindings": 2, "options": {},
+        "runRegion": lambda *args: args[4]({"replayable": True}) or {"status": "COMPLETE", "value": 1},
+        "delegated": [cap],
+    }
+
+    async def drive() -> None:
+        async def action(root: Any) -> Any:
+            invocation["root"] = root
+            await data.invoke(invocation)
+            # 经 envelope.run 把 receiveProof 送达（检查由计数 prepay 提供）。
+            await captured["definition"]["run"](None, root)
+            frame = {"epoch": 1, "context": {"scope": "shop", "revisions": {}}}
+            fake_leases.entries_ok = False
+            calls["check"] = 0
+            assert captured["binding"].current(frame) is False
+            assert calls["check"] == 0, "entries 不当前时不得消耗 check_child 配额"
+            fake_leases.entries_ok = True
+            calls["check"] = 0
+            assert captured["binding"].current(frame) is True
+            assert calls["check"] == 1
+            return {"status": "COMPLETE", "value": None}
+
+        s = env.session()
+        await s.run(action, completion(lambda _v: True))
+
+    asyncio.run(drive())
+
+
+# ---------------------------------------------------------------- RV-W03-6：requiredKnowledge 缺键
+
+def test_required_knowledge_missing_key_is_silent_missing_accepts_raises() -> None:
+    """RV-W03-6：TS ``r.key`` 缺失静默为 undefined（workflow-capabilities.ts:64-65）；
+    缺 ``accepts`` 抛与 V8 同文案的 ``TypeError``。"""
+    import domain_harness.region as region_module
+
+    integer = region_module.create_workflow_slot("integer", lambda v: True)
+
+    def binding(required: Any) -> Any:
+        return {
+            "id": "calc", "description": "calc", "inputs": {"value": integer},
+            "outputs": {"value": integer},
+            "input": lambda reader: {"status": "COMPLETE", "value": 0},
+            "node": {"id": "calc", "goal": "calc", "requiredKnowledge": required,
+                     "before": lambda *a: {"status": "COMPLETE", "value": None},
+                     "run": lambda v, root=None, view=None: {"status": "COMPLETE", "value": v},
+                     "after": lambda *a: {"status": "COMPLETE", "value": None},
+                     "project": lambda *a: {"effect": "none", "detail": None}},
+            "output": lambda v, w: {"status": "COMPLETE", "value": None},
+        }
+
+    # 缺 key（静默 undefined）：绑定成功（nodeSnapshot 记录 UNDEFINED 哨兵）。
+    region_module.bind_workflow_function(binding([{"accepts": ["authority"]}]))
+
+    # 缺 accepts：TypeError 且文案与 V8 一致。
+    with pytest.raises(TypeError) as err:
+        region_module.bind_workflow_function(binding([{"key": "vehicle"}]))
+    assert "r.accepts is not iterable" in str(err.value)
+
+
+# ---------------------------------------------------------------- Validation (e)：被拒 edit 原子性
+
+def test_rejected_edit_leaves_node_table_unchanged(monkeypatch: Any) -> None:
+    """Validation (e) 白盒：edit 是副本提交（TS workflow-region.ts:361 ``[...this.#nodes]``，
+    commit 只在 region_operation 的当前性/交付检查全过之后执行）；admit 拒绝后区域的
+    节点表与编辑前逐项相同（原子性是实现不变量，允许内省 ``_nodes``）。"""
+    from .region_test_support import RegionEnv, completion, capability
+    from dh_oracle.doubles import Context
+    import domain_harness.region as region_module
+    import domain_harness.region._region as region_mod
+
+    captured: list[Any] = []
+    real_init = region_mod.Region.__init__
+
+    def traced_init(self: Any, *args: Any, **kwargs: Any) -> None:
+        real_init(self, *args, **kwargs)
+        captured.append(self)
+
+    monkeypatch.setattr(region_mod.Region, "__init__", traced_init)
+
+    ctx = Context({"log": {"name": "recording-log"}, "fx": {"name": "effect-counter"}})
+    env = RegionEnv(region_module, ctx)
+    env.api = region_module
+    read = capability(env, "read", lambda v: v + 1)
+    double = capability(env, "double", lambda v: v * 2)
+    asked = {"flag": False}
+
+    def plan(view: Any, root: Any = None) -> dict:
+        accepted_read = any(n["definitionId"] == "read" and n["state"] == "accepted"
+                            for n in view["progress"])
+        if not asked["flag"] and accepted_read:
+            asked["flag"] = True
+            return {"status": "COMPLETE", "value": {
+                "source": "native", "proposal": {
+                    "runId": view["runId"], "regionId": view["regionId"],
+                    "planRevision": view.get("planRevision") or 0,
+                    "factRevision": view["factRevision"], "action": "continue",
+                    "edits": [{"kind": "insert", "gap": "flex",
+                               "node": {"alias": "b", "capability": "double",
+                                        "input": {"value": {"kind": "literal", "value": 1}}}}]}}}
+        return {"status": "COMPLETE", "value": {
+            "source": "native", "proposal": {
+                "runId": view["runId"], "regionId": view["regionId"],
+                "planRevision": view.get("planRevision") or 0,
+                "factRevision": view["factRevision"], "action": "continue", "edits": []}}}
+
+    d = env.region({
+        "capabilities": [read, double],
+        "layout": [
+            {"kind": "anchor", "id": "read",
+             "node": {"alias": "a", "capability": "read",
+                      "input": {"value": {"kind": "context", "slot": "quote"}}}},
+            {"kind": "gap", "id": "flex", "templates": [], "seed": []}],
+        "plan": plan,
+        "admit": lambda view, proposal: (
+            {"status": "REJECT", "reason": {"code": "DOMAIN_DENIED", "message": "domain denied"}}
+            if proposal["edits"] else {"status": "COMPLETE", "value": None}),
+        "complete": lambda view, root=None: {"status": "COMPLETE", "value": 1}})
+    s = env.session()
+
+    async def action(root: Any) -> Any:
+        return await region_module.run_workflow_region(root, d, None)
+
+    r = asyncio.run(s.run(action, completion(lambda _v: True)))
+    assert r["status"] == "FAILED"
+    assert r["reason"]["code"] == "WORKFLOW_EDIT_POLICY"
+
+    assert len(captured) == 1, "本用例只有一个区域实例"
+    region = captured[0]
+    aliases = [n["node"]["alias"] for n in region._nodes]
+    assert len(region._nodes) == 1, f"被拒 edit 不得留下部分应用：{aliases}"
+    node = region._nodes[0]
+    assert node["capability"]["id"] == "read"
+    assert node["state"] == "accepted"
+    assert node["attempt"] == 1
+    assert region._revision == 0

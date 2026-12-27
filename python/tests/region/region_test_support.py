@@ -4,9 +4,10 @@
 ``effect-counter``）。禁止从候选输出反推预期：所有投影都与 TS 场景的 ``run`` 逐行对应。
 导入本模块不会导入 ``domain_harness.region``（候选在测试函数内按需导入）。
 
-RV-M01-5 寿命口径：模型提案登记表以承载 ``ModelTurn`` 的对象为锚，本驱动把每次
-``register_model_json`` 的 turn dict 保存在 ``RegionEnv.turns`` 里贯穿整个用例，
-钉住「持有 turn 的正常路径可用」。
+RV-M01-5 寿命口径：模型提案登记表以承载 ``ModelTurn`` 的对象为弱引用锚。本驱动把
+每次 ``register_model_json`` 的**真 ``ModelTurn``**（可弱引用 dataclass，`domain_harness.
+model.ModelTurn`）保存在 ``RegionEnv.turns`` 里贯穿整个用例——去掉这段保留、turn 被
+回收后登记表条目随之消失，区域运行中的模型提案失效（变异可证）。
 """
 from __future__ import annotations
 
@@ -719,6 +720,26 @@ def _run_write_scope_closed(api: Any, ctx: Context, args: list[Any]) -> dict:
     env.leases.close()
     stage = env.leases.write({"count": count}, 1, lambda w: w["put"]("count", count, JsBigInt(1)))
     return {"stage": _outcome_code(lambda: stage)}
+
+
+def _run_write_twice_headroom(api: Any, ctx: Context, args: list[Any]) -> dict:
+    """RV-W03-4：maxBindings=2 余量下同名第二次 put 命中 ``values.has(name)``。"""
+    env = SlotEnv(api)
+    count = bigint_slot(api)
+    score = number_slot(api)
+    inner: list[Any] = []
+
+    def callback(w: Any) -> Any:
+        first = w["put"]("count", count, JsBigInt(1))
+        inner.append(_code_of(first))
+        if first["status"] != "COMPLETE":
+            return first
+        second = w["put"]("count", count, JsBigInt(2))
+        inner.append(_code_of(second))
+        return second
+
+    stage = env.leases.write({"count": count, "score": score}, 2, callback)
+    return {"inner": inner, "stage": _outcome_code(lambda: stage)}
 
 
 def _run_write_passthrough_and_currentness(api: Any, ctx: Context, args: list[Any]) -> dict:
@@ -2176,8 +2197,11 @@ async def _run_model_native_plan_success(api: Any, ctx: Context, args: list[Any]
 
 
 def _register_model_output(env: RegionEnv, wire: Any, root: Any, raw: dict) -> None:
-    """登记模型输出；turn dict 由 ``RegionEnv.turns`` 持有（RV-M01-5 寿命口径）。"""
-    turn = {"json": raw, "requestId": "req-1", "attempt": 1}
+    """登记模型输出；**真 ``ModelTurn``**（可弱引用）由 ``RegionEnv.turns`` 持有
+    （RV-M01-5 寿命口径：登记表条目随 turn 存活期消失）。"""
+    from domain_harness.model import ModelTurn
+
+    turn = ModelTurn(requestId="req-1", attempt=1, text="", json=raw)
     wire.register_model_json(turn, root.run_id, root.scope_id, wire.model_plan(root))
     env.turns.append(turn)
 
@@ -2334,7 +2358,9 @@ async def _run_model_foreign_scope(api: Any, ctx: Context, args: list[Any]) -> d
             raw = {"runId": view["runId"], "regionId": view["regionId"],
                    "planRevision": view.get("planRevision") or 0,
                    "factRevision": view["factRevision"], "action": "finish", "edits": []}
-            turn = {"json": raw, "requestId": "req-1", "attempt": 1}
+            from domain_harness.model import ModelTurn
+
+            turn = ModelTurn(requestId="req-1", attempt=1, text="", json=raw)
             wire.register_model_json(turn, "other-run", root.scope_id, wire.model_plan(root))
             env.turns.append(turn)
             return _ok({"source": "model", "proposal": raw,
@@ -2464,6 +2490,105 @@ async def _run_failure_feedback_not_observed(api: Any, ctx: Context, args: list[
 
 # ---------------------------------------------------------------- dispatcher
 
+
+
+# ---------------------------------------------------------------- RV-W03-1/2 镜像
+
+async def _run_async_refresh_case(api: Any, ctx: Context, mode: str) -> dict:
+    """async refresh 三个时序变体的 Python 镜像（TS 探针 B / B2 / P3）。"""
+    env = RegionEnv(api, ctx)
+    env.api = api
+
+    if mode == "sync-prefix":
+        async def refresh(input_value: Any, root: Any, previous: Any, writer: Any) -> dict:
+            a = writer["put"]("vehicle", env.integer, 7)
+            if a["status"] != "COMPLETE":
+                return a
+            b = writer["put"]("quote", env.integer, 5)
+            if b["status"] != "COMPLETE":
+                return b
+            return _ok({"changed": [], "dependencies": [{"key": "vehicle", "dependsOn": []},
+                                                        {"key": "quote", "dependsOn": []}],
+                        "observations": [
+                            {"key": "vehicle", "origin": "authority", "state": "known", "value": 7,
+                             "source": {"id": "vehicle", "scope": "shop", "revision": "1"}},
+                            {"key": "quote", "origin": "authority", "state": "known", "value": 5,
+                             "source": {"id": "quote", "scope": "shop", "revision": "1"}}],
+                        "slotEvidence": {"vehicle": ["vehicle"], "quote": ["quote"]}})
+    elif mode == "late-put":
+        async def refresh(input_value: Any, root: Any, previous: Any, writer: Any) -> dict:
+            await asyncio.sleep(0)  # TS await setImmediate
+            a = writer["put"]("vehicle", env.integer, 7)
+            if a["status"] != "COMPLETE":
+                return a
+            return _ok({"changed": [], "dependencies": [{"key": "vehicle", "dependsOn": []}],
+                        "observations": [
+                            {"key": "vehicle", "origin": "authority", "state": "known", "value": 7,
+                             "source": {"id": "vehicle", "scope": "shop", "revision": "1"}},
+                            {"key": "quote", "origin": "authority", "state": "known", "value": 5,
+                             "source": {"id": "quote", "scope": "shop", "revision": "1"}}],
+                        "slotEvidence": {"vehicle": ["vehicle"], "quote": ["quote"]}})
+    else:
+        async def refresh(input_value: Any, root: Any, previous: Any, writer: Any) -> dict:
+            raise RuntimeError("WORKFLOW_REGION_KNOWLEDGE")
+
+    d = env.region({
+        "refresh": refresh,
+        "plan": lambda view, root=None: result(view, "finish"),
+        "complete": lambda view, root=None: _ok(7)})
+    s = env.session()
+
+    async def action(root: Any) -> Any:
+        return await api.run_workflow_region(root, d, UNDEFINED)
+
+    r = await s.run(action, completion(lambda v: v == 7))
+    return {**region_outcome(r), "trace": region_trace(env), "runs": node_runs(s), "skips": skip_count(s)}
+
+
+async def _run_async_refresh_sync_prefix(api: Any, ctx: Context, args: list[Any]) -> dict:
+    return await _run_async_refresh_case(api, ctx, "sync-prefix")
+
+
+async def _run_async_refresh_late_put(api: Any, ctx: Context, args: list[Any]) -> dict:
+    return await _run_async_refresh_case(api, ctx, "late-put")
+
+
+async def _run_sync_refresh_throw(api: Any, ctx: Context, args: list[Any]) -> dict:
+    env = RegionEnv(api, ctx)
+    env.api = api
+
+    def refresh(input_value: Any, root: Any, previous: Any, writer: Any) -> dict:
+        raise RuntimeError("WORKFLOW_REGION_KNOWLEDGE")
+
+    d = env.region({
+        "refresh": refresh,
+        "plan": lambda view, root=None: result(view, "finish"),
+        "complete": lambda view, root=None: _ok(7)})
+    s = env.session()
+
+    async def action(root: Any) -> Any:
+        return await api.run_workflow_region(root, d, UNDEFINED)
+
+    r = await s.run(action, completion(lambda _v: True))
+    return {**region_outcome(r), "trace": region_trace(env), "runs": node_runs(s), "skips": skip_count(s)}
+
+
+def _run_proposal_node_input_key(api: Any, ctx: Context, args: list[Any]) -> dict:
+    """RV-W03-3 镜像：input 键名过 slotName（workflow-region-proposal.ts:78）。"""
+    from domain_harness.region._proposal import proposal
+
+    key = "a/b" if args[0] == "slash" else "k" * 200
+    base = {"runId": "run-1", "regionId": "region-1", "planRevision": 0, "factRevision": 1,
+            "action": "continue"}
+
+    def parse() -> None:
+        proposal({**base, "edits": [{"kind": "insert", "gap": "g",
+                                     "node": {"alias": "a", "capability": "x",
+                                              "input": {key: {"kind": "literal", "value": 1}}}}]},
+                 dict(LIMITS))
+
+    return _throw_info(parse)
+
 _RUNNERS: dict[str, Callable[[Any, Context, list[Any]], Any]] = {
     "region-slot/create-and-identity": _run_slot_identity,
     "region-slot/create-async-throws": _run_slot_create_async_throws,
@@ -2473,6 +2598,7 @@ _RUNNERS: dict[str, Callable[[Any, Context, list[Any]], Any]] = {
     "region-slot-write/callback-throws": _run_write_callback_throws,
     "region-slot-write/guard-reentry": _run_write_guard_reentry,
     "region-slot-write/scope-closed": _run_write_scope_closed,
+    "region-slot-write/put-conflicts/twice-with-headroom": _run_write_twice_headroom,
     "region-slot-write/stage-one-shot": _run_write_stage_one_shot,
     "region-slot-read/context-entries-success": _run_read_context_entries_success,
     "region-slot-read/read-success-roundtrip": _run_read_success_roundtrip,
@@ -2495,6 +2621,9 @@ _RUNNERS: dict[str, Callable[[Any, Context, list[Any]], Any]] = {
     "region-run/premature-finish": _run_premature_finish,
     "region-run/work-budget-starved": _run_work_budget_starved,
     "region-run/abort-mid-run": _run_abort_mid_run,
+    "region-run/async-refresh-sync-prefix": _run_async_refresh_sync_prefix,
+    "region-run/async-refresh-late-put": _run_async_refresh_late_put,
+    "region-run/sync-refresh-throw": _run_sync_refresh_throw,
     "region-proposal/candidate-copy": _run_proposal_candidate_copy,
     "region-proposal/invalid-batch-atomic": _run_proposal_invalid_batch_atomic,
     "region-model/native-plan-success": _run_model_native_plan_success,
@@ -2527,6 +2656,7 @@ _PARAM_RUNNERS: dict[str, Callable[[Any, Context, list[Any]], Any]] = {
     "region-bind/bind-invalid": _run_bind_invalid,
     "region-run/definition-invalid": _run_definition_invalid,
     "region-proposal/candidate-limits": _run_proposal_candidate_limits,
+    "region-proposal/node-input-key": _run_proposal_node_input_key,
     "region-proposal/candidate-cycle": _run_proposal_candidate_cycle,
     "region-proposal/candidate-values": _run_proposal_candidate_values,
     "region-proposal/candidate-unsafe-keys": _run_proposal_candidate_unsafe_keys,

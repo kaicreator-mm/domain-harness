@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import asyncio
 import inspect
 import uuid
 from typing import Any, Callable
@@ -64,6 +65,56 @@ async def _await_value(value: Any) -> Any:
     if inspect.isawaitable(value):
         return await value
     return value
+
+
+def _start_settlement(outcome: Any) -> Any:
+    """把 refresh 回调结果按 TS ``Promise.resolve(...).catch(() => fail())`` 的时序启动。
+
+    JS async 函数一调用就同步执行到首个 await：协程以 ``send(None)`` 在调用处（写租约
+    内）跑同步前缀 —— 未挂起即结束（``StopIteration``）则结果就是返回值；挂在首个
+    await 处则剩余部分照旧交给事件循环（挂起后的协程仍可被 ``await``，异常经
+    ``.catch`` 语义映射为 ``fail()``）。同步前缀里的异常等价于 JS async 函数在首个
+    await 前抛出 —— 返回 rejected promise，同样经 ``.catch`` 收敛为 ``fail()``，
+    **不得**向外传播。同步（非 awaitable）回调的返回值原样包装；其同步异常由调用方
+    write_callback 的「无 catch」结构穿出（RV-W03-2）。
+    """
+    if inspect.iscoroutine(outcome):
+        try:
+            outcome.send(None)
+        except StopIteration as done:
+            async def _done(value: Any = done.value) -> Any:
+                return value
+
+            return _done()
+        except Exception:
+            async def _rejected() -> Any:
+                return fail()
+
+            return _rejected()
+
+        # 挂起在首个 await 处：剩余部分交给事件循环。挂起后的协程 cr_await 非空，
+        # 直接 await 会抛 "coroutine is being awaited already" —— 以 Task 驱动
+        # （Task 用 send(None) 恢复，等价 JS 把 promise 续接到事件循环）。
+        async def _settle(started: Any = outcome) -> Any:
+            try:
+                return await asyncio.ensure_future(started)
+            except Exception:
+                return fail()
+
+        return _settle()
+    if inspect.isawaitable(outcome):
+        async def _settle_awaitable(started: Any = outcome) -> Any:
+            try:
+                return await started
+            except Exception:
+                return fail()
+
+        return _settle_awaitable()
+
+    async def _done_sync(value: Any = outcome) -> Any:
+        return value
+
+    return _done_sync()
 
 
 def _is_array(v: Any) -> bool:
@@ -526,7 +577,7 @@ class Region:
             self._set_frame(frame)
             self._max_no_progress = max_no_progress
             max_items = self.d["knowledge"]["maxItems"]
-            requirement_keys = [r["key"] for r in self.requirements]
+            requirement_keys = [r.get("key", UNDEFINED) for r in self.requirements]
             if len(self.requirements) > max_items or len(set(requirement_keys)) != len(requirement_keys):
                 return fail("WORKFLOW_REGION_KNOWLEDGE")
             previous = None
@@ -544,30 +595,18 @@ class Region:
                     view = self._view(previous.reader, left, "refresh", frame) if previous is not None else None
                     wrapped = freeze({"put": lambda name, slot, value:
                                       guard_bound_factory(self.root, lambda: writer["put"](name, slot, value))})
-                    # TS ``Promise.resolve(this.d.refresh(...))``：回调在 write 租约内同步起跑
-                    # （JS async 函数先同步执行到首个 await）；Python 需要显式同步调用，写租约
-                    # 关闭之后才剩余的 awaitable 部分照常 await。
-                    try:
-                        outcome = self.d["refresh"](self.input, self.root, view, wrapped)
-                    except Exception:
-                        outcome = fail()
-                    if inspect.isawaitable(outcome):
-                        async def _settle() -> dict:
-                            try:
-                                return await _await_value(outcome)
-                            except Exception:
-                                return fail()
-
-                        settlement = _settle()
-                    else:
-                        async def _done(value: Any = outcome) -> dict:
-                            return value
-
-                        settlement = _done()
-                    return ok(settlement)
+                    # TS ``Promise.resolve(this.d.refresh(...))``（workflow-region.ts:273-283）：
+                    # JS async 函数一调用就同步执行到首个 await —— 同步前缀里的 writer.put
+                    # 在写租约开启期间执行并成功；await 之后的 put 两端都是 SLOT_CLOSED。
+                    # Python 对协程以 ``send(None)`` 在租约内启动同步前缀；同步回调直接调用。
+                    # 回调同步抛出时本回调无 catch（:273-281），异常穿出 write 的 execute
+                    # 收敛为 WORKFLOW_SLOT_INVALID，refresh 再映射为 WORKFLOW_SLOT_CLOSED。
+                    outcome = self.d["refresh"](self.input, self.root, view, wrapped)
                 finally:
                     if previous is not None:
                         previous.close()
+                settlement = _start_settlement(outcome)
+                return ok(settlement)
 
             def mark_late() -> None:
                 late["called"] = True
@@ -592,7 +631,10 @@ class Region:
             required_ok = False
             if resolved_outcome["status"] == "COMPLETE" and resolved.get("complete"):
                 def _resolved_key(r: Any) -> bool:
-                    found = next((x for x in resolved["items"] if x["key"] == r["key"]), None)
+                    # TS ``x.key === r.key``（workflow-region.ts:290）：宿主条目缺 key
+                    # 静默为 undefined（UNDEFINED 哨兵）。
+                    found = next((x for x in resolved["items"]
+                                  if x["key"] == r.get("key", UNDEFINED)), None)
                     return found is not None and found["status"] == "resolved"
 
                 required_ok = all(_resolved_key(r) for r in self.d["requiredKnowledge"])
