@@ -104,17 +104,21 @@ class _CombinedSignal:
     """``AbortSignal.any([root.signal, timer])``（:86）的等价物。
 
     任一部分已取消或随后取消，本信号即取消；对缺少监听 API 的部分只做属性查询，
-    仍保证 ``aborted`` 的即时正确性。
+    仍保证 ``aborted`` 的即时正确性。TS 原生 ``AbortSignal.any`` 内部弱引用、不在被
+    组合的信号上累积监听——Python 组合信号在结算后经 :meth:`unsubscribe` 退订，
+    使长生命周期根信号上的强引用监听不随 ``decide`` 次数增长（RV2-M02-3）。
     """
 
     def __init__(self, *parts: Any) -> None:
         self._parts = list(parts)
         self._listeners: list[tuple[Any, bool]] = []
         self._woken = False
+        # 绑定方法每次属性访问都是新对象：注册与退订必须共用同一引用（部件按恒等移除）。
+        self._on_part_aborted = self._part_aborted
         for part in self._parts:
             listener_api = getattr(part, "add_event_listener", None)
             if callable(listener_api):
-                listener_api("abort", self._part_aborted, once=True)
+                listener_api("abort", self._on_part_aborted, once=True)
         if self.aborted:
             self._part_aborted()
 
@@ -136,6 +140,13 @@ class _CombinedSignal:
 
     def remove_event_listener(self, event: str, listener: Any) -> None:
         self._listeners = [(cb, flag) for cb, flag in self._listeners if cb is not listener]
+
+    def unsubscribe(self) -> None:
+        """从提供监听 API 的部件上退订本组合信号的回调；无监听 API 的部件本就只做属性查询。"""
+        for part in self._parts:
+            remove = getattr(part, "remove_event_listener", None)
+            if callable(remove):
+                remove("abort", self._on_part_aborted)
 
     async def wait_aborted(self) -> None:
         """供遵守取消合同的适配器等待组合信号取消（一次性监听 + 竞态兜底）。"""
@@ -364,6 +375,11 @@ class TypedDecisionElement:
             return _stop("UNKNOWN", TYPED_DECISION_STALE)
         return None
 
+    def _release_signal(self, signal: Any) -> None:
+        """结算后释放组合信号（RV2-M02-3）：退订各部件上的监听，长生命周期根信号不累积强引用
+        （TS :87 原生 ``AbortSignal.any`` 内部弱引用、不累积；取消传播语义不变）。"""
+        signal.unsubscribe()
+
     async def _settle(self, root: DecisionHost, r: Any, projection: TypedDecisionProjection,
                       current: Callable[[], bool]) -> dict[str, Any]:
         """在 ``invoke_outcome`` 内结算：复查 → selected 记录 → 有界推理 → 裁决 → verification 记录。"""
@@ -401,6 +417,7 @@ class TypedDecisionElement:
             result = _stop("FAILED", self._failure_code(root.signal.aborted, timer.aborted))
         finally:
             timer.cancel()
+            self._release_signal(signal)
         # 记录返回结果是否被合同接纳，不能声称领域验证已经通过（:105-108）。
         if result["status"] == "COMPLETE":
             selected = result["value"]["candidateId"] if result["value"]["kind"] == "choice" else "abstain"

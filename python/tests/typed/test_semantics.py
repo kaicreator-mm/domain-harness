@@ -46,6 +46,10 @@ class HostSignal:
         self._listeners: list[tuple[Any, bool]] = []
 
     @property
+    def listener_count(self) -> int:
+        return len(self._listeners)
+
+    @property
     def aborted(self) -> bool:
         return self._aborted
 
@@ -1227,3 +1231,65 @@ def test_mutation_key_error_status_read_is_detected() -> None:
         asyncio.run(KeyErrorStatusRead(Adapter(resolve_choice())).decide(
             StubOutcomeHost(None), REQUEST, lambda: True))
     assert "Cannot read properties of null" not in str(mutated_error.value)
+
+
+# ---------------------------------------------------------------- 监听不累积（RV2-M02-3）
+
+def test_root_signal_listener_count_does_not_grow_across_decides() -> None:
+    """RV2-M02-3：同一根连续 decide（成功/超时/取消三种结算），根信号上残留监听数不增长，
+    且定时器与根取消的语义在退订后保持不变。"""
+    host = Host()
+    base = host.signal.listener_count
+
+    ok = run_with_adapter(TypedDecisionElement, host, Adapter(resolve_choice()))
+    assert ok["outcome"]["status"] == "COMPLETE"
+    assert host.signal.listener_count == base
+
+    def wait_infer(projection: Any, signal: Any) -> Any:
+        async def _wait() -> Any:
+            await _wait_aborted(signal)
+            return {"kind": "abstain"}
+        return _wait()
+
+    timed = run_with_adapter(TypedDecisionElement, host,
+                             Adapter(wait_infer, limits={"requestBytes": 4096, "responseBytes": 1024,
+                                                         "timeoutMs": 20}))
+    assert timed["outcome"] == _stop("FAILED", TYPED_DECISION_TIMEOUT)
+    assert host.signal.listener_count == base
+
+    def cancel_infer(projection: Any, signal: Any) -> Any:
+        async def _wait() -> Any:
+            host.signal._fire()
+            await _wait_aborted(signal)
+            return {"kind": "abstain"}
+        return _wait()
+
+    cancelled = run_with_adapter(TypedDecisionElement, host, Adapter(cancel_infer))
+    assert cancelled["outcome"] == _stop("FAILED", TYPED_DECISION_CANCELLED)
+    assert host.signal.listener_count == base
+
+    # 根已取消后的 decide：取消传播语义不变（:66 先于一切检查）
+    aborted = run_with_adapter(TypedDecisionElement, host, Adapter(resolve_choice()))
+    assert aborted["outcome"] == _stop("FAILED", TYPED_DECISION_CANCELLED)
+    assert host.signal.listener_count == base
+
+
+class LeakyCombinedSignal(TypedDecisionElement):
+    """RV2-M02-3 变异：去掉结算后的监听退订。"""
+
+    def _release_signal(self, signal: Any) -> None:
+        pass
+
+
+def test_mutation_leaky_signal_is_detected() -> None:
+    host = Host()
+    base = host.signal.listener_count
+    for _ in range(3):
+        result = run_with_adapter(TypedDecisionElement, host, Adapter(resolve_choice()))
+        assert result["outcome"]["status"] == "COMPLETE"
+    assert host.signal.listener_count == base, "正确实现：结算后退订，监听数不随次数增长"
+
+    leaky_host = Host()
+    for _ in range(3):
+        run_with_adapter(LeakyCombinedSignal, leaky_host, Adapter(resolve_choice()))
+    assert leaky_host.signal.listener_count == base + 3, "变异：每次 decide 在根信号上残留 1 个监听"
