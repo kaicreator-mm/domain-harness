@@ -1,0 +1,361 @@
+{
+  "protocol": "dh-oracle/manifest/v1",
+  "ts_sha": "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5",
+  "records": {
+    "a": {
+      "file": "ts-record-a.jsonl",
+      "sha256": "a0bcce760afa8745bf911e1753883365736684b2e9caa9b7120a19c17b63ed5d",
+      "cases": 222
+    },
+    "b": {
+      "file": "ts-record-b.jsonl",
+      "sha256": "a0bcce760afa8745bf911e1753883365736684b2e9caa9b7120a19c17b63ed5d",
+      "cases": 222
+    }
+  },
+  "families": {
+    "model-profile": 43,
+    "model-wire-openai": 67,
+    "model-wire-anthropic": 31,
+    "model-capabilities": 12,
+    "model-limits": 13,
+    "model-usage": 17,
+    "model-plan": 6,
+    "model-run": 33
+  },
+  "env": {
+    "a": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "b": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    }
+  },
+  "equal": true,
+  "manual_total": 222,
+  "manual_mismatch": [
+    {
+      "case": "model-wire-openai/text-baseline",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-wire-openai/tool-declared",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\"\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"type\":\"functio\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-wire-openai/tool-schema-key-order-kept",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"rank\",\"description\":\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"type\":\"functio\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-wire-openai/json-nonstrict",
+      "diffs": [
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-wire-openai/json-strict",
+      "diffs": [
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-wire-openai/assistant-replay-text",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":\"partial\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"conte\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":\"partial\"}]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistan\u2026'"
+      ]
+    },
+    {
+      "case": "model-wire-openai/assistant-replay-tool-calls",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-A\",\"type\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"conte\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call\u2026' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistan\u2026'"
+      ]
+    },
+    {
+      "case": "model-wire-openai/tool-result-error-flag-true",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-A\",\"type\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"conte\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call\u2026' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistan\u2026'"
+      ]
+    },
+    {
+      "case": "model-wire-anthropic/text-baseline",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\"}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\"}\\''",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-wire-anthropic/tool-declared",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[],\"tools\":[{\"name\":\"quote\",\"description\":\"actual current quote\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"offer\":{\"t\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"name\":\"quote\",\"description\":\"actual current quote\",\"input_schema\":\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-wire-anthropic/json-strict",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\",\"output_config\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"type\":\"obje\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\",\"output_config\":{\"format\":{\"\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-wire-anthropic/json-nonstrict-no-format",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\"}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\"}\\''",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-wire-anthropic/thinking-disabled",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[],\"thinking\":{\"type\":\"disabled\"},\"max_tokens\":32,\"system\":\"Use current authority\"}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"thinking\":{\"type\":\"disabled\"},\"max_tokens\":32,\"system\":\"Use current authorit\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-wire-anthropic/assistant-replay-tool-results",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Check\"},{\"type\":\"tool_use\",\"id\":\"call-A\",\"name\":\"quote\",\"input\":{\"o\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Check\"},{\"type\":\"tool_us\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Check\"},{\"type\":\"tool_use\",\"id\":\"call-A\",\"name\":\"quote\",\"i\u2026' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Check\"},{\"type\"\u2026'"
+      ]
+    },
+    {
+      "case": "model-capabilities/strict-json-with-tools-supported",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\"\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"type\":\"functio\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-capabilities/strict-json-without-tools-toolswithjson-unused",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32,\"response_format\":{\"type\":\"json_schema\",\"\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-capabilities/strict-anthropic-output-config",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\",\"output_config\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"type\":\"obje\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\",\"output_config\":{\"format\":{\"\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-capabilities/thinking-disabled-wire-openai",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"thinking\":{\"type\":\"disabled\"},\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"thinking\":{\"type\":\"disab\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-capabilities/thinking-absent-wire-openai",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/prefix/v: expected='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}]}\\'' actual='\\'{\"system\":\"Use current authority\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}]}\\''"
+      ]
+    },
+    {
+      "case": "model-limits/structure-256-tools-ok",
+      "diffs": [
+        "tag /expected/value/t: expected='undef' actual='obj'"
+      ]
+    },
+    {
+      "case": "model-plan/plan-lease-reentry",
+      "diffs": [
+        "unequal /expected/value/v/end-a/v/cleared/v: expected='True' actual='False'",
+        "unequal /expected/value/v/model-plan-after-end/v/present/v: expected='False' actual='True'",
+        "unequal /expected/value/v/model-plan-b/v/same/v: expected='False' actual='True'"
+      ]
+    },
+    {
+      "case": "model-run/openai-text-ok",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/anthropic-text-ok",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\"}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\"}\\''",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'4056000000000000'\" actual=\"'4060400000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/openai-json-strict-ok",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32,\"response_format\":{\"type\":\"json_schema\",\"\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'4074100000000000'\" actual=\"'4076c00000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/anthropic-json-nonstrict-ok",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\"}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\"}\\''",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'4056000000000000'\" actual=\"'4060400000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/openai-tool-continue",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\"\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"type\":\"functio\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'4074e00000000000'\" actual=\"'4077900000000000'\"",
+        "unequal /expected/value/v/server/v/details/v/items/1/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-A\",\"type\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"conte\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/1/v/bodyBytes/v: expected=\"'4088480000000000'\" actual=\"'4089a00000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/anthropic-tool-continue",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[],\"tools\":[{\"name\":\"quote\",\"description\":\"actual current quote\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"offer\":{\"t\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"name\":\"quote\",\"description\":\"actual current quote\",\"input_schema\":\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'4071400000000000'\" actual=\"'4073e00000000000'\"",
+        "unequal /expected/value/v/server/v/details/v/items/1/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Check\"},{\"type\":\"tool_use\",\"id\":\"call-A\",\"name\":\"quote\",\"input\":{\"o\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Check\"},{\"type\":\"tool_us\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/1/v/bodyBytes/v: expected=\"'4085b00000000000'\" actual=\"'4087080000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/openai-truncated-finish",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/openai-refusal",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/openai-reasoning-content",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/anthropic-unknown-block",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\"}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\"}\\''",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'4056000000000000'\" actual=\"'4060400000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/openai-duplicate-call-ids",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\"\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"type\":\"functio\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'4074e00000000000'\" actual=\"'4077900000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/openai-invalid-json-body",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected=\"'not-json-at-all'\" actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'402e000000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/openai-response-byte-limit",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/openai-timeout",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/openai-connection-destroy",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/redirect-302",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/rate-429-then-retry-ok",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\"",
+        "unequal /expected/value/v/server/v/details/v/items/1/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/1/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/unauthorized-401",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/server-error-500",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/http-404",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/anthropic-usage-missing",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[],\"max_tokens\":32,\"system\":\"Use current authority\"}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_tokens\":32,\"system\":\"Use current authority\"}\\''",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'4056000000000000'\" actual=\"'4060400000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/no-tool-auto-execution",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"quote\",\"description\"\u2026' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"tools\":[{\"type\":\"functio\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'4074e00000000000'\" actual=\"'4077900000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/same-request-key-twice",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    },
+    {
+      "case": "model-run/foreign-epoch-continue",
+      "diffs": [
+        "unequal /expected/value/v/server/v/details/v/items/0/v/body/v: expected='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"}],\"max_completion_tokens\":32}\\'' actual='\\'{\"model\":\"fixture-model\",\"messages\":[{\"role\":\"system\",\"content\":\"Use current authority\"},{\"role\":\"user\",\"content\":\"Compare offers\"}],\"max_completion_tokens\":3\u2026'",
+        "unequal /expected/value/v/server/v/details/v/items/0/v/bodyBytes/v: expected=\"'405d400000000000'\" actual=\"'4064000000000000'\""
+      ]
+    }
+  ]
+}
