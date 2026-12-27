@@ -353,7 +353,14 @@ class _TurnRegistry:
         try:
             ref = ref_of(turn)
             self._entries[id(turn)] = (ref, stored)
-            finalize(turn, self._entries.pop, id(turn))
+
+            # HYG3b H（CTRL-OBS-16）：与 ``begin_model_plan`` 同型——同一键被 set 两次会登记
+            # 两个 finalize（公共接缝每轮新建 ModelTurn 不会触发，但私有登记表允许直接调
+            # 用）；清理回调容忍条目已被前一个 finalize 弹出。
+            def _pop_if_present(key: int) -> None:
+                self._entries.pop(key, None)
+
+            finalize(turn, _pop_if_present, id(turn))
         except TypeError:
             # 不可弱引用（如测试里的普通 dict）：持强引用 + 进程级存活
             self._entries[id(turn)] = (turn, stored)
@@ -384,7 +391,14 @@ def begin_model_plan(root: Any) -> _Plan:
     plan = _Plan()
     _planning[key] = (plan, root)
     try:
-        finalize(root, _planning.pop, key)
+        # HYG3b H（CTRL-OBS-16）：``end_model_plan`` 已弹出条目后 root 被 GC 时，
+        # ``dict.pop(key)`` 抛 KeyError 并以「Exception ignored in: <weakref.finalize …>」
+        # 写到解释器退出时的 stderr。清理回调改为容忍条目已不存在（TS WeakMap 对应行为
+        # 即「已删除的键再删无害」）。
+        def _pop_if_present(key: int) -> None:
+            _planning.pop(key, None)
+
+        finalize(root, _pop_if_present, key)
     except TypeError:
         pass  # 不可弱引用的宿主（如测试里的空 dict）：条目随进程存活，强引用防 id 复用
     return plan
@@ -437,7 +451,12 @@ def register_model_json(turn: Any, run_id: str, scope_id: str, plan: Any) -> Non
         "_key": json_value,
     }
     try:
-        finalize(turn, _proposals.pop, id(json_value))
+        # HYG3b H（CTRL-OBS-16）：同 ``_TurnRegistry.set``——同一 json 值被二次登记时清理
+        # 回调容忍条目已不存在。
+        def _pop_if_present(key: int) -> None:
+            _proposals.pop(key, None)
+
+        finalize(turn, _pop_if_present, id(json_value))
     except TypeError:
         pass  # 不可弱引用的宿主：与 TS WeakMap 的生命周期差异已在 README 声明
 

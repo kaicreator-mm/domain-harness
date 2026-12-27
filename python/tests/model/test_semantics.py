@@ -483,6 +483,89 @@ def test_plan_lease_and_proposal_identity_semantics() -> None:
     assert model.is_model_json(5) is False
 
 
+def _collect_unraisables() -> tuple[list, Any]:
+    """换装 ``sys.unraisablehook`` 收集被忽略的异常（weakref.finalize 回调错误走这里）。"""
+    import sys
+
+    captured: list[Any] = []
+
+    def _hook(unraisable: Any) -> None:
+        captured.append((type(unraisable.exc_value).__name__, str(unraisable.exc_value)))
+
+    old = sys.unraisablehook
+    sys.unraisablehook = _hook
+    return captured, old
+
+
+def test_plan_lease_release_after_end_emits_no_unraisable() -> None:
+    """HYG3b H（CTRL-OBS-16，W03 Builder 上报）：``end_model_plan`` 弹出条目后释放 root，
+    ``weakref.finalize`` 的清理回调不得再对已不存在的键抛 ``KeyError``（旧实现经
+    ``sys.unraisablehook`` 以「Exception ignored in: <weakref.finalize …>」泄漏到 stderr）。
+    """
+    import gc
+    import weakref
+
+    import sys
+
+    class _Root:
+        """可弱引用宿主的最小形态（``object()`` 实例不可弱引用；dict 形态走不可弱引用分支）。"""
+
+    captured, old_hook = _collect_unraisables()
+    try:
+        root = _Root()
+        plan = model.begin_model_plan(root)
+        model.end_model_plan(root, plan)
+        ref = weakref.ref(root)
+        del root
+        gc.collect()
+        assert ref() is None
+        assert captured == [], f"unraisable exceptions leaked: {captured}"
+    finally:
+        sys.unraisablehook = old_hook
+        gc.collect()
+
+
+def test_turn_registry_and_proposal_finalize_tolerate_absent_entries() -> None:
+    """同型修复：``_TurnRegistry.set`` / ``register_model_json`` 的清理回调对同一键的
+    二次登记（两次 set → 两个 finalize）也不产生被忽略异常。"""
+    import gc
+    import sys
+    import weakref
+
+    class _Turn:
+        pass
+
+    captured, old_hook = _collect_unraisables()
+    try:
+        profile = model.capture_profile(dict(OPENAI_PROFILE))
+        turn = _Turn()
+        model.turns.set(turn, {"profile": profile, "runId": "run-1", "scopeId": "scope-1",
+                               "wire": {"role": "assistant", "content": "x"}, "turn": turn,
+                               "stamp": "stamp-1", "prefix": "{}"})
+        model.turns.set(turn, {"profile": profile, "runId": "run-1", "scopeId": "scope-1",
+                               "wire": {"role": "assistant", "content": "y"}, "turn": turn,
+                               "stamp": "stamp-1", "prefix": "{}"})
+        turn_ref = weakref.ref(turn)
+        del turn
+        gc.collect()
+        assert turn_ref() is None
+        assert captured == [], f"unraisable exceptions leaked from _TurnRegistry: {captured}"
+
+        carrier = _Turn()
+        json_value = {"lead": 1}
+        model.register_model_json(carrier, "run-1", "scope-1", object())
+        model.register_model_json(carrier, "run-1", "scope-1", object())
+        carrier_ref = weakref.ref(carrier)
+        del carrier
+        gc.collect()
+        assert carrier_ref() is None
+        assert captured == [], f"unraisable exceptions leaked from _proposals: {captured}"
+    finally:
+        sys.unraisablehook = old_hook
+        gc.collect()
+
+
+
 # ---------------------------------------------------------------- 元素级行为（经 W02 会话与回环替身）
 
 async def _generate_case(
