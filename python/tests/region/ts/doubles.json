@@ -1,0 +1,6 @@
+{
+  "doubles": [
+    {"name": "recording-log", "params": []},
+    {"name": "effect-counter", "params": []}
+  ]
+}
