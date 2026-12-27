@@ -71,38 +71,54 @@ Workflow 预算与记录，不增加模型 token 账本。
    `inspect.isawaitable` 解包——适配器可返回协程或普通值，观察一致。
 6. **严格真值**（:65 `current() === true`）：Python `current() is True`——返回 `1`/真值对象
    一律视为不新鲜（有专项测试）。
-7. **`r.context === undefined`**（:74）：快照不会产生 undefined，缺键在 JS 读出 undefined 同样
-   失败，Python 对应「键必须存在」（null 合法，有专项测试）；该分支在 TS 中不可达
-   （快照层已拒 undefined，`model-json.ts:81`）。
+7. **`r.context === undefined`**（:74）：该分支**可达**——唯一可达路径是请求**缺 `context` 键**
+   （JS 读缺失属性得到 undefined → 校验失败）；而 `context` 的**值**为 undefined 时在更早的
+   快照层就被拒（`model-json.ts:81`，轮不到 ：74）。Python 对应「键必须存在」（null 是合法
+   JSON 值，允许；投影端 `_build_projection` 以未定义哨兵镜像 TS 读缺失属性，有专项测试：
+   缺键 → `REQUEST_INVALID`，变异删掉该分支 → 缺键请求被放行为 COMPLETE）。
 8. **类型边界拒绝**（L2 §1）：Python 侧按 TypedDict/注解的形状由 `snapshot_json` 与结构校验
    拒绝；TS 因 JS 隐式转换而宽松的输入（如布尔限额、字符串 `goal`）两端同判
    （`Number.isSafeInteger`/`typeof` 已由 A02 的 JS 对齐数值语义覆盖，布尔不是数）。
-9. **id 的空白**（:45 `v.trim()`）：JS `trim` 与 Python `str.strip` 的 Unicode 空白集合基本一致，
-   参照输入使用 ASCII 空白，两端逐字节一致；`id()` 只校验不回写，投影与元数据保留未裁剪原串
-   （有专项测试）。
+9. **id 的三条件逐字对齐**（:45 `typeof v==='string' && v.trim().length>0 && v.length<=1024`）：
+   长度按 **UTF-16 码元**（`base._utf.utf16_length`）且量的是**未裁剪的原串**；`trim` 用
+   ECMAScript 空白集合（模块私有常量 `_JS_TRIM_CHARS`，与 `decision/_js.py` 同集合：TAB/VT/FF/
+   SP/NBSP/ZWNBSP/Zs 类 + LF/CR/LS/PS）。与 Python `str.strip()` 缺省集合**双向不同**：
+   ECMAScript 集合去 U+FEFF、不去 U+0085 与 U+001C–U+001F（Python 恰好相反）。
+   参照钉住：512/513 个 U+1F642（1024/1026 码元）、BOM-only（拒）、BOM 包裹（收）、
+   NEL-only 与 U+001C-only（收）、`"a"+1023/1024 空格`（原串 1024 收 / 1025 拒——裁剪后只有 1，
+   若量裁剪串即漏）。`id()` 只校验不回写，投影与元数据保留未裁剪原串（有专项测试；
+   `scoreSemantics`、`decisionId`、`goal`、候选 `id` 等全部走同一判据）。
 
 ## TS 参照与手工期望
 
-- 场景套件 `python/tests/typed/ts/scenarios.mjs`（6 族 75 条）、替身白名单 `ts/doubles.json`
+- 场景套件 `python/tests/typed/ts/scenarios.mjs`（7 族 92 条；r2 新增 `typed-decision-id` 族
+  16 条 id 边界用例与「超时后根取消」结算用例）、替身白名单 `ts/doubles.json`
   （7 个 A01 内置替身，实际使用 `effect-counter`/`recording-log`）、薄录制器 `ts/record.mjs`
-  （`--sdk`/`DH_TS_SDK` 必填，无本机默认路径）。
-- 手工期望 `manual/expectations.json`（75 条，逐条 `note` 带源码行号）先于首次录制提交；
-  提交 A = `2ed3edd9`（场景 + 手工期望），提交 B = `7cbd7df6`（正式录制）。
-- 参照 `reference/ts-record-{a,b}.jsonl` 双录逐字节相同（SHA-256
-  `47475324cdc72a9e1816c032dd7b0ae065391dd60e8b11d0793a102f67e1ca0a`），与预备草稿克隆
-  （prep/M02 `6af2245f`）的参照逐字节相同；`manifest.json` `equal:true`、`manual_total:75`、
-  `manual_mismatch:[]`。
+  （`--sdk`/`DH_TS_SDK` 必填，无本机默认路径；每次录制重算 `families` 直方图）。
+- 第一轮：提交 A = `2ed3edd9`（6 族 75 条场景 + 手工期望）、提交 B = `7cbd7df6`
+  （首录，a/b SHA-256 `47475324…`，与预备草稿 `6af2245f` 逐字节相同）。
+- 第二轮按手工期望协议四步补参照：**A′** = `64738d22`（新族场景 + 初版期望，现有条目不动）、
+  **B′** = `bad47593`（首录 92 条；原有 75 条 `expected` 与 `7cbd7df6` 逐条相同；
+  初版期望 13 条因构建脚本实参顺序笔误与 TS 不符，按协议原样保留并列出）、
+  **C′** = `9f1ab066`（只改这 13 条，逐条 `CORRECTION:` 注明原值与依据）、
+  **D′** = `8380ea0a`（重录：`expected` 与 B′ 逐条不变；a/b SHA-256
+  `e71c008ff8f715f821211e1a93a8044dcd91fef2cf3cbc1754957455d5a1e886`；`manifest.json`
+  `equal:true`、`manual_total:92`、`manual_mismatch:[]`、`families` = 按记录统计的族直方图
+  `{valid:10, unknown:12, adapter:21, id:16, semantics:9, effects:6, request:18}`）。
 - 交叉核对：`test_reference_integrity.py::test_live_manual_file_equals_embedded_manual_exactly`
   逐条结构完全相等（含 `note`）、键集合不多不少、条数 = `manual_total`、重算不符清单 =
   `manual_mismatch`；四种负例自证（改 value、改 note、删顶层键、多顶层键）都必须失败。
 
 ## 验证入口与实测数字
 
-- 任务入口：`python -m pytest -q -p no:cacheprovider python/tests/typed/` → **180 passed、0 警告**
+- 任务入口：`python -m pytest -q -p no:cacheprovider python/tests/typed/` → **224 passed、0 警告**
   （Python 3.13.12 与 3.12.13 双环境同数）。
 - oracle：`python -m pytest -q -p no:cacheprovider python/validation/oracle/` → **238 passed**。
-- 整树一次收集：`python -m pytest -q -p no:cacheprovider python` → **5449 passed、0 警告**
-  （基线 5269 + 本模块 180；3.13 与 3.12 同数）。
-- 变异自证：`test_semantics.py` 末尾 9 个刻意做错的子类（放宽语义/放行未知候选/放宽 abstain/
-  跳过响应快照/放弃新鲜度/改坏 catch 优先级/无视控制层拒绝/漏写 verification/丢失超时上限），
-  正确实现满足冻结期望、变异实现必然偏离——对应测试族能识别该错误实现。
+- 整树一次收集（合并 HYG1 后，基线 `a9592cd8` = 5274）：`python -m pytest -q -p no:cacheprovider
+  python` → **5498 passed、0 警告**（5274 + 本模块 224；3.13 与 3.12 同数）。
+- 变异自证：`test_semantics.py` 共 13 个刻意做错的子类——第一轮 9 个（放宽语义/放行未知候选/
+  放宽 abstain/跳过响应快照/放弃新鲜度/改坏 catch 优先级/无视控制层拒绝/漏写 verification/
+  丢失超时上限）+ 第二轮 4 个（码点长度 `CodePointStripId`、裁剪后长度 `TrimmedLengthId`、
+  超时优先 `TimeoutFirst`、缺 context 分支 `NoContextCheck`）与隔离三向
+  （`AliasingProjection`/`AliasingResult`/`UnfrozenLimits`），正确实现满足冻结期望、
+  变异实现必然偏离——对应测试族能识别该错误实现。
