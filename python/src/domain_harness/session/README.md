@@ -27,12 +27,16 @@ python -m pytest -q python/tests/session/
 
 - 参照：`python/tests/session/reference/ts-record-a|b.jsonl`（176 条 = 首轮 160 + 本轮 16，
   a/b 逐字节相同，sha256 `fd1b9acec7a9ec9c8b8c90918007bbd753e8749a55f039f9d56035e32e4e4a1c`）。
-  本轮新增（R2 协议）：A′ `ca73ea78`（16 条新用例 + 初版手工期望，先于录制；其后的
-  `359e8b32`/`d3730145` 为 A′ 格式修正）→ B′ `a3c27844`（首录，`manual_mismatch` 如实列出 9 条）
-  → 场景修正 `14987a0d`（session-model 计划补 model 限额；2 条 CORRECTION）→ D′ `6ca1350d`
-  （重录，`manual_mismatch` 清空）。不提交的比对脚本证明：B′↔D′ 的 `expected` 除 7 条
-  session-model 条目（随场景修正——计划补上 model 限额后行为如实变化）外逐条相同
-  （169/176），首轮 160 条与 `2dcca338` 逐条相同（160/160）。
+  本轮新增（R2 协议，按协议顺序重排后的正式历史）：A′ `d2a0cff7`（16 条新用例含 model 限额
+  修复 + 初版手工期望，先于任何录制）→ B″ `1efe4f49`（首录 a/b，`manual_mismatch` 如实列出
+  **3 条**：2 条 id/receipt 的 result 槽位笔误 + overrun 的 fx 计数）→ C′ `60e91751`（只改
+  手工期望，全部带 `CORRECTION:` 与 TS 依据）→ D′ `3a2a561f`（重录，`manual_mismatch` 清空）。
+  不提交的比对脚本证明：B″↔D′ 的 `expected` **逐条相同（176/176）**，差异只在被修正 3 条的
+  `manual`/`digest`；首轮 160 条与 `2dcca338` 逐条相同（160/160）。
+  （重排说明：草稿/首轮提交中的首次录制曾因场景缺 model 限额出现 9 条不符，场景修复并按
+  协议重排后才得到本首录；旧 B′/D′ 参照 SHA-256 分别为
+  `6800de81211ad2146231b9e60b641976a37612223990bc869816de7a60254f7f` 与
+  `fd1b9acec7a9ec9c8b8c90918007bbd753e8749a55f039f9d56035e32e4e4a1c`。）
 - 手工期望协议在正式工位按四步提交重走（草稿区的首录未保留）：
   - 提交 B（首录）`f90bc95c`：初版手工期望 + 首次录制，`manual_mismatch` 如实列出 **37 条**；
   - 提交 C（修正）`a674ce69`：只替换 `manual/expectations.json` 为修正版（37 条 `note` 追加
