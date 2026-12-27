@@ -99,10 +99,12 @@ TS 的 `Object.freeze`（对象）/冻结数组在 Python 表达为 `MappingProx
 `_nullish(v, default)`：undefined 与 null 都取默认（`interaction-protocol.ts:143`）。
 TS 显式 falsy 判断（如 SC:71 `!binding.candidates`）移植为 `_js_falsy(v)`
 （undefined/null/false/0/NaN/空串为 falsy；空数组/空对象为 truthy）。
-同一口径用于 `#wait` 的 `returned !== undefined`（SI:110）：onPrompt 的 Python
-回调正常完成返回 `UNDEFINED`（对应 JS void → undefined）；显式返回 `None`
-（= JS `null`）即触发 `INTERACTION_ASYNC_NOTIFICATION`（由
-`test_on_prompt_returning_null_ends_with_notification_failed` 钉住）。
+同一口径只适用于**数据**：JSON 对象的可选字段与返回数据的回调。`onPrompt` 的契约是
+`=> void`（`standard-interaction.ts:59,67`）——它不返回数据，Python 的 void 回调
+自然返回 `None` 即 JS 的 undefined，因此 `#wait`（`_element.py` `_wait`）以
+`returned is not None` 判「有无返回值」；类型正确的 Python 回调（`Callable[..., None]`）
+不会触发 `INTERACTION_ASYNC_NOTIFICATION`（由
+`test_void_on_prompt_returning_none_proceeds` 钉住）。
 
 ## 已解释差异（TS 宽松、Python 类型拒绝/等价构造）
 
@@ -124,6 +126,15 @@ TS 显式 falsy 判断（如 SC:71 `!binding.candidates`）移植为 `_js_falsy(
    不切换事件轮。`_element.py` `_await` 统一「等待值 + 让步一轮」，`_root_invoke_outcome`
    与 `_wait` 尾部各让步一次，保证与 TS 记录的轮次敏感采样（如 `response-snapshot-isolated-once`
    的第二次递交采样点）逐字节对齐。
+8. TS `onPrompt` 显式返回 `null` -> `returned !== undefined` 成立 ->
+   `FAILED` / `INTERACTION_NOTIFICATION_FAILED`（`standard-interaction.ts:110`，
+   dist@`7775242a` 实测）；Python 的 void 回调返回 `None` 即 JS 的 undefined
+   （`test_semantics.py::test_void_on_prompt_returning_none_proceeds`，
+   `_element.py` `_wait`），JS 的 null 返回值在 Python 侧不可达——登记为已解释差异。
+9. `_invalidate` 的 `null` 键：TS `null.includes` 抛 `TypeError` 进外层 `catch` ->
+   `INTERACTION_DECISION_FAILED`（`standard-interaction.ts:128,196`）；Python `in None`
+   同样抛 `TypeError` 被同一个 `except` 接住——但零记录时两侧的 `map`/`for` 都不执行
+   `includes`，结果均为 `COMPLETE`（dist@`7775242a` 与 Python 双端实测一致）。
 
 ## 参照与手工期望交叉核对
 
@@ -173,7 +184,7 @@ TS 显式 falsy 判断（如 SC:71 `!binding.candidates`）移植为 `_js_falsy(
 | M12 `_get` 改回 `.get`（缺失与 null 合并） | 9 条 null 负例全部失败（`make-prompt-*-null`、`build-choice-comparison-null-*`、`prefill-*-null-*`） |
 | M13 `_value_matches` 去掉 `?? 0`/`?? MAX_BYTES`（null 界兜底） | `test_read_response_treats_null_bounds_as_nullish_defaults` |
 
-| M14 `#wait` 改回 `returned is not None` | `test_on_prompt_returning_null_ends_with_notification_failed` |
+| M14 `#wait` 改回 r2b 写法（初值 `UNDEFINED` + `is_undefined` 判 returned） | `test_void_on_prompt_returning_none_proceeds`（void 回调被误判为有返回值 -> NOTIFICATION_FAILED） |
 | M15 `#resolve` 改回 `invalidate is not None` | `test_invalidate_null_raises_decision_failed_after_publish` |
 
 另 4 个锚点变异（cancel 先清 pending 的次序、current() 忽略 captured、
