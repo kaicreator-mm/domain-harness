@@ -46,6 +46,20 @@ def assert_no_warnings(recwarn: pytest.WarningsChecker) -> None:
     assert list(recwarn.list) == [], f"unexpected warnings: {[str(w.message) for w in recwarn.list]!r}"
 
 
+@pytest.fixture(autouse=True)
+def generous_reap_grace(monkeypatch: pytest.MonkeyPatch):
+    """行为用例验证的是「哪条路径给出哪个终止码」，不验证回收宽限时长。
+
+    ``stop(code)`` 是所有终止路径的唯一入口，五个终止路径码都挂同一个 250 ms 回收宽限；
+    整机高负载下「进程已终止但退出未在宽限内被观察到」的竞态会抢在终止路径码之前落
+    ``CLI_REAP_TIMEOUT``（RV-B06-1 与独立验证均复现过），把时限放宽到 5 秒让路径码断言
+    不受环境负载影响。宽限时长本身不在本模块验证：它由参照回放（合同配置 250 ms，附
+    有界重试容差）与下方两个专项宽限用例（显式 0.25 s 合同值）覆盖。本 fixture 只作用于
+    本模块，不进 conftest.py，参照回放因此保持合同配置。
+    """
+    monkeypatch.setattr(element_mod, "_REAP_SECONDS", 5.0)
+
+
 def test_normal_exit_exact_stdout_bytes_and_stderr_not_returned(recwarn: pytest.WarningsChecker) -> None:
     expected_text = "中文🙂\n\t\ufeffend"
     expected_bytes = expected_text.encode("utf-8")
@@ -502,6 +516,8 @@ def test_group_exit0_cleanup_and_esrch_only_tolerance(
 def test_non_group_cleanup_failed_when_kill_raises_then_process_exits_in_grace(
     monkeypatch: pytest.MonkeyPatch, recwarn: pytest.WarningsChecker
 ) -> None:
+    # 本用例专门验证宽限行为，显式钉住 250 ms 合同值（用例内 setattr 晚于 autouse fixture 生效，覆盖其 5.0）。
+    monkeypatch.setattr(element_mod, "_REAP_SECONDS", 0.25)
     procs: list[asyncio.subprocess.Process] = []
     real_spawn = asyncio.create_subprocess_exec
     real_kill = asyncio.subprocess.Process.kill
@@ -532,6 +548,8 @@ def test_non_group_cleanup_failed_when_kill_raises_then_process_exits_in_grace(
 def test_reap_timeout_when_kill_does_not_reap_and_then_real_cleanup(
     monkeypatch: pytest.MonkeyPatch, recwarn: pytest.WarningsChecker
 ) -> None:
+    # 本用例专门验证宽限行为，显式钉住 250 ms 合同值（用例内 setattr 晚于 autouse fixture 生效，覆盖其 5.0）。
+    monkeypatch.setattr(element_mod, "_REAP_SECONDS", 0.25)
     procs: list[asyncio.subprocess.Process] = []
     real_spawn = asyncio.create_subprocess_exec
     real_kill = asyncio.subprocess.Process.kill
