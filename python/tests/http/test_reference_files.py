@@ -36,6 +36,36 @@ def test_manifest_verifies_equal_and_all_manual_expectations_match() -> None:
     assert not (HTTP_MANIFEST_PATH.parent / "inventory.json").exists()
 
 
+def _family_histogram(recs) -> dict:
+    out: dict = {}
+    for record in recs:
+        out[record.scenario] = out.get(record.scenario, 0) + 1
+    return out
+
+
+def test_manifest_families_equal_record_histogram() -> None:
+    """manifest.families 必须与 a（以及 b）各记录按族统计的直方图逐项一致、各项之和 = 条数。
+
+    本模块此前没有任何断言 families 直方图的测试（Validation HYG2/negative-tamper (p)：
+    families 150→149 注入后入口全过）；本测试与 session
+    ``test_reference_integrity.py::_families_cross_check`` 同口径，放在本文件是因为 http
+    模块的 manifest/计数/嵌入一致性等参照完整性断言全部集中在这里。
+    """
+    wl = records.load_doubles_whitelist(HTTP_DOUBLES_PATH)
+    manifest_doc = json.loads(HTTP_MANIFEST_PATH.read_text(encoding="utf-8"))
+    families = manifest_doc.get("families")
+    assert isinstance(families, dict), "manifest.families must be a JSON object"
+    recs_a = load_records(HTTP_REFERENCE_A, whitelist=wl)
+    recs_b = load_records(HTTP_REFERENCE_B, whitelist=wl)
+    hist_a = _family_histogram(recs_a)
+    hist_b = _family_histogram(recs_b)
+    assert families == hist_a, f"manifest={families} records-a={hist_a}"
+    assert families == hist_b, f"manifest={families} records-b={hist_b}"
+    assert sum(families.values()) == len(recs_a) == len(recs_b), (
+        f"sum={sum(families.values())} a={len(recs_a)} b={len(recs_b)}"
+    )
+
+
 def test_records_embed_exact_manual_file_and_fixed_ts_sha() -> None:
     wl = records.load_doubles_whitelist(HTTP_DOUBLES_PATH)
     recs = load_records(HTTP_REFERENCE_A, whitelist=wl)
