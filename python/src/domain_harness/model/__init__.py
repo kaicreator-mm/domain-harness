@@ -21,6 +21,7 @@ D04 读取编解码合同——语义逐条对应 TS 基线行号）：
   ``consume_model_json(value, run_id, scope_id, plan)`` /
   ``consumed_model_origin(value)``：模型 JSON 提案登记/判定/一次性消费/来源回读，
   全部以**对象身份**判定（TS ``WeakMap``；相等副本不是提案）。
+- ``JS_TRIM_CHARS``：ECMAScript 空白集合常量（``_text`` 内 ``s.strip`` 用）。
 - ``set_prepared_request_reader(fn, *, context_check=None)``：D04 晚绑定注入点
   （等价 TS ``let generatePrepared + static {}``），M01 不导入 ``domain_harness.memory``。
 

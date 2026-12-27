@@ -141,7 +141,7 @@ class ModelElement:
                 request_id: str, attempt: int, check: Callable[[], bool], signal: Any, stamp: str, prepared: dict[str, Any]
             ) -> dict[str, Any]:
                 nonlocal accepted, accepted_stamp, accepted_prefix
-                observed: dict[str, Any] = unavailable
+                observed: dict[str, Any] = dict(unavailable)
 
                 def fail(code: str, retryable: bool = False) -> dict[str, Any]:
                     return {"outcome": failed_outcome(code), "usage": observed, "retryable": retryable}

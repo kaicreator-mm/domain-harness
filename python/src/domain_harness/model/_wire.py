@@ -37,7 +37,7 @@ from collections.abc import Callable
 from types import MappingProxyType
 from typing import Any
 from urllib.parse import urlsplit
-from weakref import finalize
+from weakref import finalize, ref as ref_of
 
 from domain_harness.base import (
     ModelJsonError,
@@ -68,7 +68,8 @@ JS_TRIM_CHARS = (
     + chr(0x205F) + chr(0x3000) + chr(0xFEFF)
 )
 
-unavailable: dict[str, Any] = {"input": None, "output": None, "total": None, "kind": "unavailable"}
+unavailable: MappingProxyType = MappingProxyType({"input": None, "output": None, "total": None, "kind": "unavailable"})
+"""TS ``Object.freeze``：调用方不可原地改动全局 ``unavailable``。"""
 
 
 def _text(v: object, max: int = 1024) -> str:
@@ -389,7 +390,8 @@ def capture_profile(p: Any) -> MappingProxyType:
     if flags[2] and (not flags[0] or not flags[1]):
         invalid("MODEL_INVALID_PROFILE")
     if not isinstance(limits, dict):
-        invalid("MODEL_INVALID_LIMIT")
+        # TS:52 ``l.requestBytes`` on undefined -> TypeError V8 message
+        raise TypeError("Cannot read properties of undefined (reading requestBytes)")
     for checked in (
         count(limits.get("requestBytes"), 1048576),
         count(limits.get("responseBytes"), 1048576),
@@ -412,19 +414,31 @@ def capture_profile(p: Any) -> MappingProxyType:
 class _TurnRegistry:
     """TS ``const turns = new WeakMap<ModelTurn, AcceptedTurn>()``（model-wire.ts:8）。
 
-    以 ``id(turn)`` 为键并在条目里持有 ``turn`` 的强引用（id 不复用）；轮次对象是普通
-    dict 时不可弱引用，条目随进程存活（已解释差异，见包 docstring）。
+    以 ``id(turn)`` 为键；可弱引用的 ``ModelTurn`` dataclass 通过 ``weakref.finalize``
+    在轮次对象被回收时自动弹出条目（与 TS WeakMap 语义一致）。不可弱引用的对象（如
+    测试里的普通 dict）沿用强引用 + 进程级存活的保守策略。
     """
 
     def __init__(self) -> None:
         self._entries: dict[int, tuple[Any, dict[str, Any]]] = {}
 
     def set(self, turn: Any, accepted: dict[str, Any]) -> None:
-        self._entries[id(turn)] = (turn, accepted)
+        stored = dict(accepted)
+        stored.pop("turn", None)  # 去掉对键对象的强引用（弱引用生命线由 finalize 管理）
+        try:
+            ref = ref_of(turn)
+            self._entries[id(turn)] = (ref, stored)
+            finalize(turn, self._entries.pop, id(turn))
+        except TypeError:
+            # 不可弱引用（如测试里的普通 dict）：持强引用 + 进程级存活
+            self._entries[id(turn)] = (turn, stored)
 
     def get(self, turn: Any) -> dict[str, Any] | None:
         entry = self._entries.get(id(turn))
         return None if entry is None else entry[1]
+
+    def __len__(self) -> int:
+        return len(self._entries)
 
 
 turns = _TurnRegistry()
@@ -561,6 +575,9 @@ def prepare(p: Any, r: Any, run_id: str, scope_id: str, stamp: str) -> dict[str,
     if p["protocol"] == "anthropic-messages":
         debit(system)
     for t in request_tools:
+        if not isinstance(t, dict):
+            # TS:71-72 ``t.name`` on 非 dict -> str(undefined) -> MODEL_INVALID_JSON
+            invalid("MODEL_INVALID_JSON")
         name = _text(t.get("name"), 64)
         if _TOOL_NAME_PATTERN.fullmatch(name) is None or name in tools:
             invalid("MODEL_INVALID_TOOL")
@@ -603,7 +620,12 @@ def prepare(p: Any, r: Any, run_id: str, scope_id: str, stamp: str) -> dict[str,
     if p["protocol"] == "openai-chat" and system:
         messages.append(debit({"role": "system", "content": system}))
     for part in request_input:
-        role = part.get("role") if isinstance(part, dict) else None
+        if not isinstance(part, dict):
+            # TS:93 ``part.role`` on null/undefined -> TypeError V8 message
+            raise TypeError(
+                "Cannot read properties of " + ("null" if part is None else "undefined") + " (reading role)"
+            )
+        role = part.get("role")
         if role == "user":
             if pending is not None:
                 invalid("MODEL_TOOL_CORRELATION")
@@ -622,7 +644,7 @@ def prepare(p: Any, r: Any, run_id: str, scope_id: str, stamp: str) -> dict[str,
                 or accepted["prefix"] != json_stringify({"system": system, "messages": messages})
             ):
                 invalid("MODEL_FOREIGN_TURN")
-            accepted_calls = _turn_calls(accepted["turn"])
+            accepted_calls = _turn_calls(part["turn"])  # turn 即 WeakMap 键，同一对象
             for call in accepted_calls:
                 call_id = call["id"]
                 checker = tools.get(call["name"])
@@ -640,6 +662,11 @@ def prepare(p: Any, r: Any, run_id: str, scope_id: str, stamp: str) -> dict[str,
             for index in range(len(pending)):
                 result = results_spec[index]
                 call = pending[index]
+                if not isinstance(result, dict):
+                    # TS:106 ``result.callId`` on null/非 dict -> TypeError V8 message
+                    raise TypeError(
+                        "Cannot read properties of " + ("null" if result is None else type(result).__name__) + " (reading callId)"
+                    )
                 if result.get("callId") != call["id"] or not isinstance(result.get("error"), bool):
                     invalid("MODEL_TOOL_CORRELATION")
                 value = snapshot_json(result.get("value"), left[0])
@@ -693,7 +720,7 @@ def prepare(p: Any, r: Any, run_id: str, scope_id: str, stamp: str) -> dict[str,
 def usage(p: Any, v: Any) -> dict[str, Any]:
     """``model-wire.ts:126-139``：协议化字段读取、cache 三字段全在才相加、总量一致性。"""
     if v is None or is_undefined(v):
-        return unavailable
+        return dict(unavailable)
     u = as_object(v)
 
     def n(key: str) -> Any:

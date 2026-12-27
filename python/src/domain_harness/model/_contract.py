@@ -18,7 +18,6 @@
 from dataclasses import dataclass, field
 from typing import Any, Mapping, NotRequired, TypedDict
 
-from domain_harness.session import ModelUsage
 
 
 class ModelFeatureFlags(TypedDict):
