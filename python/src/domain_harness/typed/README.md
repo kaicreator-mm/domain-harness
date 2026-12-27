@@ -36,6 +36,8 @@ Workflow 预算与记录，不增加模型 token 账本。
 6. 响应快照 `snapshot_json(raw, limits.responseBytes)`（:95）：`{kind:"abstain"}` 恰好一键 →
    `COMPLETE(abstain)`（:96）；`kind:"choice"` 键 ⊆ {kind,candidateId,score}、candidateId 在候选内、
    带 `score` 时必须已声明 `scoreSemantics` 且分值有限 → `COMPLETE(value)`（:97-99）；
+   HYG2：`:99` 的「已声明」是 `a.scoreSemantics !== undefined`——只豁免缺失，显式 null 是
+   「已声明但非法」在构造期（`:58`）即抛；
    其余 → `UNKNOWN/TYPED_DECISION_INVALID_RESULT`（:100）。
    **CTRL-ERR-8：非有限 `score`（NaN/±Infinity）与 null/undefined/cyclic/超限结果在响应快照层
    （`model-json.ts:76-81`）即被拒绝，被 catch 归为 `FAILED/TYPED_DECISION_INFERENCE_FAILED`，
@@ -49,6 +51,18 @@ Workflow 预算与记录，不增加模型 token 账本。
 六态约束：弃权是 `COMPLETE(abstain)`；未知候选与无语义带分是 `UNKNOWN`；取消/超时/请求非法是
 `FAILED`；任何取消、超时、停止、未验证结果或异常都不得变成 `COMPLETE`。元素不执行任何动作
 （测试断言宿主动作映射回调零调用），也不调用任何计费/用量接口。
+
+## 可选字段「键缺失 ≠ `null`」取值口径（HYG2，CTRL-OBS-10）
+
+TS `adapter.scoreSemantics !== undefined`（standard-typed-decision.ts:58）与
+`...(adapter.scoreSemantics === undefined ? {} : {scoreSemantics: …})`（`:60`）、
+`a.scoreSemantics !== undefined && Number.isFinite(value.score)`（`:99`）都以「键缺失 →
+undefined」为唯一豁免。Python 取值口径：`_declared_semantics` 缺失/undefined 返回
+`UNDEFINED` 哨兵（未声明），显式 `None`（JSON null）原样透传 → 构造期 `:58` 判定
+`!id(null)` 成立即抛 `Error('TYPED_DECISION_ADAPTER_INVALID')`（Node v22.23.3 实测 T1），
+冻结副本只携带非 undefined 值；`_classify` 的计分门槛同口径。TS 声明为 void 的宿主回调
+不受此条影响（Controller 裁定）。参照：`typed-decision-id/adapter-score-semantics-null-invalid`
++ 语义测试 `test_hyg2_null_shapes.py`。
 
 ## 与 TS 的已解释差异
 
@@ -95,8 +109,9 @@ Workflow 预算与记录，不增加模型 token 账本。
 
 ## TS 参照与手工期望
 
-- 场景套件 `python/tests/typed/ts/scenarios.mjs`（7 族 93 条；r2 新增 `typed-decision-id` 族
-  16 条 id 边界用例与「超时后根取消」结算用例；fix 轮补「缺 `context` 键」请求用例）、
+- 场景套件 `python/tests/typed/ts/scenarios.mjs`（7 族 94 条；r2 新增 `typed-decision-id` 族
+  16 条 id 边界用例与「超时后根取消」结算用例；fix 轮补「缺 `context` 键」请求用例；HYG2 轮补
+  `adapter-score-semantics-null-invalid`）、
   替身白名单 `ts/doubles.json`
   （7 个 A01 内置替身，实际使用 `effect-counter`/`recording-log`）、薄录制器 `ts/record.mjs`
   （`--sdk`/`DH_TS_SDK` 必填，无本机默认路径；每次录制重算 `families` 直方图）。
@@ -116,17 +131,23 @@ Workflow 预算与记录，不增加模型 token 账本。
   逐字节相同、相对顺序不变；`families.request` 18→19）。该用例与 `context-undefined` 的
   六态/计数/记录序列完全相同（Node 实测一致）：缺键走 `:74`（快照放行、`r.context` 读出
   undefined），值为 undefined 走快照层 `model-json.ts:81`，期望照实相同、`note` 注明路径依据。
+- HYG2 轮按两步协议补 1 条：**A** = `165b1179`（`adapter-score-semantics-null-invalid` 场景
+  + 初版期望，现有条目零改动、`reference/` 不动）→ **B** = `e0be3057`（首录 94 条，首录零
+  不符；a/b SHA-256 `986251bbcf7619b4cd7639e5eb7bd8c85220ea1fdc56cf369d94a751c3a8d6d6`；
+  原有 93 条按 id 逐条逐字节相同、相对顺序不变；`families.id` 16→17；`manifest.json`
+  `equal:true`、`manual_total:94`、`manual_mismatch:[]`）。
 - 交叉核对：`test_reference_integrity.py::test_live_manual_file_equals_embedded_manual_exactly`
   逐条结构完全相等（含 `note`）、键集合不多不少、条数 = `manual_total`、重算不符清单 =
   `manual_mismatch`；四种负例自证（改 value、改 note、删顶层键、多顶层键）都必须失败。
 
 ## 验证入口与实测数字
 
-- 任务入口：`python -m pytest -q -p no:cacheprovider python/tests/typed/` → **234 passed、0 警告**
-  （Python 3.13.12 与 3.12.13 双环境同数）。
+- 任务入口：`python -m pytest -q -p no:cacheprovider python/tests/typed/` → **238 passed、0 警告**
+  （Python 3.13.12 与 3.12.13 双环境同数；HYG2 基线 234 + 参照重放 1 + 语义测试
+  `test_hyg2_null_shapes.py` 3）。
 - oracle：`python -m pytest -q -p no:cacheprovider python/validation/oracle/` → **238 passed**。
-- 整树一次收集（基线 `941738ff` = 5498）：`python -m pytest -q -p no:cacheprovider
-  python` → **5508 passed、0 警告**（5498 + 本模块 234；3.13 与 3.12 同数）。
+- 整树一次收集（HYG2 基线 `d533e031` = 5830）：`python -m pytest -q -p no:cacheprovider
+  python` → **5893 passed、0 警告**（5830 + 四模块净增 63；3.13 与 3.12 同数）。
 - 变异自证：`test_semantics.py` 共 18 个刻意做错的子类——第一轮 9 个（放宽语义/放行未知候选/
   放宽 abstain/跳过响应快照/放弃新鲜度/改坏 catch 优先级/无视控制层拒绝/漏写 verification/
   丢失超时上限）+ 第二轮 7 个（码点长度 `CodePointStripId`、裁剪后长度 `TrimmedLengthId`、
