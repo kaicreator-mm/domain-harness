@@ -29,7 +29,7 @@ def test_manifest_verifies_equal_and_all_manual_expectations_match() -> None:
     wl = records.load_doubles_whitelist(HTTP_DOUBLES_PATH)
     m = manifest.verify_manifest(HTTP_MANIFEST_PATH.parent, whitelist=wl)
     assert m["equal"] is True
-    assert m["manual_total"] == 145
+    assert m["manual_total"] == 147  # +2 HYG2 headers null/undefined cases
     assert m["manual_mismatch"] == []
     assert m["ts_sha"] == TS_SHA
     assert HTTP_MANIFEST_PATH.is_file()
@@ -40,9 +40,9 @@ def test_records_embed_exact_manual_file_and_fixed_ts_sha() -> None:
     wl = records.load_doubles_whitelist(HTTP_DOUBLES_PATH)
     recs = load_records(HTTP_REFERENCE_A, whitelist=wl)
     manual_doc = json.loads(HTTP_MANUAL_PATH.read_text(encoding="utf-8"))
-    assert len(recs) == 145
-    assert len({r.case for r in recs}) == 145
-    assert len(manual_doc) == 145
+    assert len(recs) == 147  # +2 HYG2 headers null/undefined cases
+    assert len({r.case for r in recs}) == 147
+    assert len(manual_doc) == 147
     assert all(r.scenario == "http" for r in recs)
     assert all(r.ts_sha == TS_SHA for r in recs)
     assert all(r.env.get("node", "").startswith("v22") for r in recs)

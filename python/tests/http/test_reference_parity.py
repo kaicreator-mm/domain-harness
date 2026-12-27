@@ -39,7 +39,7 @@ def test_python_candidate_matches_ts_reference_record(record) -> None:
 
 def test_reference_suite_covers_all_error_codes_and_both_outcome_kinds() -> None:
     kinds = collections.Counter(r.expected.kind for r in RECORDS)
-    assert len(RECORDS) == 145
+    assert len(RECORDS) == 147  # +2 HYG2 headers null/undefined cases
     assert kinds["return"] >= 40
     assert kinds["throw"] >= 60
     throw_codes = {

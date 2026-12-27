@@ -4,17 +4,17 @@
   "records": {
     "a": {
       "file": "ts-record-a.jsonl",
-      "sha256": "c01acb1adbd21e82d69c7b66b5c1d01ecf40eebd9a6161c1a481b86a904dbc5a",
-      "cases": 145
+      "sha256": "062056649ecf27e785cc1d06b4f3dbc071e907c01ce9625de2e4972a97e92a42",
+      "cases": 147
     },
     "b": {
       "file": "ts-record-b.jsonl",
-      "sha256": "c01acb1adbd21e82d69c7b66b5c1d01ecf40eebd9a6161c1a481b86a904dbc5a",
-      "cases": 145
+      "sha256": "062056649ecf27e785cc1d06b4f3dbc071e907c01ce9625de2e4972a97e92a42",
+      "cases": 147
     }
   },
   "families": {
-    "http": 145
+    "http": 147
   },
   "env": {
     "a": {
@@ -29,6 +29,13 @@
     }
   },
   "equal": true,
-  "manual_total": 145,
-  "manual_mismatch": []
+  "manual_total": 147,
+  "manual_mismatch": [
+    {
+      "case": "http/headers/undefined-headers-no-headers",
+      "diffs": [
+        "unequal /expected/value/v/body/v: expected='\\'[\"accept\",\"accept-encoding\",\"accept-language\",\"connection\",\"host\",\"sec-fetch-mode\",\"user-agent\"]\\'' actual=\"''\""
+      ]
+    }
+  ]
 }
