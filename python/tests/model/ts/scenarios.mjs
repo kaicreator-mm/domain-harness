@@ -1495,4 +1495,42 @@ runCase('pre-aborted-session', {
   steps: [{ request: {} }],
 });
 
-export const scenarios = [profileFamily, openaiFamily, anthropicFamily, capsFamily, limitsFamily, usageFamily, planFamily, runFamily];
+// ---------------------------------------------------------------- family: model-endpoint-host
+// RV-M01-1 端点主机解析参照（Node v22.23.3 new URL().href 实测；差分工具见
+// python/tests/model/host_diff/）。覆盖 NFD/eszett 家族/阿拉伯-印度数字/上标数字/
+// 全宽句点/63 与 64 个 ü 的接受形态，与空格类/ZWJ/ZWNJ/组合标记开头/格鲁吉亚大写/
+// 软连字符独占/无效 ACE/a%25b/09 的拒绝形态，以及 0x、0177.0.0.1、反斜杠、引号。
+
+const hostFamily = { name: 'model-endpoint-host', cases: [] };
+const hostCase = (name, endpoint) => addCase(hostFamily, name, runProfile, wireInput({ protocol: 'openai-chat', endpoint, tokenField: 'max_tokens' }));
+const HOST_PATH = '/v1/chat/completions';
+
+hostCase('host-nfd-eacute', 'https://e\u0301' + HOST_PATH);
+hostCase('host-eszett-strasse', 'https://stra\u00dfe' + HOST_PATH);
+hostCase('host-final-sigma', 'https://\u03c2' + HOST_PATH);
+hostCase('host-capital-sharp-s', 'https://\u1e9e' + HOST_PATH);
+hostCase('host-sigma-final-sigma', 'https://\u03a3\u03c2' + HOST_PATH);
+hostCase('host-arabic-indic-digit', 'https://\u0661' + HOST_PATH);
+hostCase('host-superscript-two-ipv4', 'https://\u00b2' + HOST_PATH);
+hostCase('host-ideographic-full-stop', 'https://a\u3002b' + HOST_PATH);
+hostCase('host-fullwidth-full-stop', 'https://a\uff0eb' + HOST_PATH);
+hostCase('host-u-63-label', 'https://' + '\u00fc'.repeat(63) + HOST_PATH);
+hostCase('host-u-64-label', 'https://' + '\u00fc'.repeat(64) + HOST_PATH);
+hostCase('host-zwnj-arabic-accepted', 'https://\u0628\u200c\u062a' + HOST_PATH);
+hostCase('host-nbsp-rejected', 'https://a\u00a0b' + HOST_PATH);
+hostCase('host-ideographic-space-rejected', 'https://a\u3000b' + HOST_PATH);
+hostCase('host-zwj-rejected', 'https://a\u200db' + HOST_PATH);
+hostCase('host-zwnj-latin-rejected', 'https://a\u200cb' + HOST_PATH);
+hostCase('host-combining-leading-rejected', 'https://\u0301abc' + HOST_PATH);
+hostCase('host-georgian-capital-rejected', 'https://a\u10a0b' + HOST_PATH);
+hostCase('host-soft-hyphen-alone-rejected', 'https://\u00ad' + HOST_PATH);
+hostCase('host-ace-bare-rejected', 'https://xn--' + HOST_PATH);
+hostCase('host-ace-short-payload-rejected', 'https://xn--a' + HOST_PATH);
+hostCase('host-percent-encoded-percent-rejected', 'https://a%25b' + HOST_PATH);
+hostCase('host-octal-invalid-digit-rejected', 'https://09' + HOST_PATH);
+hostCase('host-hex-empty-ipv4', 'https://0x' + HOST_PATH);
+hostCase('host-octal-quad-ipv4', 'https://0177.0.0.1' + HOST_PATH);
+hostCase('host-backslash-separator', 'https://a\\b' + HOST_PATH);
+hostCase('host-double-quote-kept', 'https://a"b' + HOST_PATH);
+
+export const scenarios = [profileFamily, openaiFamily, anthropicFamily, capsFamily, limitsFamily, usageFamily, planFamily, runFamily, hostFamily];
