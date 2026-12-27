@@ -20,19 +20,22 @@
 python -m pytest -q python/tests/session/
 ```
 
-实测（3.13.12，Windows）：`python/tests/session/` 309 passed、0 警告、约 5s；
-`python/validation/oracle/` 238 passed；整树一次收集全绿。
+实测（3.13.12，Windows）：`python/tests/session/` 408 passed、0 警告、约 5s；
+`python/validation/oracle/` 238 passed；整树一次收集 5331 passed、0 警告。
 
 ## TS 参照与手工期望交叉核对
 
-- 参照：`python/tests/session/reference/ts-record-a|b.jsonl`（176 条 = 首轮 160 + 本轮 16，
-  a/b 逐字节相同，sha256 `fd1b9acec7a9ec9c8b8c90918007bbd753e8749a55f039f9d56035e32e4e4a1c`）。
-  本轮新增（R2 协议，按协议顺序重排后的正式历史）：A′ `d2a0cff7`（16 条新用例含 model 限额
+- 参照：`python/tests/session/reference/ts-record-a|b.jsonl`（180 条 = 首轮 160 + 第二轮 16 +
+  本轮 4，a/b 逐字节相同，sha256 `8765447c0e0435afe9ea715b8b49293485ff21e03936ae626878c0219753fd2c`）。
+  第二轮（R2 协议，按协议顺序重排后的正式历史）：A′ `d2a0cff7`（16 条新用例含 model 限额
   修复 + 初版手工期望，先于任何录制）→ B″ `1efe4f49`（首录 a/b，`manual_mismatch` 如实列出
   **3 条**：2 条 id/receipt 的 result 槽位笔误 + overrun 的 fx 计数）→ C′ `60e91751`（只改
   手工期望，全部带 `CORRECTION:` 与 TS 依据）→ D′ `3a2a561f`（重录，`manual_mismatch` 清空）。
+  本轮（RV2-W02-6）：A′ `01373924`（4 条 trim 语义用例 + 初版手工期望）→ B′ `99128706`
+  （重录 180 条，首录 `manual_mismatch` 即为空，两步协议）。
   不提交的比对脚本证明：B″↔D′ 的 `expected` **逐条相同（176/176）**，差异只在被修正 3 条的
-  `manual`/`digest`；首轮 160 条与 `2dcca338` 逐条相同（160/160）。
+  `manual`/`digest`；首轮 160 条与 `2dcca338` 逐条相同（160/160）；本轮重录的前 176 条与
+  D′ `3a2a561f` 逐条相同（176/176），仅追加 4 条 trim 用例。
   （重排说明：草稿/首轮提交中的首次录制曾因场景缺 model 限额出现 9 条不符，场景修复并按
   协议重排后才得到本首录；旧 B′/D′ 参照 SHA-256 分别为
   `6800de81211ad2146231b9e60b641976a37612223990bc869816de7a60254f7f` 与
@@ -48,6 +51,11 @@ python -m pytest -q python/tests/session/
   test_live_manual_file_equals_embedded_manual_exactly`（逐条结构完全相等含 note、键集合不多
   不少、条数 = manual_total、重算不符清单 = manual_mismatch），并附四种负例自证
   （改 value / 改 note / 删顶层键 / 多顶层键都必须失败）。
+- manifest 族映射交叉核对（RV2-W02-2）：`test_reference_integrity.py::
+  test_manifest_families_equal_record_histogram` 把 `manifest.json` 的 `families`、按
+  `record.scenario` 统计的族直方图与 `EXPECTED_FAMILIES` 常量、`EXPECTED_CASES` 总数四方钉死；
+  录制器（`ts/record.mjs`）每次录制都按本次场景重算并写入 `families`，不再「manifest 存在即
+  跳过」；附陈旧族计数负例自证（把 `session-node` 改回 28 必须失败）。
 
 ## 失败通道（三通道分开）
 
@@ -81,6 +89,9 @@ python -m pytest -q python/tests/session/
 - `after_join`（composition:186-191）：已脱离调用方的操作把 COMPLETE 改为
   `WORKFLOW_UNJOINED_WORK`；先等待真实结算再保留原非成功。
 - 会话构造复制 limits 三字段（composition:820-826），构造后改写原对象不能越过已复制的上限。
+- 模型请求 `reason` 的非空判定用 ECMAScript trim 空白集合（composition:345）：U+FEFF-only
+  判 `MODEL_INVALID_REQUEST`，U+0085(NEL) / U+001C-only 非空放行；字节上限按未裁剪原串
+  （RV2-W02-6；模块私有 `_js_trim`，`test_rv2_js_trim.py` 与参照 4 条钉死）。
 
 ## 与 TS 的已解释差异（含两端行号）
 
@@ -123,13 +134,24 @@ python -m pytest -q python/tests/session/
     `WORKFLOW_DURABLE_ADMISSION`，绝不虚报 COMPLETE。
     `json_stringify` 对 NaN/±Infinity 一律 `null`（JS `JSON.stringify` 语义）。
     abort 链路保留 reason（`signal.reason`：`workflow-scope-stopped` / 时钟原因）。
-12. **`Object.keys` 顺序**：观察记录/元数据构造顺序与 TS 字段书写顺序一致，Python dict 保持
-    插入序；`json_stringify`（会话内部）以 `base._utf.json_quote` 保证字符串序列化与
-    ES2019 `JSON.stringify` 一致（deliver 的 65536 字节检查口径）。
-11. **未移植的内部入口**：`region_operation`/`managed_model_call`/`borrow_*`/`guard_live_memory`/
+11. **记录键序按 TS 字面量顺序**（RV2-W02-5）：scope/node/model/decision 记录、区域结构流
+    记录、完成视图（含 `remaining` 内 clock 键先于 `localWork`）与 captureFlow 元数据的键序
+    逐处对齐 TS 对象字面量顺序（node.ts:147-153、runtime.ts:320/:363/:370/:681/:692/:832、
+    composition.ts:369），`test_rv2_key_order.py` 逐处钉死；`json_stringify`（会话内部）以
+    `base._utf.json_quote` 保证字符串序列化与 ES2019 `JSON.stringify` 一致（deliver 的 65536
+    字节检查口径）。
+12. **未移植的内部入口**：`region_operation`/`managed_model_call`/`borrow_*`/`guard_live_memory`/
     `execute_declared_*`/`create_admission_bound_session` 等内部接线按源码移植（非根导出），
     供 W03/I02/M01/D03 按前置方向导入；其中持久模式的实际存储语义属 D03，本模块只提供
     登记表与接纳边界钩子。
+13. **模型 stamp 的 revisions 排序**（RV2-W02-4，已解释差异）：TS（composition.ts:376）用
+    `a.localeCompare(b)`（ICU 整理、宿主默认区域）；Python（`_composition.py`
+    `managed_model_call`）用码点序 `sorted(...)`。纯 Python 无 ICU 整理（`PyICU` 属第三方
+    依赖，本模块不引入），且 TS 行为本身依赖宿主区域设置，故记录差异而不硬改。可观测条件：
+    仅当 knowledge frame 的 `revisions` 键集含码点序与 ICU 主级序不同的字符（如混合大小写
+    `a`/`B`、变音符号、可变权重标点）时，传给 `prepare`/`action` 回调的 stamp 字符串两端
+    不同（Node v22.23.3 en-US 实测：`['a','B']` localeCompare → `a,B`，码点序 → `B,a`）；
+    stamp 不进入本模块的任何记录/投影/预算，参照 session-model 12 条用例亦不断言 stamp。
 
 ## 参照未覆盖的时间敏感行为（由注入时钟的 Python 测试覆盖）
 
@@ -157,7 +179,8 @@ python -m pytest -q python/tests/session/
 
 ## 实测数字
 
-- `python -m pytest -q python/tests/session/` → **309 passed**（含 160 条参照重放），0 警告。
+- `python -m pytest -q python/tests/session/` → **408 passed**（含 180 条参照重放），0 警告。
 - `python -m pytest -q python/validation/oracle/` → **238 passed**。
-- 整树一次收集 → 全绿（基线 da526054 的 4459 + 本任务 309）。
-- Python 3.12 任务入口 → 通过（见下方 3.12 一节）。
+- 整树一次收集 → 全绿（版本分支 a9592cd8 的 5274 + 本轮净增 57：新测试文件 34+11+6、
+  完整性断言 +2、参照 180 条重放 +4），0 警告。
+- Python 3.12 任务入口 → 408 passed、0 警告。
