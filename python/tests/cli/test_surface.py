@@ -168,9 +168,13 @@ def test_clirunoptions_type_kind_fields_optional_and_typed() -> None:
 
 def test_abort_signal_protocol_and_documented_interface() -> None:
     assert isinstance(CliAbortSignal, type)  # Protocol class
-    assert typing.is_protocol(CliAbortSignal)
+    # 协议类判定用 issubclass：对类对象用 isinstance(…, Protocol) 恒为 False。
+    assert issubclass(CliAbortSignal, typing.Protocol)
     assert CliAbortSignal.__annotations__["aborted"] is bool
-    assert "aborted" in CliAbortSignal.__protocol_attrs__
+    # 协议成员全集没有跨版本的公开等价物：属性成员改查 get_type_hints 的键，
+    # 方法成员由下方对 add_callback / remove_callback 的 callable 检查覆盖，
+    # 两者合起来表达同一断言意图（aborted 是协议成员）。
+    assert "aborted" in typing.get_type_hints(CliAbortSignal)
     assert callable(getattr(CliAbortSignal, "add_callback", None))
     assert callable(getattr(CliAbortSignal, "remove_callback", None))
     cb_sig = inspect.signature(CliAbortSignal.add_callback)
