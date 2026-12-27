@@ -1160,187 +1160,532 @@
     }
   },
   "codec-canonical/null-root": {
-    "note": "durable-codec.ts:46,49 JSON.stringify(null) is the four-byte literal null.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:46,49 JSON.stringify(null) is the four-byte literal null.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "null"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "null"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/bool-true": {
-    "note": "durable-codec.ts:46,49 JSON.stringify(true).",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:46,49 JSON.stringify(true).",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "true"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "true"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/bool-false": {
-    "note": "durable-codec.ts:46,49 JSON.stringify(false).",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:46,49 JSON.stringify(false).",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "false"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "false"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/num-zero": {
-    "note": "durable-codec.ts:46,49 JSON.stringify(0).",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:46,49 JSON.stringify(0).",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "0"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "0"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/num-negative": {
-    "note": "durable-codec.ts:46,49 JSON.stringify(-12.5) keeps the shortest round-trip form.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:46,49 JSON.stringify(-12.5) keeps the shortest round-trip form.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "-12.5"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "-12.5"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/num-exponent": {
-    "note": "durable-codec.ts:46,49 JSON.stringify(1e21) uses exponent notation 1e+21.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:46,49 JSON.stringify(1e21) uses exponent notation 1e+21.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "1e+21"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "1e+21"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/num-small-exponent": {
-    "note": "durable-codec.ts:46,49 JSON.stringify(1e-7) uses exponent notation 1e-7.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:46,49 JSON.stringify(1e-7) uses exponent notation 1e-7.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "1e-7"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "1e-7"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/num-max-safe": {
-    "note": "durable-codec.ts:46-49 finite integers stringify in full; no safety check at this layer.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:46-49 finite integers stringify in full; no safety check at this layer.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "9007199254740991"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "9007199254740991"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/num-two-power-53": {
-    "note": "durable-codec.ts:46-49 2^53 is finite and not -0, so it is emitted exactly as JSON.stringify gives.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:46-49 2^53 is finite and not -0, so it is emitted exactly as JSON.stringify gives.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "9007199254740992"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "9007199254740992"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/string-cjk": {
-    "note": "durable-codec.ts:49 JSON.stringify never escapes non-ASCII; the text carries raw CJK code points.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:49 JSON.stringify never escapes non-ASCII; the text carries raw CJK code points.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "\"\u7f05\u7538\""
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "\"\u7f05\u7538\""
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/string-escapes": {
-    "note": "durable-codec.ts:49 JSON.stringify escapes control chars as \\u00XX (tab as \\t), quote and backslash, lone surrogate as lowercase \\ud800; DEL U+007F stays raw.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:49 JSON.stringify escapes control chars as \\u00XX (tab as \\t), quote and backslash, lone surrogate as lowercase \\ud800; DEL U+007F stays raw.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "\"\\u0000\\u001f\\t\\\"\\\\\u007f\\ud800\u4e2d\""
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "\"\\u0000\\u001f\\t\\\"\\\\\u007f\\ud800\u4e2d\""
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/string-astral": {
-    "note": "durable-codec.ts:49 astral characters stay as raw surrogate pairs in the text.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:49 astral characters stay as raw surrogate pairs in the text.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "\"\ud83d\ude42\ud83d\udca9\""
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "\"\ud83d\ude42\ud83d\udca9\""
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/empty-object": {
-    "note": "durable-codec.ts:64,66,78 empty object prints {} with no inner whitespace.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:64,66,78 empty object prints {} with no inner whitespace.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{}"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/empty-array": {
-    "note": "durable-codec.ts:64,66,78 empty array prints [].",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:64,66,78 empty array prints [].",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "[]"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "[]"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/nested-mixed": {
-    "note": "durable-codec.ts:46-50 scalars emit JSON.stringify(v); durable-codec.ts:60 object keys sort by UTF-16 code unit; durable-codec.ts:74/78 output has no whitespace.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:46-50 scalars emit JSON.stringify(v); durable-codec.ts:60 object keys sort by UTF-16 code unit; durable-codec.ts:74/78 output has no whitespace.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{\"a\":true,\"z\":[1,{\"a\":null,\"b\":[]}]}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{\"a\":true,\"z\":[1,{\"a\":null,\"b\":[]}]}"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/obj-key-sort-basic": {
-    "note": "durable-codec.ts:46-50 scalars emit JSON.stringify(v); durable-codec.ts:60 object keys sort by UTF-16 code unit; durable-codec.ts:74/78 output has no whitespace.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:46-50 scalars emit JSON.stringify(v); durable-codec.ts:60 object keys sort by UTF-16 code unit; durable-codec.ts:74/78 output has no whitespace.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{\"a\":1,\"b\":2,\"c\":3}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{\"a\":1,\"b\":2,\"c\":3}"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/obj-key-sort-numeric-like": {
-    "note": "durable-codec.ts:60 default sort is lexicographic over the key strings, so '1' < '10' < '2'.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:60 default sort is lexicographic over the key strings, so '1' < '10' < '2'.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{\"1\":3,\"10\":2,\"2\":1}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{\"1\":3,\"10\":2,\"2\":1}"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/obj-key-sort-nul": {
-    "note": "durable-codec.ts:60,74 NUL (U+0000) sorts below every printable character and is emitted as the \\u0000 escape.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:60,74 NUL (U+0000) sorts below every printable character and is emitted as the \\u0000 escape.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{\"a\":3,\"a\\u0000\":1,\"ab\":2}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{\"a\":3,\"a\\u0000\":1,\"ab\":2}"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/obj-key-sort-astral": {
-    "note": "durable-codec.ts:60 UTF-16 code-unit order: 'a','z' (BMP) then surrogate pair 0xD83D.. then U+FFFF.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:60 UTF-16 code-unit order: 'a','z' (BMP) then surrogate pair 0xD83D.. then U+FFFF.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{\"a\":1,\"z\":4,\"\ud83d\ude42\":2,\"\uffff\":3}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{\"a\":1,\"z\":4,\"\ud83d\ude42\":2,\"\uffff\":3}"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/obj-key-sort-astral-pair": {
-    "note": "durable-codec.ts:60 equal high surrogates 0xD83D order by the low surrogate: 0xDCA9 < 0xDE42.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:60 equal high surrogates 0xD83D order by the low surrogate: 0xDCA9 < 0xDE42.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{\"\ud83d\udca9\":2,\"\ud83d\ude42\":1}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{\"\ud83d\udca9\":2,\"\ud83d\ude42\":1}"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/obj-key-sort-cjk": {
-    "note": "durable-codec.ts:60 U+4E2D < U+7F05 in UTF-16 code-unit order.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:60 U+4E2D < U+7F05 in UTF-16 code-unit order.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{\"a\":3,\"\u4e2d\":2,\"\u7f05\u7538\":1}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{\"a\":3,\"\u4e2d\":2,\"\u7f05\u7538\":1}"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/array-of-objects": {
-    "note": "durable-codec.ts:46-50 scalars emit JSON.stringify(v); durable-codec.ts:60 object keys sort by UTF-16 code unit; durable-codec.ts:74/78 output has no whitespace.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:46-50 scalars emit JSON.stringify(v); durable-codec.ts:60 object keys sort by UTF-16 code unit; durable-codec.ts:74/78 output has no whitespace.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "[{\"a\":2,\"b\":1}]"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "[{\"a\":2,\"b\":1}]"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/proto-null-object": {
-    "note": "durable-codec.ts:55 a null-prototype object is a legal plain container; keys still sort.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:55 a null-prototype object is a legal plain container; keys still sort.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{\"a\":2,\"b\":1}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{\"a\":2,\"b\":1}"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/own-proto-key": {
@@ -2080,67 +2425,187 @@
     }
   },
   "codec-canonical/depth-exact-two": {
-    "note": "durable-codec.ts:44 leaf at depth 2 equals maxDepth 2, so it is accepted.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:44 leaf at depth 2 equals maxDepth 2, so it is accepted.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "[[1]]"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "[[1]]"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/items-object-exact": {
-    "note": "durable-codec.ts:44,57 root plus three entries fits maxJsonItems 4 exactly.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:44,57 root plus three entries fits maxJsonItems 4 exactly.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{\"a\":1,\"b\":2,\"c\":3}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{\"a\":1,\"b\":2,\"c\":3}"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/items-array-exact": {
-    "note": "durable-codec.ts:44,57-59 five items plus root and 'length' own key fit maxJsonItems 6 exactly.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:44,57-59 five items plus root and 'length' own key fit maxJsonItems 6 exactly.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "[1,2,3,4,5]"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "[1,2,3,4,5]"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/key-bytes-exact": {
-    "note": "durable-codec.ts:70 key of exactly 5 bytes equals maxKeyBytes 5.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:70 key of exactly 5 bytes equals maxKeyBytes 5.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{\"12345\":1}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{\"12345\":1}"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/key-bytes-cjk-three": {
-    "note": "durable-codec.ts:70 CJK key of exactly 3 UTF-8 bytes equals maxKeyBytes 3.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:70 CJK key of exactly 3 UTF-8 bytes equals maxKeyBytes 3.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{\"\u4e2d\":1}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{\"\u4e2d\":1}"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/text-bytes-exact": {
-    "note": "durable-codec.ts:48-49 quoted text is exactly 4 bytes.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:48-49 quoted text is exactly 4 bytes.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "\"ab\""
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "\"ab\""
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/output-bytes-exact": {
-    "note": "durable-codec.ts:28-33 serialized size 9 equals maxBytes 9.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:28-33 serialized size 9 equals maxBytes 9.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{\"a\":\"b\"}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{\"a\":\"b\"}"
+          }
+        ]
+      ]
     }
   },
   "codec-canonical/bounds-max-bytes-at-two-power-53-minus-one": {
-    "note": "durable-codec.ts:19 maxBytes equal to buffer constants.MAX_LENGTH (2^53-1) passes the entry check.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:19 maxBytes equal to buffer constants.MAX_LENGTH (2^53-1) passes the entry check.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "1"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "1"
+          }
+        ]
+      ]
     }
   },
   "codec-digest/empty-text": {
@@ -2208,16 +2673,23 @@
     }
   },
   "codec-digest/policy-digest-override": {
-    "note": "durable-contract.ts:146-186,204-206 store-level override of maxRecordBytes/maxReturnItems, then digest of the resolved policy.",
+    "note": "CORRECTION: v1 expected a policy digest; resolveDurableLimits at level 'store' rejects {maxReturnItems:10} because the store-level cross constraint maxReconcileSubjectsPerCall(100) <= maxReturnItems(10) fails - my v1 derivation missed that the constraint evaluates resolved values, not only overrides. durable-contract.ts:146-186,176 the store-level resolve returns BOUND_EXCEEDED before any digest is computed.",
     "kind": "return",
     "value": {
       "t": "obj",
       "v": [
         [
-          "digest",
+          "kind",
           {
             "t": "str",
-            "v": "39b043823ef139628fe27f6dd22d8f94b286de8a72b94ab77cfb33a1be0f9ad9"
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "BOUND_EXCEEDED"
           }
         ]
       ]
@@ -2451,7 +2923,7 @@
     }
   },
   "codec-digest/decode-value-full": {
-    "note": "durable-contract.ts:209-221 resolved store policy round-trips byte-identically with the matching digest.",
+    "note": "CORRECTION: v1 expected the resolved 29-field policy; the direct store-level resolve of the same override fails the reconcile/return cross constraint (durable-contract.ts:176) and the scenario projects that reply verbatim. durable-contract.ts:146-186 the resolveDurableLimits rejection is BOUND_EXCEEDED.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2460,218 +2932,14 @@
           "kind",
           {
             "t": "str",
-            "v": "accepted"
+            "v": "rejected"
           }
         ],
         [
-          "value",
+          "code",
           {
-            "t": "obj",
-            "v": [
-              [
-                "maxRecordBytes",
-                {
-                  "t": "num",
-                  "v": "40e0000000000000"
-                }
-              ],
-              [
-                "maxCheckpointBytes",
-                {
-                  "t": "num",
-                  "v": "4130000000000000"
-                }
-              ],
-              [
-                "maxLocalMemoryBytes",
-                {
-                  "t": "num",
-                  "v": "4130000000000000"
-                }
-              ],
-              [
-                "maxReturnItems",
-                {
-                  "t": "num",
-                  "v": "4024000000000000"
-                }
-              ],
-              [
-                "maxExaminedItems",
-                {
-                  "t": "num",
-                  "v": "408f400000000000"
-                }
-              ],
-              [
-                "maxRuns",
-                {
-                  "t": "num",
-                  "v": "408f400000000000"
-                }
-              ],
-              [
-                "maxMemoryRecords",
-                {
-                  "t": "num",
-                  "v": "40c3880000000000"
-                }
-              ],
-              [
-                "maxOccurrencesPerRun",
-                {
-                  "t": "num",
-                  "v": "408f400000000000"
-                }
-              ],
-              [
-                "maxWaitsPerRun",
-                {
-                  "t": "num",
-                  "v": "408f400000000000"
-                }
-              ],
-              [
-                "maxOperationsPerRun",
-                {
-                  "t": "num",
-                  "v": "408f400000000000"
-                }
-              ],
-              [
-                "maxDependencyVertices",
-                {
-                  "t": "num",
-                  "v": "408f400000000000"
-                }
-              ],
-              [
-                "maxDependencyEdges",
-                {
-                  "t": "num",
-                  "v": "40af400000000000"
-                }
-              ],
-              [
-                "maxDepth",
-                {
-                  "t": "num",
-                  "v": "4050000000000000"
-                }
-              ],
-              [
-                "maxJsonItems",
-                {
-                  "t": "num",
-                  "v": "40d0000000000000"
-                }
-              ],
-              [
-                "maxKeyBytes",
-                {
-                  "t": "num",
-                  "v": "4070000000000000"
-                }
-              ],
-              [
-                "maxPayloadBytes",
-                {
-                  "t": "num",
-                  "v": "41b0000000000000"
-                }
-              ],
-              [
-                "maxPhysicalBytes",
-                {
-                  "t": "num",
-                  "v": "41c0000000000000"
-                }
-              ],
-              [
-                "busyTimeoutMs",
-                {
-                  "t": "num",
-                  "v": "4059000000000000"
-                }
-              ],
-              [
-                "activeSliceMs",
-                {
-                  "t": "num",
-                  "v": "408f400000000000"
-                }
-              ],
-              [
-                "maxSafeRetries",
-                {
-                  "t": "num",
-                  "v": "3ff0000000000000"
-                }
-              ],
-              [
-                "localOperationMs",
-                {
-                  "t": "num",
-                  "v": "409f400000000000"
-                }
-              ],
-              [
-                "pageOperationMs",
-                {
-                  "t": "num",
-                  "v": "40b3880000000000"
-                }
-              ],
-              [
-                "maintenanceMs",
-                {
-                  "t": "num",
-                  "v": "40ed4c0000000000"
-                }
-              ],
-              [
-                "observationMs",
-                {
-                  "t": "num",
-                  "v": "40c3880000000000"
-                }
-              ],
-              [
-                "maxObservationsPerOperation",
-                {
-                  "t": "num",
-                  "v": "4030000000000000"
-                }
-              ],
-              [
-                "maxStageSubjects",
-                {
-                  "t": "num",
-                  "v": "40d3880000000000"
-                }
-              ],
-              [
-                "maxManagedFiles",
-                {
-                  "t": "num",
-                  "v": "4040000000000000"
-                }
-              ],
-              [
-                "maxRetainedBackups",
-                {
-                  "t": "num",
-                  "v": "4000000000000000"
-                }
-              ],
-              [
-                "maxReconcileSubjectsPerCall",
-                {
-                  "t": "num",
-                  "v": "4059000000000000"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "BOUND_EXCEEDED"
           }
         ]
       ]
@@ -3408,7 +3676,7 @@
     }
   },
   "codec-pin/snapshot-ok": {
-    "note": "durable-contract.ts:229-253 exactly the 8 pin keys, values validated, frozen result in pinKeys order.",
+    "note": "CORRECTION: v1 carried codecId string-v1; the fixture pin uses catalog-state (scenarios.mjs BASE_PIN). durable-contract.ts:229-253 exactly the 8 pin keys, values validated, frozen result in pinKeys order.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3429,7 +3697,7 @@
                 "codecId",
                 {
                   "t": "str",
-                  "v": "string-v1"
+                  "v": "catalog-state"
                 }
               ],
               [
@@ -3495,7 +3763,7 @@
     }
   },
   "codec-pin/snapshot-padded-id": {
-    "note": "durable-contract.ts:246 trim is only an emptiness test; surrounding spaces are kept verbatim.",
+    "note": "CORRECTION: v1 carried codecId string-v1; fixture uses catalog-state. durable-contract.ts:246 trim is only an emptiness test; surrounding spaces are kept verbatim.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3516,7 +3784,7 @@
                 "codecId",
                 {
                   "t": "str",
-                  "v": "string-v1"
+                  "v": "catalog-state"
                 }
               ],
               [
@@ -3575,35 +3843,95 @@
     }
   },
   "codec-pin/digest-ok": {
-    "note": "durable-contract.ts:256-261 sha256('dh-definition-pin-v1\\0' + JSON.stringify(snapshot in pinKeys order)).",
+    "note": "CORRECTION: the v1 digest hashed a fixture with codecId string-v1; the scenario pin uses codecId catalog-state (scenarios.mjs BASE_PIN), so the input text is rebuilt with the right codec and re-hashed - the formula itself is unchanged. durable-contract.ts:256-261 sha256('dh-definition-pin-v1\\0' + JSON.stringify(snapshot in pinKeys order)).",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "5e23117ef461e2e979dc8d73515a7a062614bf2632d1e11a6939d37e04668b28"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "f04e74a12839c762381e044119cab505f36f6015971dc3f86a18fdbf40bff130"
+          }
+        ]
+      ]
     }
   },
   "codec-pin/digest-key-order-insensitive": {
-    "note": "durable-contract.ts:239-252 fields are rebuilt in fixed pinKeys order before stringifying, so input order does not change the digest.",
+    "note": "CORRECTION: the v1 digest hashed a fixture with codecId string-v1; the scenario pin uses codecId catalog-state (scenarios.mjs BASE_PIN), so the input text is rebuilt with the right codec and re-hashed - the formula itself is unchanged. durable-contract.ts:239-252 fields are rebuilt in fixed pinKeys order before stringifying, so input order does not change the digest.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "5e23117ef461e2e979dc8d73515a7a062614bf2632d1e11a6939d37e04668b28"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "f04e74a12839c762381e044119cab505f36f6015971dc3f86a18fdbf40bff130"
+          }
+        ]
+      ]
     }
   },
   "codec-pin/digest-version-change": {
-    "note": "durable-contract.ts:80,256-261 version '2' changes the pinned identity digest.",
+    "note": "CORRECTION: the v1 digest hashed a fixture with codecId string-v1; the scenario pin uses codecId catalog-state (scenarios.mjs BASE_PIN), so the input text is rebuilt with the right codec and re-hashed - the formula itself is unchanged. durable-contract.ts:80,256-261 version '2' changes the pinned identity digest.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "f35984e17aed3f33db22cdd18a79bc6e78a11a8710b26a3f0a6e67f63139b2e6"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "5743324816f0d0abc7426c046984f1222f80090577d7666615baab8193bc2bab"
+          }
+        ]
+      ]
     }
   },
   "codec-pin/digest-package-change": {
-    "note": "durable-contract.ts:81,256-261 packageId 'repair' changes the pinned identity digest.",
+    "note": "CORRECTION: the v1 digest hashed a fixture with codecId string-v1; the scenario pin uses codecId catalog-state (scenarios.mjs BASE_PIN), so the input text is rebuilt with the right codec and re-hashed - the formula itself is unchanged. durable-contract.ts:81,256-261 packageId 'repair' changes the pinned identity digest.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "7f23ea819e121b44f7b40e1019d9845a90c5c6e4a28d4752f7ab2c8f8c2d0c9e"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "fd9782fb41e2dfb405595993a5d49c7cb6b5f40bdce818a6ff7010d6f808b61f"
+          }
+        ]
+      ]
     }
   },
   "codec-pin/reject-uppercase-digest": {
@@ -3860,7 +4188,7 @@
     }
   },
   "codec-pin/key-bytes-exact": {
-    "note": "durable-contract.ts:247 256 bytes equals maxKeyBytes 256.",
+    "note": "CORRECTION: v1 carried codecId string-v1; fixture uses catalog-state. durable-contract.ts:247 256 bytes equals maxKeyBytes 256.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3881,7 +4209,7 @@
                 "codecId",
                 {
                   "t": "str",
-                  "v": "string-v1"
+                  "v": "catalog-state"
                 }
               ],
               [
@@ -3963,7 +4291,7 @@
     }
   },
   "codec-pin/key-bytes-cjk-exact": {
-    "note": "durable-contract.ts:247 85 CJK chars are exactly 255 UTF-8 bytes, within maxKeyBytes 256.",
+    "note": "CORRECTION: v1 carried codecId string-v1; fixture uses catalog-state. durable-contract.ts:247 85 CJK chars are exactly 255 UTF-8 bytes, within maxKeyBytes 256.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3984,7 +4312,7 @@
                 "codecId",
                 {
                   "t": "str",
-                  "v": "string-v1"
+                  "v": "catalog-state"
                 }
               ],
               [
@@ -8944,19 +9272,49 @@
     }
   },
   "codec-value/encode-string": {
-    "note": "durable-codec.ts:81-84 encode() result canonicalized; non-ASCII stays raw.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:81-84 encode() result canonicalized; non-ASCII stays raw.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "\"\u7f05\u7538\""
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "\"\u7f05\u7538\""
+          }
+        ]
+      ]
     }
   },
   "codec-value/encode-object": {
-    "note": "durable-codec.ts:81-84 keys sorted, no whitespace.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:81-84 keys sorted, no whitespace.",
     "kind": "return",
     "value": {
-      "t": "str",
-      "v": "{\"a\":1,\"b\":2}"
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "str",
+            "v": "{\"a\":1,\"b\":2}"
+          }
+        ]
+      ]
     }
   },
   "codec-value/encode-nonfinite-through-codec": {
@@ -9443,15 +9801,7 @@
     }
   },
   "codec-value/bigint-encode": {
-    "note": "durable-codec.ts:81-84 BigInt(1234567890123456789) encodes to the decimal string; canonical text quotes it.",
-    "kind": "return",
-    "value": {
-      "t": "str",
-      "v": "\"1234567890123456789\""
-    }
-  },
-  "codec-value/bigint-decode-roundtrip": {
-    "note": "durable-codec.ts:86-95 the quoted decimal text parses, round-trips and yields the exact bigint.",
+    "note": "CORRECTION: the v1 expectation pinned the bare accepted payload; the scenario projects the DurableReply envelope {kind:'accepted', value} (durable-contract.ts:29-30,137-139), so the payload is re-wrapped unchanged. durable-codec.ts:81-84 BigInt(1234567890123456789) encodes to the decimal string; canonical text quotes it.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9466,8 +9816,31 @@
         [
           "value",
           {
-            "t": "int",
-            "v": "1234567890123456789"
+            "t": "str",
+            "v": "\"1234567890123456789\""
+          }
+        ]
+      ]
+    }
+  },
+  "codec-value/bigint-decode-roundtrip": {
+    "note": "CORRECTION: v1 expected the exact bigint; the scenario text carries no quotes, so JSON.parse yields the binary64 number nearest to 1234567890123456789 (namely 1234567890123456768) and canonicalization emits 1234567890123456768 != input text. durable-codec.ts:91 the canonical-equality rule rejects the non-round-tripping text as CODEC_INVALID.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "CODEC_INVALID"
           }
         ]
       ]
@@ -10154,7 +10527,7 @@
     }
   },
   "codec-rebind/lookup-wait-and-verify": {
-    "note": "durable-codec.ts:421-426 lookup returns the real WaitSource whose verify is callable; the spec reply wraps the payload with revision evidence.",
+    "note": "CORRECTION: v1 expected the accepted branch payload {value, sourceRevision, evidenceRef}; the fixture WAIT_SPEC uses verify=reject-scope whose callback returns rejected(SCOPE_DENIED) (scenarios.mjs waitFromSpec). durable-codec.ts:421-426 lookup returns the real WaitSource whose verify is callable.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10219,36 +10592,14 @@
                 "kind",
                 {
                   "t": "str",
-                  "v": "accepted"
+                  "v": "rejected"
                 }
               ],
               [
-                "value",
+                "code",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "value",
-                      {
-                        "t": "str",
-                        "v": "hi"
-                      }
-                    ],
-                    [
-                      "sourceRevision",
-                      {
-                        "t": "str",
-                        "v": "rev-1"
-                      }
-                    ],
-                    [
-                      "evidenceRef",
-                      {
-                        "t": "str",
-                        "v": "ev-1"
-                      }
-                    ]
-                  ]
+                  "t": "str",
+                  "v": "SCOPE_DENIED"
                 }
               ]
             ]
@@ -10978,26 +11329,11 @@
     }
   },
   "codec-rebind/wait-async-verify-allowed": {
-    "note": "durable-codec.ts:224 wait verify may be asynchronous (durable-codec.ts:147-149 callback, not syncCallback).",
+    "note": "CORRECTION: v1 pinned a digest reply and the second round pinned the string accepted - both wrong; the case lives in the mapped declaration suite whose run returns the bare string no-throw when declare succeeds (scenarios.mjs mapped list). durable-codec.ts:224,362-373 wait verify may be asynchronous (durable-codec.ts:147-149 callback, not syncCallback), so declare succeeds.",
     "kind": "return",
     "value": {
-      "t": "obj",
-      "v": [
-        [
-          "kind",
-          {
-            "t": "str",
-            "v": "accepted"
-          }
-        ],
-        [
-          "value",
-          {
-            "t": "str",
-            "v": "11690f96bfb84f9befa09fd2f28388d40e6d7ec6acc092fc8eec5ecdb8b24216"
-          }
-        ]
-      ]
+      "t": "str",
+      "v": "no-throw"
     }
   },
   "codec-definition/digest-static-alias": {
@@ -12337,7 +12673,7 @@
     }
   },
   "codec-definition/bind-chain-depth-bound": {
-    "note": "durable-codec.ts:577-579 traversal depth counts definition levels; five levels exceed maxDepth 3 but fit maxDepth 4.",
+    "note": "CORRECTION: v1 double-wrapped the projection in a DurableReply envelope; projBound returns {kind, pin, key, limits, current} directly (scenarios.mjs projBound, durable-codec.ts:608-617). durable-codec.ts:577-579 traversal depth counts definition levels; five levels exceed maxDepth 3 but fit maxDepth 4.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -12355,307 +12691,292 @@
                 }
               ],
               [
-                "value",
+                "pin",
                 {
                   "t": "obj",
                   "v": [
                     [
-                      "kind",
+                      "codecId",
                       {
                         "t": "str",
-                        "v": "accepted"
+                        "v": "string-v1"
                       }
                     ],
                     [
-                      "pin",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "codecId",
-                            {
-                              "t": "str",
-                              "v": "string-v1"
-                            }
-                          ],
-                          [
-                            "codecManifestDigest",
-                            {
-                              "t": "str",
-                              "v": "fdd16d84f8ded10f9af07cacf084cda675779907ac53f42ed385b701674baffa"
-                            }
-                          ],
-                          [
-                            "codecVersion",
-                            {
-                              "t": "num",
-                              "v": "3ff0000000000000"
-                            }
-                          ],
-                          [
-                            "definitionId",
-                            {
-                              "t": "str",
-                              "v": "level-0"
-                            }
-                          ],
-                          [
-                            "packageDigest",
-                            {
-                              "t": "str",
-                              "v": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                            }
-                          ],
-                          [
-                            "packageId",
-                            {
-                              "t": "str",
-                              "v": "public-fixture"
-                            }
-                          ],
-                          [
-                            "schemaVersion",
-                            {
-                              "t": "num",
-                              "v": "3ff0000000000000"
-                            }
-                          ],
-                          [
-                            "version",
-                            {
-                              "t": "str",
-                              "v": "1"
-                            }
-                          ]
-                        ]
-                      }
-                    ],
-                    [
-                      "key",
+                      "codecManifestDigest",
                       {
                         "t": "str",
-                        "v": "8980b791a63c99e0338da06ad9ffd223820658ece3f8c3cf78b31470660138af"
+                        "v": "fdd16d84f8ded10f9af07cacf084cda675779907ac53f42ed385b701674baffa"
                       }
                     ],
                     [
-                      "limits",
+                      "codecVersion",
                       {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "maxRecordBytes",
-                            {
-                              "t": "num",
-                              "v": "40f0000000000000"
-                            }
-                          ],
-                          [
-                            "maxCheckpointBytes",
-                            {
-                              "t": "num",
-                              "v": "4130000000000000"
-                            }
-                          ],
-                          [
-                            "maxLocalMemoryBytes",
-                            {
-                              "t": "num",
-                              "v": "4130000000000000"
-                            }
-                          ],
-                          [
-                            "maxReturnItems",
-                            {
-                              "t": "num",
-                              "v": "4059000000000000"
-                            }
-                          ],
-                          [
-                            "maxExaminedItems",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxRuns",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxMemoryRecords",
-                            {
-                              "t": "num",
-                              "v": "40c3880000000000"
-                            }
-                          ],
-                          [
-                            "maxOccurrencesPerRun",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxWaitsPerRun",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxOperationsPerRun",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxDependencyVertices",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxDependencyEdges",
-                            {
-                              "t": "num",
-                              "v": "40af400000000000"
-                            }
-                          ],
-                          [
-                            "maxDepth",
-                            {
-                              "t": "num",
-                              "v": "4050000000000000"
-                            }
-                          ],
-                          [
-                            "maxJsonItems",
-                            {
-                              "t": "num",
-                              "v": "40d0000000000000"
-                            }
-                          ],
-                          [
-                            "maxKeyBytes",
-                            {
-                              "t": "num",
-                              "v": "4070000000000000"
-                            }
-                          ],
-                          [
-                            "maxPayloadBytes",
-                            {
-                              "t": "num",
-                              "v": "41b0000000000000"
-                            }
-                          ],
-                          [
-                            "maxPhysicalBytes",
-                            {
-                              "t": "num",
-                              "v": "41c0000000000000"
-                            }
-                          ],
-                          [
-                            "busyTimeoutMs",
-                            {
-                              "t": "num",
-                              "v": "4059000000000000"
-                            }
-                          ],
-                          [
-                            "activeSliceMs",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxSafeRetries",
-                            {
-                              "t": "num",
-                              "v": "3ff0000000000000"
-                            }
-                          ],
-                          [
-                            "localOperationMs",
-                            {
-                              "t": "num",
-                              "v": "409f400000000000"
-                            }
-                          ],
-                          [
-                            "pageOperationMs",
-                            {
-                              "t": "num",
-                              "v": "40b3880000000000"
-                            }
-                          ],
-                          [
-                            "maintenanceMs",
-                            {
-                              "t": "num",
-                              "v": "40ed4c0000000000"
-                            }
-                          ],
-                          [
-                            "observationMs",
-                            {
-                              "t": "num",
-                              "v": "40c3880000000000"
-                            }
-                          ],
-                          [
-                            "maxObservationsPerOperation",
-                            {
-                              "t": "num",
-                              "v": "4030000000000000"
-                            }
-                          ],
-                          [
-                            "maxStageSubjects",
-                            {
-                              "t": "num",
-                              "v": "40d3880000000000"
-                            }
-                          ],
-                          [
-                            "maxManagedFiles",
-                            {
-                              "t": "num",
-                              "v": "4040000000000000"
-                            }
-                          ],
-                          [
-                            "maxRetainedBackups",
-                            {
-                              "t": "num",
-                              "v": "4000000000000000"
-                            }
-                          ],
-                          [
-                            "maxReconcileSubjectsPerCall",
-                            {
-                              "t": "num",
-                              "v": "4059000000000000"
-                            }
-                          ]
-                        ]
+                        "t": "num",
+                        "v": "3ff0000000000000"
                       }
                     ],
                     [
-                      "current",
+                      "definitionId",
                       {
-                        "t": "bool",
-                        "v": true
+                        "t": "str",
+                        "v": "level-0"
+                      }
+                    ],
+                    [
+                      "packageDigest",
+                      {
+                        "t": "str",
+                        "v": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                      }
+                    ],
+                    [
+                      "packageId",
+                      {
+                        "t": "str",
+                        "v": "public-fixture"
+                      }
+                    ],
+                    [
+                      "schemaVersion",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "version",
+                      {
+                        "t": "str",
+                        "v": "1"
                       }
                     ]
                   ]
+                }
+              ],
+              [
+                "key",
+                {
+                  "t": "str",
+                  "v": "8980b791a63c99e0338da06ad9ffd223820658ece3f8c3cf78b31470660138af"
+                }
+              ],
+              [
+                "limits",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "maxRecordBytes",
+                      {
+                        "t": "num",
+                        "v": "40f0000000000000"
+                      }
+                    ],
+                    [
+                      "maxCheckpointBytes",
+                      {
+                        "t": "num",
+                        "v": "4130000000000000"
+                      }
+                    ],
+                    [
+                      "maxLocalMemoryBytes",
+                      {
+                        "t": "num",
+                        "v": "4130000000000000"
+                      }
+                    ],
+                    [
+                      "maxReturnItems",
+                      {
+                        "t": "num",
+                        "v": "4059000000000000"
+                      }
+                    ],
+                    [
+                      "maxExaminedItems",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxRuns",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxMemoryRecords",
+                      {
+                        "t": "num",
+                        "v": "40c3880000000000"
+                      }
+                    ],
+                    [
+                      "maxOccurrencesPerRun",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxWaitsPerRun",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxOperationsPerRun",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxDependencyVertices",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxDependencyEdges",
+                      {
+                        "t": "num",
+                        "v": "40af400000000000"
+                      }
+                    ],
+                    [
+                      "maxDepth",
+                      {
+                        "t": "num",
+                        "v": "4050000000000000"
+                      }
+                    ],
+                    [
+                      "maxJsonItems",
+                      {
+                        "t": "num",
+                        "v": "40d0000000000000"
+                      }
+                    ],
+                    [
+                      "maxKeyBytes",
+                      {
+                        "t": "num",
+                        "v": "4070000000000000"
+                      }
+                    ],
+                    [
+                      "maxPayloadBytes",
+                      {
+                        "t": "num",
+                        "v": "41b0000000000000"
+                      }
+                    ],
+                    [
+                      "maxPhysicalBytes",
+                      {
+                        "t": "num",
+                        "v": "41c0000000000000"
+                      }
+                    ],
+                    [
+                      "busyTimeoutMs",
+                      {
+                        "t": "num",
+                        "v": "4059000000000000"
+                      }
+                    ],
+                    [
+                      "activeSliceMs",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxSafeRetries",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "localOperationMs",
+                      {
+                        "t": "num",
+                        "v": "409f400000000000"
+                      }
+                    ],
+                    [
+                      "pageOperationMs",
+                      {
+                        "t": "num",
+                        "v": "40b3880000000000"
+                      }
+                    ],
+                    [
+                      "maintenanceMs",
+                      {
+                        "t": "num",
+                        "v": "40ed4c0000000000"
+                      }
+                    ],
+                    [
+                      "observationMs",
+                      {
+                        "t": "num",
+                        "v": "40c3880000000000"
+                      }
+                    ],
+                    [
+                      "maxObservationsPerOperation",
+                      {
+                        "t": "num",
+                        "v": "4030000000000000"
+                      }
+                    ],
+                    [
+                      "maxStageSubjects",
+                      {
+                        "t": "num",
+                        "v": "40d3880000000000"
+                      }
+                    ],
+                    [
+                      "maxManagedFiles",
+                      {
+                        "t": "num",
+                        "v": "4040000000000000"
+                      }
+                    ],
+                    [
+                      "maxRetainedBackups",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "maxReconcileSubjectsPerCall",
+                      {
+                        "t": "num",
+                        "v": "4059000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "current",
+                {
+                  "t": "bool",
+                  "v": true
                 }
               ]
             ]
@@ -12696,307 +13017,292 @@
                 }
               ],
               [
-                "value",
+                "pin",
                 {
                   "t": "obj",
                   "v": [
                     [
-                      "kind",
+                      "codecId",
                       {
                         "t": "str",
-                        "v": "accepted"
+                        "v": "string-v1"
                       }
                     ],
                     [
-                      "pin",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "codecId",
-                            {
-                              "t": "str",
-                              "v": "string-v1"
-                            }
-                          ],
-                          [
-                            "codecManifestDigest",
-                            {
-                              "t": "str",
-                              "v": "fdd16d84f8ded10f9af07cacf084cda675779907ac53f42ed385b701674baffa"
-                            }
-                          ],
-                          [
-                            "codecVersion",
-                            {
-                              "t": "num",
-                              "v": "3ff0000000000000"
-                            }
-                          ],
-                          [
-                            "definitionId",
-                            {
-                              "t": "str",
-                              "v": "level-0"
-                            }
-                          ],
-                          [
-                            "packageDigest",
-                            {
-                              "t": "str",
-                              "v": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                            }
-                          ],
-                          [
-                            "packageId",
-                            {
-                              "t": "str",
-                              "v": "public-fixture"
-                            }
-                          ],
-                          [
-                            "schemaVersion",
-                            {
-                              "t": "num",
-                              "v": "3ff0000000000000"
-                            }
-                          ],
-                          [
-                            "version",
-                            {
-                              "t": "str",
-                              "v": "1"
-                            }
-                          ]
-                        ]
-                      }
-                    ],
-                    [
-                      "key",
+                      "codecManifestDigest",
                       {
                         "t": "str",
-                        "v": "8980b791a63c99e0338da06ad9ffd223820658ece3f8c3cf78b31470660138af"
+                        "v": "fdd16d84f8ded10f9af07cacf084cda675779907ac53f42ed385b701674baffa"
                       }
                     ],
                     [
-                      "limits",
+                      "codecVersion",
                       {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "maxRecordBytes",
-                            {
-                              "t": "num",
-                              "v": "40f0000000000000"
-                            }
-                          ],
-                          [
-                            "maxCheckpointBytes",
-                            {
-                              "t": "num",
-                              "v": "4130000000000000"
-                            }
-                          ],
-                          [
-                            "maxLocalMemoryBytes",
-                            {
-                              "t": "num",
-                              "v": "4130000000000000"
-                            }
-                          ],
-                          [
-                            "maxReturnItems",
-                            {
-                              "t": "num",
-                              "v": "4059000000000000"
-                            }
-                          ],
-                          [
-                            "maxExaminedItems",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxRuns",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxMemoryRecords",
-                            {
-                              "t": "num",
-                              "v": "40c3880000000000"
-                            }
-                          ],
-                          [
-                            "maxOccurrencesPerRun",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxWaitsPerRun",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxOperationsPerRun",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxDependencyVertices",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxDependencyEdges",
-                            {
-                              "t": "num",
-                              "v": "40af400000000000"
-                            }
-                          ],
-                          [
-                            "maxDepth",
-                            {
-                              "t": "num",
-                              "v": "4010000000000000"
-                            }
-                          ],
-                          [
-                            "maxJsonItems",
-                            {
-                              "t": "num",
-                              "v": "40d0000000000000"
-                            }
-                          ],
-                          [
-                            "maxKeyBytes",
-                            {
-                              "t": "num",
-                              "v": "4070000000000000"
-                            }
-                          ],
-                          [
-                            "maxPayloadBytes",
-                            {
-                              "t": "num",
-                              "v": "41b0000000000000"
-                            }
-                          ],
-                          [
-                            "maxPhysicalBytes",
-                            {
-                              "t": "num",
-                              "v": "41c0000000000000"
-                            }
-                          ],
-                          [
-                            "busyTimeoutMs",
-                            {
-                              "t": "num",
-                              "v": "4059000000000000"
-                            }
-                          ],
-                          [
-                            "activeSliceMs",
-                            {
-                              "t": "num",
-                              "v": "408f400000000000"
-                            }
-                          ],
-                          [
-                            "maxSafeRetries",
-                            {
-                              "t": "num",
-                              "v": "3ff0000000000000"
-                            }
-                          ],
-                          [
-                            "localOperationMs",
-                            {
-                              "t": "num",
-                              "v": "409f400000000000"
-                            }
-                          ],
-                          [
-                            "pageOperationMs",
-                            {
-                              "t": "num",
-                              "v": "40b3880000000000"
-                            }
-                          ],
-                          [
-                            "maintenanceMs",
-                            {
-                              "t": "num",
-                              "v": "40ed4c0000000000"
-                            }
-                          ],
-                          [
-                            "observationMs",
-                            {
-                              "t": "num",
-                              "v": "40c3880000000000"
-                            }
-                          ],
-                          [
-                            "maxObservationsPerOperation",
-                            {
-                              "t": "num",
-                              "v": "4030000000000000"
-                            }
-                          ],
-                          [
-                            "maxStageSubjects",
-                            {
-                              "t": "num",
-                              "v": "40d3880000000000"
-                            }
-                          ],
-                          [
-                            "maxManagedFiles",
-                            {
-                              "t": "num",
-                              "v": "4040000000000000"
-                            }
-                          ],
-                          [
-                            "maxRetainedBackups",
-                            {
-                              "t": "num",
-                              "v": "4000000000000000"
-                            }
-                          ],
-                          [
-                            "maxReconcileSubjectsPerCall",
-                            {
-                              "t": "num",
-                              "v": "4059000000000000"
-                            }
-                          ]
-                        ]
+                        "t": "num",
+                        "v": "3ff0000000000000"
                       }
                     ],
                     [
-                      "current",
+                      "definitionId",
                       {
-                        "t": "bool",
-                        "v": true
+                        "t": "str",
+                        "v": "level-0"
+                      }
+                    ],
+                    [
+                      "packageDigest",
+                      {
+                        "t": "str",
+                        "v": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                      }
+                    ],
+                    [
+                      "packageId",
+                      {
+                        "t": "str",
+                        "v": "public-fixture"
+                      }
+                    ],
+                    [
+                      "schemaVersion",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "version",
+                      {
+                        "t": "str",
+                        "v": "1"
                       }
                     ]
                   ]
+                }
+              ],
+              [
+                "key",
+                {
+                  "t": "str",
+                  "v": "8980b791a63c99e0338da06ad9ffd223820658ece3f8c3cf78b31470660138af"
+                }
+              ],
+              [
+                "limits",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "maxRecordBytes",
+                      {
+                        "t": "num",
+                        "v": "40f0000000000000"
+                      }
+                    ],
+                    [
+                      "maxCheckpointBytes",
+                      {
+                        "t": "num",
+                        "v": "4130000000000000"
+                      }
+                    ],
+                    [
+                      "maxLocalMemoryBytes",
+                      {
+                        "t": "num",
+                        "v": "4130000000000000"
+                      }
+                    ],
+                    [
+                      "maxReturnItems",
+                      {
+                        "t": "num",
+                        "v": "4059000000000000"
+                      }
+                    ],
+                    [
+                      "maxExaminedItems",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxRuns",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxMemoryRecords",
+                      {
+                        "t": "num",
+                        "v": "40c3880000000000"
+                      }
+                    ],
+                    [
+                      "maxOccurrencesPerRun",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxWaitsPerRun",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxOperationsPerRun",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxDependencyVertices",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxDependencyEdges",
+                      {
+                        "t": "num",
+                        "v": "40af400000000000"
+                      }
+                    ],
+                    [
+                      "maxDepth",
+                      {
+                        "t": "num",
+                        "v": "4010000000000000"
+                      }
+                    ],
+                    [
+                      "maxJsonItems",
+                      {
+                        "t": "num",
+                        "v": "40d0000000000000"
+                      }
+                    ],
+                    [
+                      "maxKeyBytes",
+                      {
+                        "t": "num",
+                        "v": "4070000000000000"
+                      }
+                    ],
+                    [
+                      "maxPayloadBytes",
+                      {
+                        "t": "num",
+                        "v": "41b0000000000000"
+                      }
+                    ],
+                    [
+                      "maxPhysicalBytes",
+                      {
+                        "t": "num",
+                        "v": "41c0000000000000"
+                      }
+                    ],
+                    [
+                      "busyTimeoutMs",
+                      {
+                        "t": "num",
+                        "v": "4059000000000000"
+                      }
+                    ],
+                    [
+                      "activeSliceMs",
+                      {
+                        "t": "num",
+                        "v": "408f400000000000"
+                      }
+                    ],
+                    [
+                      "maxSafeRetries",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "localOperationMs",
+                      {
+                        "t": "num",
+                        "v": "409f400000000000"
+                      }
+                    ],
+                    [
+                      "pageOperationMs",
+                      {
+                        "t": "num",
+                        "v": "40b3880000000000"
+                      }
+                    ],
+                    [
+                      "maintenanceMs",
+                      {
+                        "t": "num",
+                        "v": "40ed4c0000000000"
+                      }
+                    ],
+                    [
+                      "observationMs",
+                      {
+                        "t": "num",
+                        "v": "40c3880000000000"
+                      }
+                    ],
+                    [
+                      "maxObservationsPerOperation",
+                      {
+                        "t": "num",
+                        "v": "4030000000000000"
+                      }
+                    ],
+                    [
+                      "maxStageSubjects",
+                      {
+                        "t": "num",
+                        "v": "40d3880000000000"
+                      }
+                    ],
+                    [
+                      "maxManagedFiles",
+                      {
+                        "t": "num",
+                        "v": "4040000000000000"
+                      }
+                    ],
+                    [
+                      "maxRetainedBackups",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "maxReconcileSubjectsPerCall",
+                      {
+                        "t": "num",
+                        "v": "4059000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "current",
+                {
+                  "t": "bool",
+                  "v": true
                 }
               ]
             ]
@@ -13495,7 +13801,7 @@
     }
   },
   "codec-artifact/identity-id-exact-key-bytes": {
-    "note": "durable-artifact.ts:11 id of exactly 256 bytes equals maxKeyBytes.",
+    "note": "CORRECTION: v1 carried the base ref id a1 inside ref; this case's fixture id is 256 a's. durable-artifact.ts:11 id of exactly 256 bytes equals maxKeyBytes.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13521,7 +13827,7 @@
                       "id",
                       {
                         "t": "str",
-                        "v": "a1"
+                        "v": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
                       }
                     ],
                     [
