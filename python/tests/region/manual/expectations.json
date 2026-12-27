@@ -8091,5 +8091,317 @@
         ]
       ]
     }
+  },
+  "region-slot-write/put-conflicts/twice-with-headroom": {
+    "note": "packages/domain-harness/src/workflow-slots.ts:262,265,277 with maxBindings=2 headroom the second same-name put is not pre-empted by the ++count LIMIT branch, so it reaches values.has(name) (:265) and fails WORKFLOW_SLOT_INVALID inside the callback; the failed flag then maps the whole stage to WORKFLOW_SLOT_CURRENTNESS (:277)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "inner",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "WORKFLOW_SLOT_INVALID"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "stage",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "FAILED"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_SLOT_CURRENTNESS"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "region-run/async-refresh-sync-prefix": {
+    "note": "packages/domain-harness/src/workflow-region.ts:273-283 the async refresh callback runs to its first await synchronously inside leases.write, so puts before any await succeed while the write lease is open; refresh COMPLETE, finish accepts, complete returns 7 (one region complete event, no nodes)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "COMPLETE"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "num",
+            "v": "401c000000000000"
+          }
+        ],
+        [
+          "trace",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "action",
+                        {
+                          "t": "str",
+                          "v": "complete"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "str",
+                          "v": "WORKFLOW_REGION_COMPLETE"
+                        }
+                      ],
+                      [
+                        "before",
+                        {
+                          "t": "num",
+                          "v": "0000000000000000"
+                        }
+                      ],
+                      [
+                        "after",
+                        {
+                          "t": "num",
+                          "v": "0000000000000000"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "runs",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "skips",
+          {
+            "t": "num",
+            "v": "0000000000000000"
+          }
+        ]
+      ]
+    }
+  },
+  "region-run/async-refresh-late-put": {
+    "note": "packages/domain-harness/src/workflow-slots.ts:261 and workflow-region.ts:284 after an await the write lease is already closed, so the puts land on the closed writer and set the late flag; refresh fails WORKFLOW_SLOT_CLOSED with no events",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_SLOT_CLOSED"
+          }
+        ],
+        [
+          "trace",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "runs",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "skips",
+          {
+            "t": "num",
+            "v": "0000000000000000"
+          }
+        ]
+      ]
+    }
+  },
+  "region-run/sync-refresh-throw": {
+    "note": "packages/domain-harness/src/workflow-region.ts:273-281 the write callback has try/finally but no catch, so a sync refresh throw escapes through the write execute (fail default WORKFLOW_SLOT_INVALID) and the incomplete stage maps refresh to WORKFLOW_SLOT_CLOSED; no region events are emitted",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_SLOT_CLOSED"
+          }
+        ],
+        [
+          "trace",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "runs",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "skips",
+          {
+            "t": "num",
+            "v": "0000000000000000"
+          }
+        ]
+      ]
+    }
+  },
+  "region-proposal/node-input-key/slash": {
+    "note": "packages/domain-harness/src/workflow-region-proposal.ts:78 nodeProposal maps every input key through slotName (trim non-empty, UTF-8 <= 128 bytes, no slash, no danger names); the key 'a/b' rejects the whole proposal",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "threw",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "message",
+          {
+            "t": "str",
+            "v": "WORKFLOW_REGION_PROPOSAL_INVALID"
+          }
+        ]
+      ]
+    }
+  },
+  "region-proposal/node-input-key/long": {
+    "note": "packages/domain-harness/src/workflow-region-proposal.ts:78 a 200-byte input key is over the 128-byte slotName cap, so proposal() throws WORKFLOW_REGION_PROPOSAL_INVALID (candidate byte accounting at :55 still passes 200 <= maxCandidateBytes)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "threw",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "message",
+          {
+            "t": "str",
+            "v": "WORKFLOW_REGION_PROPOSAL_INVALID"
+          }
+        ]
+      ]
+    }
   }
 }

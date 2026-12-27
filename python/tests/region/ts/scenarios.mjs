@@ -346,6 +346,28 @@ const writeConflictModes = paramCase('region-slot-write/put-conflicts', (api, ar
   return { stage: outcomeCode(() => fn()) };
 }, ['twice', 'undeclared', 'guard-reject', 'forged-token']);
 
+// Same-name double put with maxBindings = 2 headroom: the LIMIT branch (workflow-slots.ts:262)
+// cannot pre-empt values.has(name) (:265), so the values.has rejection is what fires.
+const writeTwiceHeadroom = {
+  case: 'region-slot-write/put-conflicts/twice-with-headroom',
+  input: [],
+  run(api) {
+    const e = slotEnv(api);
+    const count = bigintSlot(api);
+    const score = numberSlot(api);
+    const inner = [];
+    const stage = e.leases.write({ count, score }, 2, w => {
+      const first = w.put('count', count, 1n);
+      inner.push(codeOf(first));
+      if (first.status !== 'COMPLETE') return first;
+      const second = w.put('count', count, 2n);
+      inner.push(codeOf(second));
+      return second;
+    });
+    return { inner, stage: outcomeCode(() => stage) };
+  },
+};
+
 const writeLimit = {
   case: 'region-slot-write/put-limit',
   input: [],
@@ -454,7 +476,7 @@ const writeStageOneShot = {
   },
 };
 
-const regionSlotWriteCases = [writeStageClose, ...writeConflictModes, writeLimit, ...writeAsyncModes,
+const regionSlotWriteCases = [writeStageClose, ...writeConflictModes, writeTwiceHeadroom, writeLimit, ...writeAsyncModes,
   writeThrows, writeReentry, writeClosed, ...writeFrameModes, writeStageOneShot];
 
 // ---------------------------------------------------------------- family: region-slot-read
@@ -1317,9 +1339,84 @@ const runAbortMidRun = {
   },
 };
 
+// RV-W03-1: async refresh whose puts run in the sync prefix (before the first await)
+// execute inside the still-open write lease (workflow-region.ts:273-283, JS async semantics).
+const runAsyncRefreshSyncPrefix = {
+  case: 'region-run/async-refresh-sync-prefix',
+  input: [],
+  doubles: regionDoubles,
+  async run(api, _args, ctx) {
+    const env = regionEnv(api, ctx);
+    env.api = api;
+    const d = env.region({
+      refresh: async (_input, _root, _prev, w) => {
+        const a = w.put('vehicle', env.integer, 7);
+        if (a.status !== 'COMPLETE') return a;
+        const b = w.put('quote', env.integer, 5);
+        if (b.status !== 'COMPLETE') return b;
+        return ok({ changed: [], dependencies: [{ key: 'vehicle', dependsOn: [] }, { key: 'quote', dependsOn: [] }],
+          observations: [
+            { key: 'vehicle', origin: 'authority', state: 'known', value: 7, source: { id: 'vehicle', scope: 'shop', revision: '1' } },
+            { key: 'quote', origin: 'authority', state: 'known', value: 5, source: { id: 'quote', scope: 'shop', revision: '1' } }],
+          slotEvidence: { vehicle: ['vehicle'], quote: ['quote'] } });
+      },
+      plan: view => result(view, 'finish'),
+      complete: () => ok(7) });
+    const s = env.session();
+    const r = await s.run(root => api.runWorkflowRegion(root, d, undefined), completion(v => v === 7));
+    return { ...regionOutcome(r), trace: regionTrace(env), runs: nodeRuns(s), skips: skipCount(s) };
+  },
+};
+
+// RV-W03-1 counterpart: puts after an await land on a closed writer -> late ->
+// refresh fails WORKFLOW_SLOT_CLOSED (workflow-slots.ts:261, workflow-region.ts:284).
+const runAsyncRefreshLatePut = {
+  case: 'region-run/async-refresh-late-put',
+  input: [],
+  doubles: regionDoubles,
+  async run(api, _args, ctx) {
+    const env = regionEnv(api, ctx);
+    env.api = api;
+    const d = env.region({
+      refresh: async (_input, _root, _prev, w) => {
+        await new Promise(res => setImmediate(res));
+        const a = w.put('vehicle', env.integer, 7);
+        if (a.status !== 'COMPLETE') return a;
+        return ok({ changed: [], dependencies: [{ key: 'vehicle', dependsOn: [] }],
+          observations: [
+            { key: 'vehicle', origin: 'authority', state: 'known', value: 7, source: { id: 'vehicle', scope: 'shop', revision: '1' } },
+            { key: 'quote', origin: 'authority', state: 'known', value: 5, source: { id: 'quote', scope: 'shop', revision: '1' } }],
+          slotEvidence: { vehicle: ['vehicle'], quote: ['quote'] } });
+      },
+      plan: view => result(view, 'finish'),
+      complete: () => ok(7) });
+    const s = env.session();
+    const r = await s.run(root => api.runWorkflowRegion(root, d, undefined), completion(() => true));
+    return { ...regionOutcome(r), trace: regionTrace(env), runs: nodeRuns(s), skips: skipCount(s) };
+  },
+};
+
+// RV-W03-2: a sync refresh that throws has no catch in the write callback
+// (workflow-region.ts:273-281): the exception escapes through the write execute
+// (WORKFLOW_SLOT_INVALID) and refresh maps the incomplete stage to WORKFLOW_SLOT_CLOSED.
+const runSyncRefreshThrow = {
+  case: 'region-run/sync-refresh-throw',
+  input: [],
+  doubles: regionDoubles,
+  async run(api, _args, ctx) {
+    const env = regionEnv(api, ctx);
+    const d = env.region({ refresh: () => { throw Error('WORKFLOW_REGION_KNOWLEDGE'); },
+      plan: view => result(view, 'finish'), complete: () => ok(7) });
+    const s = env.session();
+    const r = await s.run(root => api.runWorkflowRegion(root, d, undefined), completion(() => true));
+    return { ...regionOutcome(r), trace: regionTrace(env), runs: nodeRuns(s), skips: skipCount(s) };
+  },
+};
+
 const regionRunCases = [runAnchorFinish, runInsertRebind, runReuseMoveSkipRemove, runFeedbackReopens,
   runNestedRegions, runInitialSeed, runNoProgress, runClarifyNoCallback, runPrematureFinish,
-  ...runDefinitionModes, runWorkBudget, runAbortMidRun];
+  ...runDefinitionModes, runWorkBudget, runAbortMidRun, runAsyncRefreshSyncPrefix,
+  runAsyncRefreshLatePut, runSyncRefreshThrow];
 
 // ---------------------------------------------------------------- family: region-proposal
 
@@ -1453,6 +1550,16 @@ const proposalNodeModes = paramCase('region-proposal/node-proposal-rules', (api,
   } catch (e) { return { ok: false, message: e.message }; }
 }, ['ok', 'alias-not-opaque', 'input-not-object', 'initial-nested', 'initial-over-max']);
 
+// RV-W03-3: nodeProposal input keys pass slotName (workflow-region-proposal.ts:78):
+// 'a/b' and over-128-byte keys reject the whole proposal.
+const proposalNodeInputKeyModes = paramCase('region-proposal/node-input-key', (api, args) => {
+  const key = args[0] === 'slash' ? 'a/b' : 'k'.repeat(200);
+  const base = { runId: 'run-1', regionId: 'region-1', planRevision: 0, factRevision: 1, action: 'continue' };
+  return throwInfo(() => api.proposal({ ...base,
+    edits: [{ kind: 'insert', gap: 'g', node: { alias: 'a', capability: 'x',
+      input: { [key]: { kind: 'literal', value: 1 } } } }] }, LIMITS));
+}, ['slash', 'long']);
+
 const proposalBatchAtomic = {
   case: 'region-proposal/invalid-batch-atomic',
   input: [],
@@ -1524,7 +1631,7 @@ const proposalEditModes = paramCase('region-proposal/edit-rejections', async (ap
 
 const regionProposalCases = [proposalCopy, ...proposalLimitModes, ...proposalCycleModes,
   ...proposalValueModes, ...proposalKeyModes, ...proposalFieldModes, ...proposalBindingModes,
-  ...proposalNodeModes, proposalBatchAtomic, ...proposalEditModes];
+  ...proposalNodeModes, ...proposalNodeInputKeyModes, proposalBatchAtomic, ...proposalEditModes];
 
 // ---------------------------------------------------------------- family: region-model
 
