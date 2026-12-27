@@ -20,16 +20,16 @@ MANUAL_PATH = REGION_TESTS_DIR / "manual" / "expectations.json"
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
 EXPECTED_FAMILIES = {
     "region-slot": 23,
-    "region-slot-write": 15,
+    "region-slot-write": 16,
     "region-slot-read": 35,
     "region-bind": 17,
-    "region-run": 15,
-    "region-proposal": 45,
+    "region-run": 18,
+    "region-proposal": 47,
     "region-model": 8,
     "region-failure-channels": 6,
 }
 EXPECTED_CASES = sum(EXPECTED_FAMILIES.values())
-EXPECTED_MANUAL_TOTAL = 164
+EXPECTED_MANUAL_TOTAL = 170
 
 
 def _whitelist() -> dict[str, set[str]]:
