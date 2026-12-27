@@ -17,7 +17,7 @@ from domain_harness.base._utf import utf16_length
 from domain_harness.session._resource import valid
 from domain_harness.session._runtime import managed_failure, snapshot_outcome
 
-from domain_harness.region._common import MAX_SAFE_INTEGER, _Frozen, byte_length, freeze, is_plain_object, js_trim
+from domain_harness.region._common import MAX_SAFE_INTEGER, byte_length, freeze, is_plain_object, js_trim
 
 FAIL_DEFAULT = "WORKFLOW_SLOT_INVALID"
 

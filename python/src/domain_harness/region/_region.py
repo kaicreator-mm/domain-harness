@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import inspect
 import uuid
-import weakref
 from typing import Any, Callable
 
 from domain_harness.base._sentinel import UNDEFINED, is_undefined
@@ -35,7 +34,7 @@ from domain_harness.session._resource import knowledge_scan_work, lease_scan_wor
 from domain_harness.session._runtime import json_stringify, managed_failure, snapshot_outcome
 
 from domain_harness.region._capabilities import capability_data, invoke_capability
-from domain_harness.region._common import _Frozen, freeze, js_trim, same_value
+from domain_harness.region._common import freeze, js_trim, same_value
 from domain_harness.region._proposal import candidate, node_proposal, proposal
 from domain_harness.region._slots import SlotLeaseScope, slot_declarations
 

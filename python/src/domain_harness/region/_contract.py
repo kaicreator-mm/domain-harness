@@ -4,7 +4,7 @@
 字段名保持 TS 原样。含 ``TypedDict`` 的模块不写 ``from __future__ import annotations``
 （避免运行期字符串化破坏 ``__required_keys__``）。
 """
-from typing import Any, Callable, Literal, NotRequired, Protocol, Required, TypedDict, TypeAlias, Union
+from typing import Any, Callable, List, Literal, NotRequired, Protocol, Required, TypedDict, TypeAlias, Union
 
 from domain_harness.decision import EvidenceDependency, EvidenceObservation, EvidenceRequirement, EvidenceResolution
 from domain_harness.session._types import (
@@ -172,10 +172,11 @@ class WorkflowRegionDefinition(TypedDict, total=False):
     capabilities: Required[list]
     knowledge: Required[WorkflowKnowledgePolicy]
     current: Required[Callable[[], bool]]
-    requiredKnowledge: Required[list]
-    optionalKnowledge: Required[list]
+    requiredKnowledge: Required[List[EvidenceRequirement[str]]]
+    optionalKnowledge: Required[List[EvidenceRequirement[str]]]
     contextSlots: Required[dict]
     layout: Required[list]
+    #: refresh 返回 ``{changed, dependencies, observations, slotEvidence}``（六态 Outcome 包装）。
     refresh: Required[Callable[[Any, Any, Any, Any], Any]]
     plan: Required[Callable[[Any, Any], Any]]
     admit: Required[Callable[[Any, Any], Any]]
