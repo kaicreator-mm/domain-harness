@@ -1,8 +1,8 @@
 // Thin CLI recorder for B02 structured-files TS reference (PROTOCOL.md §4, §7).
 //
 // Usage (Node 22):
-//   node python/tests/files/ts/record.mjs --sdk /d/xDev/_tmp/dh-py010-tsref/src --out python/tests/files/reference --label a
-//   node python/tests/files/ts/record.mjs --sdk /d/xDev/_tmp/dh-py010-tsref/src --out python/tests/files/reference --label b
+//   node python/tests/files/ts/record.mjs --sdk <dir> --out python/tests/files/reference --label a
+//   node python/tests/files/ts/record.mjs --sdk <dir> --out python/tests/files/reference --label b
 //
 // Delegates observe/buildRecord/toLine to python/validation/oracle/ts/record.mjs (read-only import).
 // Does not touch python/validation/oracle/reference/. Only writes --out.
@@ -15,7 +15,6 @@ import { observe, buildRecord, toLine } from '../../../validation/oracle/ts/reco
 import { scenarios } from './scenarios.mjs';
 
 export const DEFAULT_TS_SHA = '7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5';
-export const DEFAULT_SDK = '/d/xDev/_tmp/dh-py010-tsref/src';
 
 const sha256Hex = (buf) => createHash('sha256').update(buf).digest('hex');
 
@@ -59,12 +58,12 @@ export async function main(argv = process.argv) {
     const i = argv.indexOf(`--${name}`);
     return i === -1 ? fallback : argv[i + 1];
   };
-  const sdkRoot = normalizeLocalPath(get('sdk', process.env.DH_TS_SDK ?? DEFAULT_SDK));
+  const sdkRoot = normalizeLocalPath(get('sdk', process.env.DH_TS_SDK));
   const tsSha = get('ts-sha', DEFAULT_TS_SHA);
   const outDir = resolve(normalizeLocalPath(get('out', fileURLToPath(new URL('../reference/', import.meta.url)))));
   const label = get('label', 'a');
   if (!sdkRoot || !/^[0-9a-f]{40}$/.test(tsSha) || !/^[a-z]$/.test(label)) {
-    throw new Error('usage: record.mjs [--sdk <dir>] [--ts-sha <40hex>] --out <dir> [--label a|b]');
+    throw new Error('usage: record.mjs --sdk <dir> [--ts-sha <40hex>] --out <dir> [--label a|b] (--sdk or env DH_TS_SDK required)');
   }
   mkdirSync(outDir, { recursive: true });
   const { text, families } = await recordAll(sdkRoot, tsSha);

@@ -94,10 +94,10 @@ TS 抛 `new TypeError('DH_STD_QUERY_<后缀>')`，无自有可枚举字段。Pyt
 
 - `ts/scenarios.mjs`：3 个场景族（`standard-query`、`standard-vector`、`standard-graph`），共 **301** 条用例（87 + 118 + 96）。所有回调与非线码值均以声明式 `{"$cb": ...}` / `{"$special": ...}` 描述符编码在 `input` TV 中，Python 端由 `query_test_support.py` 对称还原，谓词/作用域调用次数用 A01 内置 `effect-counter`（角色 `fx`）记录到观察的 `effects`。
 - `ts/doubles.json`：替身白名单（A01 的 7 个内置替身名称与参数集）；`record.mjs` 只使用其中的 `effect-counter`。
-- `ts/record.mjs`：薄 CLI，接受 `--out <dir> --label a|b [--sdk <dir>] [--ts-sha <40hex>]`，`ts_sha` 默认 `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5`，`--sdk` 默认 `D:/xDev/_tmp/dh-py010-tsref/src`。
+- `ts/record.mjs`：薄 CLI，接受 `--out <dir> --label a|b --sdk <dir> [--ts-sha <40hex>]`，`ts_sha` 默认 `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5`；`--sdk` 必填（或取环境变量 `DH_TS_SDK`），两者都缺时打印 usage 并非零退出，无本机缺省路径（示例命令写成 `--sdk <固定 TS 构建目录>`）。
 - `manual/expectations.json`：**89** 条手工期望（每条 `note` 标明 TS 文件:行依据），在首次成功运行录制器之前单独提交（提交 `533d5002` 与键名拼写修正 `fb423071`，不含任何期望值的改动）。
 - `reference/`：`ts-record-a.jsonl`、`ts-record-b.jsonl`、`inventory.json`、`manifest.json`；由 `.gitattributes`（`reference/*.jsonl -text`、`reference/*.json -text`）锁定 LF 精确字节。`reference/inventory.json` 与 A01 的 `reference/inventory.json` 逐字节相同。
-  - 双录在两个独立 Node `v22.23.3` 进程中从 `/d/xDev/_tmp/dh-py010-tsref/src` 录制，逐字节相同：301 条记录（130 条 `return`、171 条 `throw`），SHA-256 均为 `a1c7ec1c19b9d8176c05e0815cd1ba801d812f3ccd738c188cc3e72381b2b6cf`。
+  - 双录在两个独立 Node `v22.23.3` 进程中从钉定构建（TS 基线 `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5` 的构建产物）录制，逐字节相同：301 条记录（130 条 `return`、171 条 `throw`），SHA-256 均为 `a1c7ec1c19b9d8176c05e0815cd1ba801d812f3ccd738c188cc3e72381b2b6cf`。
   - `manifest.json` 经 `dh_oracle.manifest` 更新并由 `verify_manifest` 校验：`equal: true`、`manual_total: 89`、`manual_mismatch` 为 **2** 条（89 条手工期望中 87 条与 TS 观察完全一致；2 条不符按 PROTOCOL §7.3 保留原手工期望与 TS 参照，不改写、不重录洗绿，并由测试复核重算一致）：
     1. `standard-vector/duplicate-id-tie-keeps-source-index`：该场景输入里只有被排除的第一个候选是 `getter-object`，后两个 `id='x'` 候选是普通对象（普通对象没有 getter 副作用），因此 `effects` 中 `get:item` 为 1、`get:id`/`get:vector` 不出现；手工期望误把三个候选都当成 `getter-object` 写成 `get:item=3`、`get:id=2`、`get:vector=2`。TS 行为符合源码 `standard-vector-graph.ts:120,128,130`。全为 getter 候选的读取计数另由场景 `scope-false-excluded-candidate-id-and-vector-getters-unread`（`get:item=3, get:id=2, get:vector=2`）精确覆盖并与 TS 一致。
     2. `standard-vector/query-dimension-mismatch`：该场景 `query=[1,0]` 与 `dimension=2` 长度相同（维度匹配），实际抛 `VECTOR_DIMENSION` 的是候选 `vector=[0]`（长度 1 ≠ 2），因此候选的 `inScope` 已先调用一次，`effects` 为 `scope:1`；手工期望误记为 `query` 维度不符所以 `effects` 为 `[]`。TS 行为符合 `standard-vector-graph.ts:50` 对 `query` 通过而 `:130` 对候选向量抛错的顺序。
@@ -113,17 +113,12 @@ Python 测试文件（`python/tests/query/` 含 `__init__.py` 作为包，辅助
 - `query_typing_samples.py` + `test_typing_samples.py`：`typing.assert_type` 样例（39 处）与必填/可选键、Literal 域等 typing 负例形状断言。
 - `query_test_support.py`：测试辅助（声明式描述符在 Python 侧的对称构造与候选调用；相对导入，不依赖 Node）。
 
-验证命令（在工位根目录执行）：
+验证命令（在工位根目录执行，`PY` 为带 pytest 的 Python 3.13 解释器）：
 
 ```bash
-PY=/d/xDev/_tmp/dh-py010-b03/venv313/Scripts/python.exe
-"$PY" -B -m pytest -q python/tests/query/
-"$PY" -B -m pytest -q python/validation/oracle/
-"$PY" -B -m pytest -q python/tests/base/
-# 合并 python/tests 一次收集（finish_task premerge 方式）也通过：
-"$PY" -B -m pytest -q python/tests/
+"$PY" -B -m pytest -q -p no:cacheprovider python
 ```
 
-注意：`python/validation/oracle/tests/` 与 `python/tests/` 各自的 `conftest.py` 在单一 pytest 进程里会发生顶层模块名 `conftest` 冲突（A01 既有问题，Controller 的 `finish_task.sh` 因此固定分两次调用）；所以 oracle 与 base 回归分别运行，结果均为全绿。
+测试树已随 PR #1985 的测试布局包化改造收敛：`python/` **整树一次收集**（exit 0、0 警告），当前 **4923** passed，其中 `python/validation/oracle/` **238** 项与 `python/tests/base/` **673** 项均已包含在内，无需分开运行。
 
 参照敏感性的负向验证（在内存中临时 monkeypatch 候选，不修改源码文件，验证后立即恢复）：将 `_hypot2` 换成 `math.hypot` 会击中 5 条参照；用 Python 码点序替代 UTF-16 码元序排 `id` 击中 2 条；未截断时也输出 `truncationReason=None` 击中 13 条；`select` 用动态源长度循环击中 15 条；向量先查 `id` 再调 scope 击中 10 条；`topK` 截断误标为 `RESULT_LIMIT` 击中 32 条；图改为预先校验全部边击中 4 条；图在指定 `target` 时输出非目标中间路径击中 5 条。

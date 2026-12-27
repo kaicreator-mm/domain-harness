@@ -15,7 +15,6 @@ import { observe, buildRecord, toLine } from '../../../validation/oracle/ts/reco
 import { scenarios } from './scenarios.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const DEFAULT_SDK = 'D:/xDev/_tmp/dh-py010-tsref/src';
 const DEFAULT_TS_SHA = '7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5';
 const sha256 = data => createHash('sha256').update(data).digest('hex');
 
@@ -31,12 +30,12 @@ async function main(argv = process.argv) {
     const i = argv.indexOf(`--${name}`);
     return i === -1 ? fallback : argv[i + 1];
   };
-  const sdkRoot = nativePath(get('sdk', DEFAULT_SDK));
+  const sdkRoot = nativePath(get('sdk', process.env.DH_TS_SDK));
   const tsSha = get('ts-sha', DEFAULT_TS_SHA);
   const outDir = nativePath(get('out', ''));
   const label = get('label', '');
-  if (!outDir || !/^[0-9a-f]{40}$/u.test(tsSha) || !/^[ab]$/u.test(label)) {
-    throw new Error('usage: record.mjs [--sdk <dir>] --out <dir> --label a|b [--ts-sha <40hex>]');
+  if (!sdkRoot || !outDir || !/^[0-9a-f]{40}$/u.test(tsSha) || !/^[ab]$/u.test(label)) {
+    throw new Error('usage: record.mjs --sdk <dir> --out <dir> --label a|b [--ts-sha <40hex>] (--sdk or env DH_TS_SDK required)');
   }
 
   const dist = join(sdkRoot, 'packages', 'domain-harness', 'dist');
