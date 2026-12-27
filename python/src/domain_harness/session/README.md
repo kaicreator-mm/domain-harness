@@ -92,6 +92,16 @@ python -m pytest -q python/tests/session/
 - 模型请求 `reason` 的非空判定用 ECMAScript trim 空白集合（composition:345）：U+FEFF-only
   判 `MODEL_INVALID_REQUEST`，U+0085(NEL) / U+001C-only 非空放行；字节上限按未裁剪原串
   （RV2-W02-6；模块私有 `_js_trim`，`test_rv2_js_trim.py` 与参照 4 条钉死）。
+- `json_stringify`（_runtime.py；RV-M01-2）与 JS ``JSON.stringify`` 逐字节一致：数字一律经
+  `base._numbers.js_number_to_string`（``1e-7`` 非 ``1e-07``；``-0`` → ``0``）；超安全范围
+  int 先按 binary64 舍入再输出（``2**53+1`` → ``9007199254740992``，溢出到 ±Infinity →
+  ``null``）；对象键按 JS ``ToString``（``True``/``None`` → ``"true"``/``"null"``），规范数组
+  索引键（``"0"``..``"4294967294"``）升序在前、其余按插入序，ToString 重名键保留后写入的值；
+  `_node.py` 的 safeDetail source 字节核算走同一 `_json_object`。TS 侧无独立函数，对应
+  ``JSON.stringify`` 调用点：native-workflow-composition.ts:375-377（stamp）、
+  workflow-managed-node.ts:31/:55/:63/:188/:213/:275（safeDetail）、
+  workflow-managed-runtime.ts:702（deliver 的 65536 上限）。期望值全部取自 Node v22.23.3
+  实测（`test_json_stringify_js.py`）。
 
 ## 与 TS 的已解释差异（含两端行号）
 
@@ -204,12 +214,12 @@ python -m pytest -q python/tests/session/
 
 ## 实测数字
 
-- `python -m pytest -q python/tests/session/` → **411 passed**（含 180 条参照重放），0 警告。
+- `python -m pytest -q python/tests/session/` → **435 passed**（含 180 条参照重放），0 警告。
 - `python -m pytest -q python/validation/oracle/` → **238 passed**。
-- 整树一次收集 → 全绿（版本分支 a9592cd8 的 5274 + 累计净增 60：第三轮 57——新测试文件
-  34+11+6、完整性断言 +2、参照 180 条重放 +4；第四轮 3——VAL-W02FIX-1 节点级负例 1、
-  RV-W02FIX-3 分支用例 2），0 警告。
-- Python 3.12 任务入口 → 411 passed、0 警告。
+- 整树一次收集 → 全绿（版本分支 a9592cd8 的 5274 + 累计净增 84：第三轮 57——新测试文件
+  34+11+6、完整性断言 +2、参照 180 条重放 +4；第四轮 27——VAL-W02FIX-1 节点级负例 1、
+  RV-W02FIX-3 分支用例 2、json_stringify 一致性用例 24），0 警告。
+- Python 3.12 任务入口 → 435 passed、0 警告。
 
 ### 变异自证小表
 
@@ -217,3 +227,6 @@ python -m pytest -q python/tests/session/
 |---|---|---|---|
 | VAL-W02FIX-1 | 停用 `_node.py:557` 的 outstanding 检查 | `test_r2_fixes.py::test_node_run_outstanding_invoke_staled_by_close_attempt` | 1 failed, 408 passed（修复后全绿） |
 | RV-W02FIX-3 | `_resource.py` 的 `is_undefined(self._output_limit)` 改回 `is None` | `test_resource_primitives.py::test_reserve_model_calls_without_output_limit_denied_and_not_charged` | 1 failed, 30 passed（修复后全绿） |
+| RV-M01-2 (a) | 浮点改回 `repr` | `test_json_stringify_js.py::test_json_stringify_float_semantics`（9 个参数） | 9 failed（修复后全绿） |
+| RV-M01-2 (b) | 键序改回插入序 | `test_json_stringify_js.py::test_json_stringify_object_key_rules`、`::test_json_stringify_nested_numbers_and_key_order` | 2 failed（修复后全绿） |
+| RV-M01-2 (c) | int 超范围改回 `str` | `test_json_stringify_js.py::test_json_stringify_int_semantics`（4 个参数） | 4 failed（修复后全绿） |
