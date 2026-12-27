@@ -373,3 +373,31 @@ def test_safe_detail_limit_accounting() -> None:
     assert big["k"] == "y" * 90
     with pytest.raises(RuntimeError, match="WORKFLOW_PROJECTION_LIMIT"):
         safe_detail("z" * 101, 100)
+
+
+# ---------------------------------------------------------------------------
+# RV-W02FIX-3：`WORKFLOW_MODEL_TOKEN_BUDGET` 的「无输出上限」分支必须有用例
+# （resource-control.ts:238 `#outputLimit === undefined || outputTokens > #outputLimit`；
+# `_resource.py` 的对应分支由 RV2-W02-3 起用 `is_undefined(self._output_limit)` 钉住）。
+# 合法账本的 `model` 不带 `maxOutputTokens` → outputLimit 未定义 → 任何 modelCalls charge
+# 一律拒绝且零扣账。此前的用例只钉超限侧（maxOutputTokens: 9 < outputTokens 10）。
+
+def test_reserve_model_calls_without_output_limit_denied_and_not_charged() -> None:
+    limits = {
+        "maxWork": 400000, "maxEvents": 100, "maxActiveScopes": 4,
+        "model": {"maxCalls": 4, "maxRetries": 2},
+    }
+    ledger = WorkflowResourceLedger(10, 10, limits)
+    assert ledger._valid, "model 无 maxOutputTokens 不影响账本合法性"
+    before = ledger.remaining()
+    assert before["modelCalls"] == 4
+    admission = ledger.reserve(object(), CHARGE)
+    assert admission == {"ok": False, "code": "WORKFLOW_MODEL_TOKEN_BUDGET"}
+    assert ledger.remaining() == before, "拒绝不得扣账"
+
+
+def test_reserve_model_charge_allowed_when_output_limit_defined() -> None:
+    """对照侧：model 带 maxOutputTokens 且 charge 不超限 → 正常出票（护栏，防止一刀切）。"""
+    ledger = WorkflowResourceLedger(10, 10, LIMITS)
+    admission = ledger.reserve(object(), CHARGE)
+    assert admission["ok"] is True
