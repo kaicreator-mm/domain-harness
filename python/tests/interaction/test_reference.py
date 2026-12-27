@@ -21,10 +21,10 @@ REFERENCE_PATH = INTERACTION_TESTS_DIR / "reference" / "ts-record-a.jsonl"
 REFERENCE_B_PATH = INTERACTION_TESTS_DIR / "reference" / "ts-record-b.jsonl"
 DOUBLES_PATH = INTERACTION_TESTS_DIR / "ts" / "doubles.json"
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
-EXPECTED_CASES = 217
+EXPECTED_CASES = 226
 EXPECTED_FAMILIES = {
-    "protocol-boundary": 77,
-    "clarification-fields": 60,
+    "protocol-boundary": 83,
+    "clarification-fields": 63,
     "clarification-validate": 18,
     "interaction-submit": 40,
     "interactive-recognition": 22,

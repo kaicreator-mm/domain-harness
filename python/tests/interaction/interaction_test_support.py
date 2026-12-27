@@ -971,6 +971,25 @@ def _clarification_fixture(case: str) -> tuple:
         def throwing_project(_observation: Any) -> dict[str, Any]:
             raise RuntimeError("secret")
         return ({ "complete": True, "items": [_unknown_item("x", "NO_ACCEPTED_ORIGIN", [_known("default", "v")])] }, _select_next(), _template(), [{**_string_field("x"), "projectPrefill": throwing_project}])
+    if case == "clarification-fields/build-choice-comparison-null-invalid-mapping":
+        return (
+            _missing_evidence(), _select_next(), _template(),
+            [_empty_choice_field("x", {"candidates": {"current": {"scope": "tenant-a", "revision": "r1"},
+              "result": {"status": "available", "complete": True, "scope": "tenant-a", "revision": "r1",
+              "options": [{"id": "a", "label": "A"}], "comparison": None}}})],
+        )
+    if case == "clarification-fields/prefill-projectprefill-null-failed":
+        return (
+            {"complete": True, "items": [_unknown_item("x", "NO_ACCEPTED_ORIGIN", [_known("default", "v")])]},
+            _select_next(), _template(),
+            [{**_string_field("x"), "projectPrefill": None}],
+        )
+    if case == "clarification-fields/prefill-projected-null-failed":
+        return (
+            {"complete": True, "items": [_unknown_item("x", "NO_ACCEPTED_ORIGIN", [_known("default", "v")])]},
+            _select_next(), _template(),
+            [{**_string_field("x"), "projectPrefill": lambda _observation: None}],
+        )
     if case == "clarification-fields/prefill-source-bom-only-failed":
         return (
             {"complete": True, "items": [_unknown_item("x", "NO_ACCEPTED_ORIGIN", [_known("default", "v")])]},

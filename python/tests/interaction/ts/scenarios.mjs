@@ -679,6 +679,12 @@ const protocolCases = [
   readCase('read-response-string-utf16-emoji-within-bounds', { ...envelopeOf('intent-1', 2, 'fields'), action: 'submit', values: { emoji: '\u{1F600}' } }, emojiSpec(2, 4)),
   readCase('read-response-string-utf16-emoji-over-max', { ...envelopeOf('intent-1', 2, 'fields'), action: 'submit', values: { emoji: 'a\u{1F600}bc' } }, emojiSpec(2, 4)),
   readCase('read-response-string-utf16-emoji-under-min', { ...envelopeOf('intent-1', 2, 'fields'), action: 'submit', values: { emoji: '\u{1F600}' } }, emojiSpec(3, 4)),
+  promptThrowCase('make-prompt-string-minlength-null', { decisionKey: 'goal', title: 'T', actions: ['submit'], fields: [{ id: 'x', kind: 'string', label: 'X', minLength: null }] }, 'i', 1),
+  promptThrowCase('make-prompt-number-min-null', { decisionKey: 'goal', title: 'T', actions: ['submit'], fields: [{ id: 'x', kind: 'number', label: 'X', min: null }] }, 'i', 1),
+  promptThrowCase('make-prompt-choice-comparison-null', { decisionKey: 'goal', title: 'T', actions: ['submit'], fields: [{ id: 'x', kind: 'choice', label: 'X', completeness: 'complete', options: [{ id: 'a', label: 'A' }], comparison: null }] }, 'i', 1),
+  promptThrowCase('make-prompt-prefill-null', { decisionKey: 'goal', title: 'T', actions: ['submit'], fields: [{ id: 'x', kind: 'number', label: 'X', prefill: null }] }, 'i', 1),
+  promptThrowCase('make-prompt-description-null', { decisionKey: 'goal', title: 'T', description: null, actions: ['submit'], fields: [] }, 'i', 1),
+  promptThrowCase('make-prompt-required-null', { decisionKey: 'goal', title: 'T', actions: ['submit'], fields: [{ id: 'x', kind: 'boolean', label: 'X', required: null }] }, 'i', 1),
 
   dataCase('response-data-plain-passthrough', { intentId: 'i', revision: 1, decisionKey: 'd', action: 'submit', values: { a: 'x', b: 2 } }),
   dataCase('response-data-extra-key', { intentId: 'i', action: 'no-fit', junk: 1 }),
@@ -866,6 +872,15 @@ const clarificationCases = [
   buildCodeCase('prefill-throws-rejected', () => [
     { complete: true, items: [unknownItem('x', 'NO_ACCEPTED_ORIGIN', [known('default', 'v')])] }, selectNext(), template(),
     [{ ...stringField('x'), projectPrefill: () => { throw new Error('secret'); } }]]),
+  buildCodeCase('build-choice-comparison-null-invalid-mapping', () => [
+    missingEvidence(), selectNext(), template(),
+    [emptyChoiceField('x', { candidates: { current: { scope: 'tenant-a', revision: 'r1' }, result: { status: 'available', complete: true, scope: 'tenant-a', revision: 'r1', options: [{ id: 'a', label: 'A' }], comparison: null } } })]]),
+  buildCodeCase('prefill-projectprefill-null-failed', () => [
+    { complete: true, items: [unknownItem('x', 'NO_ACCEPTED_ORIGIN', [known('default', 'v')])] }, selectNext(), template(),
+    [{ ...stringField('x'), projectPrefill: null }]]),
+  buildCodeCase('prefill-projected-null-failed', () => [
+    { complete: true, items: [unknownItem('x', 'NO_ACCEPTED_ORIGIN', [known('default', 'v')])] }, selectNext(), template(),
+    [{ ...stringField('x'), projectPrefill: () => null }]]),
   buildCodeCase('prefill-source-bom-only-failed', () => [
     { complete: true, items: [unknownItem('x', 'NO_ACCEPTED_ORIGIN', [known('default', 'v')])] }, selectNext(), template(),
     [{ ...stringField('x'), projectPrefill: () => ({ value: 'v', source: '\uFEFF' }) }]]),

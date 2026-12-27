@@ -36631,5 +36631,167 @@
     ]
    ]
   }
+ },
+ "protocol-boundary/make-prompt-string-minlength-null": {
+  "note": "packages/domain-harness/src/interaction-protocol.ts:168 f.minLength !== undefined (null !== undefined) && !size(null) -> invalid()\uff1b\u7b2c\u4e00\u8f6e Python \u7528 is not None \u628a null \u5f53\u7f3a\u5931\u653e\u884c\uff08RV-I02-1 #1\uff09\u3002",
+  "kind": "throw",
+  "value": {
+   "t": "err",
+   "v": {
+    "name": "Error",
+    "message": "INTERACTION_INVALID_DATA",
+    "fields": []
+   }
+  }
+ },
+ "protocol-boundary/make-prompt-number-min-null": {
+  "note": "packages/domain-harness/src/interaction-protocol.ts:172 f.min !== undefined && !finite(null) -> invalid()\uff1b\u540c\u4e0a null !== undefined\u3002",
+  "kind": "throw",
+  "value": {
+   "t": "err",
+   "v": {
+    "name": "Error",
+    "message": "INTERACTION_INVALID_DATA",
+    "fields": []
+   }
+  }
+ },
+ "protocol-boundary/make-prompt-choice-comparison-null": {
+  "note": "packages/domain-harness/src/interaction-protocol.ts:186 f.comparison !== undefined -> list(null) -> invalid()\uff1bnull \u662f\u663e\u5f0f\u63d0\u4f9b\u7684\u503c\u3002",
+  "kind": "throw",
+  "value": {
+   "t": "err",
+   "v": {
+    "name": "Error",
+    "message": "INTERACTION_INVALID_DATA",
+    "fields": []
+   }
+  }
+ },
+ "protocol-boundary/make-prompt-prefill-null": {
+  "note": "packages/domain-harness/src/interaction-protocol.ts:196 f.prefill !== undefined -> keys(null) -> object(null) \u5931\u8d25 -> invalid()\u3002",
+  "kind": "throw",
+  "value": {
+   "t": "err",
+   "v": {
+    "name": "Error",
+    "message": "INTERACTION_INVALID_DATA",
+    "fields": []
+   }
+  }
+ },
+ "protocol-boundary/make-prompt-description-null": {
+  "note": "packages/domain-harness/src/interaction-protocol.ts:155 raw.description !== undefined && typeof raw.description !== string -> null \u5224\u975e string -> invalid()\uff08\u4e24\u7aef\u672c\u6765\u4e00\u81f4\uff0c\u9489\u4f4f\uff09\u3002",
+  "kind": "throw",
+  "value": {
+   "t": "err",
+   "v": {
+    "name": "Error",
+    "message": "INTERACTION_INVALID_DATA",
+    "fields": []
+   }
+  }
+ },
+ "protocol-boundary/make-prompt-required-null": {
+  "note": "packages/domain-harness/src/interaction-protocol.ts:163 f.required !== undefined && typeof f.required !== boolean -> null \u5224\u975e boolean -> invalid()\uff08\u4e24\u7aef\u672c\u6765\u4e00\u81f4\uff0c\u9489\u4f4f\uff09\u3002",
+  "kind": "throw",
+  "value": {
+   "t": "err",
+   "v": {
+    "name": "Error",
+    "message": "INTERACTION_INVALID_DATA",
+    "fields": []
+   }
+  }
+ },
+ "clarification-fields/build-choice-comparison-null-invalid-mapping": {
+  "note": "packages/domain-harness/src/standard-clarification.ts:71 field.comparison !== undefined -> null \u5224\u4e3a\u5df2\u63d0\u4f9b -> INVALID_MAPPING\uff1b\u7b2c\u4e00\u8f6e Python _present \u628a null \u5f53\u7f3a\u5931\uff08RV-I02-1 #6\uff09\u3002",
+  "kind": "return",
+  "value": {
+   "t": "obj",
+   "v": [
+    [
+     "status",
+     {
+      "t": "str",
+      "v": "failed"
+     }
+    ],
+    [
+     "reason",
+     {
+      "t": "str",
+      "v": "INVALID_MAPPING"
+     }
+    ],
+    [
+     "frozen",
+     {
+      "t": "bool",
+      "v": true
+     }
+    ]
+   ]
+  }
+ },
+ "clarification-fields/prefill-projectprefill-null-failed": {
+  "note": "packages/domain-harness/src/standard-clarification.ts:84 binding.projectPrefill !== undefined -> null \u5224\u4e3a\u5df2\u63d0\u4f9b -> \u8c03\u7528 null \u629b TypeError -> catch -> PREFILL_FAILED\uff08RV-I02-1 #7\uff09\u3002",
+  "kind": "return",
+  "value": {
+   "t": "obj",
+   "v": [
+    [
+     "status",
+     {
+      "t": "str",
+      "v": "failed"
+     }
+    ],
+    [
+     "reason",
+     {
+      "t": "str",
+      "v": "PREFILL_FAILED"
+     }
+    ],
+    [
+     "frozen",
+     {
+      "t": "bool",
+      "v": true
+     }
+    ]
+   ]
+  }
+ },
+ "clarification-fields/prefill-projected-null-failed": {
+  "note": "packages/domain-harness/src/standard-clarification.ts:89 projected !== undefined -> null \u5224\u4e3a\u5df2\u63d0\u4f9b -> \u8bfb null.source \u629b TypeError -> catch -> PREFILL_FAILED\uff08RV-I02-1 #8\uff09\u3002",
+  "kind": "return",
+  "value": {
+   "t": "obj",
+   "v": [
+    [
+     "status",
+     {
+      "t": "str",
+      "v": "failed"
+     }
+    ],
+    [
+     "reason",
+     {
+      "t": "str",
+      "v": "PREFILL_FAILED"
+     }
+    ],
+    [
+     "frozen",
+     {
+      "t": "bool",
+      "v": true
+     }
+    ]
+   ]
+  }
  }
 }

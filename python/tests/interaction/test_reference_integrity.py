@@ -17,14 +17,14 @@ DOUBLES_PATH = INTERACTION_TESTS_DIR / "ts" / "doubles.json"
 MANUAL_PATH = INTERACTION_TESTS_DIR / "manual" / "expectations.json"
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
 EXPECTED_FAMILIES = {
-    "protocol-boundary": 77,
-    "clarification-fields": 60,
+    "protocol-boundary": 83,
+    "clarification-fields": 63,
     "clarification-validate": 18,
     "interaction-submit": 40,
     "interactive-recognition": 22,
 }
 EXPECTED_CASES = sum(EXPECTED_FAMILIES.values())
-EXPECTED_MANUAL_TOTAL = 217
+EXPECTED_MANUAL_TOTAL = 226
 
 
 def _whitelist() -> dict[str, set[str]]:
@@ -76,7 +76,7 @@ def test_every_manual_expectation_matches_ts_reference() -> None:
 def test_throw_records_are_interaction_invalid_data_errors() -> None:
     loaded = load_records(REFERENCE_DIR / "ts-record-a.jsonl", whitelist=_whitelist())
     throws = {r.case: r.expected.value for r in loaded if r.expected.kind == "throw"}
-    assert len(throws) == 58
+    assert len(throws) == 64
     for case, value in throws.items():
         assert value["t"] == "err", case
         assert value["v"]["name"] == "Error", case
