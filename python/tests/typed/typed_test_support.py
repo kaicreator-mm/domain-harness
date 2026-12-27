@@ -151,9 +151,10 @@ class _FakeAdapter:
             "responseBytes": raw_limits.get("responseBytes"),
             "timeoutMs": raw_limits.get("timeoutMs"),
         }
-        semantics = spec.get("scoreSemantics")
-        if not _is_oracle_undefined(semantics):
-            self.scoreSemantics = semantics
+        # HYG2：TS 展开按「键存在」透传（{...adapterFields}），显式 null 是已声明的非法语义
+        # → 元素构造期拒绝；只有键缺失才不设属性（`=== undefined` 豁免）。
+        if "scoreSemantics" in spec:
+            self.scoreSemantics = spec["scoreSemantics"]
         infer_spec = spec.get("infer")
         if not _is_oracle_undefined(infer_spec):
             self._infer_spec = infer_spec

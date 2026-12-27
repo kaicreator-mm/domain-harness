@@ -11,6 +11,7 @@ from typing import Any, Callable
 
 import pytest
 from domain_harness.base import UNDEFINED, is_finite
+from domain_harness.base._sentinel import is_undefined
 
 from domain_harness.typed import (
     TYPED_DECISION_CANCELLED,
@@ -754,7 +755,7 @@ class LenientSemantics(TypedDecisionElement):
     """变异一：未声明语义也放行带分结果。"""
 
     def _classify(self, value: Any, candidates: Any, semantics: str | None) -> dict[str, Any] | None:
-        return super()._classify(value, candidates, semantics if semantics is not None else "lenient-v1")
+        return super()._classify(value, candidates, semantics if not is_undefined(semantics) else "lenient-v1")
 
 
 class AnyCandidate(TypedDecisionElement):
@@ -830,7 +831,7 @@ class UncappedTimeout(TypedDecisionElement):
                 or not _is_positive(limits.get("requestBytes")) \
                 or not _is_positive(limits.get("responseBytes")) \
                 or not _is_positive(limits.get("timeoutMs")) \
-                or (semantics is not None and not self._is_id(semantics)):
+                or (not is_undefined(semantics) and not self._is_id(semantics)):
             raise TypedDecisionAdapterInvalidError()
         self._adapter = _FrozenAdapter(
             id=adapter.id, revision=adapter.revision,
@@ -1136,7 +1137,7 @@ class UnfrozenLimits(TypedDecisionElement):
                 or not _is_positive(limits.get("responseBytes")) \
                 or not _is_positive(limits.get("timeoutMs")) \
                 or limits.get("timeoutMs") > 2147483647 \
-                or (semantics is not None and not self._is_id(semantics)):
+                or (not is_undefined(semantics) and not self._is_id(semantics)):
             raise TypedDecisionAdapterInvalidError()
         self._adapter = _FrozenAdapter(
             id=adapter.id, revision=adapter.revision, limits=limits,

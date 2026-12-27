@@ -129,7 +129,14 @@ class LoopbackHarness:
             "/status": {"status": 200, "body": "ok"},
         }
         headers_in = request_spec.get("headers") if isinstance(request_spec, dict) else None
-        keys = headers_in.keys() if isinstance(headers_in, dict) else []
+        # TS `Object.keys(requestSpec?.headers ?? {})`：record 取键名，数组取下标（"0"/"1"…）
+        # ——sequence 形式的被观察键因此是下标而非头部名（HYG2-A4 的 TS 对照在此钉住）。
+        if isinstance(headers_in, dict):
+            keys = list(headers_in.keys())
+        elif isinstance(headers_in, list):
+            keys = [str(i) for i in range(len(headers_in))]
+        else:
+            keys = []
         self.watched_keys = sorted(
             k.lower() for k in keys
             if k.lower() not in ("host", "connection", "content-length")

@@ -880,6 +880,34 @@ const cases = [
       return await kernel.execute(() => 1);
     },
   },
+  {
+    // HYG2（CTRL-OBS-10）：`core.Init === undefined`（kernel-lifecycle.ts:142）只豁免缺失；
+    // 显式 null 走 `new core.Init()`（:143）→ TypeError('core.Init is not a constructor') →
+    // start 的 catch 记 DH_KDP_UNHANDLED（kernel-lifecycle.ts:121-131）→ aclose → 重抛。
+    case: 'lifecycle/init-null-start-rejects-typeerror',
+    input: [],
+    doubles: lfDoubles(),
+    run: async (api, _args, ctx) => {
+      const cores = [{ packageMeta: { id: 'kdp', role: 'core', order: 0 }, Init: null }];
+      const kernel = new api.KernelLifecycle(cores, defLogger(ctx));
+      await kernel.start({ appId: 'hyg2-init-null' });
+      return 'unreachable';
+    },
+  },
+  {
+    // HYG2：`logger: LifecycleLogger = console`（kernel-lifecycle.ts:110）参数默认值只替换
+    // undefined；显式 null 保留 → log() 里 this.logger.error 抛错被 :285-290 try/catch 吞掉 →
+    // init 失败与 exit 失败都静默，只有 trace/fx 落双，原始 err 照常重抛。
+    case: 'lifecycle/logger-null-silent',
+    input: [],
+    doubles: lfDoubles(),
+    run: async (api, _args, ctx) => {
+      const cores = [tracedCore(ctx, 'bad', 0, { failInit: true, initMessage: 'init boom', failExit: true, exitMessage: 'exit boom' })];
+      const kernel = new api.KernelLifecycle(cores, null);
+      await kernel.start({ appId: 'hyg2-logger-null' });
+      return 'unreachable';
+    },
+  },
 ];
 
 export const scenarios = [

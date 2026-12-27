@@ -23,13 +23,14 @@
 ## 2. 逐行对齐的 TS 语义（对应 `kernel-lifecycle.ts` 行号）
 
 - **构造与阶段**：`created → starting → running → stopping → stopped`。保存 `cores` 引用、浅拷贝后按 `packageMeta.order` **数值升序稳定排序**（`sorted(list(self._cores), key=...)`，Python Timsort 稳定且不改原列表顺序）。
+- **可选字段「键缺失 ≠ `null`」（HYG2，CTRL-OBS-10）**：`core.Init === undefined`（`kernel-lifecycle.ts:142`）只豁免缺失/undefined；显式 null（Python `None`）是「已提供的非法工厂」，照 TS `new core.Init()`（`:143`）的失败形态抛 `TypeError: core.Init is not a constructor`（Node v22.23.3 实测），经 `start` 的兜底记 `DH_KDP_UNHANDLED` 后原样重抛；`init_factory` 别名仅在 Init 缺失时生效（Python 特有扩展）。`logger` 参数默认值 `= console`（`:110`）只替换 undefined：显式 null 保留为空记录器，`log()` 里的属性失败被 `:285-290` 的 try/except 吞掉 → 全程静默（init 失败与 Exit 失败的日志都不落、原始错误照常重抛）。TS 声明为 void 的宿主回调不受此条影响（Controller 裁定）。参照：`lifecycle/init-null-start-rejects-typeerror`、`lifecycle/logger-null-silent` + 语义测试 `test_hyg2_null_shapes.py`。
 - **`start`（TS 114–132）**：阶段非 `created` 立即返回携带普通 `Error('Domain App lifecycle can only start once')`（`name='Error'`、无自有可枚举额外字段）的已拒绝 awaitable，不登记 `initFlight` 也不记日志。阶段置 `starting` 后立即登记 `initFlight`（`startCores` 任务），随后返回外层受保护 flight。`startCores` 构造 `initContext = {**context, "enter": ...}`（覆盖伪造的 `context.enter`），每轮循环**先 `ensureStarting()` 再检查 `Init` 是否缺省**，再调用零参工厂构造 Element 并 `await enter(...)`；循环结束再次 `ensureStarting()` 后才置 `running`。
 - **启动失败兜底**：非 `LifecycleClosingError` 的异常先记一条 `DH_KDP_UNHANDLED`/`init`（固定 message `A Core Init raised an unhandled error`），随后 `await self.aclose()`，再抛出**原异常对象**（`is` 身份不变）。`LifecycleClosingError` 不记 `UNHANDLED` 日志。`new Init()` 构造期抛错发生在 `enter` 之前，该包从未进入栈，**零清理**；`start` 抛错发生在压栈之后，该包**会收到 Exit**。
 - **`enter`（TS 153–184）**：只在 `starting` 接受，否则返回拒绝 `LifecycleClosingError`。`component_id` 按 TS `??` 语义处理：`None`、`UNDEFINED` 或省略时回退到 `type(element).__name__`。ID 用 `re.fullmatch(r"[a-zA-Z0-9._-]{1,100}", ...)` 校验（与 JS `/^[a-zA-Z0-9._-]{1,100}$/u` 一致，均拒绝尾随换行），不匹配记为 `'unknown-component'`（只影响日志标识，不阻止进入）。**先压入 `entered`（`index = len(entered)`）再同步调用 `element.start(context)`**，同步抛错转为被拒绝的 flight；所有在途 flight 登记在 `pending` 并在收敛回调中移除。
 - **`execute`（TS 190–213）**：非 `running` 直接拒绝 `LifecycleClosingError` 且不调用 `business`。业务返回值（包括 `UNDEFINED`、`None`、`0`、`False`、`-0.0`、六态结果字典、`DurableReply` 类字典等任意普通对象）原样返回；业务抛错记入一条 `DH_KDP_UNHANDLED`/`business`（固定 message `An unhandled business execution error reached KDP`，不带任何可选字段）后原样重抛原异常对象，不包装成六态。`execute` 本身不触发 Exit。
 - **`run`（TS 216–223）**：`await start(context)` 在 `try` 之外；随后 `try: return await execute(business)` `finally: await aclose()`。因此启动失败时业务不执行，业务失败时 Exit 已在 `run` 拒绝前执行完。
 - **关闭屏障 `aclose()`（TS 229–275）**：普通 `def`，首次调用**同步**把阶段置为 `stopping`（先于任何 Exit 钩子），并缓存同一个 `_exit_flight`；重复/重入调用返回**同一个对象**（`k.aclose() is k.aclose()`），不产生第二次 Exit。`closeEntered` 依次：吞掉 `initFlight` 异常地等待其收敛 → 循环 `while pending` 用 `asyncio.wait` 等待全部在途 Init 收敛 → 循环 `while business_flights` 等待全部已登记业务体（注意等的是业务体 flight 而非外层 `run` 的 finally，避免自等死锁）→ 按进入栈**逆序**遍历并用 `id(element)` 身份集合去重（同一实例只释放一次，不同但 `__eq__` 相等的实例各自释放；同实例多次进入时以最高 `entryIndex` 的那次记录执行 Exit）→ Exit 抛错记 `DH_KDP_EXIT_FAILED`/`exit` 并继续 → 清空 `entered` → `finally` 置 `stopped`。
-- **`log`（TS 277–288）**：`logger.error` 同步抛错被吞掉；若返回 awaitable（协程或 `Future`），仅安排/挂接异常消费回调而不阻塞主流程，拒绝被观察吞掉，绝不覆盖主异常或阻断 Exit。缺省 logger 对应写 `sys.stderr` 的 `_ConsoleLogger`（对应 TS `console`）。
+- **`log`（TS 277–288）**：`logger.error` 同步抛错被吞掉；若返回 awaitable（协程或 `Future`），仅安排/挂接异常消费回调而不阻塞主流程，拒绝被观察吞掉，绝不覆盖主异常或阻断 Exit。缺省 logger 对应写 `sys.stderr` 的 `_ConsoleLogger`（对应 TS `console`；HYG2：该缺省只替换 undefined/省略，显式 `None` 保留为 null 记录器并全程静默）。
 
 ## 3. 与 TS 的已解释差异清单
 
@@ -56,7 +57,7 @@
 
 ### 5.1 场景与替身
 
-- `python/tests/lifecycle/ts/scenarios.mjs` 导出 `scenarios = [{ name: 'lifecycle', cases: [...36 个用例...] }]`，case 名形如 `lifecycle/<slug>`，覆盖：Order 稳定升序/并列保持输入序、跳过无 Init、空包列表、`context` 浅拷贝与 `enter` 覆盖、组件 ID 清洗边界、构造函数失败零清理 vs `start` 失败有 Exit、异步 Init 富字段错误透传、嵌套子 `enter` 失败、三个包第二个初始化失败并并发关闭（L3 卡片原文验收）、启动挂起时并发关闭拒绝 `LifecycleClosingError` 且无 `UNHANDLED`、在途 Init 阻塞关闭完成、并行直接依赖失败后孙组件 `enter` 拒绝、并发多业务与关闭屏障、外部关闭等待失败业务保留主因、多个 Exit 失败继续清理与脱敏、重入/重复关闭单次释放、同一实例重复进入只释放一次、可选 Exit 缺失、二次 `start`、关闭后 `start` 与 `execute`、非 `running` 拒绝且不调用业务、`execute` 错误透传与业务日志、`undefined`/`null`/`UNKNOWN` 原样返回、并发多次 `execute` 各自错误与各自日志、`run` 正常/失败路径、四种 logger 故障隔离（同步抛错、异步拒绝、永不 resolve）、`undefined`/`null` 组件 ID 回退类名、`packageMeta.id` 清洗、负数/小数 order、非 `starting` 阶段 `ctx.enter` 拒绝。
+- `python/tests/lifecycle/ts/scenarios.mjs` 导出 `scenarios = [{ name: 'lifecycle', cases: [...38 个用例...] }]`，case 名形如 `lifecycle/<slug>`，覆盖：Order 稳定升序/并列保持输入序、跳过无 Init、空包列表、`context` 浅拷贝与 `enter` 覆盖、组件 ID 清洗边界、构造函数失败零清理 vs `start` 失败有 Exit、异步 Init 富字段错误透传、嵌套子 `enter` 失败、三个包第二个初始化失败并并发关闭（L3 卡片原文验收）、启动挂起时并发关闭拒绝 `LifecycleClosingError` 且无 `UNHANDLED`、在途 Init 阻塞关闭完成、并行直接依赖失败后孙组件 `enter` 拒绝、并发多业务与关闭屏障、外部关闭等待失败业务保留主因、多个 Exit 失败继续清理与脱敏、重入/重复关闭单次释放、同一实例重复进入只释放一次、可选 Exit 缺失、二次 `start`、关闭后 `start` 与 `execute`、非 `running` 拒绝且不调用业务、`execute` 错误透传与业务日志、`undefined`/`null`/`UNKNOWN` 原样返回、并发多次 `execute` 各自错误与各自日志、`run` 正常/失败路径、四种 logger 故障隔离（同步抛错、异步拒绝、永不 resolve）、`undefined`/`null` 组件 ID 回退类名、`packageMeta.id` 清洗、负数/小数 order、非 `starting` 阶段 `ctx.enter` 拒绝。
 - **替身**：`ts/doubles.json` 只登记 A01 内置白名单中的 3 项（`recording-log`、`effect-counter`、`fault-at`），参数定义与 A01 `scenarios/doubles.json` 完全一致；所有场景记录实际使用的角色只有 `log`（`recording-log`，既作 `logger` 接收器记录 `['log', TV(record)]`，也记 `trace` 因果标签）与 `fx`（`effect-counter`，记录 `<id>:start`、`<id>:exit`、日志次数等计数），没有任何族级新增替身，两端都由 `makeContext` / `dh_oracle.doubles.Context` 原生构造。
 
 ### 5.2 录制顺序与双录一致
@@ -68,25 +69,28 @@
   4. `0925c3c3`：按 `README.md` §7 / `PROTOCOL.md` §7.3 协议，在单独提交中修正该条手工期望并在 `note` 末尾追加 `CORRECTION:`（说明初稿漏算第二次 `ctx.enter` 仍会在 `kernel-lifecycle.ts:172` 执行 `start`），重录仅更新内嵌 `manual` 与 `digest`。已用脚本逐条比较重录前后全部 36 条 `expected`：**`expected` 与 `552aaa54` 完全一致（True）**。最终 `manifest` 经 `dh_oracle.manifest.verify_manifest` 校验通过：`equal=True`、`manual_total=33`、`manual_mismatch=0`。
   5. `3a14df58`：提交 `python/src/domain_harness/lifecycle/` 实现（先于测试里程碑提交）。
   6. `2f48805a`：提交全部 pytest 测试与类型样例（随后文档提交在分支末端）。
-- 36 条记录中 `kind == 'return'` 25 条、`kind == 'throw'` 11 条（含二次 `start` 的普通 `Error`、透传业务 `Error`/`TypeError` 富字段、Init 根因等）；33 条带 `manual` 的记录全部与 TS 观察及 Python 候选观察一致（`diff_manual` 与 `diff_observation` 均 0 diff）。
+  7. HYG2 轮（两步协议）：A `75646549`（2 条 null 形态用例 `lifecycle/init-null-start-rejects-typeerror`、`lifecycle/logger-null-silent` + 初版手工期望 + `scenario_scripts.py` 镜像，先于录制、不动 `reference/`）→ B `e2a5cfe8`（两个独立 Node v22.23.3 进程各录一次）。38 条记录（a/b sha256 `daec2293dcda2d4f7f6f8d24937af7845e8ccd3e52cdbe0acb72f393600c1eb1` 逐字节一致），原 36 条按 id 逐字节相同、相对顺序不变（比对脚本核实），新 2 条整块追加在族尾；`dh_oracle.manifest`：`equal=True`、`manual_total=35`、`manual_mismatch=0`（两条初版手工期望即中）。
+- 38 条记录中 `kind == 'return'` 25 条、`kind == 'throw'` 13 条（含二次 `start` 的普通 `Error`、透传业务 `Error`/`TypeError` 富字段、Init 根因、HYG2 的 `core.Init is not a constructor` 与 logger-null 的 init 失败等）；35 条带 `manual` 的记录全部与 TS 观察及 Python 候选观察一致（`diff_manual` 与 `diff_observation` 均 0 diff）。
 - 测试驱动方式：不依赖 `testkit.py`（本模块自带 `helpers.py`，沿用裸名/相对导入约定），也不从 `conftest` 导入任何名字；路径常量与 `decode → Context(record.doubles) → observe → diff_observation` 四步驱动写在 `python/tests/lifecycle/helpers.py`，辅助导入全部用包内相对导入。
 
 ## 6. 测试覆盖与变异自检
 
-验证入口 `python -m pytest -q python/tests/lifecycle/` 共 **88** 项测试（默认运行零警告）：
+验证入口 `python -m pytest -q python/tests/lifecycle/` 共 **100** 项测试（默认运行零警告；`--collect-only -q` 实测：基线 89（含 `test_close_init_flight.py` 1 条）+ 参照重放 2 + 语义测试 8 + families 直方图交叉核对 1 = 100）：
 
 | 测试文件 | 用例数 | 覆盖重点 |
 |---|---:|---|
-| `test_reference.py` | 43 | 36 条 TS 参照逐字段驱动（每条同时断言 `diff_observation == []`、`diff_manual == []` 与 `recwarn` 为空、无 `asyncio` 错误日志），外加 7 项账本/manifest/双录一致/白名单/域不变量/8 类篡改定位测试 |
+| `test_reference.py` | 46 | 38 条 TS 参照逐字段驱动（每条同时断言 `diff_observation == []`、`diff_manual == []` 与 `recwarn` 为空、无 `asyncio` 错误日志），外加 8 项账本/manifest/双录一致/白名单/域不变量/8 类篡改定位/**families 直方图交叉核对**测试 |
+| `test_hyg2_null_shapes.py` | 8 | HYG2 字段级「键缺失 ≠ null」：非构造器 Init（null/原始值）V8 同文案 TypeError、缺 Init 跳过对照组、null 记录器保留性白盒断言与缺省 console 对照、null logger 端到端静默 + 原始错误重抛 |
 | `test_lifecycle.py` | 19 | 手工期望行为测试（L3 三包并发关闭、同步阶段屏障与同一 close 对象、二次启动三阶段拒绝、构造失败 vs `start` 失败、Exit 日志精确键集合与无凭据、`__eq__` 相同但不同实例均释放而同一实例只释放一次、可选/非可调用 Exit、迟到/退出中 `enter` 拒绝、未 `await` 子 `enter` 由 `pending` 屏障抽干、多并发业务错误与 `0`/`False`/`""` 透传、六态与独立通道原对象返回、`run` 清理后才传播、异步上下文释放与异常传播、四种 logger 故障不掩盖不阻塞且零未检索异常、dataclass/`init_factory` 包形态与顺序、ID 边界与回退、多业务一失败时关闭等待其余业务、context 浅拷贝与伪造 `enter` 覆盖） |
 | `test_cancellation.py` | 8 | README §3.5 取消隔离承诺（`start`/`aclose`/`execute`/`run` 四个 flight 各一条：等待者被 `Task.cancel()` 只取消自己的代理，共享 Task 未取消、阶段走到 `running`/`stopped`、Exit 顺序不变、同步阶段前缀保持；`asyncio.wait_for(k.start(...))` 超时后内核仍可 `execute`/`aclose`；多等待者一个取消其余拿到同一结果对象/同一异常原对象且日志只记一次；完全放弃返回的 awaitable 六种形态零未检索异常报告，敏感性自证见下） |
 | `test_surface.py` | 12 | API.tsv 8 行 `api_members` 与 `inventory.json` 成员/可选性/源码行号核对、`get_type_hints` 与 `__annotations__` 类型成员、`Literal`/`NotRequired`/`__required_keys__`/`__optional_keys__`、awaitable 实际调用、`async with`、隔离子进程（`-I -B` + `PYTHONDONTWRITEBYTECODE=1`）导入审计无网络/子进程/写文件副作用及独立运行 |
 | `test_guards.py` | 4 | 本模块两目录占位/警告过滤记号零命中自检（自检文件内记号用拼接片段构造，文件本身也不含字面记号）、无 `conftest`/`testkit` 导入与裸名辅助导入、`__init__.py`/`.gitattributes`、运行源码无 `dh_oracle`/第三方导入 |
 | `test_typing_assertions.py` | 1 | 执行 `typing_assertions.py`（`assert_type` ≥ 15 处、8 个公开名全引用）并 AST 核对 |
+| `test_close_init_flight.py` | 1 | VAL-B01-1：`_close_entered` 必须先 `await _init_flight` 收敛再排空 `_pending` 进入 Exit——「只排空 `_pending`」的弱化实现下 exit trace 会抢在 init 收敛/`UNHANDLED` 日志之前，本用例失败；同时钉住 C 从未进入、start 以原异常对象结束、关闭屏障共享同一退出 awaitable、零警告与零事件循环异常上报 |
 | `test_wheel_lifecycle.py` | 1 | 离线 `--no-isolation` 构建 wheel，检查含全部 lifecycle 文件与 `py.typed`、不含 `dh_oracle` 或测试文件，解压到独立目录在 `-I -B` 子进程中脱离源码树运行生命周期 |
-| **合计** | **88** | |
+| **合计** | **100** | |
 
-此外在仓库外的临时目录对 `_kernel.py` 做了 11 个故障变异自检（取消同步 `stopping` 置位、正向而非逆序 Exit、把 `LifecycleClosingError` 也记为 `UNHANDLED`、业务日志塞 `None` 可选键、把错误原文写进 init 日志 message、去掉 `disposed` 去重、不等待 `business_flights`、降序排序、`enter` 失败不压栈、二次 `start` 抛 `LifecycleClosingError`、按 `hash` 而非身份去重）：**11/11 全部被现有测试杀死**（每个变异除触发自拷贝环境缺文件的账本路径外，均至少使 1 个以上行为或参照用例失败）。B01-r2 另对 `_Flight.__await__` 做了第 12 个变异自证——还原为修复前的直接委托 `return self._ensure().__await__()`（等待者取消经 `_fut_waiter` 链传染共享 Task）：`test_cancellation.py` 8 项中 7 项失败、全部命中「共享 Task 未取消/其余等待者拿到同一结果/同一异常原对象」的隔离断言（唯一通过的 abandoned 用例不含取消路径，符合预期），其余 81 项不受影响；验证后已还原，工作树无残留。
+此外在仓库外的临时目录对 `_kernel.py` 做了 11 个故障变异自检（取消同步 `stopping` 置位、正向而非逆序 Exit、把 `LifecycleClosingError` 也记为 `UNHANDLED`、业务日志塞 `None` 可选键、把错误原文写进 init 日志 message、去掉 `disposed` 去重、不等待 `business_flights`、降序排序、`enter` 失败不压栈、二次 `start` 抛 `LifecycleClosingError`、按 `hash` 而非身份去重）：**11/11 全部被现有测试杀死**（每个变异除触发自拷贝环境缺文件的账本路径外，均至少使 1 个以上行为或参照用例失败）。B01-r2 另对 `_Flight.__await__` 做了第 12 个变异自证——还原为修复前的直接委托 `return self._ensure().__await__()`（等待者取消经 `_fut_waiter` 链传染共享 Task）：`test_cancellation.py` 8 项中 7 项失败、全部命中「共享 Task 未取消/其余等待者拿到同一结果/同一异常原对象」的隔离断言（唯一通过的 abandoned 用例不含取消路径，符合预期），其余 81 项不受影响；验证后已还原，工作树无残留。HYG2 另做 2 个变异自检：① `_core_factory` 回退「`Init: None` 合并缺失」→ `test_hyg2_null_shapes.py::test_start_rejects_non_constructor_init_with_v8_message[None]` 与参照 `lifecycle/init-null-start-rejects-typeerror` 各 1 failed；② logger 缺省回退「`None` 选 console」→ 行为级测试不可见（console 写 stderr，oracle 不观测；参照 `lifecycle/logger-null-silent` 重放也不变），故补白盒保留性断言 `test_hyg2_null_shapes.py::test_null_logger_is_kept_not_replaced_by_console` 后 1 failed。两者验证后已还原，工作树无残留。
 
 ## 7. 复现命令
 
@@ -95,8 +99,8 @@
 ```bash
 export PYTHONDONTWRITEBYTECODE=1
 PY=<python-3.13-venv-解释器路径>
-$PY -B -m pytest -q -p no:cacheprovider python                    # 整树一次收集（当前 979 passed）
-$PY -B -m pytest -q -p no:cacheprovider python/tests/lifecycle/   # 任务入口（当前 88 passed）
+$PY -B -m pytest -q -p no:cacheprovider python                    # 整树一次收集（整树项数随版本分支每次集成变化，以命令的实际输出为准，不在本 README 固定。）
+$PY -B -m pytest -q -p no:cacheprovider python/tests/lifecycle/   # 任务入口（当前 99 passed）
 $PY -B -m pytest -q -p no:cacheprovider python/validation/oracle/ # oracle 单独入口（当前 238 passed）
 ```
 

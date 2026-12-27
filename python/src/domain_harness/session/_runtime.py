@@ -216,43 +216,112 @@ def now_ms() -> float:
     return time.perf_counter() * 1000.0
 
 
+def js_prop(obj: Any, key: str) -> Any:
+    """JS ``obj.key``（HYG2，I02 r2 ``read_prop`` 口径）：undefined/null 读取抛 V8 同文案
+    ``TypeError``；其余缺失返回 ``UNDEFINED``；显式 null 原样返回。"""
+    if is_undefined(obj):
+        raise TypeError(f"Cannot read properties of undefined (reading '{key}')")
+    if obj is None:
+        raise TypeError(f"Cannot read properties of null (reading '{key}')")
+    if isinstance(obj, dict):
+        return obj.get(key, UNDEFINED)
+    return getattr(obj, key, UNDEFINED)
+
+
+def js_opt_prop(obj: Any, key: str) -> Any:
+    """JS ``obj?.key``：undefined/null 短路为 ``UNDEFINED``，其余同 :func:`js_prop`。"""
+    if is_undefined(obj) or obj is None:
+        return UNDEFINED
+    if isinstance(obj, dict):
+        return obj.get(key, UNDEFINED)
+    return getattr(obj, key, UNDEFINED)
+
+
+def js_spread(value: Any) -> dict:
+    """JS 对象字面量 ``{...value}`` 的展开语义（HYG2）：null/undefined 无条目；字符串产生
+    下标键 ``{"0": "x"}``；数字/布尔无自有可枚举属性；数组按下标键；dict 浅拷贝。"""
+    if value is None or is_undefined(value) or isinstance(value, (bool, int, float)):
+        return {}
+    if isinstance(value, str):
+        return {str(i): ch for i, ch in enumerate(value)}
+    if isinstance(value, list):
+        return {str(i): item for i, item in enumerate(value)}
+    if isinstance(value, dict):
+        return dict(value)
+    return {}
+
+
 def snapshot_control(control: Any) -> dict:
-    """冻结的控制快照（workflow-managed-runtime.ts:100-107）。"""
-    limits = dict(control["limits"])
-    if "model" in limits and limits["model"] is not None:
-        limits["model"] = dict(limits["model"])
-    out = dict(control)
-    out["limits"] = limits
-    out["knowledge"] = dict(control["knowledge"])
-    if control.get("executionFlow") is not None:
-        out["executionFlow"] = dict(control["executionFlow"])
-    if control.get("evidence") is not None:
-        out["evidence"] = dict(control["evidence"])
+    """冻结的控制快照（workflow-managed-runtime.ts:100-107）。
+
+    HYG2 字段级口径：展开按 :func:`js_spread` 的 TS 对象展开语义；``limits.model`` 缺失豁免、
+    显式 null/原始值经 ``{...model}`` 归一（null → ``{}`` 键仍在、``"x"`` → ``{"0": "x"}``、
+    数字/布尔 → ``{}``）；``executionFlow``/``evidence`` 键缺失豁免、显式 null 保留为
+    ``{}``（键仍在）。控制对象为 null/undefined 时按 TS 属性读取顺序抛 V8 同文案
+    ``TypeError``（先 ``control.limits``、再 ``limits.model``——Node v22.23.3 实测
+    ``{...null}`` 本身不抛错，抛点在随后的属性读取）。
+    """
+    limits = js_prop(control, "limits")
+    new_limits = js_spread(limits)
+    model = js_prop(limits, "model")
+    if not is_undefined(model):
+        new_limits["model"] = js_spread(model)
+    knowledge = js_prop(control, "knowledge")
+    execution_flow = js_prop(control, "executionFlow")
+    evidence = js_prop(control, "evidence")
+    out = js_spread(control)
+    out["limits"] = new_limits
+    out["knowledge"] = js_spread(knowledge)
+    if not is_undefined(execution_flow):
+        out["executionFlow"] = js_spread(execution_flow)
+    if not is_undefined(evidence):
+        out["evidence"] = js_spread(evidence)
     return out
 
 
 def valid_managed_control(control: Any) -> bool:
-    """Native 与持久定义共用此校验（:109-120）。"""
-    limits = control["limits"]
-    knowledge = control["knowledge"]
-    execution_flow = control.get("executionFlow")
-    evidence = control.get("evidence")
-    # TS `=== undefined` 只豁免缺失；显式 null（None）必须拒绝（RV2-W02-3，runtime.ts:115/:119）。
-    observe = control.get("observe", UNDEFINED)
-    return bool(
-        valid_limit_31(limits.get("maxNoProgress"))
-        and valid_limit_31(knowledge.get("maxItems"), 4096)
-        and callable(control.get("current"))
-        and callable(knowledge.get("current"))
-        and callable(knowledge.get("equal"))
-        and (is_undefined(knowledge.get("rank", UNDEFINED)) or callable(knowledge.get("rank")))
-        and (
-            execution_flow is None
-            or (valid_limit_31(execution_flow.get("maxRecords"), limits.get("maxEvents")) and execution_flow.get("maxRecords") > 0)
-        )
-        and (is_undefined(observe) or callable(observe))
-        and (evidence is None or (callable(evidence.get("emit")) and isinstance(evidence.get("required"), bool)))
-    )
+    """Native 与持久定义共用此校验（workflow-managed-runtime.ts:109-120）。
+
+    HYG2 字段级口径：``&&`` 短路顺序逐项对齐 TS——nullish 宿主对象在**对应位置**抛 V8 同文案
+    ``TypeError``（``limits``/``knowledge``/``executionFlow``/``evidence`` 为 null，或键缺失
+    得 undefined 后继续读属性）；``=== undefined`` 只豁免缺失（显式 null 由各分支自行拒绝）；
+    ``valid(maxRecords, l.maxEvents)`` 的第二参缺失时按 TS 缺省参数回退 ``2**31-1``
+    （Node v22.23.3 实测 limits 无 ``maxEvents`` 且 ``maxRecords=100`` 时为 true）。
+    """
+    limits = js_prop(control, "limits")
+    if not valid_limit_31(js_prop(limits, "maxNoProgress")):
+        return False
+    knowledge = js_prop(control, "knowledge")
+    if not valid_limit_31(js_prop(knowledge, "maxItems"), 4096):
+        return False
+    if not callable(js_prop(control, "current")):
+        return False
+    if not callable(js_prop(knowledge, "current")):
+        return False
+    if not callable(js_prop(knowledge, "equal")):
+        return False
+    # TS `knowledge.rank === undefined || typeof knowledge.rank === 'function'`（:115）：
+    # 显式 null 不豁免（RV2-W02-3）。
+    rank = js_prop(knowledge, "rank")
+    if not is_undefined(rank) and not callable(rank):
+        return False
+    execution_flow = js_prop(control, "executionFlow")
+    if not is_undefined(execution_flow):
+        max_events = js_prop(limits, "maxEvents")
+        max_records = js_prop(execution_flow, "maxRecords")
+        effective_max = 2**31 - 1 if is_undefined(max_events) else max_events
+        if not (valid_limit_31(max_records, effective_max) and max_records > 0):
+            return False
+    observe = js_prop(control, "observe")
+    if not is_undefined(observe) and not callable(observe):
+        return False
+    evidence = js_prop(control, "evidence")
+    if not is_undefined(evidence):
+        if not callable(js_prop(evidence, "emit")):
+            return False
+        if not isinstance(js_prop(evidence, "required"), bool):
+            return False
+    return True
 
 
 def valid_managed_completion(policy: Any, max_items: int) -> bool:
@@ -535,14 +604,19 @@ class ManagedRuntime:
                 return None
 
             install_admission_boundary(ledger, boundary)
-        limits = control["limits"]
+        # TS `const l = control.limits;`（runtime.ts:283）：control 为 null/undefined 或键缺失
+        # 时在对应位置抛 V8 同文案 TypeError（HYG2-A2；Node 实测 R0/R1）。
+        limits = js_prop(control, "limits")
         self._limits = limits
         if not valid_managed_control(control):
             raise ValueError("Invalid managed workflow options")
+        # TS `new WorkflowClock(l.maxActiveMs, l.maxWallMs, l.maxSettlementMs, …)`（:285）：
+        # 缺键读出 undefined / 显式 null → 时钟 `valid(...)` 假 → `Invalid workflow clock
+        # limit`（HYG2-A1/A2；Node 实测 R3-R5/R7）。
         self.clock = WorkflowClock(
-            limits["maxActiveMs"],
-            limits.get("maxWallMs"),
-            limits["maxSettlementMs"],
+            js_prop(limits, "maxActiveMs"),
+            js_prop(limits, "maxWallMs"),
+            js_prop(limits, "maxSettlementMs"),
             control.get("signal", UNDEFINED),
         )
 
@@ -926,10 +1000,14 @@ class ManagedRuntime:
         if has_region and (
             has_completion
             or parent is None
-            or not valid_limit_31(region["knowledge"].get("maxItems"), 4096)
+            # TS `region.knowledge.maxItems` / `region.knowledge.current` / `.equal`
+            # （runtime.ts:549-551）：knowledge 缺键/为 null 的属性读取抛 V8 同文案
+            # TypeError（HYG2-A3；Node 实测 G1/G2）；`{}` 与缺 `current`/`equal` 走
+            # valid/typeof 假 → WORKFLOW_INVALID_LIMIT（G3/G5）。
+            or not valid_limit_31(js_prop(js_prop(region, "knowledge"), "maxItems"), 4096)
             or not callable(region.get("current"))
-            or not callable(region["knowledge"].get("current"))
-            or not callable(region["knowledge"].get("equal"))
+            or not callable(js_prop(js_prop(region, "knowledge"), "current"))
+            or not callable(js_prop(js_prop(region, "knowledge"), "equal"))
         ):
             return {"code": "WORKFLOW_INVALID_LIMIT"}
         projections = actor_projections if has_actor else 0
@@ -1246,36 +1324,42 @@ class ManagedRuntime:
                 self._critical_failed = True
             return False
         self.capture_flow(record, origin)
-        observe = self.control.get("observe")
-        evidence_opt = self.control.get("evidence")
+        # TS `observe !== undefined` / `evidence !== undefined`（:711/:716）：只有缺失豁免，
+        # 显式 null 同样进入分支（HYG2；校验已拒 null，正常控制对象不可达，语义按源码对齐）。
+        observe = self.control.get("observe", UNDEFINED)
+        evidence_opt = self.control.get("evidence", UNDEFINED)
         required_ok = True
-        if observe is not None:
+        if not is_undefined(observe):
             try:
                 if inspect.iscoroutinefunction(observe):
                     raise RuntimeError("WORKFLOW_ASYNC_OBSERVER")
                 self.guarded(lambda: observe(record))
             except Exception:
                 scope.diagnostic = True
-        if evidence_opt is not None:
+        if not is_undefined(evidence_opt):
             try:
-                if inspect.iscoroutinefunction(evidence_opt.get("emit")):
+                emit_fn = js_prop(evidence_opt, "emit")
+                if inspect.iscoroutinefunction(emit_fn):
                     raise RuntimeError("WORKFLOW_ASYNC_EVIDENCE")
-                result = self.guarded(lambda: evidence_opt["emit"](record))
+                result = self.guarded(lambda: emit_fn(record))
                 if not is_managed_outcome(result) or result["status"] != "COMPLETE":
                     raise RuntimeError("WORKFLOW_EVIDENCE_FAILED")
                 if scope.delivery != "failed":
                     scope.delivery = "satisfied"
             except Exception:
                 scope.delivery = "failed"
-                required_ok = not evidence_opt.get("required")
-                if evidence_opt.get("required"):
+                # TS catch 里直接读 `evidence.required`（:722）：evidence 为 null 时此处抛
+                # V8 同文案 TypeError 并向 deliver 调用方传播（Node 实测，HYG2）。
+                required = js_prop(evidence_opt, "required")
+                required_ok = not required
+                if required:
                     self._critical_failed = True
         return required_ok
 
     def open(self, scope: ManagedScope) -> bool:
         if not scope.ticket.event(scope.owner):
             return False
-        delivery = "not-required" if self.control.get("evidence") is None else "pending"
+        delivery = "not-required" if is_undefined(self.control.get("evidence", UNDEFINED)) else "pending"
         return self.deliver(scope, self._scope_record(scope, "open", "WORKFLOW_SCOPE_OPEN", False, delivery))
 
     def close(
@@ -1290,7 +1374,7 @@ class ManagedRuntime:
         result = snapshot_outcome(value)
         seq: int | None = None
         candidate_delivered = False
-        delivery = "not-required" if self.control.get("evidence") is None else "pending"
+        delivery = "not-required" if is_undefined(self.control.get("evidence", UNDEFINED)) else "pending"
         if scope.ticket.event(scope.owner):
             candidate = self._scope_record(scope, "candidate", "WORKFLOW_SCOPE_CANDIDATE", True, delivery, result)
             seq = candidate["seq"]
@@ -1373,7 +1457,7 @@ class ManagedRuntime:
             or not scope.ticket.event(scope.owner)
         ):
             return False
-        delivery = "not-required" if self.control.get("evidence") is None else "pending"
+        delivery = "not-required" if is_undefined(self.control.get("evidence", UNDEFINED)) else "pending"
         candidate = self._scope_record(scope, "candidate", "WORKFLOW_CHECKPOINT", True, delivery)
         if not self.deliver(scope, candidate) or self._critical_failed or not self.check(frame) or not scope.ticket.event(scope.owner):
             return False
@@ -1586,7 +1670,9 @@ class ManagedRuntime:
     # -- 执行流 -------------------------------------------------------------
 
     def execution_flow(self) -> dict:
-        enabled = self.control.get("executionFlow") is not None
+        # TS `this.control.executionFlow === undefined ? 'disabled' : …`（:304）：只有缺失豁免，
+        # 显式 null（快照后为 {} 键）属 incomplete（HYG2）。
+        enabled = not is_undefined(self.control.get("executionFlow", UNDEFINED))
         if not enabled:
             status = "disabled"
         elif self._flow_terminal and not self._flow_dropped:

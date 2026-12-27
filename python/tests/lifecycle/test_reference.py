@@ -56,15 +56,44 @@ def test_double_recording_byte_identical_and_manifest_verified() -> None:
     assert MANIFEST_PATH.is_file()
     manifest = verify_manifest(REFERENCE_DIR, whitelist=load_whitelist())
     assert manifest["equal"] is True
-    assert manifest["manual_total"] == 33
+    assert manifest["manual_total"] == 35  # 33 + 2 HYG2 null-shape expectations
     assert manifest["manual_mismatch"] == []
+
+
+def test_manifest_families_equal_record_histogram() -> None:
+    """manifest.families 必须与 a（以及 b）各记录按族统计的直方图逐项一致、各项之和 = 条数。
+
+    本模块此前没有任何断言 families 直方图的测试（#1986 CTRL-OBS-15 / Validation
+    HYG2/negative-tamper 同类注入未被抓住）；本测试与 session
+    ``test_reference_integrity.py::_families_cross_check`` 同口径，放在本文件是因为
+    lifecycle 模块的 manifest/双录一致性断言全部集中在这里（无独立 integrity 文件）。
+    """
+    manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    families = manifest_doc.get("families")
+    assert isinstance(families, dict), "manifest.families must be a JSON object"
+    recs_a = load_reference_records(REFERENCE_A_PATH)
+    recs_b = load_reference_records(REFERENCE_B_PATH)
+
+    def histogram(recs) -> dict:
+        out: dict = {}
+        for record in recs:
+            out[record.scenario] = out.get(record.scenario, 0) + 1
+        return out
+
+    hist_a = histogram(recs_a)
+    hist_b = histogram(recs_b)
+    assert families == hist_a, f"manifest={families} records-a={hist_a}"
+    assert families == hist_b, f"manifest={families} records-b={hist_b}"
+    assert sum(families.values()) == len(recs_a) == len(recs_b) == EXPECTED_RECORD_COUNT, (
+        f"sum={sum(families.values())} a={len(recs_a)} b={len(recs_b)} expected={EXPECTED_RECORD_COUNT}"
+    )
 
 
 def test_manual_file_matches_embedded_and_ts_observations() -> None:
     manual = loads_strict(MANUAL_PATH.read_bytes().decode("utf-8"), "/manual")
     with_manual = [r for r in RECORDS if r.manual is not None]
     without_manual = [r for r in RECORDS if r.manual is None]
-    assert len(with_manual) == 33
+    assert len(with_manual) == 35  # 33 + 2 HYG2 null-shape expectations
     assert len(with_manual) + len(without_manual) == len(RECORDS)
     assert set(manual) == {r.case for r in with_manual}
     for r in with_manual:

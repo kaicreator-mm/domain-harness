@@ -170,21 +170,27 @@ class _FrozenLimits:
 
 @dataclass(frozen=True)
 class _FrozenAdapter:
-    """适配器的冻结副本（:60-61）；``infer`` 以绑定方法保存。"""
+    """适配器的冻结副本（:60-61）；``infer`` 以绑定方法保存。
+
+    ``scoreSemantics`` 未声明时为 ``UNDEFINED`` 哨兵（HYG2：TS
+    ``...(adapter.scoreSemantics === undefined ? {} : {scoreSemantics: …})``，:60）；
+    声明为 null 的适配器在构造期已被拒绝，不会进入冻结副本。
+    """
 
     id: str
     revision: str
     limits: _FrozenLimits
     infer: Callable[[TypedDecisionProjection, Any], Any]
-    scoreSemantics: str | None = None
+    scoreSemantics: Any = UNDEFINED
 
 
-def _declared_semantics(adapter: Any) -> str | None:
-    """读取 ``scoreSemantics``：TS ``!== undefined`` 对应「非 ``None`` 且非未定义哨兵」。"""
-    semantics = getattr(adapter, "scoreSemantics", None)
-    if semantics is None or is_undefined(semantics):
-        return None
-    return semantics
+def _declared_semantics(adapter: Any) -> Any:
+    """读取 ``scoreSemantics`` 原值：缺失/undefined 为 ``UNDEFINED``（HYG2 口径）。
+
+    TS ``adapter.scoreSemantics !== undefined``（:58）只豁免缺失；显式 null（None）是
+    「已声明的非法语义」，由构造期校验拒绝，这里原样返回。
+    """
+    return getattr(adapter, "scoreSemantics", UNDEFINED)
 
 
 class TypedDecisionElement:
@@ -211,15 +217,17 @@ class TypedDecisionElement:
     def __init__(self, adapter: Any) -> None:
         limits = adapter.limits
         semantics = _declared_semantics(adapter)
+        # TS `adapter.scoreSemantics !== undefined && !id(adapter.scoreSemantics)`（:58）：
+        # 只有缺失豁免；显式 null（None）是已声明但非法 → 构造即抛（HYG2，Node 实测 T1）。
         if not self._is_id(adapter.id) or not self._is_id(adapter.revision) \
                 or not callable(getattr(adapter, "infer", None)) \
                 or not _is_positive(limits.get("requestBytes")) \
                 or not _is_positive(limits.get("responseBytes")) \
                 or not _is_positive(limits.get("timeoutMs")) \
                 or limits.get("timeoutMs") > _MAX_TIMEOUT_MS \
-                or (semantics is not None and not self._is_id(semantics)):
+                or (not is_undefined(semantics) and not self._is_id(semantics)):
             raise TypedDecisionAdapterInvalidError()
-        # 冻结副本（:60-61）：infer 以绑定方法保存；scoreSemantics 未声明则不携带。
+        # 冻结副本（:60-61）：infer 以绑定方法保存；scoreSemantics 未声明则不携带（UNDEFINED）。
         self._adapter = _FrozenAdapter(
             id=adapter.id,
             revision=adapter.revision,
@@ -359,7 +367,9 @@ class TypedDecisionElement:
                 return None
             if "score" not in value:
                 return {"status": "COMPLETE", "value": value}
-            if semantics is not None and is_finite(value["score"]):
+            # TS `a.scoreSemantics !== undefined && Number.isFinite(value.score)`（:99）：
+            # 只有缺失豁免；冻结副本的 null 已在构造期拒绝，此处 UNDEFINED 即未声明（HYG2）。
+            if not is_undefined(semantics) and is_finite(value["score"]):
                 return {"status": "COMPLETE", "value": value}
             return None
         return None

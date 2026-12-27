@@ -382,6 +382,11 @@ const idCases = [
     adapter(infAbstain(), { scoreSemantics: '\uFEFF', noDecide: true })),    // trim 后为空，拒
   typedCase('typed-decision-id', 'adapter-score-semantics-bom-wrapped-ok', REQ,
     adapter(infAbstain(), { scoreSemantics: '\uFEFFutility-v1\uFEFF' })),    // trim 后非空，合法
+  // HYG2（CTRL-OBS-10）：`adapter.scoreSemantics !== undefined`（standard-typed-decision.ts:58）
+  // 只豁免缺失；显式 null 是「已声明但非法」→ 构造即抛（Node v22.23.3 实测 T1；:60 的展开
+  // 因 :58 先抛而不可达）。
+  typedCase('typed-decision-id', 'adapter-score-semantics-null-invalid', REQ,
+    adapter(infAbstain(), { scoreSemantics: null, noDecide: true })),        // 显式 null，拒
   // 请求期（decisionId / goal / 候选 id）
   typedCase('typed-decision-id', 'decision-id-512-emoji-ok',
     { ...REQ, decisionId: EMOJI.repeat(512) }, adapter(infAbstain())),       // UTF-16 1024，合法

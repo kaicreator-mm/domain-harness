@@ -22,13 +22,13 @@ EXPECTED_FAMILIES = {
     "typed-decision-valid": 10,
     "typed-decision-unknown": 12,
     "typed-decision-adapter": 21,
-    "typed-decision-id": 16,
+    "typed-decision-id": 17,  # +1 HYG2 scoreSemantics-null case
     "typed-decision-semantics": 9,
     "typed-decision-effects": 6,
     "typed-decision-request": 19,
 }
 EXPECTED_CASES = sum(EXPECTED_FAMILIES.values())
-EXPECTED_MANUAL_TOTAL = 93
+EXPECTED_MANUAL_TOTAL = 94  # 93 + 1 HYG2 scoreSemantics-null expectation
 
 
 def _whitelist() -> dict[str, set[str]]:
@@ -105,7 +105,7 @@ def test_every_manual_expectation_matches_ts_reference() -> None:
 
 def test_throw_records_are_plain_errors_with_contract_code() -> None:
     throws = {record.case: record.expected.value for record in _loaded() if record.expected.kind == "throw"}
-    assert len(throws) == 11
+    assert len(throws) == 12  # +1 HYG2 scoreSemantics-null ctor throw
     for case, value in throws.items():
         assert value["t"] == "err", case
         assert value["v"]["name"] == "Error", case
