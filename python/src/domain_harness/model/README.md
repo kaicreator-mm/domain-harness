@@ -108,9 +108,18 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
   `manual_mismatch` 45 条原样保留），随后独立提交修正（提交 C：`54f23cd9`，45 条
   逐一追加 `CORRECTION:`，写明原值与依据的 file:line），再用修正版期望重录
   （提交 D：`c1fc1c56`，a/b sha
-  `ac5eba0858acea25559742eedd2c685b1190825c8e96dc06683c8f6c2a6d4614`，`manual_mismatch`
+  `319183dad0b6afe83f0bb48b54bce1b45442874e5e4e321e2ed772e52a9b10c7`，`manual_mismatch`
   空）。提交 B 与提交 D 的 222 条 `expected` 经比对逐条完全相同（只有被修正条目的
   `manual`/`digest` 不同）。
+- **trim / UTF-16 边界扩展**（两步协议）：A″ `a85a1fe6`（场景 +5 条 + 初版手工期望，
+  先于录制）→ B″ `c4fe08d4`（首录 227 条，`manual_mismatch` 空，a/b sha
+  `ac5eba0858acea25559742eedd2c685b1190825c8e96dc06683c8f6c2a6d4614`）。原 222 条记录
+  在所有字段上与提交 D 逐条相同；5 条新用例（`model-wire-openai/tool-name-bom-only` /
+  `tool-name-nel-only` / `tool-name-fileseparator-only` /
+  `tool-name-emoji-utf16-bytes-over-limit` / `call-id-bom-only`）插入在序列中段。
+  族直方图：`model-profile` 43、`model-wire-openai` 72、`model-wire-anthropic` 31、
+  `model-capabilities` 12、`model-limits` 13、`model-usage` 17、`model-plan` 6、
+  `model-run` 33。
 - 测试交叉核对：`tests/model/test_reference_integrity.py::test_live_manual_file_equals_embedded_manual_exactly`
   做「活文件 ↔ 记录内嵌 manual」逐条精确比对（含 note、键集合不多不少、条数 =
   `manual_total`、重算不符清单 = `manual_mismatch`），并以改 value、改 note、删顶层键、
@@ -122,7 +131,12 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
 ## 验证入口与实测数字
 
 - `python -B -m pytest -q -p no:cacheprovider python/tests/model/`：**283 passed，0 警告**
-  （Python 3.13.12；3.12 入口另行实测，见汇报）。
+  （Python 3.13.12 与 3.12.13 同数。逐文件条数：test_reference 233、
+  test_reference_integrity 10、test_semantics 29、test_surface 7、test_typing 4）。
+- 整树一次收集：**5557 passed**（版本分支 `a9592cd8` 的 5274 + 本模块 283；
+  Python 3.13.12 与 3.12.13 各一次，均 0 警告）。
+- oracle：`python -B -m pytest -q -p no:cacheprovider python/validation/oracle/`
+  **238 passed**。
 - 参照重放：227 条逐条 `diff_observation == []`；双录 a/b 逐字节相同
   （sha256 `ac5eba0858acea25559742eedd2c685b1190825c8e96dc06683c8f6c2a6d4614`）；
   `python -m dh_oracle.manifest`：`equal: true`、`manual_total: 227`、
