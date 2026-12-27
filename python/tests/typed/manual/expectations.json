@@ -9629,5 +9629,100 @@
         2
       ]
     ]
+  },
+  "typed-decision-request/context-key-missing": {
+    "note": "standard-typed-decision.ts:70 快照对缺失键原样复制不拒(model-json.ts:81 只拒 undefined 值)，:74 r.context===undefined 在缺键时读出 undefined -> FAILED/TYPED_DECISION_REQUEST_INVALID(:77 catch)；与 context-undefined(值为 undefined,快照层先拒)路径不同、观察相同；current 仅首查 1 次，零推理零记录",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "FAILED"
+                }
+              ],
+              [
+                "reason",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "code",
+                      {
+                        "t": "str",
+                        "v": "TYPED_DECISION_REQUEST_INVALID"
+                      }
+                    ],
+                    [
+                      "message",
+                      {
+                        "t": "str",
+                        "v": "TYPED_DECISION_REQUEST_INVALID"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "infer",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
+                }
+              ],
+              [
+                "current",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        1
+      ]
+    ]
   }
 }

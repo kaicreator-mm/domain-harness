@@ -46,6 +46,10 @@ class HostSignal:
         self._listeners: list[tuple[Any, bool]] = []
 
     @property
+    def listener_count(self) -> int:
+        return len(self._listeners)
+
+    @property
     def aborted(self) -> bool:
         return self._aborted
 
@@ -1153,3 +1157,139 @@ def test_mutation_unfrozen_limits_is_detected() -> None:
     fresh_adapter.limits["requestBytes"] = 4
     still_ok = run_with_adapter(TypedDecisionElement, Host(), Adapter(), REQUEST)
     assert still_ok["outcome"]["status"] == "COMPLETE"  # 正确实现的冻结副本不受影响
+
+
+# ---------------------------------------------------------------- 宿主 outcome 畸形（RV2-M02-2）
+
+class StubOutcomeHost(Host):
+    """selected 记录返回畸形六态的宿主（只有违反六态合同的宿主可达，属合同数据路径）。"""
+
+    def __init__(self, returned: Any, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._returned = returned
+
+    def record_decision(self, record: dict[str, Any]) -> Any:
+        self.counts["recordDecision"] += 1
+        payload = dict(record)
+        ref = payload.get("occurrenceRef")
+        if isinstance(ref, str) and UUID_V4.match(ref):
+            payload["occurrenceRef"] = "<uuid-v4>"
+        self.records.append(payload)
+        return self._returned
+
+
+@pytest.mark.parametrize("label, returned", [
+    ("missing-status-key", {}),
+    ("non-object-string", "not-an-object"),
+    ("non-object-number", 7),
+    ("non-object-bool", True),
+], ids=["missing-status-key", "non-object-string", "non-object-number", "non-object-bool"])
+def test_malformed_selected_outcome_is_control_required(label: str, returned: Any) -> None:
+    """TS :85 ``admitted.status !== 'COMPLETE'``：缺键与原始值（属性读出 undefined）都判 CONTROL_REQUIRED。"""
+    host = StubOutcomeHost(returned)
+    result = run_with_adapter(TypedDecisionElement, host, Adapter(resolve_choice()))
+    assert result["outcome"] == _stop("FAILED", TYPED_DECISION_CONTROL_REQUIRED)
+    assert result["counts"] == {"infer": 0, "current": 2, "recordDecision": 1,
+                                "invokeOutcome": 1, "applyAction": 0}
+    assert len(result["records"]) == 1
+
+
+def test_null_selected_outcome_propagates_type_error() -> None:
+    """Node 实测：null 的属性读取抛 TypeError（V8 文案）并传播；selected 记录已写、推理未开始。"""
+    host = StubOutcomeHost(None)
+    with pytest.raises(TypeError, match=r"^Cannot read properties of null \(reading 'status'\)$"):
+        asyncio.run(TypedDecisionElement(Adapter(resolve_choice())).decide(host, REQUEST, lambda: True))
+    assert len(host.records) == 1 and host.counts["infer"] == 0
+
+
+def test_undefined_selected_outcome_propagates_type_error() -> None:
+    host = StubOutcomeHost(UNDEFINED)
+    with pytest.raises(TypeError, match=r"^Cannot read properties of undefined \(reading 'status'\)$"):
+        asyncio.run(TypedDecisionElement(Adapter(resolve_choice())).decide(host, REQUEST, lambda: True))
+    assert len(host.records) == 1 and host.counts["infer"] == 0
+
+
+class KeyErrorStatusRead(TypedDecisionElement):
+    """RV2-M02-2 变异：改回第一轮的 ``admitted["status"]`` 读法（缺键抛 KeyError）。"""
+
+    @staticmethod
+    def _selected_status(admitted: Any) -> Any:
+        return admitted["status"]
+
+
+def test_mutation_key_error_status_read_is_detected() -> None:
+    # 缺 status 键：正确实现 CONTROL_REQUIRED，变异抛 KeyError 且观察完全不同。
+    real = run_with_adapter(TypedDecisionElement, StubOutcomeHost({}), Adapter(resolve_choice()))
+    assert real["outcome"] == _stop("FAILED", TYPED_DECISION_CONTROL_REQUIRED)
+    with pytest.raises(KeyError):
+        run_with_adapter(KeyErrorStatusRead, StubOutcomeHost({}), Adapter(resolve_choice()))
+    # null：正确实现抛 V8 同文案 TypeError，变异的 TypeError 文案不同（下标错误）。
+    with pytest.raises(TypeError, match=r"^Cannot read properties of null \(reading 'status'\)$"):
+        asyncio.run(TypedDecisionElement(Adapter(resolve_choice())).decide(
+            StubOutcomeHost(None), REQUEST, lambda: True))
+    with pytest.raises(TypeError) as mutated_error:
+        asyncio.run(KeyErrorStatusRead(Adapter(resolve_choice())).decide(
+            StubOutcomeHost(None), REQUEST, lambda: True))
+    assert "Cannot read properties of null" not in str(mutated_error.value)
+
+
+# ---------------------------------------------------------------- 监听不累积（RV2-M02-3）
+
+def test_root_signal_listener_count_does_not_grow_across_decides() -> None:
+    """RV2-M02-3：同一根连续 decide（成功/超时/取消三种结算），根信号上残留监听数不增长，
+    且定时器与根取消的语义在退订后保持不变。"""
+    host = Host()
+    base = host.signal.listener_count
+
+    ok = run_with_adapter(TypedDecisionElement, host, Adapter(resolve_choice()))
+    assert ok["outcome"]["status"] == "COMPLETE"
+    assert host.signal.listener_count == base
+
+    def wait_infer(projection: Any, signal: Any) -> Any:
+        async def _wait() -> Any:
+            await _wait_aborted(signal)
+            return {"kind": "abstain"}
+        return _wait()
+
+    timed = run_with_adapter(TypedDecisionElement, host,
+                             Adapter(wait_infer, limits={"requestBytes": 4096, "responseBytes": 1024,
+                                                         "timeoutMs": 20}))
+    assert timed["outcome"] == _stop("FAILED", TYPED_DECISION_TIMEOUT)
+    assert host.signal.listener_count == base
+
+    def cancel_infer(projection: Any, signal: Any) -> Any:
+        async def _wait() -> Any:
+            host.signal._fire()
+            await _wait_aborted(signal)
+            return {"kind": "abstain"}
+        return _wait()
+
+    cancelled = run_with_adapter(TypedDecisionElement, host, Adapter(cancel_infer))
+    assert cancelled["outcome"] == _stop("FAILED", TYPED_DECISION_CANCELLED)
+    assert host.signal.listener_count == base
+
+    # 根已取消后的 decide：取消传播语义不变（:66 先于一切检查）
+    aborted = run_with_adapter(TypedDecisionElement, host, Adapter(resolve_choice()))
+    assert aborted["outcome"] == _stop("FAILED", TYPED_DECISION_CANCELLED)
+    assert host.signal.listener_count == base
+
+
+class LeakyCombinedSignal(TypedDecisionElement):
+    """RV2-M02-3 变异：去掉结算后的监听退订。"""
+
+    def _release_signal(self, signal: Any) -> None:
+        pass
+
+
+def test_mutation_leaky_signal_is_detected() -> None:
+    host = Host()
+    base = host.signal.listener_count
+    for _ in range(3):
+        result = run_with_adapter(TypedDecisionElement, host, Adapter(resolve_choice()))
+        assert result["outcome"]["status"] == "COMPLETE"
+    assert host.signal.listener_count == base, "正确实现：结算后退订，监听数不随次数增长"
+
+    leaky_host = Host()
+    for _ in range(3):
+        run_with_adapter(LeakyCombinedSignal, leaky_host, Adapter(resolve_choice()))
+    assert leaky_host.signal.listener_count == base + 3, "变异：每次 decide 在根信号上残留 1 个监听"

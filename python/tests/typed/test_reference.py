@@ -1,4 +1,4 @@
-"""M02 全部 75 条 TS 参照记录驱动 Python 候选，逐字段断言观察零差异。
+"""M02 全部 93 条 TS 参照记录驱动 Python 候选，逐字段断言观察零差异。
 
 含失败码、回调计数、记录序列与事件载荷；终态类别全覆盖与原始输入往返另有专项断言。
 """
@@ -19,7 +19,7 @@ REFERENCE_PATH = TYPED_TESTS_DIR / "reference" / "ts-record-a.jsonl"
 REFERENCE_B_PATH = TYPED_TESTS_DIR / "reference" / "ts-record-b.jsonl"
 DOUBLES_PATH = TYPED_TESTS_DIR / "ts" / "doubles.json"
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
-EXPECTED_CASES = 92
+EXPECTED_CASES = 93
 EXPECTED_FAMILIES = {
     "typed-decision-valid": 10,
     "typed-decision-unknown": 12,
@@ -27,7 +27,7 @@ EXPECTED_FAMILIES = {
     "typed-decision-id": 16,
     "typed-decision-semantics": 9,
     "typed-decision-effects": 6,
-    "typed-decision-request": 18,
+    "typed-decision-request": 19,
 }
 
 

@@ -104,17 +104,21 @@ class _CombinedSignal:
     """``AbortSignal.any([root.signal, timer])``（:86）的等价物。
 
     任一部分已取消或随后取消，本信号即取消；对缺少监听 API 的部分只做属性查询，
-    仍保证 ``aborted`` 的即时正确性。
+    仍保证 ``aborted`` 的即时正确性。TS 原生 ``AbortSignal.any`` 内部弱引用、不在被
+    组合的信号上累积监听——Python 组合信号在结算后经 :meth:`unsubscribe` 退订，
+    使长生命周期根信号上的强引用监听不随 ``decide`` 次数增长（RV2-M02-3）。
     """
 
     def __init__(self, *parts: Any) -> None:
         self._parts = list(parts)
         self._listeners: list[tuple[Any, bool]] = []
         self._woken = False
+        # 绑定方法每次属性访问都是新对象：注册与退订必须共用同一引用（部件按恒等移除）。
+        self._on_part_aborted = self._part_aborted
         for part in self._parts:
             listener_api = getattr(part, "add_event_listener", None)
             if callable(listener_api):
-                listener_api("abort", self._part_aborted, once=True)
+                listener_api("abort", self._on_part_aborted, once=True)
         if self.aborted:
             self._part_aborted()
 
@@ -136,6 +140,13 @@ class _CombinedSignal:
 
     def remove_event_listener(self, event: str, listener: Any) -> None:
         self._listeners = [(cb, flag) for cb, flag in self._listeners if cb is not listener]
+
+    def unsubscribe(self) -> None:
+        """从提供监听 API 的部件上退订本组合信号的回调；无监听 API 的部件本就只做属性查询。"""
+        for part in self._parts:
+            remove = getattr(part, "remove_event_listener", None)
+            if callable(remove):
+                remove("abort", self._on_part_aborted)
 
     async def wait_aborted(self) -> None:
         """供遵守取消合同的适配器等待组合信号取消（一次性监听 + 竞态兜底）。"""
@@ -286,6 +297,25 @@ class TypedDecisionElement:
         """selected 阶段记录（:84）；宿主非 COMPLETE ⇒ 控制层拒绝（:85）。"""
         return root.record_decision(record)
 
+    @staticmethod
+    def _selected_status(admitted: Any) -> Any:
+        """读宿主 selected 记录的状态（TS :84-85 ``admitted.status !== 'COMPLETE'``）。
+
+        Node v22.23.3 实测（TS 基线 ``7775242a``）：缺 ``status`` 键读出 undefined、非对象
+        原始值（字符串/数字/布尔）读 undefined 属性同样得到 undefined —— 都判
+        ``CONTROL_REQUIRED``；``null``/``undefined`` 让属性读取抛 ``TypeError``
+        （``Cannot read properties of null/undefined (reading 'status')``）并向外传播
+        （直通宿主 decide 整体 throw；W02 形态宿主由 ``invoke_outcome`` 收敛为失败）。
+        只有违反六态合同的宿主可达，属合同数据路径——不放宽其它校验。
+        """
+        if not isinstance(admitted, dict):
+            if admitted is None:
+                raise TypeError("Cannot read properties of null (reading 'status')")
+            if is_undefined(admitted):
+                raise TypeError("Cannot read properties of undefined (reading 'status')")
+            return getattr(admitted, "status", None)
+        return admitted.get("status")
+
     def _record_verification(self, root: DecisionHost, record: dict[str, Any]) -> dict[str, Any]:
         """verification 阶段记录（:106-108）：只记录合同接纳，不声称领域验证通过。"""
         return root.record_decision(record)
@@ -345,6 +375,11 @@ class TypedDecisionElement:
             return _stop("UNKNOWN", TYPED_DECISION_STALE)
         return None
 
+    def _release_signal(self, signal: Any) -> None:
+        """结算后释放组合信号（RV2-M02-3）：退订各部件上的监听，长生命周期根信号不累积强引用
+        （TS :87 原生 ``AbortSignal.any`` 内部弱引用、不累积；取消传播语义不变）。"""
+        signal.unsubscribe()
+
     async def _settle(self, root: DecisionHost, r: Any, projection: TypedDecisionProjection,
                       current: Callable[[], bool]) -> dict[str, Any]:
         """在 ``invoke_outcome`` 内结算：复查 → selected 记录 → 有界推理 → 裁决 → verification 记录。"""
@@ -365,7 +400,7 @@ class TypedDecisionElement:
         }
         admitted = self._record_selected(root, {**metadata, "selected": adapter.id,
                                                 "reason": "typed-inference-admitted", "phase": "selected"})
-        if admitted["status"] != "COMPLETE":
+        if self._selected_status(admitted) != "COMPLETE":
             return _stop("FAILED", TYPED_DECISION_CONTROL_REQUIRED)
         timer = _TimeoutSignal(adapter.limits.timeoutMs)
         signal = _CombinedSignal(root.signal, timer)
@@ -382,6 +417,7 @@ class TypedDecisionElement:
             result = _stop("FAILED", self._failure_code(root.signal.aborted, timer.aborted))
         finally:
             timer.cancel()
+            self._release_signal(signal)
         # 记录返回结果是否被合同接纳，不能声称领域验证已经通过（:105-108）。
         if result["status"] == "COMPLETE":
             selected = result["value"]["candidateId"] if result["value"]["kind"] == "choice" else "abstain"

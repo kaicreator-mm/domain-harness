@@ -341,6 +341,12 @@ const requestCases = [
       assetRefs: ['asset-v1'], context: undefined,
       candidates: [{ id: 'read', definition: 'read only' }] },
     adapter(infAbstain())),
+  // RV2-M02-4：缺 context 键——快照对缺失键原样放行（model-json.ts:81 只拒 undefined 值），
+  // 在 :74 的 r.context===undefined（缺键读出 undefined）被拒；与 context-undefined 路径不同。
+  typedCase('typed-decision-request', 'context-key-missing',
+    { decisionId: 'preview', revision: 'v1', goal: 'preview', factsRef: 'facts-v1', planRef: 'plan-v1',
+      assetRefs: ['asset-v1'], candidates: [{ id: 'read', definition: 'read only' }] },
+    adapter(infAbstain())),
   typedCase('typed-decision-request', 'request-undefined', undefined, adapter(infAbstain())),
   typedCase('typed-decision-request', 'request-null', null, adapter(infAbstain())),
   typedCase('typed-decision-request', 'request-bytes-overflow',
