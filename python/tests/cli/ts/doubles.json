@@ -1,0 +1,11 @@
+{
+  "doubles": [
+    {"name": "fake-clock", "params": ["ticks"]},
+    {"name": "fake-ids", "params": ["sequence"]},
+    {"name": "recording-log", "params": []},
+    {"name": "effect-counter", "params": []},
+    {"name": "cost-meter", "params": []},
+    {"name": "authz-table", "params": ["grants", "default"]},
+    {"name": "fault-at", "params": ["step", "message"]}
+  ]
+}
