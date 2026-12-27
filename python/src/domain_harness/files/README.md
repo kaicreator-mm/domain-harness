@@ -267,7 +267,7 @@ round 3 已将下述原披露的前两项**先写手工期望（含 TS 源码行
 "$PY" -B -m pytest -q -p no:cacheprovider python
 ```
 
-测试树已随 PR #1985 的测试布局包化改造收敛，`python/` **整树一次收集**（exit 0、0 警告），当前 **4923** passed；其中 `python/validation/oracle/` **238** 项、`python/tests/base/` **673** 项（含 wheel 离线构建、全新 venv 安装导入审计、卸载后不可导入测试；构建的 wheel 包含 `files/` 子包且无警告过滤器）、B02 入口 `python/tests/files/` **1993** 项（参数化 TS 参照对照 1,869 条 + A01 `json-stringify` 校准 50 条 + 双录/manifest/manual/覆盖/负例自检、表面 8 项核对、合同/预算/安全测试、值域边界测试、类型样例与 AST 核对）均已包含在内，无需分开运行。
+测试树已随 PR #1985 的测试布局包化改造收敛，`python/` **整树一次收集**（exit 0、0 警告）；`python/validation/oracle/` **238** 项、`python/tests/base/`（含 wheel 离线构建、全新 venv 安装导入审计、卸载后不可导入测试；构建的 wheel 包含 `files/` 子包且无警告过滤器）、B02 入口 `python/tests/files/` **1993** 项（参数化 TS 参照对照 1,869 条 + A01 `json-stringify` 校准 50 条 + 双录/manifest/manual/覆盖/负例自检、表面 8 项核对、合同/预算/安全测试、值域边界测试、类型样例与 AST 核对）均已包含在内，无需分开运行。整树项数随版本分支每次集成变化，以命令的实际输出为准，不在本 README 固定。
 
 ### 9.3 类型样例与检查器说明
 

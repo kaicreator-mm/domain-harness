@@ -158,7 +158,7 @@ TS 在 `fail(code)`（`standard-expression.ts:23`）抛出 `new TypeError(code)`
 "$PY" -B -m pytest -q -p no:cacheprovider python
 ```
 
-当前整树 **4923** passed（exit 0、0 警告）；其中 `python/validation/oracle/` 为 **238** 项、`python/tests/base/` 为 **673** 项（其 wheel 测试要求 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。
+整树项数随版本分支每次集成变化（exit 0、0 警告），以命令的实际输出为准，不在本 README 固定；其中 `python/validation/oracle/` 恒为 **238** 项（`python/tests/base/` 的 wheel 测试要求 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。
 
 需要额外禁止字节码写入时可在解释器层加 `-B` 或在环境变量中设 `PYTHONDONTWRITEBYTECODE=1`（`python/tests/conftest.py` 本身也会设置 `sys.dont_write_bytecode = True`）。
 
@@ -170,4 +170,4 @@ TS 在 `fail(code)`（`standard-expression.ts:23`）抛出 `new TypeError(code)`
   - 宿主调用为零与审计钩子子进程测试；
   - `typing.assert_type` 类型样例与运行期类型负例。
   全部用例无跳过或预期失败标记，运行无警告（并以 `recwarn` 断言零警告）。
-- 回归基线数量：`python/validation/oracle/` 为 238 项，`python/tests/base/` 为 673 项（均已并入整树一次收集，见上）。
+- 回归基线数量：`python/validation/oracle/` 恒为 238 项（已并入整树一次收集，见上）。

@@ -158,8 +158,8 @@
   | 合计 | **238** |
 
 - oracle `python/validation/oracle/`：**238 passed**。
-- 整树一次收集 `python`：**5512 passed、0 警告**（版本分支 `a9592cd8` 基线 5274 +
-  本模块 238）；3.13 与 3.12 各跑一次，同数。
+- 整树一次收集 `python`：exit 0、0 警告（整树项数随版本分支每次集成变化，以命令的
+  实际输出为准，不在本 README 固定）；3.13 与 3.12 各跑一次。
 - Python 3.12 环境：`uv venv --python 3.12`，装 pytest/pyyaml/build/hatchling
   （B01 wheel 测试声明的 dev extra）。
 - 门禁：`python/` 无警告过滤记号；写集内无占位符记号（整词匹配）。

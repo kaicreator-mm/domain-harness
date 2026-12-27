@@ -171,8 +171,8 @@ Python 回调（`Callable[..., None]`）
   **299 passed、0 警告**（`--collect-only` 按文件：`test_reference.py` 231、
   `test_reference_integrity.py` 12、`test_surface.py` 18、`test_semantics.py` 28、
   `test_typing.py` 9、`test_raise_names.py` 1）；oracle `python -m pytest -q python/validation/oracle/`
-  **238 passed、0 警告**；整树一次收集 3.13 与 3.12 均 **5572 passed、0 警告**
-  （5274 + 298；3.12 venv 需 `build` + `hatchling>=1.27` 才能跑整树 wheel 测试）。
+  **238 passed、0 警告**；整树一次收集 exit 0、0 警告（整树项数随版本分支每次集成变化，
+  以命令的实际输出为准，不在本 README 固定；3.12 venv 需 `build` + `hatchling>=1.27` 才能跑整树 wheel 测试）。
 
 ## 变异自证（改坏实现 → 失败的测试，实测）
 
