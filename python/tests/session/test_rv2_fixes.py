@@ -153,13 +153,13 @@ def test_session_run_rejects_null_observe_completion() -> None:
 @pytest.mark.parametrize(
     "limits,expect",
     [
-        ({"maxWork": 400000, "maxEvents": 100, "maxActiveScopes": 4, "model": {"maxCalls": None, "maxRetries": None}}, "ok"),
-        ({"maxWork": None, "maxEvents": 100, "maxActiveScopes": 4}, "ok"),
-        ({"maxWork": 400000, "maxEvents": None, "maxActiveScopes": 4}, "ok"),
-        ({"maxWork": 400000, "maxEvents": 100, "maxActiveScopes": 4, "model": {}}, "ok"),
-        ({"maxWork": 400000, "maxEvents": 100, "maxActiveScopes": 4}, "ok"),
-        ({"maxWork": 400000, "maxEvents": 100, "maxActiveScopes": 4, "model": {"maxOutputTokens": None}}, "WORKFLOW_INVALID_LIMIT"),
-        ({"maxWork": 400000, "maxEvents": 100, "maxActiveScopes": 4, "model": {"maxReservedTokens": None}}, "WORKFLOW_INVALID_LIMIT"),
+        pytest.param({"maxWork": 400000, "maxEvents": 100, "maxActiveScopes": 4, "model": {"maxCalls": None, "maxRetries": None}}, "ok", id="model-maxCalls-null"),
+        pytest.param({"maxWork": None, "maxEvents": 100, "maxActiveScopes": 4}, "ok", id="maxWork-null"),
+        pytest.param({"maxWork": 400000, "maxEvents": None, "maxActiveScopes": 4}, "ok", id="maxEvents-null"),
+        pytest.param({"maxWork": 400000, "maxEvents": 100, "maxActiveScopes": 4, "model": {}}, "ok", id="model-fields-absent"),
+        pytest.param({"maxWork": 400000, "maxEvents": 100, "maxActiveScopes": 4}, "ok", id="model-absent"),
+        pytest.param({"maxWork": 400000, "maxEvents": 100, "maxActiveScopes": 4, "model": {"maxOutputTokens": None}}, "WORKFLOW_INVALID_LIMIT", id="maxOutputTokens-null"),
+        pytest.param({"maxWork": 400000, "maxEvents": 100, "maxActiveScopes": 4, "model": {"maxReservedTokens": None}}, "WORKFLOW_INVALID_LIMIT", id="maxReservedTokens-null"),
     ],
 )
 def test_ledger_null_vs_missing_model_fields(limits: dict, expect: str) -> None:
@@ -195,6 +195,9 @@ _BASE_INPUT = {"rule": "r", "version": "v", "applicability": "a", "selected": "s
     "extra,recorded",
     [
         pytest.param({"verification": None}, False, id="verification-null"),
+        # 非字面量 verification：texts 检查放行（TS texts 不含 verification），由
+        # `verification !== undefined && !includes` 检查丢弃（runtime.ts:356）。
+        pytest.param({"verification": "bogus"}, False, id="verification-bogus"),
         pytest.param({"phase": None}, False, id="phase-null"),
         pytest.param({"domain": None}, False, id="domain-null"),
         pytest.param({"planRevision": None}, False, id="planRevision-null"),
