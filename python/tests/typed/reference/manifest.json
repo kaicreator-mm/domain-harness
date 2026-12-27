@@ -5,19 +5,20 @@
   "records": {
     "a": {
       "file": "ts-record-a.jsonl",
-      "sha256": "47475324cdc72a9e1816c032dd7b0ae065391dd60e8b11d0793a102f67e1ca0a",
-      "cases": 75
+      "sha256": "31ce00af4d5bcdd5bd93ec6beb35130358bd7d0858fe6e47b038bb284bfaa1c8",
+      "cases": 92
     },
     "b": {
       "file": "ts-record-b.jsonl",
-      "sha256": "47475324cdc72a9e1816c032dd7b0ae065391dd60e8b11d0793a102f67e1ca0a",
-      "cases": 75
+      "sha256": "31ce00af4d5bcdd5bd93ec6beb35130358bd7d0858fe6e47b038bb284bfaa1c8",
+      "cases": 92
     }
   },
   "families": {
     "typed-decision-valid": 10,
     "typed-decision-unknown": 12,
-    "typed-decision-adapter": 20,
+    "typed-decision-adapter": 21,
+    "typed-decision-id": 16,
     "typed-decision-semantics": 9,
     "typed-decision-effects": 6,
     "typed-decision-request": 18
@@ -35,6 +36,176 @@
     }
   },
   "equal": true,
-  "manual_total": 75,
-  "manual_mismatch": []
+  "manual_total": 92,
+  "manual_mismatch": [
+    {
+      "case": "typed-decision-adapter/timeout-then-root-cancel-returns-cancelled",
+      "diffs": [
+        "extra /expected/value/v/counts/v/applyAction: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/counts: expected='{\"t\":\"obj\",\"v\":[[\"infer\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"current\",{\"t\":\"num\",\"v\":\"4000000000000000\"}],[\"recordDecision\",{\"t\":\"num\",\"v\":\"4000000000000000\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/current: expected=None actual='{\"t\":\"num\",\"v\":\"4000000000000000\"}'",
+        "extra /expected/value/v/counts/v/infer: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "extra /expected/value/v/counts/v/invokeOutcome: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "missing /expected/value/v/counts/v/outcome: expected='{\"t\":\"obj\",\"v\":[[\"status\",{\"t\":\"str\",\"v\":\"FAILED\"}],[\"reason\",{\"t\":\"obj\",\"v\":[[\"code\",{\"t\":\"str\",\"v\":\"TYPED_DECISION_CANCELLED\"}],[\"message\",{\"t\":\"str\",\"v\":\"TY\u2026' actual=None",
+        "extra /expected/value/v/counts/v/recordDecision: expected=None actual='{\"t\":\"num\",\"v\":\"4000000000000000\"}'",
+        "tag /expected/value/v/outcome/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "typed-decision-id/adapter-id-512-emoji-ok",
+      "diffs": [
+        "extra /expected/value/v/counts/v/applyAction: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/counts: expected='{\"t\":\"obj\",\"v\":[[\"infer\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"current\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"recordDecision\",{\"t\":\"num\",\"v\":\"4000000000000000\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/current: expected=None actual='{\"t\":\"num\",\"v\":\"4008000000000000\"}'",
+        "extra /expected/value/v/counts/v/infer: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "extra /expected/value/v/counts/v/invokeOutcome: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "missing /expected/value/v/counts/v/outcome: expected='{\"t\":\"obj\",\"v\":[[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"abstain\"}]]}]]}' actual=None",
+        "extra /expected/value/v/counts/v/recordDecision: expected=None actual='{\"t\":\"num\",\"v\":\"4000000000000000\"}'",
+        "tag /expected/value/v/outcome/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "typed-decision-id/adapter-id-bom-wrapped-ok",
+      "diffs": [
+        "extra /expected/value/v/counts/v/applyAction: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/counts: expected='{\"t\":\"obj\",\"v\":[[\"infer\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"current\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"recordDecision\",{\"t\":\"num\",\"v\":\"4000000000000000\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/current: expected=None actual='{\"t\":\"num\",\"v\":\"4008000000000000\"}'",
+        "extra /expected/value/v/counts/v/infer: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "extra /expected/value/v/counts/v/invokeOutcome: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "missing /expected/value/v/counts/v/outcome: expected='{\"t\":\"obj\",\"v\":[[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"abstain\"}]]}]]}' actual=None",
+        "extra /expected/value/v/counts/v/recordDecision: expected=None actual='{\"t\":\"num\",\"v\":\"4000000000000000\"}'",
+        "tag /expected/value/v/outcome/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "typed-decision-id/adapter-id-nel-only-ok",
+      "diffs": [
+        "extra /expected/value/v/counts/v/applyAction: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/counts: expected='{\"t\":\"obj\",\"v\":[[\"infer\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"current\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"recordDecision\",{\"t\":\"num\",\"v\":\"4000000000000000\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/current: expected=None actual='{\"t\":\"num\",\"v\":\"4008000000000000\"}'",
+        "extra /expected/value/v/counts/v/infer: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "extra /expected/value/v/counts/v/invokeOutcome: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "missing /expected/value/v/counts/v/outcome: expected='{\"t\":\"obj\",\"v\":[[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"abstain\"}]]}]]}' actual=None",
+        "extra /expected/value/v/counts/v/recordDecision: expected=None actual='{\"t\":\"num\",\"v\":\"4000000000000000\"}'",
+        "tag /expected/value/v/outcome/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "typed-decision-id/adapter-id-file-separator-only-ok",
+      "diffs": [
+        "extra /expected/value/v/counts/v/applyAction: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/counts: expected='{\"t\":\"obj\",\"v\":[[\"infer\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"current\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"recordDecision\",{\"t\":\"num\",\"v\":\"4000000000000000\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/current: expected=None actual='{\"t\":\"num\",\"v\":\"4008000000000000\"}'",
+        "extra /expected/value/v/counts/v/infer: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "extra /expected/value/v/counts/v/invokeOutcome: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "missing /expected/value/v/counts/v/outcome: expected='{\"t\":\"obj\",\"v\":[[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"abstain\"}]]}]]}' actual=None",
+        "extra /expected/value/v/counts/v/recordDecision: expected=None actual='{\"t\":\"num\",\"v\":\"4000000000000000\"}'",
+        "tag /expected/value/v/outcome/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "typed-decision-id/adapter-revision-trailing-spaces-1024-ok",
+      "diffs": [
+        "extra /expected/value/v/counts/v/applyAction: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/counts: expected='{\"t\":\"obj\",\"v\":[[\"infer\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"current\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"recordDecision\",{\"t\":\"num\",\"v\":\"4000000000000000\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/current: expected=None actual='{\"t\":\"num\",\"v\":\"4008000000000000\"}'",
+        "extra /expected/value/v/counts/v/infer: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "extra /expected/value/v/counts/v/invokeOutcome: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "missing /expected/value/v/counts/v/outcome: expected='{\"t\":\"obj\",\"v\":[[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"abstain\"}]]}]]}' actual=None",
+        "extra /expected/value/v/counts/v/recordDecision: expected=None actual='{\"t\":\"num\",\"v\":\"4000000000000000\"}'",
+        "tag /expected/value/v/outcome/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "typed-decision-id/adapter-score-semantics-bom-wrapped-ok",
+      "diffs": [
+        "extra /expected/value/v/counts/v/applyAction: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/counts: expected='{\"t\":\"obj\",\"v\":[[\"infer\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"current\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"recordDecision\",{\"t\":\"num\",\"v\":\"4000000000000000\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/current: expected=None actual='{\"t\":\"num\",\"v\":\"4008000000000000\"}'",
+        "extra /expected/value/v/counts/v/infer: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "extra /expected/value/v/counts/v/invokeOutcome: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "missing /expected/value/v/counts/v/outcome: expected='{\"t\":\"obj\",\"v\":[[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"abstain\"}]]}]]}' actual=None",
+        "extra /expected/value/v/counts/v/recordDecision: expected=None actual='{\"t\":\"num\",\"v\":\"4000000000000000\"}'",
+        "tag /expected/value/v/outcome/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "typed-decision-id/decision-id-512-emoji-ok",
+      "diffs": [
+        "extra /expected/value/v/counts/v/applyAction: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/counts: expected='{\"t\":\"obj\",\"v\":[[\"infer\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"current\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"recordDecision\",{\"t\":\"num\",\"v\":\"4000000000000000\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/current: expected=None actual='{\"t\":\"num\",\"v\":\"4008000000000000\"}'",
+        "extra /expected/value/v/counts/v/infer: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "extra /expected/value/v/counts/v/invokeOutcome: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "missing /expected/value/v/counts/v/outcome: expected='{\"t\":\"obj\",\"v\":[[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"abstain\"}]]}]]}' actual=None",
+        "extra /expected/value/v/counts/v/recordDecision: expected=None actual='{\"t\":\"num\",\"v\":\"4000000000000000\"}'",
+        "tag /expected/value/v/outcome/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "typed-decision-id/decision-id-513-emoji-request-invalid",
+      "diffs": [
+        "extra /expected/value/v/counts/v/applyAction: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/counts: expected='{\"t\":\"obj\",\"v\":[[\"infer\",{\"t\":\"num\",\"v\":\"0000000000000000\"}],[\"current\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"recordDecision\",{\"t\":\"num\",\"v\":\"0000000000000000\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/current: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "extra /expected/value/v/counts/v/infer: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "extra /expected/value/v/counts/v/invokeOutcome: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/outcome: expected='{\"t\":\"obj\",\"v\":[[\"status\",{\"t\":\"str\",\"v\":\"FAILED\"}],[\"reason\",{\"t\":\"obj\",\"v\":[[\"code\",{\"t\":\"str\",\"v\":\"TYPED_DECISION_REQUEST_INVALID\"}],[\"message\",{\"t\":\"str\",\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/recordDecision: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "tag /expected/value/v/outcome/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "typed-decision-id/decision-id-bom-wrapped-ok",
+      "diffs": [
+        "extra /expected/value/v/counts/v/applyAction: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/counts: expected='{\"t\":\"obj\",\"v\":[[\"infer\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"current\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"recordDecision\",{\"t\":\"num\",\"v\":\"4000000000000000\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/current: expected=None actual='{\"t\":\"num\",\"v\":\"4008000000000000\"}'",
+        "extra /expected/value/v/counts/v/infer: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "extra /expected/value/v/counts/v/invokeOutcome: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "missing /expected/value/v/counts/v/outcome: expected='{\"t\":\"obj\",\"v\":[[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"abstain\"}]]}]]}' actual=None",
+        "extra /expected/value/v/counts/v/recordDecision: expected=None actual='{\"t\":\"num\",\"v\":\"4000000000000000\"}'",
+        "tag /expected/value/v/outcome/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "typed-decision-id/decision-id-trailing-spaces-1025-request-invalid",
+      "diffs": [
+        "extra /expected/value/v/counts/v/applyAction: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/counts: expected='{\"t\":\"obj\",\"v\":[[\"infer\",{\"t\":\"num\",\"v\":\"0000000000000000\"}],[\"current\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"recordDecision\",{\"t\":\"num\",\"v\":\"0000000000000000\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/current: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "extra /expected/value/v/counts/v/infer: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "extra /expected/value/v/counts/v/invokeOutcome: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/outcome: expected='{\"t\":\"obj\",\"v\":[[\"status\",{\"t\":\"str\",\"v\":\"FAILED\"}],[\"reason\",{\"t\":\"obj\",\"v\":[[\"code\",{\"t\":\"str\",\"v\":\"TYPED_DECISION_REQUEST_INVALID\"}],[\"message\",{\"t\":\"str\",\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/recordDecision: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "tag /expected/value/v/outcome/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "typed-decision-id/goal-bom-wrapped-ok",
+      "diffs": [
+        "extra /expected/value/v/counts/v/applyAction: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/counts: expected='{\"t\":\"obj\",\"v\":[[\"infer\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"current\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"recordDecision\",{\"t\":\"num\",\"v\":\"4000000000000000\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/current: expected=None actual='{\"t\":\"num\",\"v\":\"4008000000000000\"}'",
+        "extra /expected/value/v/counts/v/infer: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "extra /expected/value/v/counts/v/invokeOutcome: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "missing /expected/value/v/counts/v/outcome: expected='{\"t\":\"obj\",\"v\":[[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"abstain\"}]]}]]}' actual=None",
+        "extra /expected/value/v/counts/v/recordDecision: expected=None actual='{\"t\":\"num\",\"v\":\"4000000000000000\"}'",
+        "tag /expected/value/v/outcome/t: expected='str' actual='obj'"
+      ]
+    },
+    {
+      "case": "typed-decision-id/candidate-id-nel-only-ok",
+      "diffs": [
+        "extra /expected/value/v/counts/v/applyAction: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "missing /expected/value/v/counts/v/counts: expected='{\"t\":\"obj\",\"v\":[[\"infer\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"current\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"recordDecision\",{\"t\":\"num\",\"v\":\"4000000000000000\"\u2026' actual=None",
+        "extra /expected/value/v/counts/v/current: expected=None actual='{\"t\":\"num\",\"v\":\"4008000000000000\"}'",
+        "extra /expected/value/v/counts/v/infer: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "extra /expected/value/v/counts/v/invokeOutcome: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "missing /expected/value/v/counts/v/outcome: expected='{\"t\":\"obj\",\"v\":[[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"choice\"}],[\"candidateId\",{\"t\":\"str\",\"v\":\"\\\\u0085\"}]]}]]}' actual=None",
+        "extra /expected/value/v/counts/v/recordDecision: expected=None actual='{\"t\":\"num\",\"v\":\"4000000000000000\"}'",
+        "tag /expected/value/v/outcome/t: expected='str' actual='obj'"
+      ]
+    }
+  ]
 }
