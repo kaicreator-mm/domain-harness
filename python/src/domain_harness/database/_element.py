@@ -39,9 +39,30 @@ from ._util import (
 T = TypeVar("T")
 
 _MAX_SAFE = 2**53 - 1
-_BIND_COUNT_RE = re.compile(
-    r"^Incorrect number of bindings supplied\. The current statement uses (\d+), and there are (\d+) supplied\.$"
-)
+_PARAM_START_CHARS = ("?", ":", "@", "$")
+_PARAM_NNN_RE = re.compile(r"\?([0-9]+)")
+
+
+def _placeholder_count_upper_bound(sql: str) -> int:
+    """Sound upper bound of ``sqlite3_bind_parameter_count`` (never under-estimates).
+
+    HYG3b E1 (RV-B05-4): the binding-count recovery used to parse CPython's bind-count
+    error text; that wording is not a contract and may change. Instead the true placeholder
+    count is discovered behaviorally (pad one NULL, retry), and this lexical bound keeps
+    that cheap and over-supplied bindings fast: every parameter token contains exactly one
+    ``?``/``:``/``@``/``$`` (even inside string literals / comments / quoted identifiers,
+    where counting them only over-counts), and the true count is ``max(largest explicit
+    ?NNN index, number of unnamed tokens)``, which is ≤ ``max(max ?NNN, ?-chars +
+    :@$-chars)``. Verified against the real SQLite count on a differential corpus (see
+    ``test_database_behavior.py``).
+    """
+    unnamed = sql.count("?") + sum(sql.count(ch) for ch in (":", "@", "$"))
+    max_nnn = 0
+    for match in _PARAM_NNN_RE.finditer(sql):
+        nnn = int(match.group(1))
+        if nnn > max_nnn:
+            max_nnn = nnn
+    return max(max_nnn, unnamed)
 
 _READ_ACTIONS = frozenset({
     sqlite3.SQLITE_SELECT,
@@ -460,6 +481,25 @@ class SQLiteDatabaseElement:
         finally:
             self._mode = "idle"
 
+    def _pad_missing_bindings(self, conn: Any, sql: str, bound: tuple[Any, ...]) -> Any | None:
+        """Retry ``conn.execute`` with one more trailing NULL until the bind count is exact.
+
+        Returns the successful cursor, or ``None`` when no pad within the sound ceiling
+        succeeds (over-supplied bindings, or a future CPython failure this recovery does not
+        understand); the caller re-raises the original exception in that case. Each failed
+        probe aborts at bind time, before ``sqlite3_step`` — probing has no partial side
+        effects (and with the E1 lexical ceiling it never scans past the statement's own
+        parameter budget).
+        """
+        limit = conn.getlimit(sqlite3.SQLITE_LIMIT_VARIABLE_NUMBER)
+        ceiling = min(limit, _placeholder_count_upper_bound(sql))
+        for total in range(len(bound) + 1, ceiling + 1):
+            try:
+                return conn.execute(sql, bound + (None,) * (total - len(bound)))
+            except sqlite3.ProgrammingError:
+                continue
+        return None
+
     def _execute_prepared(self, conn: Any, sql: str, bound: tuple[Any, ...], authz_before: int, mode: str) -> Any:
         try:
             cur = conn.execute(sql, bound)
@@ -468,14 +508,14 @@ class SQLiteDatabaseElement:
                 # Zero statements compiled (comment-only SQL): driver prepare rejects it before binding.
                 raise _sdk_error("SQL", mode) from None
             # CPython binds missing positional parameters strictly; SQLite initializes unbound
-            # parameters to NULL (and the TS driver relies on that). Binding-count failure occurs
-            # before sqlite3_step, so retrying with NULL padding has no partial side effects.
+            # parameters to NULL (and the TS driver relies on that — node:sqlite probe: missing
+            # positional/named/numbered parameters all read NULL, only extra bindings fail).
+            # HYG3b E1 (RV-B05-4): the recovery probes for the real placeholder count instead
+            # of parsing the CPython error message (not a contract; wording may change).
             if getattr(exc, "sqlite_errorcode", None) is None:
-                m = _BIND_COUNT_RE.match(str(exc))
-                if m is not None:
-                    used, given = int(m.group(1)), int(m.group(2))
-                    if 0 <= given < used:
-                        return conn.execute(sql, bound + (None,) * (used - given))
+                padded = self._pad_missing_bindings(conn, sql, bound)
+                if padded is not None:
+                    return padded
             raise
         if self._authz_calls == authz_before:
             try:
