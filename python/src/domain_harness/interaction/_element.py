@@ -273,12 +273,14 @@ class InteractionElement:
         pending.finish = finish
         self._pending = pending
         try:
-            returned: Any = UNDEFINED
+            returned: Any = None
             if self._notify is not None:
                 returned = self._notify(prompt, self)
-            if not is_undefined(returned):
-                # TS ``returned !== undefined``（SI:110）：显式 null 也是返回值 ->
-                # ``Promise.resolve(null)`` 观察后抛 ASYNC_NOTIFICATION。
+            if returned is not None and not is_undefined(returned):
+                # TS ``returned !== undefined``（SI:110）只区分 JS 的 undefined 与「非 undefined」。
+                # ``onPrompt`` 的契约是 ``=> void``（standard-interaction.ts:59,67）：Python 的
+                # void 回调自然返回 ``None``，即 JS 的 undefined —— ``None`` 不触发本分支
+                #（Controller r2c 裁定；JS 侧显式返回 null 的路径在 Python 不可达，见 README）。
                 _observe_rejection_only(returned)
                 raise InteractionError("INTERACTION_ASYNC_NOTIFICATION")
             pending.notifying = False
