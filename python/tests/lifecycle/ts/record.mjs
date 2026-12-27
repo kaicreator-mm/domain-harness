@@ -48,7 +48,7 @@ export async function main(argv = process.argv) {
   };
   if (typeof api.KernelLifecycle !== 'function') throw new Error('MISSING_KERNEL_LIFECYCLE');
 
-  const manual = JSON.parse(readFileSync(join(here, 'manual.json'), 'utf8'));
+  const manual = JSON.parse(readFileSync(join(here, '..', 'manual', 'expectations.json'), 'utf8'));
   mkdirSync(outDir, { recursive: true });
 
   const lines = [];
