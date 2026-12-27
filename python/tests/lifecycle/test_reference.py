@@ -56,7 +56,7 @@ def test_double_recording_byte_identical_and_manifest_verified() -> None:
     assert MANIFEST_PATH.is_file()
     manifest = verify_manifest(REFERENCE_DIR, whitelist=load_whitelist())
     assert manifest["equal"] is True
-    assert manifest["manual_total"] == 33
+    assert manifest["manual_total"] == 35  # 33 + 2 HYG2 null-shape expectations
     assert manifest["manual_mismatch"] == []
 
 
@@ -64,7 +64,7 @@ def test_manual_file_matches_embedded_and_ts_observations() -> None:
     manual = loads_strict(MANUAL_PATH.read_bytes().decode("utf-8"), "/manual")
     with_manual = [r for r in RECORDS if r.manual is not None]
     without_manual = [r for r in RECORDS if r.manual is None]
-    assert len(with_manual) == 33
+    assert len(with_manual) == 35  # 33 + 2 HYG2 null-shape expectations
     assert len(with_manual) + len(without_manual) == len(RECORDS)
     assert set(manual) == {r.case for r in with_manual}
     for r in with_manual:

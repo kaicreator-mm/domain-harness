@@ -38,7 +38,7 @@ DOUBLES_PATH = LIFECYCLE_TESTS_DIR / "ts" / "doubles.json"
 MANUAL_PATH = LIFECYCLE_TESTS_DIR / "manual" / "expectations.json"
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
 SCENARIO_NAME = "lifecycle"
-EXPECTED_RECORD_COUNT = 36
+EXPECTED_RECORD_COUNT = 38  # 36 + 2 HYG2 null-shape cases (init null / logger null)
 
 # 跨平台默认临时目录（系统临时目录下 dh-py010-b01，可用 DH_B01_TMP_DIR 覆盖）；绝不写仓库树内。
 TMP_BASE_DIR = Path(os.environ.get("DH_B01_TMP_DIR") or str(Path(tempfile.gettempdir()) / "dh-py010-b01"))
