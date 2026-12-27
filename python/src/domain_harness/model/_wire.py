@@ -1222,7 +1222,11 @@ def prepare(p: Any, r: Any, run_id: str, scope_id: str, stamp: str) -> dict[str,
                     )
                 if result.get("callId") != call["id"] or not isinstance(result.get("error"), bool):
                     invalid("MODEL_TOOL_CORRELATION")
-                value = snapshot_json(result.get("value"), left[0])
+                # TS:107 ``snapshotJson(result.value, left)``：缺 value 键读出 undefined，
+                # ``snapshotJson(undefined)`` 抛 ``MODEL_INVALID_JSON``；显式 null 是合法
+                # JSON 值被接受（CTRL-OBS-10，RV-M01-9）。``base.snapshot_json`` 对
+                # ``UNDEFINED`` 哨兵走「非 list/dict → invalid()」同一路径，无需在调用点再判。
+                value = snapshot_json(result.get("value", UNDEFINED), left[0])
                 if p["protocol"] == "openai-chat":
                     messages.append(debit({"role": "tool", "tool_call_id": call["id"], "content": json_stringify({"value": value, "error": result["error"]})}))
                 else:

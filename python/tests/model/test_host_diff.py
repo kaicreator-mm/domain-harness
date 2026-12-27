@@ -236,6 +236,13 @@ KEY_CASES = [
     ("xn--strae-oqa", "xn--strae-oqa"),
     ("xn--i-9bb", "xn--i-9bb"),
     ("xn--zzzzzzzzzzzzzzz", "!"),
+    # mapping stability inside _validate_ace_label (RV-M01-10): decoding these labels yields
+    # text whose UTS46 re-mapping (or NFC) differs from the decoded form, so Node rejects them
+    # (probe: new URL('https://<label>/x') throws Invalid URL on Node v22.23.3). Removing the
+    # mapped != decoded / NFC subcheck in _validate_ace_label makes exactly these three fail.
+    ("xn--kha", "!"),
+    ("xn--kkg", "!"),
+    ("xn--a-xbb", "!"),
     # forbidden domain code points (percent-decoded)
     ("a%25b", "!"),
     ("a%2fb", "!"),

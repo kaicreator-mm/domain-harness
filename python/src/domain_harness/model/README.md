@@ -193,7 +193,10 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
 ## 参照与手工期望交叉核对
 
 - 参照录制：`python/tests/model/ts/record.mjs`（薄 CLI；`--sdk` 必填或环境变量
-  `DH_TS_SDK`，无本机默认路径）+ `ts/scenarios.mjs`（**284 条，9 族**；含 ECMAScript
+  `DH_TS_SDK`，无本机默认路径）+ `ts/scenarios.mjs`（**304 条，10 族**——profile 73 /
+  wire-openai 72 / wire-anthropic 31 / capabilities 12 / limits 13 / usage 17 / plan 6 /
+  run 33 / endpoint-host 27 / endpoint-path 20，与 `reference/manifest.json` 的
+  `records`/`families` 实测一致；含 ECMAScript
   trim / UTF-16 计量边界 5 条、WHATWG 端点主机解析 24 条、eszett IDNA 4 条、
   model-endpoint-host 27 条）+
   `ts/doubles.json`（A01 内置 7 个 + 族级 `fake-uuid`）。
