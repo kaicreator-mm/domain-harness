@@ -356,7 +356,11 @@ async def _read_response_head(
 
 
 def _serialize_caller_headers(headers_in: Any) -> tuple[list[bytes], set[str]]:
-    if headers_in is None or _is_undefined(headers_in):
+    # TS `...(input.headers === undefined ? {} : { headers: input.headers })`（standard-http.ts:48）：
+    # 只有缺失豁免；显式 null 传给 undici 后 fetch 抛错（HeadersInit 不接受 null）→
+    # HTTP_TRANSPORT_FAILED（Node v22.23.3 回环实测 H1/H7）。此处 None 走非 Mapping 分支的
+    # _ProtocolFailure，由 fetch 相位统一收敛为 HTTP_TRANSPORT_FAILED（HYG2）。
+    if _is_undefined(headers_in):
         return [], set()
     if not isinstance(headers_in, Mapping):
         raise _ProtocolFailure()
