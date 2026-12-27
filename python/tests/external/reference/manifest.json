@@ -1,0 +1,226 @@
+{
+  "protocol": "dh-oracle/manifest/v1",
+  "ts_sha": "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5",
+  "inventory_sha256": "1b6e9ce96de1d89440961cc19b126bd4e06c931bb164222518b46d9b669369ff",
+  "records": {
+    "a": {
+      "file": "ts-record-a.jsonl",
+      "sha256": "14ea4d71a7f586d7618d9e91a96f53d2c23b20ee5e5d7ac330fd056a8b209ea2",
+      "cases": 178
+    },
+    "b": {
+      "file": "ts-record-b.jsonl",
+      "sha256": "14ea4d71a7f586d7618d9e91a96f53d2c23b20ee5e5d7ac330fd056a8b209ea2",
+      "cases": 178
+    }
+  },
+  "families": {
+    "external-endpoint": 59,
+    "external-transport": 40,
+    "external-run": 62,
+    "external-boundary": 17
+  },
+  "env": {
+    "a": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "b": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    }
+  },
+  "equal": true,
+  "manual_total": 178,
+  "manual_mismatch": [
+    {
+      "case": "external-endpoint/ctor/identity-absent",
+      "diffs": [
+        "unequal /expected/value/v/ctorError/v/message/v: expected='\"Cannot read properties of null (reading \\'contract\\')\"' actual='\"Cannot read properties of undefined (reading \\'contract\\')\"'"
+      ]
+    },
+    {
+      "case": "external-endpoint/deny/authorize-false",
+      "diffs": [
+        "extra /expected/effects/authorize: expected=None actual=1"
+      ]
+    },
+    {
+      "case": "external-endpoint/deny/authorize-zero",
+      "diffs": [
+        "extra /expected/effects/authorize: expected=None actual=1"
+      ]
+    },
+    {
+      "case": "external-endpoint/child/limits-maxcalls-negative",
+      "diffs": [
+        "missing /expected/effects/handle: expected=1 actual=None"
+      ]
+    },
+    {
+      "case": "external-endpoint/child/limits-maxsteps-zero",
+      "diffs": [
+        "missing /expected/effects/handle: expected=1 actual=None"
+      ]
+    },
+    {
+      "case": "external-endpoint/child/limits-maxdepth-string",
+      "diffs": [
+        "missing /expected/effects/handle: expected=1 actual=None"
+      ]
+    },
+    {
+      "case": "external-run/reply/contract-mismatch",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/revision-mismatch",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/packagepin-mismatch",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/correlation-mismatch",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/parentrun-mismatch",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/parentscope-mismatch",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/childrun-empty",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/childrun-too-long",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/childrun-number",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/childscope-empty",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/childrun-equals-parentrun",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/childscope-equals-parentscope",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/outcome-missing",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/outcome-bogus-status",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/outcome-reject-no-reason",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/outcome-reject-empty-code",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/outcome-complete-no-value",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/not-object-string",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/not-object-array",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/not-object-null",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/reply/not-object-number",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-run/http/malformed-reply",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-boundary/input/nested-depth-32-ok",
+      "diffs": [
+        "extra /expected/value/v/outcomes/v/items/0/v/value/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/end: expected=None actual='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}'",
+        "missing /expected/value/v/outcomes/v/items/0/v/value/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n/v/n: expected='{\"t\":\"obj\",\"v\":[[\"n\",{\"t\":\"obj\",\"v\":[[\"end\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}]]}]]}' actual=None"
+      ]
+    },
+    {
+      "case": "external-boundary/reply/childrun-1025",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    },
+    {
+      "case": "external-boundary/outcome/reason-code-1025",
+      "diffs": [
+        "unequal /expected/effects/current: expected=2 actual=1"
+      ]
+    }
+  ]
+}
