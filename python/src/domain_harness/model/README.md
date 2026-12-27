@@ -92,7 +92,7 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
 ## 参照与手工期望交叉核对
 
 - 参照录制：`python/tests/model/ts/record.mjs`（薄 CLI；`--sdk` 必填或环境变量
-  `DH_TS_SDK`，无本机默认路径）+ `ts/scenarios.mjs`（222 条，8 族）+ `ts/doubles.json`
+  `DH_TS_SDK`，无本机默认路径）+ `ts/scenarios.mjs`（227 条，8 族；含 ECMAScript trim / UTF-16 计量边界 5 条）+ `ts/doubles.json`
   （A01 内置 7 个 + 族级 `fake-uuid`）。`ts/uuid-source.mjs` 在进程内任何 `node:crypto`
   的 ESM 导入之前打补丁（Node 对内置具名导出在首次 ESM 导入时快照），把
   runId/scopeId/requestId 的 `randomUUID` 源替换为确定序列 `m-uuid-<n>`；消耗点：
@@ -108,7 +108,7 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
   `manual_mismatch` 45 条原样保留），随后独立提交修正（提交 C：`54f23cd9`，45 条
   逐一追加 `CORRECTION:`，写明原值与依据的 file:line），再用修正版期望重录
   （提交 D：`c1fc1c56`，a/b sha
-  `319183dad0b6afe83f0bb48b54bce1b45442874e5e4e321e2ed772e52a9b10c7`，`manual_mismatch`
+  `ac5eba0858acea25559742eedd2c685b1190825c8e96dc06683c8f6c2a6d4614`，`manual_mismatch`
   空）。提交 B 与提交 D 的 222 条 `expected` 经比对逐条完全相同（只有被修正条目的
   `manual`/`digest` 不同）。
 - 测试交叉核对：`tests/model/test_reference_integrity.py::test_live_manual_file_equals_embedded_manual_exactly`
@@ -121,9 +121,9 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
 
 ## 验证入口与实测数字
 
-- `python -B -m pytest -q -p no:cacheprovider python/tests/model/`：**275 passed，0 警告**
+- `python -B -m pytest -q -p no:cacheprovider python/tests/model/`：**283 passed，0 警告**
   （Python 3.13.12；3.12 入口另行实测，见汇报）。
-- 参照重放：222 条逐条 `diff_observation == []`；双录 a/b 逐字节相同
-  （sha256 `319183dad0b6afe83f0bb48b54bce1b45442874e5e4e321e2ed772e52a9b10c7`）；
-  `python -m dh_oracle.manifest`：`equal: true`、`manual_total: 222`、
+- 参照重放：227 条逐条 `diff_observation == []`；双录 a/b 逐字节相同
+  （sha256 `ac5eba0858acea25559742eedd2c685b1190825c8e96dc06683c8f6c2a6d4614`）；
+  `python -m dh_oracle.manifest`：`equal: true`、`manual_total: 227`、
   `manual_mismatch: []`。
