@@ -18,7 +18,7 @@ serialization (two exhaustive positions, fixed set, random pool):
 
 The directory keeps its ``host_diff`` name (it grew out of the host battery; the
 probes' provenance hashes and the README commands stay stable) but covers the whole
-endpoint now. Raw probe outputs (several MB each) are NOT committed: keep them under
-``D:\\xDev\\_tmp\\dh-py010-m01\\host-diff\\`` and re-record with the probe scripts
-when needed. See README.md in this directory for the exact commands.
+endpoint now. Raw probe outputs (several MB each) are NOT committed: keep them in an
+out-of-tree scratch directory and re-record with the probe scripts when needed. See
+README.md in this directory for the exact commands.
 """

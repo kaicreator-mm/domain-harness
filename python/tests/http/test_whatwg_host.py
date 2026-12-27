@@ -6,10 +6,11 @@ only ``lower()`` (``[0:0:0:0:0:0:0:1]`` stayed expanded), and non-ASCII hosts to
 IDNA2003 mapping (``ς`` folded to ``σ``). The TS side sends ``new URL(input)`` hosts
 (undici), so B07 now shares the ada-faithful implementation in ``_host.py`` with M01.
 
-Every expectation below is a Node v22.23.3 ``new URL`` measurement (probe transcripts in
-_tmp/dh-py010-hyg3b), cross-checked by the 14,467-item differential (host / port /
-rejection / request target: 0 divergences, including the undici request-line probe for
-the empty query marker and the ada trivial-path class).
+Every expectation below is a Node v22.23.3 ``new URL`` measurement, cross-checked by the
+14,467-item differential (host / port / rejection / request target: 0 divergences,
+including the undici request-line probe for the empty query marker and the ada
+trivial-path class); the probe transcripts live in the builder scratch area, not in the
+repository.
 """
 from __future__ import annotations
 
