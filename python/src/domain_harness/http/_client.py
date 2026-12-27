@@ -362,7 +362,11 @@ def _js_tostring(value: Any) -> str:
     ``null``→``"null"``、布尔→``"true"/"false"``、数值→ ``Number::toString(10)``（``1e21``→
     ``"1e+21"``、NaN→``"NaN"``、Infinity→``"Infinity"``）、数组→元素 ToString 后 ``,`` 连接
     （null/undefined 元素为空串，``[null,"x"]``→``",x"``）、普通对象→``"[object Object]"``。
-    其余 Python 对象不对应任何 JS 头部初始化形态，交由调用方按失败处理。"""
+    ``undefined`` 哨兵（HYG2-A4 追加，undici 实测 record/sequence 值 undefined 均以字符串
+    ``"undefined"`` 发出）→ ``"undefined"``。其余 Python 对象不对应任何 JS 头部初始化形态，
+    交由调用方按失败处理。"""
+    if is_undefined(value):
+        return "undefined"
     if value is None:
         return "null"
     if value is True:

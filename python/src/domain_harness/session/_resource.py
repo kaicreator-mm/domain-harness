@@ -89,7 +89,10 @@ def _model_reserved_ok(model_value: Any) -> bool:
     JS falsy（缺失/None/``''``/0/False）短路放行；dict 按键存在且「非 undefined」判定；
     **truthy 原始值**（非空串/非零数/True）在 TS 里 ``'x' in model`` 直接抛
     ``TypeError: Cannot use 'in' operator to search for 'maxReservedTokens' in x``，此处同位
-    同文案复刻；list 按下标语义查不到字符串键，恒放行。
+    同文案复刻；list 按 JS ``in`` 的**属性查找**语义——命中的只有下标（``"0"``/``"1"``…）
+    与自定义属性，字符串键 ``"maxReservedTokens"`` 不是下标、Python list 亦无自定义属性，
+    故恒查不到 → 放行（Node 实测 M1/M2：含该元素的数组 admitted；M5：带自定义属性的
+    数组命中 → invalid；RV-HYG2-3：旧实现用元素相等判定，含该元素的数组被误拒）。
     """
     if model_value is None or is_undefined(model_value):
         return True
@@ -101,7 +104,8 @@ def _model_reserved_ok(model_value: Any) -> bool:
         raise TypeError(
             f"Cannot use 'in' operator to search for 'maxReservedTokens' in {js_display(model_value)}"
         )
-    return "maxReservedTokens" not in model_value
+    # list（及一切「可迭代但非 dict」形态）：JS ``in`` 是属性查找，字符串键不可能命中下标。
+    return True
 
 
 def frame_scan_work(max_items: int) -> int:
