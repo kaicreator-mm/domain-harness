@@ -20,7 +20,7 @@ from domain_harness.session._runtime import (
     snapshot_control,
 )
 
-from .test_semantics_session import COMPLETION, CONTROL, NODE_OPTS, ok
+from .test_semantics_session import COMPLETION, CONTROL, NODE_OPTS, _Gate, ok
 
 MANAGED_LIMITS = {"maxCalls": 10, "maxSteps": 12, "maxDepth": 3}
 
@@ -548,3 +548,55 @@ def test_snapshot_control_is_frozen_copy() -> None:
     control = dict(CONTROL)
     snap = snapshot_control(control)
     assert snap["limits"] is not control["limits"]
+
+
+# ---------------------------------------------------------------------------
+# VAL-W02FIX-1：execute_node 的 close_attempt outstanding 检查必须有节点级负例
+# （TS workflow-managed-node.ts:250-251 `const outstanding = await closeAttempt();
+# if (outstanding && result.status === 'COMPLETE') result = stale();`，stale() 定义在
+# node.ts:16；Python `_node.py:556-558`）。节点 run 内留下在途 invoke 后返回 COMPLETE →
+# 结果必须 stale 化为 UNKNOWN/WORKFLOW_CURRENTNESS，绝不直通 COMPLETE。
+# 等价变体（ScopeLifetime.close 不等待直接放行）已由 unjoined 三条测试抓住
+# （WORKFLOW_UNJOINED_WORK 通道）；本用例钉住的正是 execute_node 层的
+# WORKFLOW_CURRENTNESS 通道。
+
+def test_node_run_outstanding_invoke_staled_by_close_attempt() -> None:
+    gate = _Gate()
+
+    async def leaky_run(value: Any, context: Any, view: Any) -> Any:
+        async def background() -> Any:
+            await gate.future()
+            return 1
+
+        # 在途 invoke 登记进 attempt lifetime；不等待其结算即返回 COMPLETE。
+        asyncio.ensure_future(context.invoke(background))
+        # 恰好让位一次：invoke 任务执行到 begin() 登记并悬停于门闩。
+        await asyncio.sleep(0)
+        return ok(1)
+
+    node = {
+        "id": "leaky", "goal": "leaky", "requiredKnowledge": [],
+        "before": lambda value, scope, view: ok(None),
+        "run": leaky_run,
+        "after": lambda value, actual, terminal: ok(None),
+        "project": lambda actual: {"effect": "none", "detail": None},
+    }
+
+    async def go() -> Any:
+        session = StandardWorkflowSession(MANAGED_LIMITS, CONTROL)
+
+        async def action(root: Any) -> Any:
+            # run 内的 sleep(0)：让在途 invoke 先登记；此处交给外层节拍控制。
+            return await root.node(node, 1, NODE_OPTS)
+
+        pending = asyncio.ensure_future(session.run(action, COMPLETION))
+        # 节点已返回 COMPLETE 并停在 close_attempt 等待在途结算；释放门闩让 close 真实结算。
+        await asyncio.sleep(0.05)
+        gate.release()
+        return await pending
+
+    result = asyncio.run(go())
+    assert result == {
+        "status": "UNKNOWN",
+        "reason": {"code": "WORKFLOW_CURRENTNESS", "message": "Managed node result not accepted"},
+    }, result
