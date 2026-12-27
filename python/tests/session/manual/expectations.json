@@ -112,64 +112,43 @@
     }
   },
   "session-route/handler-throws": {
-    "note": "native-workflow-composition.ts:56 handler 同步抛错 → then 回调抛出 → 拒绝传播到调用方",
+    "note": "native-workflow-composition.ts:56 handler 同步抛错 → then 回调抛出 → 拒绝传播到调用方 CORRECTION: JS Error 的 name 是原型非可枚举属性，err TV 的 fields 只收自有可枚举键 → fields []（原值把 name 写成了自有字段）",
     "kind": "throw",
     "value": {
       "t": "err",
       "v": {
         "name": "Error",
         "message": "route handler secret failure",
-        "fields": [
-          [
-            "name",
-            {
-              "t": "str",
-              "v": "Error"
-            }
-          ]
-        ]
+        "fields": []
       }
-    }
+    },
+    "effects": []
   },
   "session-route/missing-key-unknown": {
-    "note": "native-workflow-composition.ts:56 exits 无 UNKNOWN 键 → exits[status] 为 undefined，调用抛 TypeError（V8 文案，语言差异：Python 侧按 KeyError/TypeError 语义另证）",
+    "note": "native-workflow-composition.ts:56 exits 无 UNKNOWN 键 → exits[status] 为 undefined，调用抛 TypeError（V8 文案，语言差异：Python 侧按 KeyError/TypeError 语义另证） CORRECTION: 同上：fields []（原值把 name 写成了自有字段）",
     "kind": "throw",
     "value": {
       "t": "err",
       "v": {
         "name": "TypeError",
         "message": "exits[outcome.status] is not a function",
-        "fields": [
-          [
-            "name",
-            {
-              "t": "str",
-              "v": "TypeError"
-            }
-          ]
-        ]
+        "fields": []
       }
-    }
+    },
+    "effects": []
   },
   "session-route/missing-key-failed": {
-    "note": "native-workflow-composition.ts:56 exits 仅 REJECT，outcome FAILED 查不到键 → TypeError；无默认分支，绝不回退成功",
+    "note": "native-workflow-composition.ts:56 exits 仅 REJECT，outcome FAILED 查不到键 → TypeError；无默认分支，绝不回退成功 CORRECTION: 同上：fields []（原值把 name 写成了自有字段）",
     "kind": "throw",
     "value": {
       "t": "err",
       "v": {
         "name": "TypeError",
         "message": "exits[outcome.status] is not a function",
-        "fields": [
-          [
-            "name",
-            {
-              "t": "str",
-              "v": "TypeError"
-            }
-          ]
-        ]
+        "fields": []
       }
-    }
+    },
+    "effects": []
   },
   "session-route/partial-exits-sufficient": {
     "note": "native-workflow-composition.ts:56 只查 outcome.status 对应键；REJECT 存在即路由成功，缺失键不影响",
@@ -204,7 +183,7 @@
     }
   },
   "session-route/invoke-wraps-outcome-object": {
-    "note": "native-workflow-composition.ts:606-619 invoke 只处理普通值：action 返回的业务 Outcome 对象被原样包成 COMPLETE.value，不用本方法传播业务 FAILED（cross-version-foundation.test.ts:164-168 同型）",
+    "note": "native-workflow-composition.ts:606-619 invoke 只处理普通值：action 返回的业务 Outcome 对象被原样包成 COMPLETE.value，不用本方法传播业务 FAILED（cross-version-foundation.test.ts:164-168 同型） CORRECTION: result 槽位是根会话结果（默认 COMPLETE null）；被包裹的业务 Outcome 对象在 steps[0].value（原值把它误填进 result）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -224,38 +203,8 @@
               [
                 "value",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "FAILED"
-                      }
-                    ],
-                    [
-                      "reason",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "code",
-                            {
-                              "t": "str",
-                              "v": "INNER"
-                            }
-                          ],
-                          [
-                            "message",
-                            {
-                              "t": "str",
-                              "v": "Plain value"
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -332,10 +281,20 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "invoke",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ]
+    ]
   },
   "session-route/invoke-outcome-preserves-reject": {
-    "note": "native-workflow-composition.ts:625-640 invokeOutcome 直接采用业务六态；plain 会话 lifetime.checked 原样返回（:139-141 非 managed 不变换）",
+    "note": "native-workflow-composition.ts:625-640 invokeOutcome 直接采用业务六态；plain 会话 lifetime.checked 原样返回（:139-141 非 managed 不变换） CORRECTION: 本用例的拒绝动词是 businessStop(REJECT)（码 BUSINESS_REJECT）；result 仍是根默认 COMPLETE null（原值用了旧计划常量且把 REJECT 误填进 result）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -392,14 +351,14 @@
                         "code",
                         {
                           "t": "str",
-                          "v": "NOT_AUTHORIZED"
+                          "v": "BUSINESS_REJECT"
                         }
                       ],
                       [
                         "message",
                         {
                           "t": "str",
-                          "v": "Denied"
+                          "v": "Expected business outcome"
                         }
                       ]
                     ]
@@ -410,7 +369,21 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "invoke-outcome",
+        1
+      ],
+      [
+        "invoke-outcome-action",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ]
+    ]
   },
   "session-route/leaf-end-throw-preserves-reject": {
     "note": "native-workflow-composition.ts:730-738 end 抛错仅当结果缺失或 COMPLETE 才改 HOOK_END_FAILED；非成功结果保留（composition.test.ts:227-245）",
@@ -2378,7 +2351,7 @@
     }
   },
   "session-context/depth-min-ancestor-chain": {
-    "note": "composition:594-600 maxDescendantDepth=min(祖先 descendants-(depth-item.depth))；child 上下文祖先含自身 {depth,descendants}（remaining 测试 :45-73）",
+    "note": "composition:594-600 maxDescendantDepth=min(祖先 descendants-(depth-item.depth))；child 上下文祖先含自身 {depth,descendants}（remaining 测试 :45-73） CORRECTION: 嵌套 child 借用的结果步骤在子完成时追加：完整序列 5 snapshot + 5 child 步 = 11 条（原值漏列 child 结果步骤）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2410,7 +2383,7 @@
           {
             "t": "arr",
             "v": {
-              "n": 7,
+              "n": 11,
               "items": [
                 [
                   0,
@@ -2565,6 +2538,64 @@
                         "op",
                         {
                           "t": "str",
+                          "v": "child"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "str",
+                          "v": "ancestor"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  5,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "child"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "str",
+                          "v": "outer"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  6,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
                           "v": "remaining"
                         }
                       ],
@@ -2593,7 +2624,7 @@
                   }
                 ],
                 [
-                  5,
+                  7,
                   {
                     "t": "obj",
                     "v": [
@@ -2629,7 +2660,65 @@
                   }
                 ],
                 [
-                  6,
+                  8,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "child"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "str",
+                          "v": "local"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  9,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "child"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "str",
+                          "v": "wide"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  10,
                   {
                     "t": "obj",
                     "v": [
@@ -3757,7 +3846,7 @@
     }
   },
   "session-context/limits-shrink-after-construct-ignored": {
-    "note": "composition:820-826 构造后缩小原对象不影响已复制的快照：child(0)+invoke 正常完成（composition.test.ts:284-292）",
+    "note": "composition:820-826 构造后缩小原对象不影响已复制的快照：child(0)+invoke 正常完成（composition.test.ts:284-292） CORRECTION: child 内 invoke 步骤先行入列：steps [invoke C(1), child C(child)]（原值漏列 invoke 步骤）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3789,10 +3878,39 @@
           {
             "t": "arr",
             "v": {
-              "n": 1,
+              "n": 2,
               "items": [
                 [
                   0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "invoke"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "num",
+                          "v": "3ff0000000000000"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
                   {
                     "t": "obj",
                     "v": [
@@ -3825,7 +3943,21 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "child-enter",
+        1
+      ],
+      [
+        "invoke",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ]
+    ]
   },
   "session-context/leaf-hooks-budget-calls-short": {
     "note": "composition:704-716 start 前一次性预留 1+start+end=3 calls；maxCalls=2 → CALL_BUDGET，三个 Hook 都不进入（composition.test.ts:345-352）",
@@ -4596,7 +4728,7 @@
     }
   },
   "session-context/retained-child-closed-all-methods-denied": {
-    "note": "composition:650-653,710 borrow 返回前 lifetime.close() 置 STOPPING/CLOSED；保留上下文的 invoke/invokeOutcome/child/leaf 全部 WORKFLOW_SCOPE_CLOSED，fx 全 0；根仍可用（scope 测试 :31-55）",
+    "note": "composition:650-653,710 borrow 返回前 lifetime.close() 置 STOPPING/CLOSED；保留上下文的 invoke/invokeOutcome/child/leaf 全部 WORKFLOW_SCOPE_CLOSED，fx 全 0；根仍可用（scope 测试 :31-55） CORRECTION: run 返回后根生命周期同样已 close：post[5] 根 invoke 也是 SCOPE_CLOSED（原值误判根仍可用）；invoke fx 计两次尝试（kept 与根各一次）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4866,14 +4998,21 @@
                         "status",
                         {
                           "t": "str",
-                          "v": "COMPLETE"
+                          "v": "FAILED"
                         }
                       ],
                       [
-                        "value",
+                        "code",
                         {
-                          "t": "num",
-                          "v": "4014000000000000"
+                          "t": "str",
+                          "v": "WORKFLOW_SCOPE_CLOSED"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "Workflow could not complete"
                         }
                       ]
                     ]
@@ -4884,7 +5023,25 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "child-enter",
+        1
+      ],
+      [
+        "invoke",
+        2
+      ],
+      [
+        "invoke-outcome",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ]
+    ]
   },
   "session-context/retained-root-closed-after-run": {
     "note": "composition:872 run 返回前 close 根生命周期；会话结束后保留根上下文一律 SCOPE_CLOSED（scope 测试 :52-54）",
@@ -6446,7 +6603,7 @@
     }
   },
   "session-resource/parent-child-compete-last-local-budget": {
-    "note": "runtime:563-567 child 默认 charge work=99080；admitNode 节点 charge work=132188（node:108-122，含 cleanup）；local=99079 → 父准入 LOCAL_WORK_BUDGET（resource-control:241）；local=231267 → 子准入成功但局部余额 132187 < 132188 节点原子拒绝（fx run 0）；local=231268 → 精确成功 node=6（input 3*2）；根 invoke 7；快照 {3,3,3}",
+    "note": "runtime:563-567 child 默认 charge work=99080；admitNode 节点 charge work=132188（node:108-122，含 cleanup）；local=99079 → 父准入 LOCAL_WORK_BUDGET（resource-control:241）；local=231267 → 子准入成功但局部余额 132187 < 132188 节点原子拒绝（fx run 0）；local=231268 → 精确成功 node=6（input 3*2）；根 invoke 7；快照 {3,3,3} CORRECTION: 步骤顺序：node 步骤在借用完成前入列 → [borrow FAIL, node FAIL, borrow C(0), borrow C(0), node C(6), invoke C(7), remaining]；validate 因根完成而触发",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6525,35 +6682,6 @@
                         "op",
                         {
                           "t": "str",
-                          "v": "borrow-workflow-scope"
-                        }
-                      ],
-                      [
-                        "status",
-                        {
-                          "t": "str",
-                          "v": "COMPLETE"
-                        }
-                      ],
-                      [
-                        "value",
-                        {
-                          "t": "num",
-                          "v": "0000000000000000"
-                        }
-                      ]
-                    ]
-                  }
-                ],
-                [
-                  2,
-                  {
-                    "t": "obj",
-                    "v": [
-                      [
-                        "op",
-                        {
-                          "t": "str",
                           "v": "node"
                         }
                       ],
@@ -6582,7 +6710,7 @@
                   }
                 ],
                 [
-                  3,
+                  2,
                   {
                     "t": "obj",
                     "v": [
@@ -6611,7 +6739,7 @@
                   }
                 ],
                 [
-                  4,
+                  3,
                   {
                     "t": "obj",
                     "v": [
@@ -6620,6 +6748,35 @@
                         {
                           "t": "str",
                           "v": "node"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "num",
+                          "v": "4008000000000000"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  4,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "borrow-workflow-scope"
                         }
                       ],
                       [
@@ -6691,7 +6848,7 @@
                         "steps",
                         {
                           "t": "num",
-                          "v": "4008000000000000"
+                          "v": "4000000000000000"
                         }
                       ],
                       [
@@ -6767,7 +6924,7 @@
                               "steps",
                               {
                                 "t": "num",
-                                "v": "4010000000000000"
+                                "v": "4008000000000000"
                               }
                             ],
                             [
@@ -6781,14 +6938,14 @@
                               "work",
                               {
                                 "t": "num",
-                                "v": "413979f500000000"
+                                "v": "4137f6ed00000000"
                               }
                             ],
                             [
                               "events",
                               {
                                 "t": "num",
-                                "v": "4056800000000000"
+                                "v": "4055c00000000000"
                               }
                             ],
                             [
@@ -6886,7 +7043,7 @@
                               "steps",
                               {
                                 "t": "num",
-                                "v": "4010000000000000"
+                                "v": "4008000000000000"
                               }
                             ],
                             [
@@ -6900,14 +7057,14 @@
                               "work",
                               {
                                 "t": "num",
-                                "v": "413979f500000000"
+                                "v": "4137f6ed00000000"
                               }
                             ],
                             [
                               "events",
                               {
                                 "t": "num",
-                                "v": "4056800000000000"
+                                "v": "4055c00000000000"
                               }
                             ],
                             [
@@ -6928,7 +7085,49 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "borrow-enter",
+        2
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "invoke",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-resource/nested-local-cap-inherits-ancestor": {
     "note": "outer local=99085：准入扣 99080 剩 5；inner local=198160 的祖先链余额 5 < 99080 → LOCAL_WORK_BUDGET（resource-control:223-241 祖先链同步检查）；outer.work(1) work=5 恰好通过",
@@ -7067,7 +7266,7 @@
     }
   },
   "session-resource/already-run-twice": {
-    "note": "composition:848-849 started 先置位；第二/三次 run 均 ALREADY_RUN（composition.test.ts:149-156）",
+    "note": "composition:848-849 started 先置位；第二/三次 run 均 ALREADY_RUN（composition.test.ts:149-156） CORRECTION: composition:848 ALREADY_RUN 走 composition failure()（plain message），非 managedFailure（原值 message 用错）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7141,7 +7340,7 @@
                         "message",
                         {
                           "t": "str",
-                          "v": "Managed workflow did not complete"
+                          "v": "Workflow could not complete"
                         }
                       ]
                     ]
@@ -7177,7 +7376,7 @@
                         "message",
                         {
                           "t": "str",
-                          "v": "Managed workflow did not complete"
+                          "v": "Workflow could not complete"
                         }
                       ]
                     ]
@@ -7188,7 +7387,13 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ]
+    ]
   },
   "session-resource/unjoined-root-work-managed": {
     "note": "managed close（composition:172-181）对在途操作 stopAdmission(true) 取消准入，等待真实结算；根结果经 afterJoin → UNKNOWN WORKFLOW_UNJOINED_WORK",
@@ -7262,7 +7467,7 @@
     }
   },
   "session-node/success-minimal-projection": {
-    "note": "node:87-127 最小节点（before+cleanup）N=5、F=2 → work=132188、calls=steps=5、events=4；executeNode 事件序列 enter(2)/actual(3)/candidate(4)/disposition(5)；runtime:236-251 disposition acceptance=accepted；close 记录 ACCEPTED(7)",
+    "note": "node:87-127 最小节点（before+cleanup）N=5、F=2 → work=132188、calls=steps=5、events=4；executeNode 事件序列 enter(2)/actual(3)/candidate(4)/disposition(5)；runtime:236-251 disposition acceptance=accepted；close 记录 ACCEPTED(7) CORRECTION: result 是根结果 COMPLETE null；disposition 记录 reason=WORKFLOW_NODE_CANDIDATE（runtime:151 reason 取自最终 result 的 COMPLETE）；未启用 control.executionFlow → flow {disabled,[]}（原值漏了 executionFlow 选项）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7319,7 +7524,7 @@
                         "value",
                         {
                           "t": "num",
-                          "v": "4000000000000000"
+                          "v": "3ff0000000000000"
                         }
                       ]
                     ]
@@ -7373,7 +7578,7 @@
                         "reason",
                         {
                           "t": "str",
-                          "v": "WORKFLOW_NODE_OBSERVATION"
+                          "v": "WORKFLOW_NODE_CANDIDATE"
                         }
                       ],
                       [
@@ -7540,7 +7745,7 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "complete"
+                  "v": "disabled"
                 }
               ],
               [
@@ -7548,798 +7753,8 @@
                 {
                   "t": "arr",
                   "v": {
-                    "n": 7,
-                    "items": [
-                      [
-                        0,
-                        {
-                          "t": "obj",
-                          "v": [
-                            [
-                              "kind",
-                              {
-                                "t": "str",
-                                "v": "scope"
-                              }
-                            ],
-                            [
-                              "phase",
-                              {
-                                "t": "str",
-                                "v": "open"
-                              }
-                            ],
-                            [
-                              "seq",
-                              {
-                                "t": "num",
-                                "v": "3ff0000000000000"
-                              }
-                            ],
-                            [
-                              "factRevision",
-                              {
-                                "t": "num",
-                                "v": "0000000000000000"
-                              }
-                            ],
-                            [
-                              "metadata",
-                              {
-                                "t": "obj",
-                                "v": [
-                                  [
-                                    "status",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "outcomeCode",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "delivery",
-                                    {
-                                      "t": "str",
-                                      "v": "not-required"
-                                    }
-                                  ],
-                                  [
-                                    "reason",
-                                    {
-                                      "t": "str",
-                                      "v": "WORKFLOW_SCOPE_OPEN"
-                                    }
-                                  ],
-                                  [
-                                    "candidateSeq",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ]
-                                ]
-                              }
-                            ]
-                          ]
-                        }
-                      ],
-                      [
-                        1,
-                        {
-                          "t": "obj",
-                          "v": [
-                            [
-                              "kind",
-                              {
-                                "t": "str",
-                                "v": "node"
-                              }
-                            ],
-                            [
-                              "phase",
-                              {
-                                "t": "str",
-                                "v": "enter"
-                              }
-                            ],
-                            [
-                              "seq",
-                              {
-                                "t": "num",
-                                "v": "4000000000000000"
-                              }
-                            ],
-                            [
-                              "factRevision",
-                              {
-                                "t": "num",
-                                "v": "0000000000000000"
-                              }
-                            ],
-                            [
-                              "metadata",
-                              {
-                                "t": "obj",
-                                "v": [
-                                  [
-                                    "definitionId",
-                                    {
-                                      "t": "str",
-                                      "v": "node"
-                                    }
-                                  ],
-                                  [
-                                    "instanceId",
-                                    {
-                                      "t": "str",
-                                      "v": "u1"
-                                    }
-                                  ],
-                                  [
-                                    "attempt",
-                                    {
-                                      "t": "num",
-                                      "v": "3ff0000000000000"
-                                    }
-                                  ],
-                                  [
-                                    "entered",
-                                    {
-                                      "t": "bool",
-                                      "v": false
-                                    }
-                                  ],
-                                  [
-                                    "acceptance",
-                                    {
-                                      "t": "str",
-                                      "v": "pending"
-                                    }
-                                  ],
-                                  [
-                                    "effect",
-                                    {
-                                      "t": "str",
-                                      "v": "not-applicable"
-                                    }
-                                  ],
-                                  [
-                                    "post",
-                                    {
-                                      "t": "str",
-                                      "v": "not-applicable"
-                                    }
-                                  ],
-                                  [
-                                    "status",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "outcomeCode",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "reason",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "candidateSeq",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "receiptId",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "sources",
-                                    {
-                                      "t": "arr",
-                                      "v": {
-                                        "n": 0,
-                                        "items": []
-                                      }
-                                    }
-                                  ]
-                                ]
-                              }
-                            ]
-                          ]
-                        }
-                      ],
-                      [
-                        2,
-                        {
-                          "t": "obj",
-                          "v": [
-                            [
-                              "kind",
-                              {
-                                "t": "str",
-                                "v": "node"
-                              }
-                            ],
-                            [
-                              "phase",
-                              {
-                                "t": "str",
-                                "v": "actual"
-                              }
-                            ],
-                            [
-                              "seq",
-                              {
-                                "t": "num",
-                                "v": "4008000000000000"
-                              }
-                            ],
-                            [
-                              "factRevision",
-                              {
-                                "t": "num",
-                                "v": "0000000000000000"
-                              }
-                            ],
-                            [
-                              "metadata",
-                              {
-                                "t": "obj",
-                                "v": [
-                                  [
-                                    "definitionId",
-                                    {
-                                      "t": "str",
-                                      "v": "node"
-                                    }
-                                  ],
-                                  [
-                                    "instanceId",
-                                    {
-                                      "t": "str",
-                                      "v": "u1"
-                                    }
-                                  ],
-                                  [
-                                    "attempt",
-                                    {
-                                      "t": "num",
-                                      "v": "3ff0000000000000"
-                                    }
-                                  ],
-                                  [
-                                    "entered",
-                                    {
-                                      "t": "bool",
-                                      "v": true
-                                    }
-                                  ],
-                                  [
-                                    "acceptance",
-                                    {
-                                      "t": "str",
-                                      "v": "pending"
-                                    }
-                                  ],
-                                  [
-                                    "effect",
-                                    {
-                                      "t": "str",
-                                      "v": "none"
-                                    }
-                                  ],
-                                  [
-                                    "post",
-                                    {
-                                      "t": "str",
-                                      "v": "passed"
-                                    }
-                                  ],
-                                  [
-                                    "status",
-                                    {
-                                      "t": "str",
-                                      "v": "COMPLETE"
-                                    }
-                                  ],
-                                  [
-                                    "outcomeCode",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "reason",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "candidateSeq",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "receiptId",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "sources",
-                                    {
-                                      "t": "arr",
-                                      "v": {
-                                        "n": 0,
-                                        "items": []
-                                      }
-                                    }
-                                  ]
-                                ]
-                              }
-                            ]
-                          ]
-                        }
-                      ],
-                      [
-                        3,
-                        {
-                          "t": "obj",
-                          "v": [
-                            [
-                              "kind",
-                              {
-                                "t": "str",
-                                "v": "node"
-                              }
-                            ],
-                            [
-                              "phase",
-                              {
-                                "t": "str",
-                                "v": "candidate"
-                              }
-                            ],
-                            [
-                              "seq",
-                              {
-                                "t": "num",
-                                "v": "4010000000000000"
-                              }
-                            ],
-                            [
-                              "factRevision",
-                              {
-                                "t": "num",
-                                "v": "0000000000000000"
-                              }
-                            ],
-                            [
-                              "metadata",
-                              {
-                                "t": "obj",
-                                "v": [
-                                  [
-                                    "definitionId",
-                                    {
-                                      "t": "str",
-                                      "v": "node"
-                                    }
-                                  ],
-                                  [
-                                    "instanceId",
-                                    {
-                                      "t": "str",
-                                      "v": "u1"
-                                    }
-                                  ],
-                                  [
-                                    "attempt",
-                                    {
-                                      "t": "num",
-                                      "v": "3ff0000000000000"
-                                    }
-                                  ],
-                                  [
-                                    "entered",
-                                    {
-                                      "t": "bool",
-                                      "v": true
-                                    }
-                                  ],
-                                  [
-                                    "acceptance",
-                                    {
-                                      "t": "str",
-                                      "v": "pending"
-                                    }
-                                  ],
-                                  [
-                                    "effect",
-                                    {
-                                      "t": "str",
-                                      "v": "none"
-                                    }
-                                  ],
-                                  [
-                                    "post",
-                                    {
-                                      "t": "str",
-                                      "v": "passed"
-                                    }
-                                  ],
-                                  [
-                                    "status",
-                                    {
-                                      "t": "str",
-                                      "v": "COMPLETE"
-                                    }
-                                  ],
-                                  [
-                                    "outcomeCode",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "reason",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "candidateSeq",
-                                    {
-                                      "t": "num",
-                                      "v": "4010000000000000"
-                                    }
-                                  ],
-                                  [
-                                    "receiptId",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "sources",
-                                    {
-                                      "t": "arr",
-                                      "v": {
-                                        "n": 0,
-                                        "items": []
-                                      }
-                                    }
-                                  ]
-                                ]
-                              }
-                            ]
-                          ]
-                        }
-                      ],
-                      [
-                        4,
-                        {
-                          "t": "obj",
-                          "v": [
-                            [
-                              "kind",
-                              {
-                                "t": "str",
-                                "v": "node"
-                              }
-                            ],
-                            [
-                              "phase",
-                              {
-                                "t": "str",
-                                "v": "disposition"
-                              }
-                            ],
-                            [
-                              "seq",
-                              {
-                                "t": "num",
-                                "v": "4014000000000000"
-                              }
-                            ],
-                            [
-                              "factRevision",
-                              {
-                                "t": "num",
-                                "v": "0000000000000000"
-                              }
-                            ],
-                            [
-                              "metadata",
-                              {
-                                "t": "obj",
-                                "v": [
-                                  [
-                                    "definitionId",
-                                    {
-                                      "t": "str",
-                                      "v": "node"
-                                    }
-                                  ],
-                                  [
-                                    "instanceId",
-                                    {
-                                      "t": "str",
-                                      "v": "u1"
-                                    }
-                                  ],
-                                  [
-                                    "attempt",
-                                    {
-                                      "t": "num",
-                                      "v": "3ff0000000000000"
-                                    }
-                                  ],
-                                  [
-                                    "entered",
-                                    {
-                                      "t": "bool",
-                                      "v": true
-                                    }
-                                  ],
-                                  [
-                                    "acceptance",
-                                    {
-                                      "t": "str",
-                                      "v": "accepted"
-                                    }
-                                  ],
-                                  [
-                                    "effect",
-                                    {
-                                      "t": "str",
-                                      "v": "none"
-                                    }
-                                  ],
-                                  [
-                                    "post",
-                                    {
-                                      "t": "str",
-                                      "v": "passed"
-                                    }
-                                  ],
-                                  [
-                                    "status",
-                                    {
-                                      "t": "str",
-                                      "v": "COMPLETE"
-                                    }
-                                  ],
-                                  [
-                                    "outcomeCode",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "reason",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "candidateSeq",
-                                    {
-                                      "t": "num",
-                                      "v": "4010000000000000"
-                                    }
-                                  ],
-                                  [
-                                    "receiptId",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "sources",
-                                    {
-                                      "t": "arr",
-                                      "v": {
-                                        "n": 0,
-                                        "items": []
-                                      }
-                                    }
-                                  ]
-                                ]
-                              }
-                            ]
-                          ]
-                        }
-                      ],
-                      [
-                        5,
-                        {
-                          "t": "obj",
-                          "v": [
-                            [
-                              "kind",
-                              {
-                                "t": "str",
-                                "v": "scope"
-                              }
-                            ],
-                            [
-                              "phase",
-                              {
-                                "t": "str",
-                                "v": "candidate"
-                              }
-                            ],
-                            [
-                              "seq",
-                              {
-                                "t": "num",
-                                "v": "4018000000000000"
-                              }
-                            ],
-                            [
-                              "factRevision",
-                              {
-                                "t": "num",
-                                "v": "0000000000000000"
-                              }
-                            ],
-                            [
-                              "metadata",
-                              {
-                                "t": "obj",
-                                "v": [
-                                  [
-                                    "status",
-                                    {
-                                      "t": "str",
-                                      "v": "COMPLETE"
-                                    }
-                                  ],
-                                  [
-                                    "outcomeCode",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "delivery",
-                                    {
-                                      "t": "str",
-                                      "v": "not-required"
-                                    }
-                                  ],
-                                  [
-                                    "reason",
-                                    {
-                                      "t": "str",
-                                      "v": "WORKFLOW_SCOPE_CANDIDATE"
-                                    }
-                                  ],
-                                  [
-                                    "candidateSeq",
-                                    {
-                                      "t": "num",
-                                      "v": "4018000000000000"
-                                    }
-                                  ]
-                                ]
-                              }
-                            ]
-                          ]
-                        }
-                      ],
-                      [
-                        6,
-                        {
-                          "t": "obj",
-                          "v": [
-                            [
-                              "kind",
-                              {
-                                "t": "str",
-                                "v": "scope"
-                              }
-                            ],
-                            [
-                              "phase",
-                              {
-                                "t": "str",
-                                "v": "closed"
-                              }
-                            ],
-                            [
-                              "seq",
-                              {
-                                "t": "num",
-                                "v": "401c000000000000"
-                              }
-                            ],
-                            [
-                              "factRevision",
-                              {
-                                "t": "num",
-                                "v": "0000000000000000"
-                              }
-                            ],
-                            [
-                              "metadata",
-                              {
-                                "t": "obj",
-                                "v": [
-                                  [
-                                    "status",
-                                    {
-                                      "t": "str",
-                                      "v": "COMPLETE"
-                                    }
-                                  ],
-                                  [
-                                    "outcomeCode",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "delivery",
-                                    {
-                                      "t": "str",
-                                      "v": "not-required"
-                                    }
-                                  ],
-                                  [
-                                    "reason",
-                                    {
-                                      "t": "str",
-                                      "v": "WORKFLOW_ACCEPTED"
-                                    }
-                                  ],
-                                  [
-                                    "candidateSeq",
-                                    {
-                                      "t": "num",
-                                      "v": "4018000000000000"
-                                    }
-                                  ]
-                                ]
-                              }
-                            ]
-                          ]
-                        }
-                      ]
-                    ]
+                    "n": 0,
+                    "items": []
                   }
                 }
               ]
@@ -8347,7 +7762,41 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/success-with-context-cleanup-views": {
     "note": "node:115-116 context 预付 16640 → work=148829；node:218-224 before/run 视图（progress 父作用域），runtime:833-838 completion 视图；余额 calls 10-1-6=3、steps 12-2-6=4、work 2000000-99111-148829=1752060、events 100-3-4=93",
@@ -8759,7 +8208,7 @@
     }
   },
   "session-node/before-reject-preserves-outcome": {
-    "note": "node:229-230 before 非 COMPLETE → result=pre，抛 PRE_REJECT；未进入段发 pre-reject 记录（enterRecord=false）；node:247-248 catch 保持非 COMPLETE → REJECT 保留；cleanup 以 unsettled 尝试运行",
+    "note": "node:229-230 before 非 COMPLETE → result=pre，抛 PRE_REJECT；未进入段发 pre-reject 记录（enterRecord=false）；node:247-248 catch 保持非 COMPLETE → REJECT 保留；cleanup 以 unsettled 尝试运行 CORRECTION: result 是根结果 COMPLETE null；节点 REJECT 保留在 steps 与 disposition（acceptance rejected）；根照常 ACCEPTED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8773,21 +8222,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "REJECT"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "PRE_DENIED"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Before refused"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -8990,7 +8432,7 @@
                         "reason",
                         {
                           "t": "str",
-                          "v": "WORKFLOW_NOT_ACCEPTED"
+                          "v": "WORKFLOW_ACCEPTED"
                         }
                       ],
                       [
@@ -9018,14 +8460,14 @@
                         "outcomeStatus",
                         {
                           "t": "str",
-                          "v": "REJECT"
+                          "v": "COMPLETE"
                         }
                       ],
                       [
                         "outcomeCode",
                         {
-                          "t": "str",
-                          "v": "WORKFLOW_NON_SUCCESS"
+                          "t": "null",
+                          "v": null
                         }
                       ],
                       [
@@ -9043,10 +8485,28 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-unsettled",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/run-throws-exception-actual": {
-    "note": "node:238-245 run 抛错 → actual {kind:exception, code:WORKFLOW_EXECUTION_FAILED}，结果 EXECUTION_FAILED；after 收到 exception 尝试；project 保留 receipt",
+    "note": "node:238-245 run 抛错 → actual {kind:exception, code:WORKFLOW_EXECUTION_FAILED}，结果 EXECUTION_FAILED；after 收到 exception 尝试；project 保留 receipt CORRECTION: run 抛错 → 节点 EXECUTION_FAILED（actual-exception）；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9060,21 +8520,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_EXECUTION_FAILED"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -9284,7 +8737,7 @@
                         "reason",
                         {
                           "t": "str",
-                          "v": "WORKFLOW_NOT_ACCEPTED"
+                          "v": "WORKFLOW_ACCEPTED"
                         }
                       ],
                       [
@@ -9312,14 +8765,14 @@
                         "outcomeStatus",
                         {
                           "t": "str",
-                          "v": "FAILED"
+                          "v": "COMPLETE"
                         }
                       ],
                       [
                         "outcomeCode",
                         {
-                          "t": "str",
-                          "v": "WORKFLOW_NON_SUCCESS"
+                          "t": "null",
+                          "v": null
                         }
                       ],
                       [
@@ -9337,10 +8790,44 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-exception",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-exception",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/run-returns-reject-preserved": {
-    "note": "node:239-246 run 返回业务 REJECT → 完整保留（candidate/当前性检查只针对 COMPLETE）",
+    "note": "node:239-246 run 返回业务 REJECT → 完整保留（candidate/当前性检查只针对 COMPLETE） CORRECTION: 节点业务 REJECT 保留；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9354,21 +8841,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "REJECT"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "BUSINESS_REJECT"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Expected business outcome"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -9571,7 +9051,7 @@
                         "reason",
                         {
                           "t": "str",
-                          "v": "WORKFLOW_NOT_ACCEPTED"
+                          "v": "WORKFLOW_ACCEPTED"
                         }
                       ],
                       [
@@ -9599,14 +9079,14 @@
                         "outcomeStatus",
                         {
                           "t": "str",
-                          "v": "REJECT"
+                          "v": "COMPLETE"
                         }
                       ],
                       [
                         "outcomeCode",
                         {
-                          "t": "str",
-                          "v": "WORKFLOW_NON_SUCCESS"
+                          "t": "null",
+                          "v": null
                         }
                       ],
                       [
@@ -9624,10 +9104,44 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/after-throws-post-failed": {
-    "note": "node:254-258 after 抛错 → post=failed，rejectIfComplete(WORKFLOW_POST_FAILED)",
+    "note": "node:254-258 after 抛错 → post=failed，rejectIfComplete(WORKFLOW_POST_FAILED) CORRECTION: after 抛错 → WORKFLOW_POST_FAILED；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9641,21 +9155,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_POST_FAILED"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -9709,10 +9216,44 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/cleanup-throws-cleanup-failed": {
-    "note": "node:261-263 cleanup 抛错 → rejectIfComplete(WORKFLOW_CLEANUP_FAILED)",
+    "note": "node:261-263 cleanup 抛错 → rejectIfComplete(WORKFLOW_CLEANUP_FAILED) CORRECTION: cleanup 抛错 → WORKFLOW_CLEANUP_FAILED；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9726,21 +9267,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_CLEANUP_FAILED"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -9794,10 +9328,44 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/project-throw-invalid-projection": {
-    "note": "node:265-277 project 抛错 → defaultProjection{effect:unknown} + rejectIfComplete(PROJECT_INVALID)；disposition effect=unknown",
+    "note": "node:265-277 project 抛错 → defaultProjection{effect:unknown} + rejectIfComplete(PROJECT_INVALID)；disposition effect=unknown CORRECTION: project 抛错 → PROJECT_INVALID，defaultProjection effect unknown；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9811,21 +9379,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_PROJECT_INVALID"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -10028,7 +9589,7 @@
                         "reason",
                         {
                           "t": "str",
-                          "v": "WORKFLOW_NOT_ACCEPTED"
+                          "v": "WORKFLOW_ACCEPTED"
                         }
                       ],
                       [
@@ -10056,14 +9617,14 @@
                         "outcomeStatus",
                         {
                           "t": "str",
-                          "v": "FAILED"
+                          "v": "COMPLETE"
                         }
                       ],
                       [
                         "outcomeCode",
                         {
-                          "t": "str",
-                          "v": "WORKFLOW_NON_SUCCESS"
+                          "t": "null",
+                          "v": null
                         }
                       ],
                       [
@@ -10081,10 +9642,44 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/project-effect-unknown-rejected": {
-    "note": "node:278 effect=unknown → rejectIfComplete(WORKFLOW_EFFECT_UNKNOWN)",
+    "note": "node:278 effect=unknown → rejectIfComplete(WORKFLOW_EFFECT_UNKNOWN) CORRECTION: effect unknown → EFFECT_UNKNOWN；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10098,21 +9693,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_EFFECT_UNKNOWN"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -10315,7 +9903,7 @@
                         "reason",
                         {
                           "t": "str",
-                          "v": "WORKFLOW_NOT_ACCEPTED"
+                          "v": "WORKFLOW_ACCEPTED"
                         }
                       ],
                       [
@@ -10343,14 +9931,14 @@
                         "outcomeStatus",
                         {
                           "t": "str",
-                          "v": "FAILED"
+                          "v": "COMPLETE"
                         }
                       ],
                       [
                         "outcomeCode",
                         {
-                          "t": "str",
-                          "v": "WORKFLOW_NON_SUCCESS"
+                          "t": "null",
+                          "v": null
                         }
                       ],
                       [
@@ -10368,10 +9956,44 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/project-async-guard-rejected": {
-    "note": "node:266-267 async project → Error(WORKFLOW_ASYNC_PROJECT) → defaultProjection + PROJECT_INVALID",
+    "note": "node:266-267 async project → Error(WORKFLOW_ASYNC_PROJECT) → defaultProjection + PROJECT_INVALID CORRECTION: async project → WORKFLOW_ASYNC_PROJECT → PROJECT_INVALID；async 分支不经过 project fx（harness 只在同步分支计数）；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10385,21 +10007,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_PROJECT_INVALID"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -10602,7 +10217,7 @@
                         "reason",
                         {
                           "t": "str",
-                          "v": "WORKFLOW_NOT_ACCEPTED"
+                          "v": "WORKFLOW_ACCEPTED"
                         }
                       ],
                       [
@@ -10630,14 +10245,14 @@
                         "outcomeStatus",
                         {
                           "t": "str",
-                          "v": "FAILED"
+                          "v": "COMPLETE"
                         }
                       ],
                       [
                         "outcomeCode",
                         {
-                          "t": "str",
-                          "v": "WORKFLOW_NON_SUCCESS"
+                          "t": "null",
+                          "v": null
                         }
                       ],
                       [
@@ -10655,10 +10270,40 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/project-invalid-effect-rejected": {
-    "note": "node:269-271 effect 不在白名单 → WORKFLOW_PROJECT_INVALID → defaultProjection（effect unknown）",
+    "note": "node:269-271 effect 不在白名单 → WORKFLOW_PROJECT_INVALID → defaultProjection（effect unknown） CORRECTION: effect 越界 → PROJECT_INVALID；越界分支同样不经过 project fx；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10672,21 +10317,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_PROJECT_INVALID"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -10889,7 +10527,7 @@
                         "reason",
                         {
                           "t": "str",
-                          "v": "WORKFLOW_NOT_ACCEPTED"
+                          "v": "WORKFLOW_ACCEPTED"
                         }
                       ],
                       [
@@ -10917,14 +10555,14 @@
                         "outcomeStatus",
                         {
                           "t": "str",
-                          "v": "FAILED"
+                          "v": "COMPLETE"
                         }
                       ],
                       [
                         "outcomeCode",
                         {
-                          "t": "str",
-                          "v": "WORKFLOW_NON_SUCCESS"
+                          "t": "null",
+                          "v": null
                         }
                       ],
                       [
@@ -10942,10 +10580,40 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/project-oversize-detail-rejected": {
-    "note": "node:274-276 safeDetail 超 64KiB → LIMIT；effect/receipt 保留在 disposition（workflow-managed-scope.test.ts:89-104），result → PROJECT_INVALID",
+    "note": "node:274-276 safeDetail 超 64KiB → LIMIT；effect/receipt 保留在 disposition（workflow-managed-scope.test.ts:89-104），result → PROJECT_INVALID CORRECTION: safeDetail LIMIT → PROJECT_INVALID，disposition 保留 effect committed + receipt；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10959,21 +10627,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_PROJECT_INVALID"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -11183,7 +10844,7 @@
                         "reason",
                         {
                           "t": "str",
-                          "v": "WORKFLOW_NOT_ACCEPTED"
+                          "v": "WORKFLOW_ACCEPTED"
                         }
                       ],
                       [
@@ -11211,14 +10872,14 @@
                         "outcomeStatus",
                         {
                           "t": "str",
-                          "v": "FAILED"
+                          "v": "COMPLETE"
                         }
                       ],
                       [
                         "outcomeCode",
                         {
-                          "t": "str",
-                          "v": "WORKFLOW_NON_SUCCESS"
+                          "t": "null",
+                          "v": null
                         }
                       ],
                       [
@@ -11236,10 +10897,44 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/context-oversize-rejected-before-callbacks": {
-    "note": "node:181-193 context 100×1024 字节合计 > 65536 → WORKFLOW_CONTEXT_LIMIT 抛出；result 已是初始 NODE_INVALID（node:142,247-248），before/run 均不进入",
+    "note": "node:181-193 context 100×1024 字节合计 > 65536 → WORKFLOW_CONTEXT_LIMIT 抛出；result 已是初始 NODE_INVALID（node:142,247-248），before/run 均不进入 CORRECTION: context 超限 → 初始 NODE_INVALID 保留；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11253,21 +10948,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_NODE_INVALID"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -11321,10 +11009,20 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/knowledge-non-complete-preserved": {
-    "note": "node:196-199 knowledge 回调返回 REJECT → result=observed 原样保留（preEntered 前抛出，不进 before）",
+    "note": "node:196-199 knowledge 回调返回 REJECT → result=observed 原样保留（preEntered 前抛出，不进 before） CORRECTION: knowledge 回调 REJECT 保留；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11338,21 +11036,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "REJECT"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "KNOWLEDGE_REJECT"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Knowledge refused"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -11406,10 +11097,24 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "knowledge",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/knowledge-unresolved-requirement": {
-    "note": "node:202-206 观察键无 requirement → resolveEvidence INVALID_EVIDENCE 不完整 → WORKFLOW_KNOWLEDGE",
+    "note": "node:202-206 观察键无 requirement → resolveEvidence INVALID_EVIDENCE 不完整 → WORKFLOW_KNOWLEDGE CORRECTION: requirement 不满足 → node:206 抛错被 node:247-248 捕获，result 保持初始 WORKFLOW_NODE_INVALID（只有已赋值的业务非成功才保留）；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11423,21 +11128,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_KNOWLEDGE"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -11473,7 +11171,7 @@
                         "code",
                         {
                           "t": "str",
-                          "v": "WORKFLOW_KNOWLEDGE"
+                          "v": "WORKFLOW_NODE_INVALID"
                         }
                       ],
                       [
@@ -11491,7 +11189,21 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "knowledge",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/knowledge-resolves-and-runs": {
     "note": "帧 revisions {s1:r1} 与观察 source 匹配 → resolved；run mirror×2 of input 2 = 4",
@@ -11565,7 +11277,7 @@
     }
   },
   "session-node/required-knowledge-without-knowledge-fn": {
-    "note": "node:93-94 requiredKnowledge 非空而 knowledge 非函数 → 准入 WORKFLOW_NODE_INVALID，扣费前拒绝",
+    "note": "node:93-94 requiredKnowledge 非空而 knowledge 非函数 → 准入 WORKFLOW_NODE_INVALID，扣费前拒绝 CORRECTION: 准入拒绝 → WORKFLOW_NODE_INVALID；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11579,21 +11291,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_NODE_INVALID"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -11647,10 +11352,20 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/id-empty-invalid": {
-    "note": "node:91 boundedText(id) 空串非法 → WORKFLOW_NODE_INVALID",
+    "note": "node:91 boundedText(id) 空串非法 → WORKFLOW_NODE_INVALID CORRECTION: 空 id → WORKFLOW_NODE_INVALID；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11664,21 +11379,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_NODE_INVALID"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -11732,10 +11440,20 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/goal-oversize-invalid": {
-    "note": "node:91 goal 1025 字符 > 1024 → WORKFLOW_NODE_INVALID",
+    "note": "node:91 goal 1025 字符 > 1024 → WORKFLOW_NODE_INVALID CORRECTION: goal 超长 → WORKFLOW_NODE_INVALID；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -11749,21 +11467,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_NODE_INVALID"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -11817,10 +11528,20 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/run-stale-after-fact-bump": {
-    "note": "node:246 run 返回 COMPLETE 后 current() 因 epoch 递增失效 → stale()（UNKNOWN WORKFLOW_CURRENTNESS, message \"Managed node result not accepted\"，node:16）；disposition acceptance=stale；根完成用新帧仍 COMPLETE（runtime:801,843）",
+    "note": "node:246 run 返回 COMPLETE 后 current() 因 epoch 递增失效 → stale()（UNKNOWN WORKFLOW_CURRENTNESS, message \"Managed node result not accepted\"，node:16）；disposition acceptance=stale；根完成用新帧仍 COMPLETE（runtime:801,843） CORRECTION: harness 动词修正后：run 返回 COMPLETE(2) 但 epoch 已递增 → stale()（UNKNOWN WORKFLOW_CURRENTNESS \"Managed node result not accepted\"）；disposition acceptance stale、reason WORKFLOW_NODE_OBSERVATION（值非 COMPLETE）；根完成用新帧 factRevision=1 → close 记录 factRevision 1",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -12030,7 +11751,7 @@
                         "factRevision",
                         {
                           "t": "num",
-                          "v": "0000000000000000"
+                          "v": "3ff0000000000000"
                         }
                       ],
                       [
@@ -12097,7 +11818,41 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/after-terminal-read-ok": {
     "note": "node:252-259 终止窗口 read 消耗 terminalReads=1 → COMPLETE(1)；窗口 close 无异常 → post=passed；R=1 → work=132191",
@@ -12171,7 +11926,7 @@
     }
   },
   "session-node/after-terminal-read-denied": {
-    "note": "runtime:859-864 terminalReads=0 → read 拒绝 TERMINAL_READ_DENIED；node:255-257 采纳为结果；close 报告 invalid → post=unknown",
+    "note": "runtime:859-864 terminalReads=0 → read 拒绝 TERMINAL_READ_DENIED；node:255-257 采纳为结果；close 报告 invalid → post=unknown CORRECTION: terminalReads=0 → read 拒绝 → 节点 TERMINAL_READ_DENIED，post unknown；result 是根结果 COMPLETE null（原值把节点失败误填进 result 槽位）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -12185,21 +11940,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_TERMINAL_READ_DENIED"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -12402,7 +12150,7 @@
                         "reason",
                         {
                           "t": "str",
-                          "v": "WORKFLOW_NOT_ACCEPTED"
+                          "v": "WORKFLOW_ACCEPTED"
                         }
                       ],
                       [
@@ -12430,14 +12178,14 @@
                         "outcomeStatus",
                         {
                           "t": "str",
-                          "v": "FAILED"
+                          "v": "COMPLETE"
                         }
                       ],
                       [
                         "outcomeCode",
                         {
-                          "t": "str",
-                          "v": "WORKFLOW_NON_SUCCESS"
+                          "t": "null",
+                          "v": null
                         }
                       ],
                       [
@@ -12455,10 +12203,48 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-returned",
+        1
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "after-read-done",
+        1
+      ],
+      [
+        "before",
+        1
+      ],
+      [
+        "cleanup-returned",
+        1
+      ],
+      [
+        "project",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/model-decision-ok-and-invalid-action": {
-    "note": "runtime:670-688 modelDecision：action 白名单外 → MODEL_DECISION_INVALID（先校验后扣费，无记录）；合法 not-needed → 交付 model 记录（seq 2）后复核 → COMPLETE(undefined)；flow: open(1), model(2), candidate(3), closed(4)",
+    "note": "runtime:670-688 modelDecision：action 白名单外 → MODEL_DECISION_INVALID（先校验后扣费，无记录）；合法 not-needed → 交付 model 记录（seq 2）后复核 → COMPLETE(undefined)；flow: open(1), model(2), candidate(3), closed(4) CORRECTION: 未启用 control.executionFlow → flow {disabled,[]}（原值按已启用推导）；record-model-decision 走 runtime.model_decision，MODEL_DECISION_INVALID 同 managedFailure message",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -12570,7 +12356,7 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "complete"
+                  "v": "disabled"
                 }
               ],
               [
@@ -12578,340 +12364,8 @@
                 {
                   "t": "arr",
                   "v": {
-                    "n": 4,
-                    "items": [
-                      [
-                        0,
-                        {
-                          "t": "obj",
-                          "v": [
-                            [
-                              "kind",
-                              {
-                                "t": "str",
-                                "v": "scope"
-                              }
-                            ],
-                            [
-                              "phase",
-                              {
-                                "t": "str",
-                                "v": "open"
-                              }
-                            ],
-                            [
-                              "seq",
-                              {
-                                "t": "num",
-                                "v": "3ff0000000000000"
-                              }
-                            ],
-                            [
-                              "factRevision",
-                              {
-                                "t": "num",
-                                "v": "0000000000000000"
-                              }
-                            ],
-                            [
-                              "metadata",
-                              {
-                                "t": "obj",
-                                "v": [
-                                  [
-                                    "status",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "outcomeCode",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "delivery",
-                                    {
-                                      "t": "str",
-                                      "v": "not-required"
-                                    }
-                                  ],
-                                  [
-                                    "reason",
-                                    {
-                                      "t": "str",
-                                      "v": "WORKFLOW_SCOPE_OPEN"
-                                    }
-                                  ],
-                                  [
-                                    "candidateSeq",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ]
-                                ]
-                              }
-                            ]
-                          ]
-                        }
-                      ],
-                      [
-                        1,
-                        {
-                          "t": "obj",
-                          "v": [
-                            [
-                              "kind",
-                              {
-                                "t": "str",
-                                "v": "model"
-                              }
-                            ],
-                            [
-                              "phase",
-                              {
-                                "t": "str",
-                                "v": "not-needed"
-                              }
-                            ],
-                            [
-                              "seq",
-                              {
-                                "t": "num",
-                                "v": "4000000000000000"
-                              }
-                            ],
-                            [
-                              "factRevision",
-                              {
-                                "t": "num",
-                                "v": "0000000000000000"
-                              }
-                            ],
-                            [
-                              "metadata",
-                              {
-                                "t": "obj",
-                                "v": [
-                                  [
-                                    "decisionId",
-                                    {
-                                      "t": "str",
-                                      "v": "u1"
-                                    }
-                                  ],
-                                  [
-                                    "usage",
-                                    {
-                                      "t": "obj",
-                                      "v": [
-                                        [
-                                          "input",
-                                          {
-                                            "t": "null",
-                                            "v": null
-                                          }
-                                        ],
-                                        [
-                                          "output",
-                                          {
-                                            "t": "null",
-                                            "v": null
-                                          }
-                                        ],
-                                        [
-                                          "total",
-                                          {
-                                            "t": "null",
-                                            "v": null
-                                          }
-                                        ],
-                                        [
-                                          "kind",
-                                          {
-                                            "t": "str",
-                                            "v": "unavailable"
-                                          }
-                                        ]
-                                      ]
-                                    }
-                                  ],
-                                  [
-                                    "reason",
-                                    {
-                                      "t": "str",
-                                      "v": "No model required for this step"
-                                    }
-                                  ]
-                                ]
-                              }
-                            ]
-                          ]
-                        }
-                      ],
-                      [
-                        2,
-                        {
-                          "t": "obj",
-                          "v": [
-                            [
-                              "kind",
-                              {
-                                "t": "str",
-                                "v": "scope"
-                              }
-                            ],
-                            [
-                              "phase",
-                              {
-                                "t": "str",
-                                "v": "candidate"
-                              }
-                            ],
-                            [
-                              "seq",
-                              {
-                                "t": "num",
-                                "v": "4008000000000000"
-                              }
-                            ],
-                            [
-                              "factRevision",
-                              {
-                                "t": "num",
-                                "v": "0000000000000000"
-                              }
-                            ],
-                            [
-                              "metadata",
-                              {
-                                "t": "obj",
-                                "v": [
-                                  [
-                                    "status",
-                                    {
-                                      "t": "str",
-                                      "v": "COMPLETE"
-                                    }
-                                  ],
-                                  [
-                                    "outcomeCode",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "delivery",
-                                    {
-                                      "t": "str",
-                                      "v": "not-required"
-                                    }
-                                  ],
-                                  [
-                                    "reason",
-                                    {
-                                      "t": "str",
-                                      "v": "WORKFLOW_SCOPE_CANDIDATE"
-                                    }
-                                  ],
-                                  [
-                                    "candidateSeq",
-                                    {
-                                      "t": "num",
-                                      "v": "4008000000000000"
-                                    }
-                                  ]
-                                ]
-                              }
-                            ]
-                          ]
-                        }
-                      ],
-                      [
-                        3,
-                        {
-                          "t": "obj",
-                          "v": [
-                            [
-                              "kind",
-                              {
-                                "t": "str",
-                                "v": "scope"
-                              }
-                            ],
-                            [
-                              "phase",
-                              {
-                                "t": "str",
-                                "v": "closed"
-                              }
-                            ],
-                            [
-                              "seq",
-                              {
-                                "t": "num",
-                                "v": "4010000000000000"
-                              }
-                            ],
-                            [
-                              "factRevision",
-                              {
-                                "t": "num",
-                                "v": "0000000000000000"
-                              }
-                            ],
-                            [
-                              "metadata",
-                              {
-                                "t": "obj",
-                                "v": [
-                                  [
-                                    "status",
-                                    {
-                                      "t": "str",
-                                      "v": "COMPLETE"
-                                    }
-                                  ],
-                                  [
-                                    "outcomeCode",
-                                    {
-                                      "t": "null",
-                                      "v": null
-                                    }
-                                  ],
-                                  [
-                                    "delivery",
-                                    {
-                                      "t": "str",
-                                      "v": "not-required"
-                                    }
-                                  ],
-                                  [
-                                    "reason",
-                                    {
-                                      "t": "str",
-                                      "v": "WORKFLOW_ACCEPTED"
-                                    }
-                                  ],
-                                  [
-                                    "candidateSeq",
-                                    {
-                                      "t": "num",
-                                      "v": "4008000000000000"
-                                    }
-                                  ]
-                                ]
-                              }
-                            ]
-                          ]
-                        }
-                      ]
-                    ]
+                    "n": 0,
+                    "items": []
                   }
                 }
               ]
@@ -12919,7 +12373,17 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/model-decision-invalid-reason": {
     "note": "runtime:672 boundedText(reason) 空串 → MODEL_DECISION_INVALID",
@@ -13078,7 +12542,7 @@
     }
   },
   "session-node/record-decision-captures-seq": {
-    "note": "runtime:348-364 合法 decision 记录 seq=sequence()=2 → COMPLETE(2)；factRevision=last.epoch=0；flow: open(1), decision(2), candidate(3), closed(4)",
+    "note": "runtime:348-364 合法 decision 记录 seq=sequence()=2 → COMPLETE(2)；factRevision=last.epoch=0；flow: open(1), decision(2), candidate(3), closed(4) CORRECTION: candidate 记录自身不带 candidateSeq（runtime:690-697 只有 closed 记录携带）→ candidate(3) metadata.candidateSeq=null；closed(4) 仍为 3",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13384,8 +12848,8 @@
                                   [
                                     "candidateSeq",
                                     {
-                                      "t": "num",
-                                      "v": "4008000000000000"
+                                      "t": "null",
+                                      "v": null
                                     }
                                   ]
                                 ]
@@ -13481,7 +12945,17 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-node/record-decision-invalid-field-drops-flow": {
     "note": "runtime:354-355 verification 不在白名单 → 流标 dropped，返回 ok(undefined)；之后 candidate/closed 均不再入流",
@@ -13653,7 +13127,7 @@
     }
   },
   "session-node/concurrent-nodes-distinct-progress": {
-    "note": "两个节点并发准入各自 instanceId（node:134-135）；completion 视图 progress 收两条 accepted（runtime:230-234,833-838）；余额 calls 16-1-10=5、steps 20-2-10=8、work 2000000-99111-2*132188=1636513、events 100-3-8=88",
+    "note": "两个节点并发准入各自 instanceId（node:134-135）；completion 视图 progress 收两条 accepted（runtime:230-234,833-838）；余额 calls 16-1-10=5、steps 20-2-10=8、work 2000000-99111-2*132188=1636513、events 100-3-8=88 CORRECTION: nodes-parallel 未给 run 动词 → 默认 mirror（结果 = input 1/2，非 ×2）；events 100-3-8=89（原值算成 88）；node 实际回调 effect 计数翻倍",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13722,7 +13196,7 @@
                                       "value",
                                       {
                                         "t": "num",
-                                        "v": "4000000000000000"
+                                        "v": "3ff0000000000000"
                                       }
                                     ]
                                   ]
@@ -13744,7 +13218,7 @@
                                       "value",
                                       {
                                         "t": "num",
-                                        "v": "4010000000000000"
+                                        "v": "4000000000000000"
                                       }
                                     ]
                                   ]
@@ -13900,7 +13374,7 @@
                               "events",
                               {
                                 "t": "num",
-                                "v": "4056000000000000"
+                                "v": "4056400000000000"
                               }
                             ],
                             [
@@ -13921,7 +13395,41 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "actual-returned",
+        2
+      ],
+      [
+        "after",
+        2
+      ],
+      [
+        "before",
+        2
+      ],
+      [
+        "cleanup-returned",
+        2
+      ],
+      [
+        "project",
+        2
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "run",
+        2
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-runtime/completion-required-missing": {
     "note": "composition:881 有 control 而 completion 缺失 → WORKFLOW_COMPLETION_REQUIRED，业务不进入",
@@ -15361,7 +14869,7 @@
     }
   },
   "session-runtime/evidence-optional-emit-throws": {
-    "note": "runtime:722 emit 失败时 requiredOk=false（与 required 无关）→ open false → ROOT_ADMISSION",
+    "note": "runtime:722 emit 失败时 requiredOk=false（与 required 无关）→ open false → ROOT_ADMISSION CORRECTION: runtime:722 可选证据失败时 requiredOk=!required=true → deliver 仍成功 → open 通过 → 根 COMPLETE；scope.delivery=failed 但本投影未选 dispositions（原值按 required 语义误推 ROOT_ADMISSION）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -15375,21 +14883,14 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "FAILED"
+                  "v": "COMPLETE"
                 }
               ],
               [
-                "code",
+                "value",
                 {
-                  "t": "str",
-                  "v": "WORKFLOW_ROOT_ADMISSION"
-                }
-              ],
-              [
-                "message",
-                {
-                  "t": "str",
-                  "v": "Managed workflow did not complete"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -15400,13 +14901,61 @@
           {
             "t": "arr",
             "v": {
-              "n": 0,
-              "items": []
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "invoke"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "num",
+                          "v": "3ff0000000000000"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
             }
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "evidence-emit",
+        2
+      ],
+      [
+        "invoke",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-runtime/evidence-required-emit-non-complete": {
     "note": "runtime:720 emit 返回 REJECT → 视为失败 → ROOT_ADMISSION",
@@ -15965,7 +15514,7 @@
     }
   },
   "session-runtime/execution-flow-complete-root": {
-    "note": "runtime:303-306,342 根 closed（带 outcome）→ status complete；记录 open(1)/candidate(2)/closed(3)，closed 带 elapsedMs（投影剔除）",
+    "note": "runtime:303-306,342 根 closed（带 outcome）→ status complete；记录 open(1)/candidate(2)/closed(3)，closed 带 elapsedMs（投影剔除） CORRECTION: candidate 记录自身不带 candidateSeq（原值写成 2）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16265,8 +15814,8 @@
                                   [
                                     "candidateSeq",
                                     {
-                                      "t": "num",
-                                      "v": "4000000000000000"
+                                      "t": "null",
+                                      "v": null
                                     }
                                   ]
                                 ]
@@ -16362,10 +15911,20 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-runtime/execution-flow-overflow-incomplete": {
-    "note": "runtime:309-310 maxRecords=2：open(1)/candidate(2) 入流后 closed 触发 flowDropped → status 永远 incomplete",
+    "note": "runtime:309-310 maxRecords=2：open(1)/candidate(2) 入流后 closed 触发 flowDropped → status 永远 incomplete CORRECTION: candidate 记录自身不带 candidateSeq（原值写成 2）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16569,8 +16128,8 @@
                                   [
                                     "candidateSeq",
                                     {
-                                      "t": "num",
-                                      "v": "4000000000000000"
+                                      "t": "null",
+                                      "v": null
                                     }
                                   ]
                                 ]
@@ -16587,10 +16146,20 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-runtime/invoke-currentness-lost-midflow": {
-    "note": "runtime:631-646 准入扣费后 frames() 取不到帧（current 翻 false）→ WORKFLOW_CURRENTNESS；runtime:747 close 的当前性检查不适用于 FAILED",
+    "note": "runtime:631-646 准入扣费后 frames() 取不到帧（current 翻 false）→ WORKFLOW_CURRENTNESS；runtime:747 close 的当前性检查不适用于 FAILED CORRECTION: currentOk 翻 false 后根完成同样过不了当前性（runtime:820 check() false）→ 根结果 WORKFLOW_CURRENTNESS 而非 COMPLETE（原值漏推完成段）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16604,14 +16173,21 @@
                 "status",
                 {
                   "t": "str",
-                  "v": "COMPLETE"
+                  "v": "FAILED"
                 }
               ],
               [
-                "value",
+                "code",
                 {
-                  "t": "null",
-                  "v": null
+                  "t": "str",
+                  "v": "WORKFLOW_CURRENTNESS"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Managed workflow did not complete"
                 }
               ]
             ]
@@ -16665,7 +16241,17 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "invoke",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ]
+    ]
   },
   "session-runtime/root-admission-current-false": {
     "note": "runtime:390-414 capture: guarded(current) !== true → 帧 undefined → composition:901 ROOT_ADMISSION",
@@ -16764,7 +16350,7 @@
     }
   },
   "session-runtime/completion-observe-terminal-read-ok": {
-    "note": "runtime:806-818 completion observe 经终止窗口 read 一次（terminalReads=1）→ 观察解析 satisfied → validate ok → COMPLETE('final')；root charge reads=1 observer → work 99166",
+    "note": "runtime:806-818 completion observe 经终止窗口 read 一次（terminalReads=1）→ 观察解析 satisfied → validate ok → COMPLETE('final')；root charge reads=1 observer → work 99166 CORRECTION: 完成发布的是业务 outcome（COMPLETE undefined → value null），观察值 final 只进入证据解析（原值把观察值误当结果）；fx 含 root-enter",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16784,8 +16370,8 @@
               [
                 "value",
                 {
-                  "t": "str",
-                  "v": "final"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -16802,7 +16388,29 @@
           }
         ]
       ]
-    }
+    },
+    "effects": [
+      [
+        "completion-observe",
+        1
+      ],
+      [
+        "completion-read-done",
+        1
+      ],
+      [
+        "root-enter",
+        1
+      ],
+      [
+        "terminal-read",
+        1
+      ],
+      [
+        "validate",
+        1
+      ]
+    ]
   },
   "session-runtime/completion-observe-read-denied": {
     "note": "runtime:809-814 read 被拒（terminalReads=0）→ observe 返回 FAILED → COMPLETION_OBSERVATION；charge work 99112",
