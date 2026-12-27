@@ -161,7 +161,7 @@ def test_vmc_null_property_reads_raise_v8_typeerrors() -> None:
     assert str(e5.value) == "Cannot read properties of null (reading 'limits')"
 
 
-def test_vmc_missing_limits_key_reads_undefined_maxnopProgress() -> None:
+def test_vmc_missing_limits_key_reads_undefined_maxNoProgress() -> None:
     # TS（Node 实测 D7）：control 无 limits 键 → undefined.maxNoProgress → TypeError。
     control = _control()
     del control["limits"]
@@ -273,17 +273,52 @@ def test_deliver_absent_observe_and_evidence_untouched() -> None:
 # composition.ts:61 RootBudget `control?.limits`（直构；session 入口恒经快照，见 reference/*）
 
 def test_root_budget_null_limits_is_managed_zero_budget() -> None:
-    # TS（Node 实测 H1 经源码对齐）：control={limits:null} → `control?.limits` → null →
-    # 账本 managed、各维度归零（resource-control.ts:151-157 `limits !== undefined` + `?? 0`）。
+    # TS（Node 实测 H1 经源码对齐；round-3 补 reserve 断言）：control={limits:null} →
+    # `control?.limits`（composition.ts:61-63）→ null → 账本 managed、各维度归零
+    # （resource-control.ts:151-157 `limits !== undefined` + `?? 0`）→
+    # reserve({calls:1,steps:1,work:1}) 命中 work 1 > #work 0 →
+    # **WORKFLOW_WORK_BUDGET**（Node 探针 rootbudget.mjs：managed-null → WORKFLOW_WORK_BUDGET）。
+    # unmanaged 形态会给出 WORKFLOW_INVALID_LIMIT（:216-217），两者由此区分。
     budget = RootBudget({"maxCalls": 8, "maxSteps": 8, "maxDepth": 2}, {"limits": None})
     remaining = budget.ledger.remaining()
     assert remaining == {"calls": 8, "steps": 8, "work": 0, "events": 0, "activeScopes": 0, "modelCalls": 0, "modelRetries": 0}
+    admission = budget.ledger.reserve(budget, {"calls": 1, "steps": 1, "work": 1})
+    assert admission == {"ok": False, "code": "WORKFLOW_WORK_BUDGET"}
+
+
+def test_root_budget_empty_control_limits_key_missing_is_unmanaged() -> None:
+    # 对照组（Node 探针 rootbudget.mjs）：control={} → `control.limits` 读出 undefined（键缺失）
+    # → 账本非托管 → 同 charge 命中 resource-control.ts:216-217
+    # `!this.#managed && managed.some(n => n !== 0)` → **WORKFLOW_INVALID_LIMIT**。
+    budget = RootBudget({"maxCalls": 8, "maxSteps": 8, "maxDepth": 2}, {})
+    admission = budget.ledger.reserve(budget, {"calls": 1, "steps": 1, "work": 1})
+    assert admission == {"ok": False, "code": "WORKFLOW_INVALID_LIMIT"}
 
 
 def test_root_budget_absent_control_is_unmanaged() -> None:
-    # 键缺失对照组：`control?.limits` → undefined → 非托管账本（TS 可选链短路）。
+    # 键缺失对照组：`control?.limits` → undefined → 非托管账本（TS 可选链短路）；
+    # round-3 补 reserve 断言：unmanaged 形态下 managed 维度必须全零才可能放行。
     budget = RootBudget({"maxCalls": 8, "maxSteps": 8, "maxDepth": 2}, UNDEFINED)
     assert budget.ledger._managed is False
+    # 非托管形态只允许 managed 维度全零的 charge（calls/steps 纯旧口径）→ 正常放行。
+    admission = budget.ledger.reserve(budget, {"calls": 1, "steps": 1})
+    assert admission["ok"] is True and admission["ticket"] is not None
+
+
+def test_ledger_model_array_element_is_not_a_property_admits() -> None:
+    """RV-HYG2-3：JS ``in`` 对数组是属性查找——元素 ``"maxReservedTokens"`` 不是下标，
+    Python list 亦无自定义属性 → 查不到 → ``#valid`` 为真（Node 实测 M1/M2：含该元素的
+    数组 admitted；对照 M5：带自定义属性 ``maxReservedTokens`` 的数组命中 → invalid）。"""
+    for model in (["maxReservedTokens"], ["a", "maxReservedTokens"]):
+        ledger = WorkflowResourceLedger(8, 8, {"maxWork": 100, "maxEvents": 10, "maxActiveScopes": 2, "model": model})
+        assert ledger._valid is True
+
+
+def test_ledger_model_dict_with_reserved_key_denies() -> None:
+    # 对照组（Node 实测 M3）：对象含键 ``maxReservedTokens``（非 undefined）→ ``in`` 命中
+    # → ``#valid`` 为假（resource-control.ts:165）。
+    ledger = WorkflowResourceLedger(8, 8, {"maxWork": 100, "maxEvents": 10, "maxActiveScopes": 2, "model": {"maxReservedTokens": 1}})
+    assert ledger._valid is False
 
 
 def test_ledger_null_limits_is_managed_zero_budget() -> None:

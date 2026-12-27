@@ -99,3 +99,16 @@ def test_serialize_headers_large_number_uses_js_number_tostring() -> None:
     # Node H8：1e21 → "1e+21"（Number::toString(10)，经 base js_number_to_string）。
     lines, _ = _serialize_caller_headers({"w": 10**21})
     assert lines[0] == b"w: 1e+21\r\n"
+
+
+def test_serialize_headers_undefined_value_tostring() -> None:
+    """RV-HYG2-4：undici 对 record/sequence 值 undefined 经 ToString → 字符串 ``"undefined"``
+    照常发出（Node 回环实测：{w: undefined} 与 [["u", undefined]] 服务器均收到
+    w="undefined"；{w: [undefined, "x"]} 数组值按 join → ",x"）。UNDEFINED 哨兵走
+    ``_js_tostring`` 的 undefined 分支；JSON ``null`` → ``"null"``（round-2 口径不变）。"""
+    lines, names = _serialize_caller_headers({"w": UNDEFINED})
+    assert lines == [b"w: undefined\r\n"] and names == {"w"}
+    lines, names = _serialize_caller_headers([["u", UNDEFINED]])
+    assert lines == [b"u: undefined\r\n"] and names == {"u"}
+    lines, _ = _serialize_caller_headers({"w": [UNDEFINED, "x"]})
+    assert lines == [b"w: ,x\r\n"]
