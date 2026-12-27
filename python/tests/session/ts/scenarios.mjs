@@ -1514,6 +1514,36 @@ export const scenarios = [
           { op: 'invoke', verb: { v: 'ok', value: 1 } },
         ],
       })),
+      // RV2-W02-6：reason.trim() 用 ECMAScript 空白集合（composition:345）——U+FEFF 被裁空
+      // 判 MODEL_INVALID_REQUEST；U+0085 / U+001C 不在集合内故非空放行；普通空白裁后非空放行。
+      makeCase('session-model', 'invalid-request-reason-bom-only', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: { maxCalls: 8, maxRetries: 4, maxOutputTokens: 100 } } },
+        rootOps: [
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'initial', maxOutputTokens: 16, reason: '\uFEFF' }, actionVerbs: [{ v: 'ok', value: 'v2' }] },
+        ],
+      })),
+      makeCase('session-model', 'reason-nel-only-accepted', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: { maxCalls: 8, maxRetries: 4, maxOutputTokens: 100 } } },
+        rootOps: [
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'initial', maxOutputTokens: 16, reason: '\u0085' }, actionVerbs: [{ v: 'ok', value: 'v2' }] },
+        ],
+      })),
+      makeCase('session-model', 'reason-fs-only-accepted', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: { maxCalls: 8, maxRetries: 4, maxOutputTokens: 100 } } },
+        rootOps: [
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'initial', maxOutputTokens: 16, reason: '\u001C' }, actionVerbs: [{ v: 'ok', value: 'v2' }] },
+        ],
+      })),
+      makeCase('session-model', 'reason-padded-accepted', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: { maxCalls: 8, maxRetries: 4, maxOutputTokens: 100 } } },
+        rootOps: [
+          { op: 'model', profile: { id: 'p1', protocol: 'openai-chat', model: 'model-p1', requestBytes: 2048, responseBytes: 2048, maxOutputTokens: 100 }, request: { key: 'k1', action: 'initial', maxOutputTokens: 16, reason: '  need completion  ' }, actionVerbs: [{ v: 'ok', value: 'v2' }] },
+        ],
+      })),
     ],
   },
 ];
