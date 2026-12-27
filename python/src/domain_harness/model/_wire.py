@@ -5,7 +5,10 @@ D04 读取编解码合同；见包 docstring 的内部清单）：
 
 - ``capture_profile(profile)`` —— ``model-wire.ts:40-56``：校验并冻结 profile 副本；
   ``endpoint`` 规范化为 WHATWG ``URL.href`` 口径（小写 scheme/host、去默认端口、
-  RFC 3986 去点段、空路径补 ``/``）。拒绝码 ``MODEL_INVALID_PROFILE`` /
+  RFC 3986 去点段、空路径补 ``/``；主机解析按 Node v22.23.3 ``new URL`` 实测口径——
+  本文件下半部 ``_percent_decode_host`` / ``_domain_to_ascii`` / ``_host_to_ascii`` /
+  ``_normalize_url`` 及生成数据模块 ``_uts46_table.py``，差异穷举差分验证见
+  ``tests/model/host_diff/``）。拒绝码 ``MODEL_INVALID_PROFILE`` /
   ``MODEL_INVALID_ENDPOINT`` / ``MODEL_INVALID_LIMIT``（经 ``base.invalid`` 抛
   ``ModelJsonError``，``name == "Error"``、自有可枚举字段为空）。
 - ``count(value, max)`` —— ``:39``：安全整数边界（布尔不是数）。
@@ -33,6 +36,8 @@ D04 读取编解码合同；见包 docstring 的内部清单）：
 from __future__ import annotations
 
 import re
+import unicodedata
+from bisect import bisect_right
 from collections.abc import Callable
 from types import MappingProxyType
 from typing import Any
@@ -122,60 +127,80 @@ def _remove_dot_segments(path: str) -> str:
     return result
 
 
+# WHATWG「禁止的域名码点」（URL spec §forbidden domain code point）：C0 控制字符 + 空格、
+# `#` `/` `:` `<` `>` `?` `@` `[` `\` `]` `^` `|`、`%`、U+007F。注意 `"` 不在表内
+# （WHATWG 允许 `https://a"b/`，实测 Node 一致）。
+_FORBIDDEN_DOMAIN_CPS = frozenset(chr(c) for c in range(0x21)) | frozenset('#/:<>?@[\\]^|%') | frozenset(chr(0x7F))
+_HEX_DIGITS = frozenset("0123456789ABCDEFabcdef")
+_OCTAL_DIGITS = frozenset("01234567")
+_ASCII_DIGITS = frozenset("0123456789")
+
+
 def _percent_decode_host(host: str) -> str | None:
-    """WHATWG host percent-decoding：严格 UTF-8 + 禁止字符集，失败返回 ``None``。"""
+    """WHATWG host percent-decoding：严格 UTF-8 + 禁止字符集，失败返回 ``None``。
+
+    WHATWG 对非法 ``%`` 序列按字面保留再由禁止码点检查拒绝（含字面 ``%``），与本实现
+    「解码即失败」的结果相同（``a%25b`` / ``a%zz`` 两端都拒绝）。
+    """
     out = bytearray()
     index = 0
     while index < len(host):
         ch = host[index]
         if ch == "%":
             hexpart = host[index + 1:index + 3]
-            if len(hexpart) != 2 or any(c not in "0123456789ABCDEFabcdef" for c in hexpart):
+            if len(hexpart) != 2 or any(c not in _HEX_DIGITS for c in hexpart):
                 return None
             out.append(int(hexpart, 16))
             index += 3
         else:
-            out.extend(ch.encode("utf-8"))
+            try:
+                out.extend(ch.encode("utf-8"))
+            except UnicodeEncodeError:
+                return None
             index += 1
     try:
         decoded = out.decode("utf-8")
     except UnicodeDecodeError:
         return None
-    forbidden = "".join(chr(c) for c in range(0x21)) + '"#/:<>?@[\\]^|'
-    if any(c in forbidden or ord(c) == 0x7F for c in decoded):
+    if any(c in _FORBIDDEN_DOMAIN_CPS for c in decoded):
         return None
     return decoded
 
 
 def _ipv4_number(piece: str) -> int | None:
-    """WHATWG IPv4 number 解析：0x 十六进制 / 前导 0 八进制 / 十进制；非法返回 ``None``。"""
+    """WHATWG IPv4 number 解析（URL spec §2.4.4 现行文本）：空 → 失败；``0x``/``0X`` →
+    十六进制（去前缀后为空 → 0）；否则以 ``0`` 开头 → 八进制（``09`` 非八进制 → 失败）；
+    其余按十进制。非法返回 ``None``。
+    """
     if piece == "":
         return None
     if piece.startswith("0x") or piece.startswith("0X"):
         body = piece[2:]
-        if body == "":
+        if any(c not in _HEX_DIGITS for c in body):
             return None
-        if any(c not in "0123456789ABCDEFabcdef" for c in body):
-            return None
-        return int(body, 16)
+        return int(body, 16) if body else 0
     if piece.startswith("0") and len(piece) > 1:
-        if any(c not in "01234567" for c in piece):
-            if not piece.isdigit():
-                return None
-            return int(piece, 10)
+        if any(c not in _OCTAL_DIGITS for c in piece):
+            return None
         return int(piece, 8)
-    if not piece.isdigit():
+    if any(c not in _ASCII_DIGITS for c in piece):
         return None
     return int(piece, 10)
 
 
 def _ends_in_number(host: str) -> bool:
+    """WHATWG ends-in-number 检查（domain-to-ASCII 之后）：末段全 ASCII 数字，或末段
+    是一个合法 IPv4 number（``0x`` 属后者）。``09`` 走前一条 → IPv4 解析失败 → 主机失败。
+    """
     parts = host.split(".")
     if parts and parts[-1] == "" and len(parts) > 1:
         parts.pop()
     if not parts:
         return False
-    return _ipv4_number(parts[-1]) is not None
+    last = parts[-1]
+    if last and all(c in _ASCII_DIGITS for c in last):
+        return True
+    return _ipv4_number(last) is not None
 
 
 def _parse_ipv4(host: str) -> str | None:
@@ -232,7 +257,7 @@ def _parse_ipv6(text: str) -> str | None:
         right = right[:-1] + [f"{octets[0] * 256 + octets[1]:x}", f"{octets[2] * 256 + octets[3]:x}"]
     for pieces in (left, right):
         for piece in pieces:
-            if piece == "" or len(piece) > 4 or any(c not in "0123456789ABCDEFabcdef" for c in piece):
+            if piece == "" or len(piece) > 4 or any(c not in _HEX_DIGITS for c in piece):
                 return None
     groups: list[int] = [int(piece, 16) for piece in left]
     for piece in right:
@@ -263,77 +288,374 @@ def _parse_ipv6(text: str) -> str | None:
     return ":".join(f"{g:x}" for g in groups)
 
 
-def _idna_label_with_eszett(label: str) -> str | None:
-    """UTS46 有界修正：当标签 NFKC+lower 后含 ``ß`` 且其余非 ASCII 字符均为 nameprep
-    恒等时，跳过 IDNA2003 的 ``ß``→ss 折叠，直接 punycode 编码（Node 实测口径）。
+# ---------------------------------------------------------------- domain-to-ASCII（Node v22.23.3 实测口径）
 
-    返回 ``None`` 表示不适用（走现有 idna 路径）。
+from ._uts46_table import (
+    _ADA_BIDI_CLASS_OVERRIDES,
+    _ADA_BIDI_NONE_RANGES,
+    _ADA_COMBINING_FIRST_RANGES,
+    _ADA_JOINING_D_RANGES,
+    _ADA_JOINING_L_RANGES,
+    _ADA_JOINING_R_RANGES,
+    _ADA_VIRAMA_RANGES,
+    _UTS46_DISALLOWED_RANGES,
+    _UTS46_IGNORE_RANGES,
+)
+
+_JOINER_ZWNJ = 0x200C
+_JOINER_ZWJ = 0x200D
+_JOINER_CPS = frozenset({_JOINER_ZWNJ, _JOINER_ZWJ})
+# UTS46 非过渡处理与「NFKC+casefold+NFC」近似之间的固定偏差（对照 Node v22.23.3 实测，
+# generate_tables.py 已对全部 1,112,024 个探针码点逐一验证映射一致）：
+#   ß 保持 ß（casefold 会折成 ss；只有 ẞ U+1E9E 经 casefold 自然映射为 ss）
+#   ς 保持 ς（非过渡模式保留词尾 σ；过渡模式才折成 σ）
+#   。 U+3002 与 ｡ U+FF61 映射为标签分隔符 '.'（U+FF0E 由 NFKC 自然得到）
+_UTS46_MAP_OVERRIDES = {0x00DF: "\u00DF", 0x03C2: "\u03C2", 0x3002: ".", 0xFF61: "."}
+
+
+def _range_lookup(ranges: tuple) -> tuple[list[int], list[int]]:
+    starts = [lo for lo, _ in ranges]
+    ends = [hi for _, hi in ranges]
+    return starts, ends
+
+
+def _contains(ranges_lookup: tuple[list[int], list[int]], cp: int) -> bool:
+    starts, ends = ranges_lookup
+    index = bisect_right(starts, cp) - 1
+    return index >= 0 and cp <= ends[index]
+
+
+_UTS46_IGNORE = _range_lookup(_UTS46_IGNORE_RANGES)
+_UTS46_DISALLOWED = _range_lookup(_UTS46_DISALLOWED_RANGES)
+_ADA_COMBINING_FIRST = _range_lookup(_ADA_COMBINING_FIRST_RANGES)
+_ADA_VIRAMA = _range_lookup(_ADA_VIRAMA_RANGES)
+_ADA_BIDI_NONE = _range_lookup(_ADA_BIDI_NONE_RANGES)
+
+
+def _joining_set(*range_tables: tuple) -> frozenset[int]:
+    out: set[int] = set()
+    for ranges in range_tables:
+        for lo, hi in ranges:
+            out.update(range(lo, hi + 1))
+    return frozenset(out)
+
+
+# RFC 5892 Appendix A 的 Joining_Type 数据取 Node v22.23.3 内置 ada 原表（D 与 L 可前接
+# ZWNJ，R 与 D 可后接；ZWJ 仅在 virama 前缀下接受）。
+_JOINING_LD = _joining_set(_ADA_JOINING_L_RANGES, _ADA_JOINING_D_RANGES)
+_JOINING_RD = _joining_set(_ADA_JOINING_R_RANGES, _ADA_JOINING_D_RANGES)
+
+_LTR_ALLOWED = frozenset({"L", "EN", "ES", "CS", "ET", "ON", "BN", "NSM"})
+_RTL_STRONG = frozenset({"R", "AL", "AN"})  # ada 的 is_rtl_label：标签含 R/AL/AN 即 RTL 标签
+_RTL_ALLOWED = frozenset({"R", "AL", "AN", "EN", "ES", "CS", "ET", "ON", "BN", "NSM"})
+_RTL_END = frozenset({"R", "AL", "AN", "EN"})
+
+
+def _uts46_map(text: str) -> str | None:
+    """UTS46 map 步骤的近似实现；出现 disallowed 码点返回 ``None``。
+
+    逐码点：ignored → 删除（生成的 ``_UTS46_IGNORE_RANGES``）；disallowed 残余表或
+    C*/Z* 通用类（ZWJ/ZWNJ 除外，交给 ContextJ 检查）→ 失败；其余按覆盖表 /
+    ``NFC(NFKC(c).casefold())`` 映射。之后调用方再对整个域做一次 NFC。
     """
-    import unicodedata as _ud
-    import encodings.idna as _idna_mod
-    nfkc = _ud.normalize("NFKC", label)
-    lowered = nfkc.lower()
-    if "ß" not in lowered:
-        return None
-    for c in lowered:
-        if c.isascii() or c == "ß":
+    out: list[str] = []
+    for ch in text:
+        cp = ord(ch)
+        if _contains(_UTS46_IGNORE, cp):
             continue
-        if _idna_mod.nameprep(c) != c:
+        if _contains(_UTS46_DISALLOWED, cp):
             return None
-    try:
-        return "xn--" + lowered.encode("punycode").decode("ascii")
-    except (UnicodeError, ValueError):
-        return None
+        if cp not in _JOINER_CPS:
+            category = unicodedata.category(ch)
+            if category[0] in ("C", "Z"):
+                return None
+        mapped = _UTS46_MAP_OVERRIDES.get(cp)
+        if mapped is None:
+            mapped = unicodedata.normalize("NFC", unicodedata.normalize("NFKC", ch).casefold())
+        out.append(mapped)
+    return "".join(out)
 
 
-def _host_to_ascii(host: str, is_ipv6: bool) -> str | None:
-    """WHATWG host 解析主干：IPv6 / 百分号解码 -> IPv4 / IDNA 域名；失败返回 ``None``。"""
-    if is_ipv6:
-        return _parse_ipv6(host)
-    decoded = _percent_decode_host(host)
+def _uts46_label_valid(label: str) -> bool:
+    """Node v22.23.3 内置 ada ``is_label_valid`` 的等价实现（按其源码逐行移植）。
+
+    步骤（顺序即 ada 的失败/短路顺序）：首字符不得为组合标记（ada 的 combining 表）；
+    ContextJ（U+200C/U+200D，virama 前缀短路返回 True）；最后是 RFC 5893 Bidi 规则的
+    ada 版本——注意两处与 RFC 原文不同且按 Node 实测保真的怪癖：(1) LTR 分支的循环
+    **不含**最后一个非 NSM 字符，其行内的「结尾必须是 L/EN」检查为死代码，等效于
+    「R/AL/AN 只允许出现在标签末尾」；(2) 含 R/AL/AN 的标签在首字符不是 L 时一律按
+    RTL 规则评估（AN/ON 等开头的标签也走 RTL 分支）。
+    """
+    if label == "":
+        return True
+    if _contains(_ADA_COMBINING_FIRST, ord(label[0])):
+        return False
+    # ContextJ（Node deps/ada validity.cpp：首个 joiner 命中即返回整标签的结论）
+    for i, ch in enumerate(label):
+        cp = ord(ch)
+        if cp == _JOINER_ZWNJ:
+            if i > 0 and _contains(_ADA_VIRAMA, ord(label[i - 1])):
+                return True
+            if i == 0 or i + 1 >= len(label):
+                return False
+            before = any(ord(c) in _JOINING_LD for c in label[:i])
+            after = any(ord(c) in _JOINING_RD for c in label[i + 1:])
+            return before and after
+        if cp == _JOINER_ZWJ:
+            if i > 0 and _contains(_ADA_VIRAMA, ord(label[i - 1])):
+                return True
+            return False
+    # Bidi（RFC 5893 的 ada 版本；只对含 R/AL/AN 的标签生效）
+    classes = [_bidi_class(c) for c in label]
+    if not (set(classes) & _RTL_STRONG):
+        return True
+    last_non_nsm = None
+    for i, d in enumerate(classes):
+        if d != "NSM":
+            last_non_nsm = i
+    if last_non_nsm is None:
+        return False
+    if classes[0] == "L":
+        # LTR：循环 [0, last_non_nsm)，不含末位——ada 源码如此（行内的末位检查永假）。
+        for d in classes[:last_non_nsm]:
+            if d not in _LTR_ALLOWED:
+                return False
+        return True
+    for i in range(last_non_nsm + 1):
+        d = classes[i]
+        if d == "EN":
+            if _has_an(classes, i):
+                return False
+        elif d == "AN":
+            if _has_en(classes, i):
+                return False
+        if d not in _RTL_ALLOWED:
+            return False
+        if i == last_non_nsm and d not in _RTL_END:
+            return False
+    return True
+
+
+_BIDI_NONE = "NONE"
+
+
+def _bidi_class(ch: str) -> str:
+    """ada 的 Bidi 方向查询：内置表（Unicode 13.0 快照）优先——表外的已赋值码点按
+    ``direction::NONE`` 处理（RTL/LTR 允许集都不含 NONE，标签在该处被拒），七个覆盖项
+    以 ada 为准；其余码点用 ``unicodedata.bidirectional``。
+    """
+    cp = ord(ch)
+    ada = _ADA_BIDI_CLASS_OVERRIDES.get(cp)
+    if ada is not None:
+        return ada
+    if _contains(_ADA_BIDI_NONE, cp):
+        return _BIDI_NONE
+    return unicodedata.bidirectional(ch)
+
+
+def _has_an(classes: list[str], upto: int) -> bool:
+    return any(d == "AN" for d in classes[:upto])
+
+
+def _has_en(classes: list[str], upto: int) -> bool:
+    return any(d == "EN" for d in classes[:upto])
+
+
+_PUNY_DIGITS = {c: i for i, c in enumerate("abcdefghijklmnopqrstuvwxyz0123456789")}
+_PUNY_BASE = 36
+_PUNY_TMIN = 1
+_PUNY_TMAX = 26
+_PUNY_SKEW = 38
+_PUNY_DAMP = 700
+_PUNY_INITIAL_BIAS = 72
+_PUNY_INITIAL_N = 128
+_INT32_MAX = 0x7FFFFFFF
+
+
+def _puny_adapt(delta: int, count: int, firsttime: bool) -> int:
+    delta = delta // _PUNY_DAMP if firsttime else delta // 2
+    delta += delta // count
+    k = 0
+    while delta > ((_PUNY_BASE - _PUNY_TMIN) * _PUNY_TMAX) // 2:
+        delta //= _PUNY_BASE - _PUNY_TMIN
+        k += _PUNY_BASE
+    return k + (((_PUNY_BASE - _PUNY_TMIN + 1) * delta) // (delta + _PUNY_SKEW))
+
+
+def _punycode_decode(segment: str) -> str | None:
+    """Node v22.23.3 内置 ada ``punycode_to_utf32`` 的等价实现（RFC 3492 严格解码）。
+
+    基本部分为最后一个 ``-`` 之前的内容；溢出、非法数字或解码出 < U+0080 的扩展字符
+    （ada 的 ``n < 0x80`` 检查）均返回 ``None``。
+    """
+    out: list[int] = []
+    pos = segment.rfind("-")
+    if pos != -1:
+        for ch in segment[:pos]:
+            if ord(ch) >= 0x80:
+                return None
+            out.append(ord(ch))
+        segment = segment[pos + 1:]
+    n = _PUNY_INITIAL_N
+    i = 0
+    bias = _PUNY_INITIAL_BIAS
+    written = len(out)
+    index = 0
+    while index < len(segment):
+        oldi = i
+        w = 1
+        k = _PUNY_BASE
+        while True:
+            if index >= len(segment):
+                return None
+            digit = _PUNY_DIGITS.get(segment[index], -1)
+            index += 1
+            if digit < 0:
+                return None
+            if digit > (_INT32_MAX - i) // w:
+                return None
+            i += digit * w
+            if k <= bias:
+                t = _PUNY_TMIN
+            elif k >= bias + _PUNY_TMAX:
+                t = _PUNY_TMAX
+            else:
+                t = k - bias
+            if digit < t:
+                break
+            if w > _INT32_MAX // (_PUNY_BASE - t):
+                return None
+            w *= _PUNY_BASE - t
+            k += _PUNY_BASE
+        bias = _puny_adapt(i - oldi, written + 1, oldi == 0)
+        if i // (written + 1) > _INT32_MAX - n:
+            return None
+        n += i // (written + 1)
+        i %= written + 1
+        if n < 0x80:
+            return None
+        out.insert(i, n)
+        written += 1
+        i += 1
+    return "".join(chr(c) for c in out)
+
+
+def _validate_ace_label(label: str) -> bool:
+    """``xn--`` 标签校验（ada 的 ACE 分支）：punycode 解码 → 映射稳定性 → NFC 稳定性 →
+    非空 → 对解码结果做与普通标签相同的有效性检查。任何一步失败即 ``False``。
+    """
+    decoded = _punycode_decode(label[4:])
     if decoded is None:
-        return None
-    decoded = decoded.lower()
+        return False
+    mapped = _uts46_map(decoded)
+    if mapped is None or mapped != decoded:
+        return False
+    if unicodedata.normalize("NFC", mapped) != decoded:
+        return False
     if decoded == "":
+        return False
+    return _uts46_label_valid(decoded)
+
+
+def _domain_to_ascii(decoded: str) -> str | None:
+    """WHATWG domain-to-ASCII（Node v22.23.3 内置 ada ``to_ascii`` 的等价实现）。
+
+    纯 ASCII 域只做小写化与 ``xn--`` 校验（ada 的 ASCII 快路径）；非 ASCII 域先整域
+    UTS46 映射 + NFC，再逐标签处理：``xn--`` 标签走 ACE 校验，纯 ASCII 标签原样保留
+    （不校验），其余标签先过 ``_uts46_label_valid`` 再 punycode 编码。
+    """
+    out_labels: list[str] = []
+    if decoded.isascii():
+        mapped_domain = decoded.lower()
+        for label in mapped_domain.split("."):
+            if label.startswith("xn--") and not _validate_ace_label(label):
+                return None
+            out_labels.append(label)
+        return ".".join(out_labels)
+    mapped_domain = _uts46_map(decoded)
+    if mapped_domain is None:
         return None
-    if _ends_in_number(decoded):
-        return _parse_ipv4(decoded)
-    labels = decoded.split(".")
-    out_labels = []
-    for label in labels:
-        if label.isascii():
+    mapped_domain = unicodedata.normalize("NFC", mapped_domain)
+    for label in mapped_domain.split("."):
+        if label == "":
+            out_labels.append("")
+        elif label.startswith("xn--"):
+            if not label.isascii() or not _validate_ace_label(label):
+                return None
+            out_labels.append(label)
+        elif label.isascii():
             out_labels.append(label)
         else:
-            eszett_result = _idna_label_with_eszett(label)
-            if eszett_result is not None:
-                out_labels.append(eszett_result)
-                continue
+            if not _uts46_label_valid(label):
+                return None
             try:
-                out_labels.append(label.encode("idna").decode("ascii"))
+                out_labels.append("xn--" + label.encode("punycode").decode("ascii"))
             except (UnicodeError, ValueError):
-                # UTS46 与 IDNA2003 的其它偏差（如 ς、超长标签）不静默拒绝：保留原样。
-                out_labels.append(label)
+                return None
     return ".".join(out_labels)
 
 
+def _host_to_ascii(host: str, is_ipv6: bool) -> str | None:
+    """WHATWG host 解析主干：IPv6 / 百分号解码 → domain-to-ASCII → ends-in-number →
+    IPv4；任何一步失败都返回 ``None``（不存在「保留原样」兜底）。
+    """
+    if is_ipv6:
+        return _parse_ipv6(host)
+    decoded = _percent_decode_host(host)
+    if decoded is None or decoded == "":
+        return None
+    ascii_domain = _domain_to_ascii(decoded)
+    if ascii_domain is None or ascii_domain == "":
+        # 整域映射为空（如仅含软连字符）：special scheme 的空主机按 Node 失败处理。
+        return None
+    if _ends_in_number(ascii_domain):
+        return _parse_ipv4(ascii_domain)
+    return ascii_domain
+
+
+_SPECIAL_SCHEMES = frozenset({"ftp", "file", "http", "https", "ws", "wss"})
+_SCHEME_PREFIX = re.compile(r"[A-Za-z][A-Za-z0-9+\-.]*:")
+
+
 def _normalize_url(text: str) -> dict[str, Any] | None:
-    """复现 ``new URL(input)`` 的全部规范化；解析失败返回 ``None``。"""
+    """复现 ``new URL(input)`` 的全部规范化；解析失败返回 ``None``。
+
+    special scheme（http / https 等）下 ``\\`` 等同 ``/``（WHATWG URL 解析步骤 2），
+    并去除 TAB / LF / CR（Python 的 ``urlsplit`` 同样去除，这里显式前置保证 scheme
+    识别在去除之后进行）；scheme 之后紧随的 ``/`` ``\\`` 连串按 WHATWG
+    special-authority-ignore-slashes 折叠为 ``//``（``https:///x`` → 主机 ``x``，
+    Node 实测一致；无 ``//`` 的 ``https:x`` Node 同样把 ``x`` 当主机）。主机名取自
+    原始 ``netloc``（大小写保留）—— ``urlsplit`` 的 ``hostname`` 属性会先做 Unicode
+    小写化，会把 ``ς`` 错误折叠成 ``σ``（Node 的 UTS46 非过渡映射保留 ``ς``），因此
+    不能使用。
+    """
     try:
-        parts = urlsplit(text)
+        stripped = text.replace("\t", "").replace("\n", "").replace("\r", "")
+        scheme_match = _SCHEME_PREFIX.match(stripped)
+        scheme = scheme_match.group(0)[:-1].lower() if scheme_match else ""
+        if scheme in _SPECIAL_SCHEMES:
+            stripped = stripped.replace("\\", "/")
+            rest = stripped[scheme_match.end():].lstrip("/")
+            stripped = stripped[:scheme_match.end()] + "//" + rest
+        parts = urlsplit(stripped)
         scheme = parts.scheme.lower()
-        if scheme == "" or parts.hostname is None:
+        if scheme == "" or not parts.netloc:
             return None
-        port = parts.port  # 端口越界在 WHATWG 构造即抛错
-        netloc_host = parts.netloc.rpartition("@")[2]
-        is_ipv6 = netloc_host.startswith("[")
-        hostname = parts.hostname
+        port = parts.port  # 端口越界/非法在 WHATWG 构造即抛错
+        hostinfo = parts.netloc.rpartition("@")[2]
+        if hostinfo.startswith("["):
+            is_ipv6 = True
+            host_raw = hostinfo[1:].partition("]")[0]
+        else:
+            is_ipv6 = False
+            host_raw = hostinfo.partition(":")[0]
         if is_ipv6:
-            host = _parse_ipv6(hostname)
+            host = _parse_ipv6(host_raw)
             if host is None:
                 return None
             host_display = "[" + host + "]"
         else:
-            host = _host_to_ascii(hostname, False)
+            host = _host_to_ascii(host_raw, False)
             if host is None:
                 return None
             host_display = host
