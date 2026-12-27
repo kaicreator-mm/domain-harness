@@ -413,6 +413,10 @@ async def _logged_transport(raw: Any, q: dict[str, Any], signal: Any, ctx: Conte
 
 
 async def _race_request_seen(harness: ExternalHarness) -> None:
+    """等待服务端计数事件；25 ms 宽限只服务于「请求永远不会到达」的用例（客户端校验先于
+    发送、连接即被复位、预中止），这些用例的计数恒为 0，等待时长不影响结果。凡有响应的
+    用例，服务端计数在写出响应前同步完成且 ``request_seen`` 先于客户端结果触发，因此该
+    宽限窗口不可能造成计数偏小（与 B07 驱动的 ``sleep(25)`` 同一理由）。"""
     seen_task = asyncio.create_task(harness.request_seen.wait())
     grace_task = asyncio.create_task(asyncio.sleep(0.025))
     try:

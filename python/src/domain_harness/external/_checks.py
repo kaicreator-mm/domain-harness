@@ -50,7 +50,11 @@ def stop(status: str, code: str) -> dict:
 
 
 def matches(value: Any, expected: Any) -> bool:
-    """TS ``matches``（:37）：三字段严格相等（=== 对字符串即 ==）。"""
+    """TS ``matches``（:37）：三字段严格相等（=== 对字符串即 ==）。
+
+    缺键经 ``dict.get`` 读出 ``None``，等价于 JS 读出 ``undefined``——``undefined !==
+    任何预期值``，因此任一字段缺失即整体不等（拒绝），与 TS 的严格不等号语义一致。
+    """
     return (
         value.get("contract") == expected.get("contract")
         and value.get("revision") == expected.get("revision")
