@@ -76,6 +76,7 @@ export async function main(argv = process.argv) {
   const manifestPath = join(outDir, 'manifest.json');
   const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8'))
     : { protocol: 'dh-oracle/manifest/v1', ts_sha: tsSha, inventory_sha256: sha256(inventoryText), records: {}, families };
+  manifest.families = families; // 每次录制都重算族直方图（W02 第二轮教训：不能沿用旧 manifest 的值）
   manifest.records[label] = { file: `ts-record-${label}.jsonl`, sha256: sha256(text), cases: lines.length };
   manifest.env = { ...(manifest.env ?? {}), [label]: env };
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);

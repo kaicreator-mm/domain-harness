@@ -8277,5 +8277,1552 @@
         1
       ]
     ]
+  },
+  "typed-decision-id/adapter-id-512-emoji-ok": {
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(512 个 U+1F642 = UTF-16 1024 码元)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "str",
+            "v": "return"
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "outcome",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "status",
+                      {
+                        "t": "str",
+                        "v": "COMPLETE"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "kind",
+                            {
+                              "t": "str",
+                              "v": "abstain"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "counts",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "infer",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "current",
+                      {
+                        "t": "num",
+                        "v": "4008000000000000"
+                      }
+                    ],
+                    [
+                      "recordDecision",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "invokeOutcome",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "applyAction",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        3
+      ],
+      [
+        "infer",
+        1
+      ],
+      [
+        "invokeOutcome",
+        1
+      ],
+      [
+        "recordDecision",
+        2
+      ]
+    ]
+  },
+  "typed-decision-id/adapter-id-513-emoji-invalid": {
+    "note": "standard-typed-decision.ts:45,57-59 id() 三条件之一不成立(513 个 U+1F642 = UTF-16 1026 码元 > 1024) -> 构造抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "TYPED_DECISION_ADAPTER_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "typed-decision-id/adapter-id-bom-only-invalid": {
+    "note": "standard-typed-decision.ts:45,57-59 id() 三条件之一不成立(U+FEFF 在 ECMAScript trim 集合内,trim 后为空) -> 构造抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "TYPED_DECISION_ADAPTER_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "typed-decision-id/adapter-id-bom-wrapped-ok": {
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(U+FEFFaU+FEFF:trim 后 'a' 非空、原串 UTF-16 3)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "str",
+            "v": "return"
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "outcome",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "status",
+                      {
+                        "t": "str",
+                        "v": "COMPLETE"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "kind",
+                            {
+                              "t": "str",
+                              "v": "abstain"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "counts",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "infer",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "current",
+                      {
+                        "t": "num",
+                        "v": "4008000000000000"
+                      }
+                    ],
+                    [
+                      "recordDecision",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "invokeOutcome",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "applyAction",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        3
+      ],
+      [
+        "infer",
+        1
+      ],
+      [
+        "invokeOutcome",
+        1
+      ],
+      [
+        "recordDecision",
+        2
+      ]
+    ]
+  },
+  "typed-decision-id/adapter-id-nel-only-ok": {
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(U+0085 不在 ECMAScript trim 集合,trim 后仍非空;Python str.strip 会去掉它,双向分歧点)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "str",
+            "v": "return"
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "outcome",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "status",
+                      {
+                        "t": "str",
+                        "v": "COMPLETE"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "kind",
+                            {
+                              "t": "str",
+                              "v": "abstain"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "counts",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "infer",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "current",
+                      {
+                        "t": "num",
+                        "v": "4008000000000000"
+                      }
+                    ],
+                    [
+                      "recordDecision",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "invokeOutcome",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "applyAction",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        3
+      ],
+      [
+        "infer",
+        1
+      ],
+      [
+        "invokeOutcome",
+        1
+      ],
+      [
+        "recordDecision",
+        2
+      ]
+    ]
+  },
+  "typed-decision-id/adapter-id-file-separator-only-ok": {
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(U+001C 同 NEL:不在 ECMAScript trim 集合,合法)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "str",
+            "v": "return"
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "outcome",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "status",
+                      {
+                        "t": "str",
+                        "v": "COMPLETE"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "kind",
+                            {
+                              "t": "str",
+                              "v": "abstain"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "counts",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "infer",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "current",
+                      {
+                        "t": "num",
+                        "v": "4008000000000000"
+                      }
+                    ],
+                    [
+                      "recordDecision",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "invokeOutcome",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "applyAction",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        3
+      ],
+      [
+        "infer",
+        1
+      ],
+      [
+        "invokeOutcome",
+        1
+      ],
+      [
+        "recordDecision",
+        2
+      ]
+    ]
+  },
+  "typed-decision-id/adapter-revision-trailing-spaces-1024-ok": {
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法('a'+1023 空格:上限量未裁剪原串,UTF-16 1024 恰好通过)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "str",
+            "v": "return"
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "outcome",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "status",
+                      {
+                        "t": "str",
+                        "v": "COMPLETE"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "kind",
+                            {
+                              "t": "str",
+                              "v": "abstain"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "counts",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "infer",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "current",
+                      {
+                        "t": "num",
+                        "v": "4008000000000000"
+                      }
+                    ],
+                    [
+                      "recordDecision",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "invokeOutcome",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "applyAction",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        3
+      ],
+      [
+        "infer",
+        1
+      ],
+      [
+        "invokeOutcome",
+        1
+      ],
+      [
+        "recordDecision",
+        2
+      ]
+    ]
+  },
+  "typed-decision-id/adapter-revision-trailing-spaces-1025-invalid": {
+    "note": "standard-typed-decision.ts:45,57-59 id() 三条件之一不成立('a'+1024 空格:未裁剪原串 UTF-16 1025 > 1024(裁剪后只有 1,若量裁剪串即漏)) -> 构造抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "TYPED_DECISION_ADAPTER_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "typed-decision-id/adapter-score-semantics-bom-only-invalid": {
+    "note": "standard-typed-decision.ts:45,57-59 id() 三条件之一不成立(scoreSemantics 走同一 id():U+FEFF-only trim 后为空) -> 构造抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "TYPED_DECISION_ADAPTER_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "typed-decision-id/adapter-score-semantics-bom-wrapped-ok": {
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(scoreSemantics=U+FEFF...U+FEFF trim 后非空)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "str",
+            "v": "return"
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "outcome",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "status",
+                      {
+                        "t": "str",
+                        "v": "COMPLETE"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "kind",
+                            {
+                              "t": "str",
+                              "v": "abstain"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "counts",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "infer",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "current",
+                      {
+                        "t": "num",
+                        "v": "4008000000000000"
+                      }
+                    ],
+                    [
+                      "recordDecision",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "invokeOutcome",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "applyAction",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        3
+      ],
+      [
+        "infer",
+        1
+      ],
+      [
+        "invokeOutcome",
+        1
+      ],
+      [
+        "recordDecision",
+        2
+      ]
+    ]
+  },
+  "typed-decision-id/decision-id-512-emoji-ok": {
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法、standard-typed-decision.ts:70-74 decisionId 走同一校验(512 个 U+1F642 = UTF-16 1024)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "str",
+            "v": "return"
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "outcome",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "status",
+                      {
+                        "t": "str",
+                        "v": "COMPLETE"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "kind",
+                            {
+                              "t": "str",
+                              "v": "abstain"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "counts",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "infer",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "current",
+                      {
+                        "t": "num",
+                        "v": "4008000000000000"
+                      }
+                    ],
+                    [
+                      "recordDecision",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "invokeOutcome",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "applyAction",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        3
+      ],
+      [
+        "infer",
+        1
+      ],
+      [
+        "invokeOutcome",
+        1
+      ],
+      [
+        "recordDecision",
+        2
+      ]
+    ]
+  },
+  "typed-decision-id/decision-id-513-emoji-request-invalid": {
+    "note": "standard-typed-decision.ts:45,70-74,77 请求 id 校验按同一 id()(513 个 U+1F642 = UTF-16 1026 > 1024) -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "str",
+            "v": "return"
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "outcome",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "status",
+                      {
+                        "t": "str",
+                        "v": "FAILED"
+                      }
+                    ],
+                    [
+                      "reason",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "code",
+                            {
+                              "t": "str",
+                              "v": "TYPED_DECISION_REQUEST_INVALID"
+                            }
+                          ],
+                          [
+                            "message",
+                            {
+                              "t": "str",
+                              "v": "TYPED_DECISION_REQUEST_INVALID"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "counts",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "infer",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ],
+                    [
+                      "current",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "recordDecision",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ],
+                    [
+                      "invokeOutcome",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ],
+                    [
+                      "applyAction",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        1
+      ]
+    ]
+  },
+  "typed-decision-id/decision-id-bom-wrapped-ok": {
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法;standard-typed-decision.ts:82 元数据 rule 保留未裁剪原串",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "str",
+            "v": "return"
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "outcome",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "status",
+                      {
+                        "t": "str",
+                        "v": "COMPLETE"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "kind",
+                            {
+                              "t": "str",
+                              "v": "abstain"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "counts",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "infer",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "current",
+                      {
+                        "t": "num",
+                        "v": "4008000000000000"
+                      }
+                    ],
+                    [
+                      "recordDecision",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "invokeOutcome",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "applyAction",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        3
+      ],
+      [
+        "infer",
+        1
+      ],
+      [
+        "invokeOutcome",
+        1
+      ],
+      [
+        "recordDecision",
+        2
+      ]
+    ]
+  },
+  "typed-decision-id/decision-id-trailing-spaces-1025-request-invalid": {
+    "note": "standard-typed-decision.ts:45,70-74,77 请求 id 校验按同一 id()('a'+1024 空格:未裁剪原串 UTF-16 1025) -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "str",
+            "v": "return"
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "outcome",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "status",
+                      {
+                        "t": "str",
+                        "v": "FAILED"
+                      }
+                    ],
+                    [
+                      "reason",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "code",
+                            {
+                              "t": "str",
+                              "v": "TYPED_DECISION_REQUEST_INVALID"
+                            }
+                          ],
+                          [
+                            "message",
+                            {
+                              "t": "str",
+                              "v": "TYPED_DECISION_REQUEST_INVALID"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "counts",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "infer",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ],
+                    [
+                      "current",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "recordDecision",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ],
+                    [
+                      "invokeOutcome",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ],
+                    [
+                      "applyAction",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        1
+      ]
+    ]
+  },
+  "typed-decision-id/goal-bom-wrapped-ok": {
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法;standard-typed-decision.ts:75 投影 goal 保留未裁剪原串",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "str",
+            "v": "return"
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "outcome",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "status",
+                      {
+                        "t": "str",
+                        "v": "COMPLETE"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "kind",
+                            {
+                              "t": "str",
+                              "v": "abstain"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "counts",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "infer",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "current",
+                      {
+                        "t": "num",
+                        "v": "4008000000000000"
+                      }
+                    ],
+                    [
+                      "recordDecision",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "invokeOutcome",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "applyAction",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        3
+      ],
+      [
+        "infer",
+        1
+      ],
+      [
+        "invokeOutcome",
+        1
+      ],
+      [
+        "recordDecision",
+        2
+      ]
+    ]
+  },
+  "typed-decision-id/candidate-id-nel-only-ok": {
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法;standard-typed-decision.ts:73,98 候选 id=NEL 合法且被接纳(standard-typed-decision.ts:96-99 COMPLETE 携带该 candidateId)",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "str",
+            "v": "return"
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "outcome",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "status",
+                      {
+                        "t": "str",
+                        "v": "COMPLETE"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "kind",
+                            {
+                              "t": "str",
+                              "v": "choice"
+                            }
+                          ],
+                          [
+                            "candidateId",
+                            {
+                              "t": "str",
+                              "v": ""
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "counts",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "infer",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "current",
+                      {
+                        "t": "num",
+                        "v": "4008000000000000"
+                      }
+                    ],
+                    [
+                      "recordDecision",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "invokeOutcome",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "applyAction",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        3
+      ],
+      [
+        "infer",
+        1
+      ],
+      [
+        "invokeOutcome",
+        1
+      ],
+      [
+        "recordDecision",
+        2
+      ]
+    ]
+  },
+  "typed-decision-adapter/timeout-then-root-cancel-returns-cancelled": {
+    "note": "standard-typed-decision.ts:90-93 结算优先级:根取消(:91)先于超时(:92)——定时器已触发、根已取消、适配器正常返回时判 CANCELLED;:93 未执行故 current 只调 2 次",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "outcome",
+          {
+            "t": "str",
+            "v": "return"
+          }
+        ],
+        [
+          "counts",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "outcome",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "status",
+                      {
+                        "t": "str",
+                        "v": "FAILED"
+                      }
+                    ],
+                    [
+                      "reason",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "code",
+                            {
+                              "t": "str",
+                              "v": "TYPED_DECISION_CANCELLED"
+                            }
+                          ],
+                          [
+                            "message",
+                            {
+                              "t": "str",
+                              "v": "TYPED_DECISION_CANCELLED"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "counts",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "infer",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "current",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "recordDecision",
+                      {
+                        "t": "num",
+                        "v": "4000000000000000"
+                      }
+                    ],
+                    [
+                      "invokeOutcome",
+                      {
+                        "t": "num",
+                        "v": "3ff0000000000000"
+                      }
+                    ],
+                    [
+                      "applyAction",
+                      {
+                        "t": "num",
+                        "v": "0000000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "current",
+        2
+      ],
+      [
+        "infer",
+        1
+      ],
+      [
+        "invokeOutcome",
+        1
+      ],
+      [
+        "recordDecision",
+        2
+      ]
+    ]
   }
 }

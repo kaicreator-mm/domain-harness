@@ -20,6 +20,8 @@
  *   wait-abort   await the combined AbortSignal (fires on root cancel or adapter timeout),
  *                then resolve `value` or throw when `then:'throw'`
  *   abort-root   abort the root signal first, await the combined signal, then resolve/throw
+ *   late-cancel  await the combined signal (the adapter timeout fires first), then abort the
+ *                root and resolve — both cancel sources have already happened when settle runs
  * Values the wire cannot carry (NaN, Infinity, cyclic objects, big strings) are `{$special}`
  * descriptors materialized on both ends by the same rules.
  */
@@ -114,8 +116,10 @@ async function runTyped(api, args, ctx) {
     });
     const settle = async () => {
       if (inferSpec.mode === 'abort-root') controller.abort();
-      if (inferSpec.mode === 'wait-abort' || inferSpec.mode === 'abort-root') {
+      if (inferSpec.mode === 'wait-abort' || inferSpec.mode === 'abort-root' || inferSpec.mode === 'late-cancel') {
         await whenAborted(signal);
+        // late-cancel：适配器超时定时器已先触发，这里再取消根——结算时两个取消源都已发生。
+        if (inferSpec.mode === 'late-cancel') controller.abort();
         if (inferSpec.then === 'throw') throw new Error(inferSpec.message ?? 'PRIVATE');
         return materialize(inferSpec.value);
       }
@@ -261,6 +265,10 @@ const adapterCases = [
     { admitDecision: false }),
   typedCase('typed-decision-adapter', 'root-refuses-outcome', REQ, adapter(infChoice('read')),
     { refuseOutcome: true }),
+  // VAL-M02-1：超时先触发、随后根取消、适配器无视信号正常返回——结算时两个取消源都已发生。
+  typedCase('typed-decision-adapter', 'timeout-then-root-cancel-returns-cancelled', REQ,
+    adapter({ mode: 'late-cancel', value: { kind: 'abstain' } },
+      { limits: { requestBytes: 4096, responseBytes: 1024, timeoutMs: 20 } })),
 ];
 
 // ---------------------------------------------------------------- typed-decision-semantics
@@ -340,12 +348,57 @@ const requestCases = [
     adapter(infAbstain(), { limits: { requestBytes: 64, responseBytes: 1024, timeoutMs: 2147483647 } })),
 ];
 
+// ---------------------------------------------------------------- typed-decision-id (RV-M02-1)
+
+// id()（standard-typed-decision.ts:45）三条件逐项边界：typeof string、trim 后非空（ECMAScript
+// 空白集合：去 U+FEFF、不去 U+0085 与 U+001C–U+001F）、长度按 UTF-16 码元且量未裁剪的原串。
+const EMOJI = '\u{1F642}';
+
+const idCases = [
+  // 构造期（adapter.id / revision / scoreSemantics）
+  typedCase('typed-decision-id', 'adapter-id-512-emoji-ok', REQ,
+    adapter(infAbstain(), { id: EMOJI.repeat(512) })),                       // UTF-16 1024，合法
+  typedCase('typed-decision-id', 'adapter-id-513-emoji-invalid', REQ,
+    adapter(infAbstain(), { id: EMOJI.repeat(513), noDecide: true })),       // UTF-16 1026，拒
+  typedCase('typed-decision-id', 'adapter-id-bom-only-invalid', REQ,
+    adapter(infAbstain(), { id: '\uFEFF', noDecide: true })),                // trim 后为空，拒
+  typedCase('typed-decision-id', 'adapter-id-bom-wrapped-ok', REQ,
+    adapter(infAbstain(), { id: '\uFEFFa\uFEFF' })),                         // trim 后非空、原串 3，合法
+  typedCase('typed-decision-id', 'adapter-id-nel-only-ok', REQ,
+    adapter(infAbstain(), { id: '\u0085' })),                                // ECMAScript trim 不去 NEL，合法
+  typedCase('typed-decision-id', 'adapter-id-file-separator-only-ok', REQ,
+    adapter(infAbstain(), { id: '\u001C' })),                                // 同上（U+001C 不在集合），合法
+  typedCase('typed-decision-id', 'adapter-revision-trailing-spaces-1024-ok', REQ,
+    adapter(infAbstain(), { revision: `a${' '.repeat(1023)}` })),            // 原串 1024，合法
+  typedCase('typed-decision-id', 'adapter-revision-trailing-spaces-1025-invalid', REQ,
+    adapter(infAbstain(), { revision: `a${' '.repeat(1024)}`, noDecide: true })), // 原串 1025，拒
+  typedCase('typed-decision-id', 'adapter-score-semantics-bom-only-invalid', REQ,
+    adapter(infAbstain(), { scoreSemantics: '\uFEFF', noDecide: true })),    // trim 后为空，拒
+  typedCase('typed-decision-id', 'adapter-score-semantics-bom-wrapped-ok', REQ,
+    adapter(infAbstain(), { scoreSemantics: '\uFEFFutility-v1\uFEFF' })),    // trim 后非空，合法
+  // 请求期（decisionId / goal / 候选 id）
+  typedCase('typed-decision-id', 'decision-id-512-emoji-ok',
+    { ...REQ, decisionId: EMOJI.repeat(512) }, adapter(infAbstain())),       // UTF-16 1024，合法
+  typedCase('typed-decision-id', 'decision-id-513-emoji-request-invalid',
+    { ...REQ, decisionId: EMOJI.repeat(513) }, adapter(infAbstain())),       // UTF-16 1026，拒
+  typedCase('typed-decision-id', 'decision-id-bom-wrapped-ok',
+    { ...REQ, decisionId: '\uFEFFpreview\uFEFF' }, adapter(infAbstain())),   // 合法且原串进元数据
+  typedCase('typed-decision-id', 'decision-id-trailing-spaces-1025-request-invalid',
+    { ...REQ, decisionId: `a${' '.repeat(1024)}` }, adapter(infAbstain())),  // 原串 1025，拒
+  typedCase('typed-decision-id', 'goal-bom-wrapped-ok',
+    { ...REQ, goal: '\uFEFFpreview\uFEFF' }, adapter(infAbstain())),         // 合法且原串进投影
+  typedCase('typed-decision-id', 'candidate-id-nel-only-ok',
+    { ...REQ, candidates: [{ id: '\u0085', definition: 'd' }] },
+    adapter(infChoice('\u0085'))),                                           // NEL 候选 id 合法并被接纳
+];
+
 // ---------------------------------------------------------------- registry
 
 export const scenarios = [
   { name: 'typed-decision-valid', cases: validCases },
   { name: 'typed-decision-unknown', cases: unknownCases },
   { name: 'typed-decision-adapter', cases: adapterCases },
+  { name: 'typed-decision-id', cases: idCases },
   { name: 'typed-decision-semantics', cases: semanticsCases },
   { name: 'typed-decision-effects', cases: effectsCases },
   { name: 'typed-decision-request', cases: requestCases },
