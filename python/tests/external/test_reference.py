@@ -1,6 +1,6 @@
 """Drive every N01 TS reference record against the Python candidate (diffs must be empty).
 
-Covers the 178 records across the four scenario families: endpoint (异常通道), transport
+Covers the 179 records across the four scenario families: endpoint (异常通道), transport
 (loopback HTTP), run (in-memory + loopback end-to-end) and boundary. Every record also checks
 its pre-committed manual expectation; suite-level tests pin the family/case matrix, six-state
 coverage and raw-input round-trip.
