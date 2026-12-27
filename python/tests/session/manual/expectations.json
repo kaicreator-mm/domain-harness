@@ -16849,7 +16849,7 @@
     }
   },
   "session-node/id-bytes-128-exact-passes": {
-    "note": "packages/domain-harness/src/workflow-managed-node.ts:91 id 128 \u5b57\u8282\uff082 ASCII + 42 CJK\uff09\u6070\u597d\u7b49\u4e8e\u4e0a\u9650 \u2192 \u51c6\u5165\u901a\u8fc7\uff0crun mirror \u8fd4\u56de ok(1)",
+    "note": "packages/domain-harness/src/workflow-managed-node.ts:91 id 128 \u5b57\u8282\uff082 ASCII + 42 CJK\uff09\u6070\u597d\u7b49\u4e8e\u4e0a\u9650 \u2192 \u51c6\u5165\u901a\u8fc7\uff0crun mirror \u8fd4\u56de ok(1) CORRECTION: \u539f\u671f\u671b\u628a\u8282\u70b9\u7ed3\u679c ok(1) \u8bef\u586b\u8fdb\u6839\u7ed3\u679c\u69fd\u4f4d\uff1b\u6839\u7ed3\u679c\u662f COMPLETE(null)\uff0c\u8282\u70b9\u7ed3\u679c\u5728 steps\uff08\u4e0e\u9996\u8f6e\u540c\u6839\u56e0\uff09 CORRECTION: COMPLETE \u5fc5\u987b\u663e\u5f0f\u643a\u5e26 value:null\uff08TS isManagedOutcome \u7528 hasOwn \u68c0\u67e5 'value'\uff0cruntime.ts:39-46\uff09\uff1b\u4e0a\u4e00\u8f6e\u4fee\u6b63\u8bef\u5220\u4e86 value \u952e",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -16869,8 +16869,8 @@
               [
                 "value",
                 {
-                  "t": "num",
-                  "v": "3ff0000000000000"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -17042,7 +17042,7 @@
     ]
   },
   "session-node/receipt-bytes-128-exact-committed": {
-    "note": "packages/domain-harness/src/workflow-managed-node.ts:271 receiptId 128 \u5b57\u8282\uff082 ASCII + 42 CJK\uff09\u6070\u597d\u7b49\u4e8e\u4e0a\u9650 \u2192 project \u901a\u8fc7\uff0c\u8282\u70b9\u5b8c\u6210 ok(2)",
+    "note": "packages/domain-harness/src/workflow-managed-node.ts:271 receiptId 128 \u5b57\u8282\uff082 ASCII + 42 CJK\uff09\u6070\u597d\u7b49\u4e8e\u4e0a\u9650 \u2192 project \u901a\u8fc7\uff0c\u8282\u70b9\u5b8c\u6210 ok(2) CORRECTION: \u539f\u671f\u671b\u628a\u8282\u70b9\u7ed3\u679c ok(2) \u8bef\u586b\u8fdb\u6839\u7ed3\u679c\u69fd\u4f4d\uff1b\u6839\u7ed3\u679c\u662f COMPLETE(null)\uff08\u4e0e\u9996\u8f6e\u540c\u6839\u56e0\uff09 CORRECTION: COMPLETE \u5fc5\u987b\u663e\u5f0f\u643a\u5e26 value:null\uff08TS isManagedOutcome \u7528 hasOwn \u68c0\u67e5 'value'\uff0cruntime.ts:39-46\uff09\uff1b\u4e0a\u4e00\u8f6e\u4fee\u6b63\u8bef\u5220\u4e86 value \u952e",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -17062,8 +17062,8 @@
               [
                 "value",
                 {
-                  "t": "num",
-                  "v": "4000000000000000"
+                  "t": "null",
+                  "v": null
                 }
               ]
             ]
@@ -18543,7 +18543,7 @@
     ]
   },
   "session-model/output-overrun-stops-clock": {
-    "note": "packages/domain-harness/src/native-workflow-composition.ts:382-385 MODEL_OUTPUT_OVERRUN \u2192 clock.stop('cancelled') \u5e76\u539f\u6837\u8fd4\u56de FAILED\uff1b\u65f6\u949f\u5df2\u505c \u2192 \u540e\u7eed invoke WORKFLOW_SCOPE_CLOSED\u3001\u6839\u5b8c\u6210 UNKNOWN/WORKFLOW_STOPPED",
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:382-385 MODEL_OUTPUT_OVERRUN \u2192 clock.stop('cancelled') \u5e76\u539f\u6837\u8fd4\u56de FAILED\uff1b\u65f6\u949f\u5df2\u505c \u2192 \u540e\u7eed invoke WORKFLOW_SCOPE_CLOSED\u3001\u6839\u5b8c\u6210 UNKNOWN/WORKFLOW_STOPPED CORRECTION: fx \u8865 invoke=1\uff08fx \u5728\u9884\u7559\u6210\u529f\u540e\u5373\u8ba1\u6570\uff0c\u975e\u4e1a\u52a1\u56de\u8c03\u5185\u90e8\uff09",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -18663,6 +18663,10 @@
       ]
     },
     "effects": [
+      [
+        "invoke",
+        1
+      ],
       [
         "model-action-initial",
         1
