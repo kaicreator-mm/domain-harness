@@ -11,7 +11,7 @@
 | `probe_cp.mjs <out.tsv>` | 每个标量码点作单字符标签 | `<cp hex>\t<hostname\|!>`，1,112,024 行 |
 | `probe_cp2.mjs <out.tsv>` | `a<cp>` 与 `ا<cp>` 两个基 | `<cp hex>\t<a-cell>\t<alef-cell>` |
 | `probe_corpus.mjs <labels.json>` | 119 条刁钻主机语料 | 每行 `{"i":n,"host":...}`（失败为 null） |
-| `probe_bidi.mjs` | 23 个 Bidi 类代表，长度 1–3 全组合（14,400 条） | `<classes>\t<JSON label>\t<hostname\|!>` |
+| `probe_bidi.mjs` | 24 个代表（22 个 Bidi 类 + L/EN 第二代表），长度 2–3 全组合（14,400 条；长度 1 由单码点探针覆盖） | `<classes>\t<JSON label>\t<hostname\|!>` |
 | `probe_random.mjs` | 固定种子 xorshift32，有趣码点池 1–4 字符与多标签（25,000 条） | `<JSON label>\t<hostname\|!>` |
 | `probe_joiners.mjs` | ZWNJ/ZWJ 上下文系统扫描（890 条） | `<pattern>\t<JSON label>\t<hostname\|!>` |
 

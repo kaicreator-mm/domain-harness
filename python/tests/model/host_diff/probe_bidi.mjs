@@ -1,9 +1,9 @@
 // Bidi representative combination probe (Node side), Node v22.23.3.
-// One representative character per Unicode Bidi_Class; all sequences of length 1..3 over that
-// alphabet, each embedded as "https://<seq>/x"; prints
-// "<class1>,<class2>,<class3>\t<JSON-escaped input>\t<hostname or !>".
-// Combinatorial classes are separated by '.' when the representative is U+002E itself; the input
-// column is the JSON-escaped label so every row is losslessly re-derivable.
+// 24 representative characters (22 Bidi classes plus a second L and EN representative); all
+// length-2 and length-3 sequences over that alphabet (24*24*25 = 14,400 rows; length-1 coverage
+// comes from probe_cp.mjs), each embedded as "https://<seq>/x"; prints
+// "<class1>|<class2>|<class3>\t<JSON-escaped input>\t<hostname or !>".
+// The input column is the JSON-escaped label so every row is losslessly re-derivable.
 //
 // Usage: node probe_bidi.mjs > <out.tsv>
 const REPS = [
