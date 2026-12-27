@@ -27,6 +27,7 @@ from ._runtime import (
     ScopeFrames,
     allocate_native_root_id,
     is_managed_outcome,
+    js_opt_prop,
     managed_failure,
     snapshot_outcome,
     EVENT_SCAN_WORK,
@@ -135,7 +136,9 @@ class RootBudget:
         if ledger is not None:
             self.ledger = ledger
         else:
-            limits_arg = UNDEFINED if _absent(control) or control.get("limits") is None else control["limits"]
+            # TS `control?.limits`（native-workflow-composition.ts:61）：只有 control 缺失豁免；
+            # 显式 null（None）原样传入账本 → managed、零预算（HYG2）。
+            limits_arg = UNDEFINED if _absent(control) else js_opt_prop(control, "limits")
             self.ledger = WorkflowResourceLedger(limits["maxCalls"], limits["maxSteps"], limits_arg)
 
     @property
@@ -1306,8 +1309,11 @@ class StandardWorkflowSession:
 
     def __init__(self, limits: Any, control: Any = UNDEFINED) -> None:
         # 同一时点读取不可变快照；验证、余额和祖先深度必须使用同一份值。
+        # TS `control === undefined ? undefined : snapshotControl(control)`（composition.ts:825）：
+        # 只有缺失豁免；显式 null（None）进入快照并按 TS 属性读取顺序抛 V8 同文案
+        # TypeError（先 reading 'limits'，HYG2）。
         self._limits = {"maxCalls": limits["maxCalls"], "maxSteps": limits["maxSteps"], "maxDepth": limits["maxDepth"]}
-        self._control = None if _absent(control) else snapshot_control(control)
+        self._control = UNDEFINED if is_undefined(control) else snapshot_control(control)
         self._budget = RootBudget(self._limits, self._control)
         self._started = False
         self._admission_only = False
@@ -1318,10 +1324,13 @@ class StandardWorkflowSession:
         self._managed: ManagedRuntime | None = None
 
     def execution_flow(self) -> dict:
-        """可选记录的完整性，不代表业务成功。"""
+        """可选记录的完整性，不代表业务成功（TS ``this.control?.executionFlow === undefined ? …``，composition.ts:832）。
+
+        HYG2：只有缺失豁免；快照把显式 null 归一为 ``{}``（键仍在）→ incomplete。
+        """
         if self._managed is not None:
             return self._managed.execution_flow()
-        if is_undefined(self._control) or self._control.get("executionFlow") is None:
+        if is_undefined(self._control) or is_undefined(self._control.get("executionFlow", UNDEFINED)):
             return {"status": "disabled", "records": []}
         return {"status": "incomplete", "records": []}
 
@@ -1336,7 +1345,7 @@ class StandardWorkflowSession:
         self._started = True
         if not all(_valid_limit(v) for v in (self._limits["maxCalls"], self._limits["maxSteps"], self._limits["maxDepth"])):
             return failure("WORKFLOW_INVALID_LIMIT")
-        if self._control is not None:
+        if not is_undefined(self._control):
             if self._limits["maxDepth"] > 2**31 - 1:
                 return failure("WORKFLOW_INVALID_LIMIT")
             return await self._run_managed(action, completion)

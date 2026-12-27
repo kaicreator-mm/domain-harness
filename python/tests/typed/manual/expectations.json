@@ -1,6 +1,6 @@
 {
   "typed-decision-valid/choice-without-score": {
-    "note": "standard-typed-decision.ts:96-99 choice 且键⊆{kind,candidateId,score}、候选在集合内、无 score -> COMPLETE(value);standard-typed-decision.ts:82-84,106-108 selected 两次记录 0 次动作",
+    "note": "standard-typed-decision.ts:96-99 choice \u4e14\u952e\u2286{kind,candidateId,score}\u3001\u5019\u9009\u5728\u96c6\u5408\u5185\u3001\u65e0 score -> COMPLETE(value);standard-typed-decision.ts:82-84,106-108 selected \u4e24\u6b21\u8bb0\u5f55 0 \u6b21\u52a8\u4f5c",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -107,7 +107,7 @@
     ]
   },
   "typed-decision-valid/choice-with-score-and-semantics": {
-    "note": "standard-typed-decision.ts:41,96-99 声明 scoreSemantics 且 score=2.5 有限 -> COMPLETE 并原样携带 score",
+    "note": "standard-typed-decision.ts:41,96-99 \u58f0\u660e scoreSemantics \u4e14 score=2.5 \u6709\u9650 -> COMPLETE \u5e76\u539f\u6837\u643a\u5e26 score",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -221,7 +221,7 @@
     ]
   },
   "typed-decision-valid/abstain-single-key": {
-    "note": "standard-typed-decision.ts:96 {kind:'abstain'} 且恰好一个键 -> COMPLETE(abstain)",
+    "note": "standard-typed-decision.ts:96 {kind:'abstain'} \u4e14\u6070\u597d\u4e00\u4e2a\u952e -> COMPLETE(abstain)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -321,7 +321,7 @@
     ]
   },
   "typed-decision-valid/choice-negative-finite-score-with-semantics": {
-    "note": "standard-typed-decision.ts:99 Number.isFinite(-2.5)=true 且已声明语义 -> 有限负分同样 COMPLETE(合同点名项)",
+    "note": "standard-typed-decision.ts:99 Number.isFinite(-2.5)=true \u4e14\u5df2\u58f0\u660e\u8bed\u4e49 -> \u6709\u9650\u8d1f\u5206\u540c\u6837 COMPLETE(\u5408\u540c\u70b9\u540d\u9879)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -435,7 +435,7 @@
     ]
   },
   "typed-decision-valid/choice-zero-score-with-semantics": {
-    "note": "standard-typed-decision.ts:99 0 是有限数 -> COMPLETE(零分合法)",
+    "note": "standard-typed-decision.ts:99 0 \u662f\u6709\u9650\u6570 -> COMPLETE(\u96f6\u5206\u5408\u6cd5)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -549,7 +549,7 @@
     ]
   },
   "typed-decision-valid/request-id-1024-boundary": {
-    "note": "standard-typed-decision.ts:45 id():非空白且 length<=1024;1024 字符恰好通过,standard-typed-decision.ts:82 元数据 rule 用原串",
+    "note": "standard-typed-decision.ts:45 id():\u975e\u7a7a\u767d\u4e14 length<=1024;1024 \u5b57\u7b26\u6070\u597d\u901a\u8fc7,standard-typed-decision.ts:82 \u5143\u6570\u636e rule \u7528\u539f\u4e32",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -649,7 +649,7 @@
     ]
   },
   "typed-decision-valid/request-whitespace-trimmed-id": {
-    "note": "standard-typed-decision.ts:45 id() 只做 trim 校验不回写;decisionId='  preview  ' 合法且投影/元数据保留未裁剪原串",
+    "note": "standard-typed-decision.ts:45 id() \u53ea\u505a trim \u6821\u9a8c\u4e0d\u56de\u5199;decisionId='  preview  ' \u5408\u6cd5\u4e14\u6295\u5f71/\u5143\u6570\u636e\u4fdd\u7559\u672a\u88c1\u526a\u539f\u4e32",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -749,7 +749,7 @@
     ]
   },
   "typed-decision-valid/context-null-accepted": {
-    "note": "standard-typed-decision.ts:74 只拒绝 context===undefined;null 是合法 JSON 值(model-json.ts:76) -> COMPLETE,投影 context=null",
+    "note": "standard-typed-decision.ts:74 \u53ea\u62d2\u7edd context===undefined;null \u662f\u5408\u6cd5 JSON \u503c(model-json.ts:76) -> COMPLETE,\u6295\u5f71 context=null",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -849,7 +849,7 @@
     ]
   },
   "typed-decision-valid/adapter-limits-safe-integer-max": {
-    "note": "standard-typed-decision.ts:46,58,59 限额为正安全整数上界(2^53-1)且 timeoutMs=2147483647 合法 -> 构造成功并在边界限额下完成裁决(standard-typed-decision.ts:96)",
+    "note": "standard-typed-decision.ts:46,58,59 \u9650\u989d\u4e3a\u6b63\u5b89\u5168\u6574\u6570\u4e0a\u754c(2^53-1)\u4e14 timeoutMs=2147483647 \u5408\u6cd5 -> \u6784\u9020\u6210\u529f\u5e76\u5728\u8fb9\u754c\u9650\u989d\u4e0b\u5b8c\u6210\u88c1\u51b3(standard-typed-decision.ts:96)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -949,7 +949,7 @@
     ]
   },
   "typed-decision-valid/projection-isolation-logged": {
-    "note": "standard-typed-decision.ts:75-76 投影只含 decisionId/goal/context/candidates[{id,definition}] 且整体与候选项均冻结;standard-typed-decision.ts:90 infer 收到的是该投影",
+    "note": "standard-typed-decision.ts:75-76 \u6295\u5f71\u53ea\u542b decisionId/goal/context/candidates[{id,definition}] \u4e14\u6574\u4f53\u4e0e\u5019\u9009\u9879\u5747\u51bb\u7ed3;standard-typed-decision.ts:90 infer \u6536\u5230\u7684\u662f\u8be5\u6295\u5f71",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1352,7 +1352,7 @@
     ]
   },
   "typed-decision-unknown/unknown-candidate-id": {
-    "note": "standard-typed-decision.ts:98 candidateId='foreign' 不在候选集合 -> UNKNOWN/TYPED_DECISION_INVALID_RESULT(standard-typed-decision.ts:100)",
+    "note": "standard-typed-decision.ts:98 candidateId='foreign' \u4e0d\u5728\u5019\u9009\u96c6\u5408 -> UNKNOWN/TYPED_DECISION_INVALID_RESULT(standard-typed-decision.ts:100)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1459,7 +1459,7 @@
     ]
   },
   "typed-decision-unknown/score-without-semantics": {
-    "note": "standard-typed-decision.ts:41,99 有 score 但适配器未声明 scoreSemantics -> UNKNOWN(standard-typed-decision.ts:100)",
+    "note": "standard-typed-decision.ts:41,99 \u6709 score \u4f46\u9002\u914d\u5668\u672a\u58f0\u660e scoreSemantics -> UNKNOWN(standard-typed-decision.ts:100)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1566,7 +1566,7 @@
     ]
   },
   "typed-decision-unknown/score-nan-with-semantics": {
-    "note": "model-json.ts:77 snapshotJson 拒绝非有限数(NaN 在响应快照层抛出) -> catch(standard-typed-decision.ts:102-104) 判 FAILED/TYPED_DECISION_INFERENCE_FAILED,走不到分值检查",
+    "note": "model-json.ts:77 snapshotJson \u62d2\u7edd\u975e\u6709\u9650\u6570(NaN \u5728\u54cd\u5e94\u5feb\u7167\u5c42\u629b\u51fa) -> catch(standard-typed-decision.ts:102-104) \u5224 FAILED/TYPED_DECISION_INFERENCE_FAILED,\u8d70\u4e0d\u5230\u5206\u503c\u68c0\u67e5",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1673,7 +1673,7 @@
     ]
   },
   "typed-decision-unknown/score-infinity-with-semantics": {
-    "note": "model-json.ts:77 Infinity 同样在 snapshotJson 层被拒 -> FAILED/TYPED_DECISION_INFERENCE_FAILED",
+    "note": "model-json.ts:77 Infinity \u540c\u6837\u5728 snapshotJson \u5c42\u88ab\u62d2 -> FAILED/TYPED_DECISION_INFERENCE_FAILED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1780,7 +1780,7 @@
     ]
   },
   "typed-decision-unknown/abstain-with-extra-key": {
-    "note": "standard-typed-decision.ts:96 abstain 要求恰好一个键;多键落入 standard-typed-decision.ts:100 UNKNOWN",
+    "note": "standard-typed-decision.ts:96 abstain \u8981\u6c42\u6070\u597d\u4e00\u4e2a\u952e;\u591a\u952e\u843d\u5165 standard-typed-decision.ts:100 UNKNOWN",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1887,7 +1887,7 @@
     ]
   },
   "typed-decision-unknown/choice-with-extra-key": {
-    "note": "standard-typed-decision.ts:97 键集含 extra -> 检查失败 -> UNKNOWN(standard-typed-decision.ts:100)",
+    "note": "standard-typed-decision.ts:97 \u952e\u96c6\u542b extra -> \u68c0\u67e5\u5931\u8d25 -> UNKNOWN(standard-typed-decision.ts:100)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -1994,7 +1994,7 @@
     ]
   },
   "typed-decision-unknown/choice-missing-candidate-id": {
-    "note": "standard-typed-decision.ts:98 {kind:'choice'} 无 candidateId -> some(c.id===undefined) 不成立 -> UNKNOWN(standard-typed-decision.ts:100)",
+    "note": "standard-typed-decision.ts:98 {kind:'choice'} \u65e0 candidateId -> some(c.id===undefined) \u4e0d\u6210\u7acb -> UNKNOWN(standard-typed-decision.ts:100)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2101,7 +2101,7 @@
     ]
   },
   "typed-decision-unknown/result-kind-bogus": {
-    "note": "standard-typed-decision.ts:96-100 kind 非 abstain/choice -> UNKNOWN/TYPED_DECISION_INVALID_RESULT",
+    "note": "standard-typed-decision.ts:96-100 kind \u975e abstain/choice -> UNKNOWN/TYPED_DECISION_INVALID_RESULT",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2208,7 +2208,7 @@
     ]
   },
   "typed-decision-unknown/null-result-inference-failed": {
-    "note": "model-json.ts:76 snapshotJson(null)=null 后 standard-typed-decision.ts:96 读 null.kind 抛 TypeError -> catch(standard-typed-decision.ts:102-104) FAILED/TYPED_DECISION_INFERENCE_FAILED",
+    "note": "model-json.ts:76 snapshotJson(null)=null \u540e standard-typed-decision.ts:96 \u8bfb null.kind \u629b TypeError -> catch(standard-typed-decision.ts:102-104) FAILED/TYPED_DECISION_INFERENCE_FAILED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2315,7 +2315,7 @@
     ]
   },
   "typed-decision-unknown/undefined-result-inference-failed": {
-    "note": "model-json.ts:81 snapshotJson 对 undefined 直接 invalid() -> catch(standard-typed-decision.ts:102-104) FAILED/TYPED_DECISION_INFERENCE_FAILED",
+    "note": "model-json.ts:81 snapshotJson \u5bf9 undefined \u76f4\u63a5 invalid() -> catch(standard-typed-decision.ts:102-104) FAILED/TYPED_DECISION_INFERENCE_FAILED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2422,7 +2422,7 @@
     ]
   },
   "typed-decision-unknown/cyclic-result-inference-failed": {
-    "note": "model-json.ts:81,98 循环引用被 seen 集拒绝 -> FAILED/TYPED_DECISION_INFERENCE_FAILED",
+    "note": "model-json.ts:81,98 \u5faa\u73af\u5f15\u7528\u88ab seen \u96c6\u62d2\u7edd -> FAILED/TYPED_DECISION_INFERENCE_FAILED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2529,7 +2529,7 @@
     ]
   },
   "typed-decision-unknown/response-bytes-overflow-inference-failed": {
-    "note": "model-json.ts:73,80 响应超 responseBytes 抛 MODEL_BYTE_LIMIT -> catch(standard-typed-decision.ts:102-104) FAILED/TYPED_DECISION_INFERENCE_FAILED(对照:请求侧同因是 REQUEST_INVALID)",
+    "note": "model-json.ts:73,80 \u54cd\u5e94\u8d85 responseBytes \u629b MODEL_BYTE_LIMIT -> catch(standard-typed-decision.ts:102-104) FAILED/TYPED_DECISION_INFERENCE_FAILED(\u5bf9\u7167:\u8bf7\u6c42\u4fa7\u540c\u56e0\u662f REQUEST_INVALID)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2636,7 +2636,7 @@
     ]
   },
   "typed-decision-adapter/ctor-blank-adapter-id": {
-    "note": "standard-typed-decision.ts:57-59 构造期校验(id('  ') 非空白失败)抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "note": "standard-typed-decision.ts:57-59 \u6784\u9020\u671f\u6821\u9a8c(id('  ') \u975e\u7a7a\u767d\u5931\u8d25)\u629b Error('TYPED_DECISION_ADAPTER_INVALID')",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -2648,7 +2648,7 @@
     }
   },
   "typed-decision-adapter/ctor-adapter-id-over-1024": {
-    "note": "standard-typed-decision.ts:57-59 构造期校验(id 长度 1025>1024)抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "note": "standard-typed-decision.ts:57-59 \u6784\u9020\u671f\u6821\u9a8c(id \u957f\u5ea6 1025>1024)\u629b Error('TYPED_DECISION_ADAPTER_INVALID')",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -2660,7 +2660,7 @@
     }
   },
   "typed-decision-adapter/ctor-infer-missing": {
-    "note": "standard-typed-decision.ts:57-59 构造期校验(infer 缺失,typeof!==function)抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "note": "standard-typed-decision.ts:57-59 \u6784\u9020\u671f\u6821\u9a8c(infer \u7f3a\u5931,typeof!==function)\u629b Error('TYPED_DECISION_ADAPTER_INVALID')",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -2672,7 +2672,7 @@
     }
   },
   "typed-decision-adapter/ctor-non-positive-limit": {
-    "note": "standard-typed-decision.ts:57-59 构造期校验(requestBytes=0 非正)抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "note": "standard-typed-decision.ts:57-59 \u6784\u9020\u671f\u6821\u9a8c(requestBytes=0 \u975e\u6b63)\u629b Error('TYPED_DECISION_ADAPTER_INVALID')",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -2684,7 +2684,7 @@
     }
   },
   "typed-decision-adapter/ctor-non-integer-limit": {
-    "note": "standard-typed-decision.ts:57-59 构造期校验(requestBytes=1.5 非安全整数)抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "note": "standard-typed-decision.ts:57-59 \u6784\u9020\u671f\u6821\u9a8c(requestBytes=1.5 \u975e\u5b89\u5168\u6574\u6570)\u629b Error('TYPED_DECISION_ADAPTER_INVALID')",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -2696,7 +2696,7 @@
     }
   },
   "typed-decision-adapter/ctor-timeout-above-int32-max": {
-    "note": "standard-typed-decision.ts:57-59 构造期校验(timeoutMs=2147483648>2^31-1)抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "note": "standard-typed-decision.ts:57-59 \u6784\u9020\u671f\u6821\u9a8c(timeoutMs=2147483648>2^31-1)\u629b Error('TYPED_DECISION_ADAPTER_INVALID')",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -2708,7 +2708,7 @@
     }
   },
   "typed-decision-adapter/ctor-blank-score-semantics": {
-    "note": "standard-typed-decision.ts:57-59 构造期校验(scoreSemantics 非缺省时须合法 id,空白失败)抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "note": "standard-typed-decision.ts:57-59 \u6784\u9020\u671f\u6821\u9a8c(scoreSemantics \u975e\u7f3a\u7701\u65f6\u987b\u5408\u6cd5 id,\u7a7a\u767d\u5931\u8d25)\u629b Error('TYPED_DECISION_ADAPTER_INVALID')",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -2720,7 +2720,7 @@
     }
   },
   "typed-decision-adapter/infer-sync-throw": {
-    "note": "standard-typed-decision.ts:90,102-104 infer 同步抛错 -> FAILED/TYPED_DECISION_INFERENCE_FAILED;L93 未执行故 current 只调 2 次",
+    "note": "standard-typed-decision.ts:90,102-104 infer \u540c\u6b65\u629b\u9519 -> FAILED/TYPED_DECISION_INFERENCE_FAILED;L93 \u672a\u6267\u884c\u6545 current \u53ea\u8c03 2 \u6b21",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2827,7 +2827,7 @@
     ]
   },
   "typed-decision-adapter/infer-rejected-promise": {
-    "note": "standard-typed-decision.ts:90,102-104 infer 返回拒绝的 Promise -> 同样 FAILED/TYPED_DECISION_INFERENCE_FAILED,current 2 次",
+    "note": "standard-typed-decision.ts:90,102-104 infer \u8fd4\u56de\u62d2\u7edd\u7684 Promise -> \u540c\u6837 FAILED/TYPED_DECISION_INFERENCE_FAILED,current 2 \u6b21",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -2934,7 +2934,7 @@
     ]
   },
   "typed-decision-adapter/stale-current-initial-false": {
-    "note": "standard-typed-decision.ts:65-67 current()!==true -> UNKNOWN/TYPED_DECISION_STALE;零推理零记录",
+    "note": "standard-typed-decision.ts:65-67 current()!==true -> UNKNOWN/TYPED_DECISION_STALE;\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3029,7 +3029,7 @@
     ]
   },
   "typed-decision-adapter/stale-current-at-control": {
-    "note": "standard-typed-decision.ts:78-80 invokeOutcome 内再次查新鲜度,[true,false] 第二查失败 -> UNKNOWN/STALE,零推理零记录",
+    "note": "standard-typed-decision.ts:78-80 invokeOutcome \u5185\u518d\u6b21\u67e5\u65b0\u9c9c\u5ea6,[true,false] \u7b2c\u4e8c\u67e5\u5931\u8d25 -> UNKNOWN/STALE,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3128,7 +3128,7 @@
     ]
   },
   "typed-decision-adapter/stale-current-after-inference": {
-    "note": "standard-typed-decision.ts:90-93 推理完成后第三查 [true,true,false] 失败 -> UNKNOWN/STALE;两次记录(verification 带结果状态)",
+    "note": "standard-typed-decision.ts:90-93 \u63a8\u7406\u5b8c\u6210\u540e\u7b2c\u4e09\u67e5 [true,true,false] \u5931\u8d25 -> UNKNOWN/STALE;\u4e24\u6b21\u8bb0\u5f55(verification \u5e26\u7ed3\u679c\u72b6\u6001)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3538,7 +3538,7 @@
     ]
   },
   "typed-decision-adapter/current-throws-treated-stale": {
-    "note": "standard-typed-decision.ts:65 fresh() 捕获 current() 异常视为不新鲜 -> UNKNOWN/TYPED_DECISION_STALE",
+    "note": "standard-typed-decision.ts:65 fresh() \u6355\u83b7 current() \u5f02\u5e38\u89c6\u4e3a\u4e0d\u65b0\u9c9c -> UNKNOWN/TYPED_DECISION_STALE",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3633,7 +3633,7 @@
     ]
   },
   "typed-decision-adapter/root-aborted-before-call": {
-    "note": "standard-typed-decision.ts:66 root.signal.aborted 先于一切检查 -> FAILED/TYPED_DECISION_CANCELLED,零调用",
+    "note": "standard-typed-decision.ts:66 root.signal.aborted \u5148\u4e8e\u4e00\u5207\u68c0\u67e5 -> FAILED/TYPED_DECISION_CANCELLED,\u96f6\u8c03\u7528",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3723,7 +3723,7 @@
     "effects": []
   },
   "typed-decision-adapter/root-aborted-during-inference": {
-    "note": "standard-typed-decision.ts:90-91 infer 让根取消后返回值,L91 先于新鲜度/超时判 CANCELLED;standard-typed-decision.ts:106-108 verification 记录失败原因",
+    "note": "standard-typed-decision.ts:90-91 infer \u8ba9\u6839\u53d6\u6d88\u540e\u8fd4\u56de\u503c,L91 \u5148\u4e8e\u65b0\u9c9c\u5ea6/\u8d85\u65f6\u5224 CANCELLED;standard-typed-decision.ts:106-108 verification \u8bb0\u5f55\u5931\u8d25\u539f\u56e0",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3830,7 +3830,7 @@
     ]
   },
   "typed-decision-adapter/infer-throws-while-root-cancelled": {
-    "note": "standard-typed-decision.ts:103 catch 优先级:取消>超时>推理失败 -> FAILED/TYPED_DECISION_CANCELLED",
+    "note": "standard-typed-decision.ts:103 catch \u4f18\u5148\u7ea7:\u53d6\u6d88>\u8d85\u65f6>\u63a8\u7406\u5931\u8d25 -> FAILED/TYPED_DECISION_CANCELLED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -3937,7 +3937,7 @@
     ]
   },
   "typed-decision-adapter/timeout-resolves-after-timer": {
-    "note": "standard-typed-decision.ts:86,92 timer=AbortSignal.timeout;infer 遵守合并信号在超时后返回 -> timer.aborted 判 FAILED/TYPED_DECISION_TIMEOUT(L93 未执行)",
+    "note": "standard-typed-decision.ts:86,92 timer=AbortSignal.timeout;infer \u9075\u5b88\u5408\u5e76\u4fe1\u53f7\u5728\u8d85\u65f6\u540e\u8fd4\u56de -> timer.aborted \u5224 FAILED/TYPED_DECISION_TIMEOUT(L93 \u672a\u6267\u884c)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4044,7 +4044,7 @@
     ]
   },
   "typed-decision-adapter/timeout-then-infer-throws": {
-    "note": "standard-typed-decision.ts:103 超时先行于推理失败 -> FAILED/TYPED_DECISION_TIMEOUT",
+    "note": "standard-typed-decision.ts:103 \u8d85\u65f6\u5148\u884c\u4e8e\u63a8\u7406\u5931\u8d25 -> FAILED/TYPED_DECISION_TIMEOUT",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4151,7 +4151,7 @@
     ]
   },
   "typed-decision-adapter/recorddecision-rejected-control-required": {
-    "note": "standard-typed-decision.ts:84-85 recordDecision 非 COMPLETE -> FAILED/TYPED_DECISION_CONTROL_REQUIRED,提前返回故只有一次记录、零推理(verification 未记)",
+    "note": "standard-typed-decision.ts:84-85 recordDecision \u975e COMPLETE -> FAILED/TYPED_DECISION_CONTROL_REQUIRED,\u63d0\u524d\u8fd4\u56de\u6545\u53ea\u6709\u4e00\u6b21\u8bb0\u5f55\u3001\u96f6\u63a8\u7406(verification \u672a\u8bb0)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4254,7 +4254,7 @@
     ]
   },
   "typed-decision-adapter/root-refuses-outcome": {
-    "note": "standard-typed-decision.ts:78 根拒绝执行(invokeOutcome 不调用回调)时原样返回根的失败码 WORKFLOW_SCOPE_CLOSED;元素不伪造 COMPLETE",
+    "note": "standard-typed-decision.ts:78 \u6839\u62d2\u7edd\u6267\u884c(invokeOutcome \u4e0d\u8c03\u7528\u56de\u8c03)\u65f6\u539f\u6837\u8fd4\u56de\u6839\u7684\u5931\u8d25\u7801 WORKFLOW_SCOPE_CLOSED;\u5143\u7d20\u4e0d\u4f2a\u9020 COMPLETE",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4353,7 +4353,7 @@
     ]
   },
   "typed-decision-semantics/declared-positive-score": {
-    "note": "standard-typed-decision.ts:41,99 声明语义×正有限分 -> COMPLETE",
+    "note": "standard-typed-decision.ts:41,99 \u58f0\u660e\u8bed\u4e49\u00d7\u6b63\u6709\u9650\u5206 -> COMPLETE",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4467,7 +4467,7 @@
     ]
   },
   "typed-decision-semantics/declared-zero-score": {
-    "note": "standard-typed-decision.ts:99 声明语义×零分(有限) -> COMPLETE",
+    "note": "standard-typed-decision.ts:99 \u58f0\u660e\u8bed\u4e49\u00d7\u96f6\u5206(\u6709\u9650) -> COMPLETE",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4581,7 +4581,7 @@
     ]
   },
   "typed-decision-semantics/declared-negative-score": {
-    "note": "standard-typed-decision.ts:99 声明语义×负有限分 -> COMPLETE",
+    "note": "standard-typed-decision.ts:99 \u58f0\u660e\u8bed\u4e49\u00d7\u8d1f\u6709\u9650\u5206 -> COMPLETE",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4695,7 +4695,7 @@
     ]
   },
   "typed-decision-semantics/declared-nan-score": {
-    "note": "model-json.ts:77 声明语义×NaN:NaN 在响应快照层被拒 -> FAILED/TYPED_DECISION_INFERENCE_FAILED(非 UNKNOWN,源码事实)",
+    "note": "model-json.ts:77 \u58f0\u660e\u8bed\u4e49\u00d7NaN:NaN \u5728\u54cd\u5e94\u5feb\u7167\u5c42\u88ab\u62d2 -> FAILED/TYPED_DECISION_INFERENCE_FAILED(\u975e UNKNOWN,\u6e90\u7801\u4e8b\u5b9e)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4802,7 +4802,7 @@
     ]
   },
   "typed-decision-semantics/declared-infinity-score": {
-    "note": "model-json.ts:77 声明语义×Infinity:同上 FAILED/TYPED_DECISION_INFERENCE_FAILED",
+    "note": "model-json.ts:77 \u58f0\u660e\u8bed\u4e49\u00d7Infinity:\u540c\u4e0a FAILED/TYPED_DECISION_INFERENCE_FAILED",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4909,7 +4909,7 @@
     ]
   },
   "typed-decision-semantics/declared-boolean-score": {
-    "note": "standard-typed-decision.ts:99 score=true 可过快照但 Number.isFinite(true)=false -> UNKNOWN/TYPED_DECISION_INVALID_RESULT(JS 动态类型事实)",
+    "note": "standard-typed-decision.ts:99 score=true \u53ef\u8fc7\u5feb\u7167\u4f46 Number.isFinite(true)=false -> UNKNOWN/TYPED_DECISION_INVALID_RESULT(JS \u52a8\u6001\u7c7b\u578b\u4e8b\u5b9e)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5016,7 +5016,7 @@
     ]
   },
   "typed-decision-semantics/undeclared-positive-score": {
-    "note": "standard-typed-decision.ts:99 未声明语义×正分 -> UNKNOWN/TYPED_DECISION_INVALID_RESULT(合同点名项)",
+    "note": "standard-typed-decision.ts:99 \u672a\u58f0\u660e\u8bed\u4e49\u00d7\u6b63\u5206 -> UNKNOWN/TYPED_DECISION_INVALID_RESULT(\u5408\u540c\u70b9\u540d\u9879)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5123,7 +5123,7 @@
     ]
   },
   "typed-decision-semantics/undeclared-zero-score": {
-    "note": "standard-typed-decision.ts:99 未声明语义×零分仍带分 -> UNKNOWN",
+    "note": "standard-typed-decision.ts:99 \u672a\u58f0\u660e\u8bed\u4e49\u00d7\u96f6\u5206\u4ecd\u5e26\u5206 -> UNKNOWN",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5230,7 +5230,7 @@
     ]
   },
   "typed-decision-semantics/undeclared-negative-score": {
-    "note": "standard-typed-decision.ts:99 未声明语义×负分 -> UNKNOWN(与声明侧的 COMPLETE 对照)",
+    "note": "standard-typed-decision.ts:99 \u672a\u58f0\u660e\u8bed\u4e49\u00d7\u8d1f\u5206 -> UNKNOWN(\u4e0e\u58f0\u660e\u4fa7\u7684 COMPLETE \u5bf9\u7167)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5337,7 +5337,7 @@
     ]
   },
   "typed-decision-effects/reject-unknown-no-actions": {
-    "note": "standard-typed-decision.ts:98,100 未知候选被拒;宿主动作映射钩子 applyAction 全程零调用(元素不执行动作,合同钉)",
+    "note": "standard-typed-decision.ts:98,100 \u672a\u77e5\u5019\u9009\u88ab\u62d2;\u5bbf\u4e3b\u52a8\u4f5c\u6620\u5c04\u94a9\u5b50 applyAction \u5168\u7a0b\u96f6\u8c03\u7528(\u5143\u7d20\u4e0d\u6267\u884c\u52a8\u4f5c,\u5408\u540c\u9489)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5444,7 +5444,7 @@
     ]
   },
   "typed-decision-effects/reject-control-required-no-actions": {
-    "note": "standard-typed-decision.ts:85 控制层拒绝同样零动作、零推理",
+    "note": "standard-typed-decision.ts:85 \u63a7\u5236\u5c42\u62d2\u7edd\u540c\u6837\u96f6\u52a8\u4f5c\u3001\u96f6\u63a8\u7406",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5547,7 +5547,7 @@
     ]
   },
   "typed-decision-effects/reject-timeout-no-actions": {
-    "note": "standard-typed-decision.ts:92 超时失败不触发动作(applyAction=0)",
+    "note": "standard-typed-decision.ts:92 \u8d85\u65f6\u5931\u8d25\u4e0d\u89e6\u53d1\u52a8\u4f5c(applyAction=0)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5654,7 +5654,7 @@
     ]
   },
   "typed-decision-effects/reject-request-invalid-no-actions": {
-    "note": "standard-typed-decision.ts:71-77 请求非法(空候选)零动作、零推理、零记录",
+    "note": "standard-typed-decision.ts:71-77 \u8bf7\u6c42\u975e\u6cd5(\u7a7a\u5019\u9009)\u96f6\u52a8\u4f5c\u3001\u96f6\u63a8\u7406\u3001\u96f6\u8bb0\u5f55",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5749,7 +5749,7 @@
     ]
   },
   "typed-decision-effects/record-sequence-complete-choice": {
-    "note": "standard-typed-decision.ts:82-84,90,106-108 事件序:record(selected) -> infer(投影) -> record(verification,selected=candidateId,reason=typed-result-contract-valid,outcomeStatus=COMPLETE)",
+    "note": "standard-typed-decision.ts:82-84,90,106-108 \u4e8b\u4ef6\u5e8f:record(selected) -> infer(\u6295\u5f71) -> record(verification,selected=candidateId,reason=typed-result-contract-valid,outcomeStatus=COMPLETE)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6159,7 +6159,7 @@
     ]
   },
   "typed-decision-effects/record-sequence-failed-stale": {
-    "note": "standard-typed-decision.ts:106-108 失败时 verification selected=适配器 id、reason=失败码、outcomeStatus=UNKNOWN(只记录合同接纳,不声称验证通过)",
+    "note": "standard-typed-decision.ts:106-108 \u5931\u8d25\u65f6 verification selected=\u9002\u914d\u5668 id\u3001reason=\u5931\u8d25\u7801\u3001outcomeStatus=UNKNOWN(\u53ea\u8bb0\u5f55\u5408\u540c\u63a5\u7eb3,\u4e0d\u58f0\u79f0\u9a8c\u8bc1\u901a\u8fc7)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6569,7 +6569,7 @@
     ]
   },
   "typed-decision-request/decision-id-blank": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(decisionId='   ' 非空白失败,standard-typed-decision.ts:45,71)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(decisionId='   ' \u975e\u7a7a\u767d\u5931\u8d25,standard-typed-decision.ts:45,71)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6664,7 +6664,7 @@
     ]
   },
   "typed-decision-request/decision-id-over-1024": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(decisionId 长 1025,standard-typed-decision.ts:45,71)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(decisionId \u957f 1025,standard-typed-decision.ts:45,71)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6759,7 +6759,7 @@
     ]
   },
   "typed-decision-request/revision-blank": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(revision 空串,standard-typed-decision.ts:71)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(revision \u7a7a\u4e32,standard-typed-decision.ts:71)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6854,7 +6854,7 @@
     ]
   },
   "typed-decision-request/goal-not-string": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(goal=42 非字符串,standard-typed-decision.ts:71)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(goal=42 \u975e\u5b57\u7b26\u4e32,standard-typed-decision.ts:71)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6949,7 +6949,7 @@
     ]
   },
   "typed-decision-request/facts-ref-blank": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(factsRef='  ',standard-typed-decision.ts:71)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(factsRef='  ',standard-typed-decision.ts:71)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7044,7 +7044,7 @@
     ]
   },
   "typed-decision-request/plan-ref-blank": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(planRef='  ',standard-typed-decision.ts:71)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(planRef='  ',standard-typed-decision.ts:71)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7139,7 +7139,7 @@
     ]
   },
   "typed-decision-request/asset-refs-not-array": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(assetRefs 非数组,standard-typed-decision.ts:72)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(assetRefs \u975e\u6570\u7ec4,standard-typed-decision.ts:72)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7234,7 +7234,7 @@
     ]
   },
   "typed-decision-request/asset-refs-item-invalid": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(assetRefs 项非法,standard-typed-decision.ts:72)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(assetRefs \u9879\u975e\u6cd5,standard-typed-decision.ts:72)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7329,7 +7329,7 @@
     ]
   },
   "typed-decision-request/candidates-not-array": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(candidates 非数组,standard-typed-decision.ts:72)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(candidates \u975e\u6570\u7ec4,standard-typed-decision.ts:72)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7424,7 +7424,7 @@
     ]
   },
   "typed-decision-request/candidates-empty": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(candidates 至少一个,standard-typed-decision.ts:72)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(candidates \u81f3\u5c11\u4e00\u4e2a,standard-typed-decision.ts:72)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7519,7 +7519,7 @@
     ]
   },
   "typed-decision-request/candidates-item-null": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(候选项 null,standard-typed-decision.ts:73 c&&短路与)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(\u5019\u9009\u9879 null,standard-typed-decision.ts:73 c&&\u77ed\u8def\u4e0e)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7614,7 +7614,7 @@
     ]
   },
   "typed-decision-request/candidate-id-blank": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(候选 id 非空白失败,standard-typed-decision.ts:73)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(\u5019\u9009 id \u975e\u7a7a\u767d\u5931\u8d25,standard-typed-decision.ts:73)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7709,7 +7709,7 @@
     ]
   },
   "typed-decision-request/candidate-definition-missing": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(候选缺 definition,standard-typed-decision.ts:73)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(\u5019\u9009\u7f3a definition,standard-typed-decision.ts:73)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7804,7 +7804,7 @@
     ]
   },
   "typed-decision-request/duplicate-candidate-ids": {
-    "note": "standard-typed-decision.ts:70-77 请求校验失败 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次,零推理零记录(候选 id 重复,Set 大小不等,standard-typed-decision.ts:73)",
+    "note": "standard-typed-decision.ts:70-77 \u8bf7\u6c42\u6821\u9a8c\u5931\u8d25 -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21,\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55(\u5019\u9009 id \u91cd\u590d,Set \u5927\u5c0f\u4e0d\u7b49,standard-typed-decision.ts:73)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7899,7 +7899,7 @@
     ]
   },
   "typed-decision-request/context-undefined": {
-    "note": "model-json.ts:81 context=undefined 在 snapshotJson 拷贝层即 invalid() -> REQUEST_INVALID(standard-typed-decision.ts:77 catch);standard-typed-decision.ts:74 的 context 检查因此不可达(TS 疑点)",
+    "note": "model-json.ts:81 context=undefined \u5728 snapshotJson \u62f7\u8d1d\u5c42\u5373 invalid() -> REQUEST_INVALID(standard-typed-decision.ts:77 catch);standard-typed-decision.ts:74 \u7684 context \u68c0\u67e5\u56e0\u6b64\u4e0d\u53ef\u8fbe(TS \u7591\u70b9)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7994,7 +7994,7 @@
     ]
   },
   "typed-decision-request/request-undefined": {
-    "note": "model-json.ts:81 request=undefined 整体快照即抛 -> REQUEST_INVALID(standard-typed-decision.ts:77)",
+    "note": "model-json.ts:81 request=undefined \u6574\u4f53\u5feb\u7167\u5373\u629b -> REQUEST_INVALID(standard-typed-decision.ts:77)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8089,7 +8089,7 @@
     ]
   },
   "typed-decision-request/request-null": {
-    "note": "model-json.ts:76 request=null 快照为 null,standard-typed-decision.ts:71 读 null.decisionId 抛 TypeError 被同处 catch -> REQUEST_INVALID",
+    "note": "model-json.ts:76 request=null \u5feb\u7167\u4e3a null,standard-typed-decision.ts:71 \u8bfb null.decisionId \u629b TypeError \u88ab\u540c\u5904 catch -> REQUEST_INVALID",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8184,7 +8184,7 @@
     ]
   },
   "typed-decision-request/request-bytes-overflow": {
-    "note": "model-json.ts:73,80 请求超 requestBytes 抛 MODEL_BYTE_LIMIT -> catch(standard-typed-decision.ts:77) REQUEST_INVALID(对照:响应侧同因是 INFERENCE_FAILED)",
+    "note": "model-json.ts:73,80 \u8bf7\u6c42\u8d85 requestBytes \u629b MODEL_BYTE_LIMIT -> catch(standard-typed-decision.ts:77) REQUEST_INVALID(\u5bf9\u7167:\u54cd\u5e94\u4fa7\u540c\u56e0\u662f INFERENCE_FAILED)",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8279,7 +8279,7 @@
     ]
   },
   "typed-decision-id/adapter-id-512-emoji-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(512 个 U+1F642 = UTF-16 1024 码元) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
+    "note": "standard-typed-decision.ts:45 typeof string\u3001ECMAScript trim(\u53bb U+FEFF\u3001\u4e0d\u53bb U+0085/U+001C-U+001F)\u540e\u975e\u7a7a\u3001UTF-16 \u7801\u5143\u957f\u5ea6<=1024 \u4e14\u91cf\u672a\u88c1\u526a\u539f\u4e32 -> \u5408\u6cd5(512 \u4e2a U+1F642 = UTF-16 1024 \u7801\u5143) CORRECTION: \u521d\u7248\u672c\u6761 value \u7684\u5b9e\u53c2\u987a\u5e8f\u586b\u9519\u2014\u2014outcome \u4f4d\u8bef\u586b kind \u5b57\u7b26\u4e32 \"return\"\u3001counts \u4f4d\u8bef\u586b\u6574\u4e2a {outcome,counts} \u6295\u5f71\uff08\u539f\u503c\u53ef\u5728 B-prime \u8bb0\u5f55 bad47593 \u7684\u5185\u5d4c manual \u4e2d\u67e5\u5230\uff09\uff1b\u8bed\u4e49\u63a8\u5bfc\u4e0d\u53d8\uff0c\u4f9d\u636e standard-typed-decision.ts:44/:96\uff08COMPLETE \u5f62\u72b6\uff09\u3001:77\uff08REQUEST_INVALID\uff09\u3001:91-93\uff08\u7ed3\u7b97\u4f18\u5148\u7ea7\u4e0e current \u6b21\u6570\uff09\uff0c\u4fee\u6b63\u4e3a outcome={status, value|reason}\u3001counts={infer,current,recordDecision,invokeOutcome,applyAction}\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8379,7 +8379,7 @@
     ]
   },
   "typed-decision-id/adapter-id-513-emoji-invalid": {
-    "note": "standard-typed-decision.ts:45,57-59 id() 三条件之一不成立(513 个 U+1F642 = UTF-16 1026 码元 > 1024) -> 构造抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "note": "standard-typed-decision.ts:45,57-59 id() \u4e09\u6761\u4ef6\u4e4b\u4e00\u4e0d\u6210\u7acb(513 \u4e2a U+1F642 = UTF-16 1026 \u7801\u5143 > 1024) -> \u6784\u9020\u629b Error('TYPED_DECISION_ADAPTER_INVALID')",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -8391,7 +8391,7 @@
     }
   },
   "typed-decision-id/adapter-id-bom-only-invalid": {
-    "note": "standard-typed-decision.ts:45,57-59 id() 三条件之一不成立(U+FEFF 在 ECMAScript trim 集合内,trim 后为空) -> 构造抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "note": "standard-typed-decision.ts:45,57-59 id() \u4e09\u6761\u4ef6\u4e4b\u4e00\u4e0d\u6210\u7acb(U+FEFF \u5728 ECMAScript trim \u96c6\u5408\u5185,trim \u540e\u4e3a\u7a7a) -> \u6784\u9020\u629b Error('TYPED_DECISION_ADAPTER_INVALID')",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -8403,7 +8403,7 @@
     }
   },
   "typed-decision-id/adapter-id-bom-wrapped-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(U+FEFFaU+FEFF:trim 后 'a' 非空、原串 UTF-16 3) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
+    "note": "standard-typed-decision.ts:45 typeof string\u3001ECMAScript trim(\u53bb U+FEFF\u3001\u4e0d\u53bb U+0085/U+001C-U+001F)\u540e\u975e\u7a7a\u3001UTF-16 \u7801\u5143\u957f\u5ea6<=1024 \u4e14\u91cf\u672a\u88c1\u526a\u539f\u4e32 -> \u5408\u6cd5(U+FEFFaU+FEFF:trim \u540e 'a' \u975e\u7a7a\u3001\u539f\u4e32 UTF-16 3) CORRECTION: \u521d\u7248\u672c\u6761 value \u7684\u5b9e\u53c2\u987a\u5e8f\u586b\u9519\u2014\u2014outcome \u4f4d\u8bef\u586b kind \u5b57\u7b26\u4e32 \"return\"\u3001counts \u4f4d\u8bef\u586b\u6574\u4e2a {outcome,counts} \u6295\u5f71\uff08\u539f\u503c\u53ef\u5728 B-prime \u8bb0\u5f55 bad47593 \u7684\u5185\u5d4c manual \u4e2d\u67e5\u5230\uff09\uff1b\u8bed\u4e49\u63a8\u5bfc\u4e0d\u53d8\uff0c\u4f9d\u636e standard-typed-decision.ts:44/:96\uff08COMPLETE \u5f62\u72b6\uff09\u3001:77\uff08REQUEST_INVALID\uff09\u3001:91-93\uff08\u7ed3\u7b97\u4f18\u5148\u7ea7\u4e0e current \u6b21\u6570\uff09\uff0c\u4fee\u6b63\u4e3a outcome={status, value|reason}\u3001counts={infer,current,recordDecision,invokeOutcome,applyAction}\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8503,7 +8503,7 @@
     ]
   },
   "typed-decision-id/adapter-id-nel-only-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(U+0085 不在 ECMAScript trim 集合,trim 后仍非空;Python str.strip 会去掉它,双向分歧点) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
+    "note": "standard-typed-decision.ts:45 typeof string\u3001ECMAScript trim(\u53bb U+FEFF\u3001\u4e0d\u53bb U+0085/U+001C-U+001F)\u540e\u975e\u7a7a\u3001UTF-16 \u7801\u5143\u957f\u5ea6<=1024 \u4e14\u91cf\u672a\u88c1\u526a\u539f\u4e32 -> \u5408\u6cd5(U+0085 \u4e0d\u5728 ECMAScript trim \u96c6\u5408,trim \u540e\u4ecd\u975e\u7a7a;Python str.strip \u4f1a\u53bb\u6389\u5b83,\u53cc\u5411\u5206\u6b67\u70b9) CORRECTION: \u521d\u7248\u672c\u6761 value \u7684\u5b9e\u53c2\u987a\u5e8f\u586b\u9519\u2014\u2014outcome \u4f4d\u8bef\u586b kind \u5b57\u7b26\u4e32 \"return\"\u3001counts \u4f4d\u8bef\u586b\u6574\u4e2a {outcome,counts} \u6295\u5f71\uff08\u539f\u503c\u53ef\u5728 B-prime \u8bb0\u5f55 bad47593 \u7684\u5185\u5d4c manual \u4e2d\u67e5\u5230\uff09\uff1b\u8bed\u4e49\u63a8\u5bfc\u4e0d\u53d8\uff0c\u4f9d\u636e standard-typed-decision.ts:44/:96\uff08COMPLETE \u5f62\u72b6\uff09\u3001:77\uff08REQUEST_INVALID\uff09\u3001:91-93\uff08\u7ed3\u7b97\u4f18\u5148\u7ea7\u4e0e current \u6b21\u6570\uff09\uff0c\u4fee\u6b63\u4e3a outcome={status, value|reason}\u3001counts={infer,current,recordDecision,invokeOutcome,applyAction}\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8603,7 +8603,7 @@
     ]
   },
   "typed-decision-id/adapter-id-file-separator-only-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(U+001C 同 NEL:不在 ECMAScript trim 集合,合法) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
+    "note": "standard-typed-decision.ts:45 typeof string\u3001ECMAScript trim(\u53bb U+FEFF\u3001\u4e0d\u53bb U+0085/U+001C-U+001F)\u540e\u975e\u7a7a\u3001UTF-16 \u7801\u5143\u957f\u5ea6<=1024 \u4e14\u91cf\u672a\u88c1\u526a\u539f\u4e32 -> \u5408\u6cd5(U+001C \u540c NEL:\u4e0d\u5728 ECMAScript trim \u96c6\u5408,\u5408\u6cd5) CORRECTION: \u521d\u7248\u672c\u6761 value \u7684\u5b9e\u53c2\u987a\u5e8f\u586b\u9519\u2014\u2014outcome \u4f4d\u8bef\u586b kind \u5b57\u7b26\u4e32 \"return\"\u3001counts \u4f4d\u8bef\u586b\u6574\u4e2a {outcome,counts} \u6295\u5f71\uff08\u539f\u503c\u53ef\u5728 B-prime \u8bb0\u5f55 bad47593 \u7684\u5185\u5d4c manual \u4e2d\u67e5\u5230\uff09\uff1b\u8bed\u4e49\u63a8\u5bfc\u4e0d\u53d8\uff0c\u4f9d\u636e standard-typed-decision.ts:44/:96\uff08COMPLETE \u5f62\u72b6\uff09\u3001:77\uff08REQUEST_INVALID\uff09\u3001:91-93\uff08\u7ed3\u7b97\u4f18\u5148\u7ea7\u4e0e current \u6b21\u6570\uff09\uff0c\u4fee\u6b63\u4e3a outcome={status, value|reason}\u3001counts={infer,current,recordDecision,invokeOutcome,applyAction}\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8703,7 +8703,7 @@
     ]
   },
   "typed-decision-id/adapter-revision-trailing-spaces-1024-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法('a'+1023 空格:上限量未裁剪原串,UTF-16 1024 恰好通过) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
+    "note": "standard-typed-decision.ts:45 typeof string\u3001ECMAScript trim(\u53bb U+FEFF\u3001\u4e0d\u53bb U+0085/U+001C-U+001F)\u540e\u975e\u7a7a\u3001UTF-16 \u7801\u5143\u957f\u5ea6<=1024 \u4e14\u91cf\u672a\u88c1\u526a\u539f\u4e32 -> \u5408\u6cd5('a'+1023 \u7a7a\u683c:\u4e0a\u9650\u91cf\u672a\u88c1\u526a\u539f\u4e32,UTF-16 1024 \u6070\u597d\u901a\u8fc7) CORRECTION: \u521d\u7248\u672c\u6761 value \u7684\u5b9e\u53c2\u987a\u5e8f\u586b\u9519\u2014\u2014outcome \u4f4d\u8bef\u586b kind \u5b57\u7b26\u4e32 \"return\"\u3001counts \u4f4d\u8bef\u586b\u6574\u4e2a {outcome,counts} \u6295\u5f71\uff08\u539f\u503c\u53ef\u5728 B-prime \u8bb0\u5f55 bad47593 \u7684\u5185\u5d4c manual \u4e2d\u67e5\u5230\uff09\uff1b\u8bed\u4e49\u63a8\u5bfc\u4e0d\u53d8\uff0c\u4f9d\u636e standard-typed-decision.ts:44/:96\uff08COMPLETE \u5f62\u72b6\uff09\u3001:77\uff08REQUEST_INVALID\uff09\u3001:91-93\uff08\u7ed3\u7b97\u4f18\u5148\u7ea7\u4e0e current \u6b21\u6570\uff09\uff0c\u4fee\u6b63\u4e3a outcome={status, value|reason}\u3001counts={infer,current,recordDecision,invokeOutcome,applyAction}\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8803,7 +8803,7 @@
     ]
   },
   "typed-decision-id/adapter-revision-trailing-spaces-1025-invalid": {
-    "note": "standard-typed-decision.ts:45,57-59 id() 三条件之一不成立('a'+1024 空格:未裁剪原串 UTF-16 1025 > 1024(裁剪后只有 1,若量裁剪串即漏)) -> 构造抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "note": "standard-typed-decision.ts:45,57-59 id() \u4e09\u6761\u4ef6\u4e4b\u4e00\u4e0d\u6210\u7acb('a'+1024 \u7a7a\u683c:\u672a\u88c1\u526a\u539f\u4e32 UTF-16 1025 > 1024(\u88c1\u526a\u540e\u53ea\u6709 1,\u82e5\u91cf\u88c1\u526a\u4e32\u5373\u6f0f)) -> \u6784\u9020\u629b Error('TYPED_DECISION_ADAPTER_INVALID')",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -8815,7 +8815,7 @@
     }
   },
   "typed-decision-id/adapter-score-semantics-bom-only-invalid": {
-    "note": "standard-typed-decision.ts:45,57-59 id() 三条件之一不成立(scoreSemantics 走同一 id():U+FEFF-only trim 后为空) -> 构造抛 Error('TYPED_DECISION_ADAPTER_INVALID')",
+    "note": "standard-typed-decision.ts:45,57-59 id() \u4e09\u6761\u4ef6\u4e4b\u4e00\u4e0d\u6210\u7acb(scoreSemantics \u8d70\u540c\u4e00 id():U+FEFF-only trim \u540e\u4e3a\u7a7a) -> \u6784\u9020\u629b Error('TYPED_DECISION_ADAPTER_INVALID')",
     "kind": "throw",
     "value": {
       "t": "err",
@@ -8827,7 +8827,7 @@
     }
   },
   "typed-decision-id/adapter-score-semantics-bom-wrapped-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(scoreSemantics=U+FEFF...U+FEFF trim 后非空) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
+    "note": "standard-typed-decision.ts:45 typeof string\u3001ECMAScript trim(\u53bb U+FEFF\u3001\u4e0d\u53bb U+0085/U+001C-U+001F)\u540e\u975e\u7a7a\u3001UTF-16 \u7801\u5143\u957f\u5ea6<=1024 \u4e14\u91cf\u672a\u88c1\u526a\u539f\u4e32 -> \u5408\u6cd5(scoreSemantics=U+FEFF...U+FEFF trim \u540e\u975e\u7a7a) CORRECTION: \u521d\u7248\u672c\u6761 value \u7684\u5b9e\u53c2\u987a\u5e8f\u586b\u9519\u2014\u2014outcome \u4f4d\u8bef\u586b kind \u5b57\u7b26\u4e32 \"return\"\u3001counts \u4f4d\u8bef\u586b\u6574\u4e2a {outcome,counts} \u6295\u5f71\uff08\u539f\u503c\u53ef\u5728 B-prime \u8bb0\u5f55 bad47593 \u7684\u5185\u5d4c manual \u4e2d\u67e5\u5230\uff09\uff1b\u8bed\u4e49\u63a8\u5bfc\u4e0d\u53d8\uff0c\u4f9d\u636e standard-typed-decision.ts:44/:96\uff08COMPLETE \u5f62\u72b6\uff09\u3001:77\uff08REQUEST_INVALID\uff09\u3001:91-93\uff08\u7ed3\u7b97\u4f18\u5148\u7ea7\u4e0e current \u6b21\u6570\uff09\uff0c\u4fee\u6b63\u4e3a outcome={status, value|reason}\u3001counts={infer,current,recordDecision,invokeOutcome,applyAction}\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8927,7 +8927,7 @@
     ]
   },
   "typed-decision-id/decision-id-512-emoji-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法、standard-typed-decision.ts:70-74 decisionId 走同一校验(512 个 U+1F642 = UTF-16 1024) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
+    "note": "standard-typed-decision.ts:45 typeof string\u3001ECMAScript trim(\u53bb U+FEFF\u3001\u4e0d\u53bb U+0085/U+001C-U+001F)\u540e\u975e\u7a7a\u3001UTF-16 \u7801\u5143\u957f\u5ea6<=1024 \u4e14\u91cf\u672a\u88c1\u526a\u539f\u4e32 -> \u5408\u6cd5\u3001standard-typed-decision.ts:70-74 decisionId \u8d70\u540c\u4e00\u6821\u9a8c(512 \u4e2a U+1F642 = UTF-16 1024) CORRECTION: \u521d\u7248\u672c\u6761 value \u7684\u5b9e\u53c2\u987a\u5e8f\u586b\u9519\u2014\u2014outcome \u4f4d\u8bef\u586b kind \u5b57\u7b26\u4e32 \"return\"\u3001counts \u4f4d\u8bef\u586b\u6574\u4e2a {outcome,counts} \u6295\u5f71\uff08\u539f\u503c\u53ef\u5728 B-prime \u8bb0\u5f55 bad47593 \u7684\u5185\u5d4c manual \u4e2d\u67e5\u5230\uff09\uff1b\u8bed\u4e49\u63a8\u5bfc\u4e0d\u53d8\uff0c\u4f9d\u636e standard-typed-decision.ts:44/:96\uff08COMPLETE \u5f62\u72b6\uff09\u3001:77\uff08REQUEST_INVALID\uff09\u3001:91-93\uff08\u7ed3\u7b97\u4f18\u5148\u7ea7\u4e0e current \u6b21\u6570\uff09\uff0c\u4fee\u6b63\u4e3a outcome={status, value|reason}\u3001counts={infer,current,recordDecision,invokeOutcome,applyAction}\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9027,7 +9027,7 @@
     ]
   },
   "typed-decision-id/decision-id-513-emoji-request-invalid": {
-    "note": "standard-typed-decision.ts:45,70-74,77 请求 id 校验按同一 id()(513 个 U+1F642 = UTF-16 1026 > 1024) -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次 CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
+    "note": "standard-typed-decision.ts:45,70-74,77 \u8bf7\u6c42 id \u6821\u9a8c\u6309\u540c\u4e00 id()(513 \u4e2a U+1F642 = UTF-16 1026 > 1024) -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21 CORRECTION: \u521d\u7248\u672c\u6761 value \u7684\u5b9e\u53c2\u987a\u5e8f\u586b\u9519\u2014\u2014outcome \u4f4d\u8bef\u586b kind \u5b57\u7b26\u4e32 \"return\"\u3001counts \u4f4d\u8bef\u586b\u6574\u4e2a {outcome,counts} \u6295\u5f71\uff08\u539f\u503c\u53ef\u5728 B-prime \u8bb0\u5f55 bad47593 \u7684\u5185\u5d4c manual \u4e2d\u67e5\u5230\uff09\uff1b\u8bed\u4e49\u63a8\u5bfc\u4e0d\u53d8\uff0c\u4f9d\u636e standard-typed-decision.ts:44/:96\uff08COMPLETE \u5f62\u72b6\uff09\u3001:77\uff08REQUEST_INVALID\uff09\u3001:91-93\uff08\u7ed3\u7b97\u4f18\u5148\u7ea7\u4e0e current \u6b21\u6570\uff09\uff0c\u4fee\u6b63\u4e3a outcome={status, value|reason}\u3001counts={infer,current,recordDecision,invokeOutcome,applyAction}\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9122,7 +9122,7 @@
     ]
   },
   "typed-decision-id/decision-id-bom-wrapped-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法;standard-typed-decision.ts:82 元数据 rule 保留未裁剪原串 CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
+    "note": "standard-typed-decision.ts:45 typeof string\u3001ECMAScript trim(\u53bb U+FEFF\u3001\u4e0d\u53bb U+0085/U+001C-U+001F)\u540e\u975e\u7a7a\u3001UTF-16 \u7801\u5143\u957f\u5ea6<=1024 \u4e14\u91cf\u672a\u88c1\u526a\u539f\u4e32 -> \u5408\u6cd5;standard-typed-decision.ts:82 \u5143\u6570\u636e rule \u4fdd\u7559\u672a\u88c1\u526a\u539f\u4e32 CORRECTION: \u521d\u7248\u672c\u6761 value \u7684\u5b9e\u53c2\u987a\u5e8f\u586b\u9519\u2014\u2014outcome \u4f4d\u8bef\u586b kind \u5b57\u7b26\u4e32 \"return\"\u3001counts \u4f4d\u8bef\u586b\u6574\u4e2a {outcome,counts} \u6295\u5f71\uff08\u539f\u503c\u53ef\u5728 B-prime \u8bb0\u5f55 bad47593 \u7684\u5185\u5d4c manual \u4e2d\u67e5\u5230\uff09\uff1b\u8bed\u4e49\u63a8\u5bfc\u4e0d\u53d8\uff0c\u4f9d\u636e standard-typed-decision.ts:44/:96\uff08COMPLETE \u5f62\u72b6\uff09\u3001:77\uff08REQUEST_INVALID\uff09\u3001:91-93\uff08\u7ed3\u7b97\u4f18\u5148\u7ea7\u4e0e current \u6b21\u6570\uff09\uff0c\u4fee\u6b63\u4e3a outcome={status, value|reason}\u3001counts={infer,current,recordDecision,invokeOutcome,applyAction}\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9222,7 +9222,7 @@
     ]
   },
   "typed-decision-id/decision-id-trailing-spaces-1025-request-invalid": {
-    "note": "standard-typed-decision.ts:45,70-74,77 请求 id 校验按同一 id()('a'+1024 空格:未裁剪原串 UTF-16 1025) -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次 CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
+    "note": "standard-typed-decision.ts:45,70-74,77 \u8bf7\u6c42 id \u6821\u9a8c\u6309\u540c\u4e00 id()('a'+1024 \u7a7a\u683c:\u672a\u88c1\u526a\u539f\u4e32 UTF-16 1025) -> FAILED/TYPED_DECISION_REQUEST_INVALID;current \u4ec5\u9996\u67e5 1 \u6b21 CORRECTION: \u521d\u7248\u672c\u6761 value \u7684\u5b9e\u53c2\u987a\u5e8f\u586b\u9519\u2014\u2014outcome \u4f4d\u8bef\u586b kind \u5b57\u7b26\u4e32 \"return\"\u3001counts \u4f4d\u8bef\u586b\u6574\u4e2a {outcome,counts} \u6295\u5f71\uff08\u539f\u503c\u53ef\u5728 B-prime \u8bb0\u5f55 bad47593 \u7684\u5185\u5d4c manual \u4e2d\u67e5\u5230\uff09\uff1b\u8bed\u4e49\u63a8\u5bfc\u4e0d\u53d8\uff0c\u4f9d\u636e standard-typed-decision.ts:44/:96\uff08COMPLETE \u5f62\u72b6\uff09\u3001:77\uff08REQUEST_INVALID\uff09\u3001:91-93\uff08\u7ed3\u7b97\u4f18\u5148\u7ea7\u4e0e current \u6b21\u6570\uff09\uff0c\u4fee\u6b63\u4e3a outcome={status, value|reason}\u3001counts={infer,current,recordDecision,invokeOutcome,applyAction}\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9317,7 +9317,7 @@
     ]
   },
   "typed-decision-id/goal-bom-wrapped-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法;standard-typed-decision.ts:75 投影 goal 保留未裁剪原串 CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
+    "note": "standard-typed-decision.ts:45 typeof string\u3001ECMAScript trim(\u53bb U+FEFF\u3001\u4e0d\u53bb U+0085/U+001C-U+001F)\u540e\u975e\u7a7a\u3001UTF-16 \u7801\u5143\u957f\u5ea6<=1024 \u4e14\u91cf\u672a\u88c1\u526a\u539f\u4e32 -> \u5408\u6cd5;standard-typed-decision.ts:75 \u6295\u5f71 goal \u4fdd\u7559\u672a\u88c1\u526a\u539f\u4e32 CORRECTION: \u521d\u7248\u672c\u6761 value \u7684\u5b9e\u53c2\u987a\u5e8f\u586b\u9519\u2014\u2014outcome \u4f4d\u8bef\u586b kind \u5b57\u7b26\u4e32 \"return\"\u3001counts \u4f4d\u8bef\u586b\u6574\u4e2a {outcome,counts} \u6295\u5f71\uff08\u539f\u503c\u53ef\u5728 B-prime \u8bb0\u5f55 bad47593 \u7684\u5185\u5d4c manual \u4e2d\u67e5\u5230\uff09\uff1b\u8bed\u4e49\u63a8\u5bfc\u4e0d\u53d8\uff0c\u4f9d\u636e standard-typed-decision.ts:44/:96\uff08COMPLETE \u5f62\u72b6\uff09\u3001:77\uff08REQUEST_INVALID\uff09\u3001:91-93\uff08\u7ed3\u7b97\u4f18\u5148\u7ea7\u4e0e current \u6b21\u6570\uff09\uff0c\u4fee\u6b63\u4e3a outcome={status, value|reason}\u3001counts={infer,current,recordDecision,invokeOutcome,applyAction}\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9417,7 +9417,7 @@
     ]
   },
   "typed-decision-id/candidate-id-nel-only-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法;standard-typed-decision.ts:73,98 候选 id=NEL 合法且被接纳(standard-typed-decision.ts:96-99 COMPLETE 携带该 candidateId) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
+    "note": "standard-typed-decision.ts:45 typeof string\u3001ECMAScript trim(\u53bb U+FEFF\u3001\u4e0d\u53bb U+0085/U+001C-U+001F)\u540e\u975e\u7a7a\u3001UTF-16 \u7801\u5143\u957f\u5ea6<=1024 \u4e14\u91cf\u672a\u88c1\u526a\u539f\u4e32 -> \u5408\u6cd5;standard-typed-decision.ts:73,98 \u5019\u9009 id=NEL \u5408\u6cd5\u4e14\u88ab\u63a5\u7eb3(standard-typed-decision.ts:96-99 COMPLETE \u643a\u5e26\u8be5 candidateId) CORRECTION: \u521d\u7248\u672c\u6761 value \u7684\u5b9e\u53c2\u987a\u5e8f\u586b\u9519\u2014\u2014outcome \u4f4d\u8bef\u586b kind \u5b57\u7b26\u4e32 \"return\"\u3001counts \u4f4d\u8bef\u586b\u6574\u4e2a {outcome,counts} \u6295\u5f71\uff08\u539f\u503c\u53ef\u5728 B-prime \u8bb0\u5f55 bad47593 \u7684\u5185\u5d4c manual \u4e2d\u67e5\u5230\uff09\uff1b\u8bed\u4e49\u63a8\u5bfc\u4e0d\u53d8\uff0c\u4f9d\u636e standard-typed-decision.ts:44/:96\uff08COMPLETE \u5f62\u72b6\uff09\u3001:77\uff08REQUEST_INVALID\uff09\u3001:91-93\uff08\u7ed3\u7b97\u4f18\u5148\u7ea7\u4e0e current \u6b21\u6570\uff09\uff0c\u4fee\u6b63\u4e3a outcome={status, value|reason}\u3001counts={infer,current,recordDecision,invokeOutcome,applyAction}\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9450,7 +9450,7 @@
                       "candidateId",
                       {
                         "t": "str",
-                        "v": ""
+                        "v": "\u0085"
                       }
                     ]
                   ]
@@ -9524,7 +9524,7 @@
     ]
   },
   "typed-decision-adapter/timeout-then-root-cancel-returns-cancelled": {
-    "note": "standard-typed-decision.ts:90-93 结算优先级:根取消(:91)先于超时(:92)——定时器已触发、根已取消、适配器正常返回时判 CANCELLED;:93 未执行故 current 只调 2 次 CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
+    "note": "standard-typed-decision.ts:90-93 \u7ed3\u7b97\u4f18\u5148\u7ea7:\u6839\u53d6\u6d88(:91)\u5148\u4e8e\u8d85\u65f6(:92)\u2014\u2014\u5b9a\u65f6\u5668\u5df2\u89e6\u53d1\u3001\u6839\u5df2\u53d6\u6d88\u3001\u9002\u914d\u5668\u6b63\u5e38\u8fd4\u56de\u65f6\u5224 CANCELLED;:93 \u672a\u6267\u884c\u6545 current \u53ea\u8c03 2 \u6b21 CORRECTION: \u521d\u7248\u672c\u6761 value \u7684\u5b9e\u53c2\u987a\u5e8f\u586b\u9519\u2014\u2014outcome \u4f4d\u8bef\u586b kind \u5b57\u7b26\u4e32 \"return\"\u3001counts \u4f4d\u8bef\u586b\u6574\u4e2a {outcome,counts} \u6295\u5f71\uff08\u539f\u503c\u53ef\u5728 B-prime \u8bb0\u5f55 bad47593 \u7684\u5185\u5d4c manual \u4e2d\u67e5\u5230\uff09\uff1b\u8bed\u4e49\u63a8\u5bfc\u4e0d\u53d8\uff0c\u4f9d\u636e standard-typed-decision.ts:44/:96\uff08COMPLETE \u5f62\u72b6\uff09\u3001:77\uff08REQUEST_INVALID\uff09\u3001:91-93\uff08\u7ed3\u7b97\u4f18\u5148\u7ea7\u4e0e current \u6b21\u6570\uff09\uff0c\u4fee\u6b63\u4e3a outcome={status, value|reason}\u3001counts={infer,current,recordDecision,invokeOutcome,applyAction}\u3002",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9631,7 +9631,7 @@
     ]
   },
   "typed-decision-request/context-key-missing": {
-    "note": "standard-typed-decision.ts:70 快照对缺失键原样复制不拒(model-json.ts:81 只拒 undefined 值)，:74 r.context===undefined 在缺键时读出 undefined -> FAILED/TYPED_DECISION_REQUEST_INVALID(:77 catch)；与 context-undefined(值为 undefined,快照层先拒)路径不同、观察相同；current 仅首查 1 次，零推理零记录",
+    "note": "standard-typed-decision.ts:70 \u5feb\u7167\u5bf9\u7f3a\u5931\u952e\u539f\u6837\u590d\u5236\u4e0d\u62d2(model-json.ts:81 \u53ea\u62d2 undefined \u503c)\uff0c:74 r.context===undefined \u5728\u7f3a\u952e\u65f6\u8bfb\u51fa undefined -> FAILED/TYPED_DECISION_REQUEST_INVALID(:77 catch)\uff1b\u4e0e context-undefined(\u503c\u4e3a undefined,\u5feb\u7167\u5c42\u5148\u62d2)\u8def\u5f84\u4e0d\u540c\u3001\u89c2\u5bdf\u76f8\u540c\uff1bcurrent \u4ec5\u9996\u67e5 1 \u6b21\uff0c\u96f6\u63a8\u7406\u96f6\u8bb0\u5f55",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9724,5 +9724,17 @@
         1
       ]
     ]
+  },
+  "typed-decision-id/adapter-score-semantics-null-invalid": {
+    "note": "HYG2 CTRL-OBS-10\uff1astandard-typed-decision.ts:58 `adapter.scoreSemantics !== undefined && !id(adapter.scoreSemantics)` \u53ea\u8c41\u514d\u7f3a\u5931\uff1b\u663e\u5f0f null \u662f\u5df2\u58f0\u660e\u4f46\u975e\u6cd5 \u2192 \u6784\u9020\u629b Error('TYPED_DECISION_ADAPTER_INVALID')\uff08Node v22.23.3 dist@7775242a \u5b9e\u6d4b T1\uff1b:60 \u7684\u5c55\u5f00\u56e0 :58 \u5148\u629b\u4e0d\u53ef\u8fbe\uff1b\u65e7\u5b9e\u73b0\u89c6\u540c\u672a\u58f0\u660e\u63a5\u53d7\u3001score \u901a\u9053\u9759\u9ed8\u5173\u95ed\uff09",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "TYPED_DECISION_ADAPTER_INVALID",
+        "fields": []
+      }
+    }
   }
 }

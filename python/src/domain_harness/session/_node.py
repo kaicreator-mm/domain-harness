@@ -365,7 +365,9 @@ async def execute_node(
         )
         rec["delivery"] = (
             scope.delivery if phase == "disposition"
-            else ("not-required" if runtime.control.get("evidence") is None else "pending")
+            # TS `runtime.control.evidence === undefined ? 'not-required' : 'pending'`（node.ts:152）：
+            # 只有缺失豁免（HYG2；null 已于校验期拒绝，本行不可达 null 形态，按源码口径对齐）。
+            else ("not-required" if is_undefined(runtime.control.get("evidence", UNDEFINED)) else "pending")
         )
         if value is not None:
             rec["outcome"] = redact(value)

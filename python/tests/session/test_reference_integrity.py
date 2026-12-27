@@ -24,7 +24,7 @@ EXPECTED_FAMILIES = {
     "session-context": 40,
     "session-resource": 14,
     "session-node": 36,
-    "session-runtime": 37,
+    "session-runtime": 47,  # 37 + 8 HYG2 control cases + 2 HYG2-A1 maxWallMs cases
     "session-model": 12,
 }
 EXPECTED_CASES = sum(EXPECTED_FAMILIES.values())

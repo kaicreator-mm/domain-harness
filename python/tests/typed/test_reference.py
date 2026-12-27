@@ -1,4 +1,4 @@
-"""M02 全部 93 条 TS 参照记录驱动 Python 候选，逐字段断言观察零差异。
+"""M02 全部 94 条 TS 参照记录驱动 Python 候选，逐字段断言观察零差异。
 
 含失败码、回调计数、记录序列与事件载荷；终态类别全覆盖与原始输入往返另有专项断言。
 """
@@ -19,12 +19,12 @@ REFERENCE_PATH = TYPED_TESTS_DIR / "reference" / "ts-record-a.jsonl"
 REFERENCE_B_PATH = TYPED_TESTS_DIR / "reference" / "ts-record-b.jsonl"
 DOUBLES_PATH = TYPED_TESTS_DIR / "ts" / "doubles.json"
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
-EXPECTED_CASES = 93
+EXPECTED_CASES = 94  # 93 + 1 HYG2 scoreSemantics-null case
 EXPECTED_FAMILIES = {
     "typed-decision-valid": 10,
     "typed-decision-unknown": 12,
     "typed-decision-adapter": 21,
-    "typed-decision-id": 16,
+    "typed-decision-id": 17,  # +1 HYG2 scoreSemantics-null case
     "typed-decision-semantics": 9,
     "typed-decision-effects": 6,
     "typed-decision-request": 19,
@@ -127,7 +127,7 @@ def test_outcome_status_coverage_over_reference() -> None:
         assert expected.kind == "return", case
         assert _outcome_status(expected) == status, f"{case}: {_outcome_status(expected)} != {status}"
     throw_cases = [r.case for r in RECORDS if r.expected.kind == "throw"]
-    assert len(throw_cases) == 11, throw_cases
+    assert len(throw_cases) == 12, throw_cases  # +1 HYG2 scoreSemantics-null ctor throw
     assert all(case.startswith(("typed-decision-adapter/ctor-", "typed-decision-id/"))
                for case in throw_cases), throw_cases
 

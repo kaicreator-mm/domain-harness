@@ -779,7 +779,9 @@ def test_dataclass_packages_order_sort_and_init_factory_alias(recwarn: Any, capl
         cores_list = [
             FrozenCore(FrozenMeta("last", "core", 5.5), lambda: _ObjElem(on_start=lambda _c: order_seen.append("last"))),
             {"packageMeta": FrozenMeta("first", "core", -1.5), "init_factory": lambda: _ObjElem(on_start=lambda _c: order_seen.append("first"))},
-            FrozenCore(FrozenMeta("none", "core", 0), None),
+            # HYG2：``Init: None`` 现在是显式 JSON null（构造期 TypeError），无 Init 的 core
+            # 改用「键缺失」的 dict 形态表达（对齐 TS `core.Init === undefined`）。
+            {"packageMeta": {"id": "none", "role": "core", "order": 0}},
             {"packageMeta": {"id": "undef", "role": "core", "order": 1}, "Init": UNDEFINED},
             FrozenCore(FrozenMeta("mid", "core", 2.0), lambda: _ObjElem(on_start=lambda _c: order_seen.append("mid"))),
         ]
