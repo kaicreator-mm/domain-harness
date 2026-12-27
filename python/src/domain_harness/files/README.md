@@ -111,7 +111,7 @@ TS `standard-files.ts:115` 使用 `stringify(safe, { schema: 'core', version: '1
 - 场景定义：`python/tests/files/ts/scenarios.mjs`（12 个 scenario 族，共 **1,855** 条 case；round 3 在 `scenarios` 末尾追加 1 个 36 条的 `files-read-yaml` 块，round 4 再追加 1 个 79 条的 `files-read-yaml` 块（文档根 tab+流集合 34 条、集合作键字符串化 45 条），round 5 再追加 1 个 44 条的 `files-read-yaml` 块（文档根 tab+props+流集合豁免及负例对照），round 6 再追加 1 个 27 条的 `files-read-yaml` 块（块序列项 `-` 与显式键 `?` 指示符的同行 tab 空白串 + 嵌套指示符/props 形态），既有 1,828 条 case 的位置、内容与手工期望完全未动）。
 - 录制 CLI：`python/tests/files/ts/record.mjs`（薄 CLI，支持 `--out`、`--label`、`--sdk`、`--ts-sha`）：
   - 内部 `import { observe, buildRecord, toLine } from '../../../validation/oracle/ts/record.mjs'`。注：A01 的 `oracle/ts/record.mjs` 中 `loadInventory` 是未导出的模块私有函数，因此未导入它；按任务书 §5「`inventory.json` 不必重复提交」，本目录 `reference/` 不重复提交 `inventory.json`（表面核对直接只读使用 A01 已提交的 `python/validation/oracle/reference/inventory.json`）。
-  - `api` 由固定构建 `packages/domain-harness/dist/index.js` 与内部模块 `standard-files.js` 合并组成；`ts_sha` 固定为 `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5`；`--sdk` 默认 `/d/xDev/_tmp/dh-py010-tsref/src`（Windows 下自动归一化为盘符路径）。
+  - `api` 由固定构建 `packages/domain-harness/dist/index.js` 与内部模块 `standard-files.js` 合并组成；`ts_sha` 固定为 `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5`；`--sdk` 必填（或取环境变量 `DH_TS_SDK`，两者都缺时打印 usage 并非零退出；Windows 下自动归一化为盘符路径）。
   - `record.mjs` 不改动 `python/validation/oracle/` 只读文件。
 - 两次独立 Node `v22.23.3` 进程录制（`--label a` 与 `--label b`）到 `python/tests/files/reference/`：
   - `ts-record-a.jsonl` 与 `ts-record-b.jsonl` **逐字节相同**（`manifest.json` `equal: true`）；

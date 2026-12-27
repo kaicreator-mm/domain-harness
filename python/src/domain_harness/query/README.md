@@ -94,7 +94,7 @@ TS 抛 `new TypeError('DH_STD_QUERY_<后缀>')`，无自有可枚举字段。Pyt
 
 - `ts/scenarios.mjs`：3 个场景族（`standard-query`、`standard-vector`、`standard-graph`），共 **301** 条用例（87 + 118 + 96）。所有回调与非线码值均以声明式 `{"$cb": ...}` / `{"$special": ...}` 描述符编码在 `input` TV 中，Python 端由 `query_test_support.py` 对称还原，谓词/作用域调用次数用 A01 内置 `effect-counter`（角色 `fx`）记录到观察的 `effects`。
 - `ts/doubles.json`：替身白名单（A01 的 7 个内置替身名称与参数集）；`record.mjs` 只使用其中的 `effect-counter`。
-- `ts/record.mjs`：薄 CLI，接受 `--out <dir> --label a|b [--sdk <dir>] [--ts-sha <40hex>]`，`ts_sha` 默认 `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5`，`--sdk` 默认 `D:/xDev/_tmp/dh-py010-tsref/src`。
+- `ts/record.mjs`：薄 CLI，接受 `--out <dir> --label a|b --sdk <dir> [--ts-sha <40hex>]`，`ts_sha` 默认 `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5`；`--sdk` 必填（或取环境变量 `DH_TS_SDK`），两者都缺时打印 usage 并非零退出，无本机缺省路径（示例命令写成 `--sdk <固定 TS 构建目录>`）。
 - `manual/expectations.json`：**89** 条手工期望（每条 `note` 标明 TS 文件:行依据），在首次成功运行录制器之前单独提交（提交 `533d5002` 与键名拼写修正 `fb423071`，不含任何期望值的改动）。
 - `reference/`：`ts-record-a.jsonl`、`ts-record-b.jsonl`、`inventory.json`、`manifest.json`；由 `.gitattributes`（`reference/*.jsonl -text`、`reference/*.json -text`）锁定 LF 精确字节。`reference/inventory.json` 与 A01 的 `reference/inventory.json` 逐字节相同。
   - 双录在两个独立 Node `v22.23.3` 进程中从 `/d/xDev/_tmp/dh-py010-tsref/src` 录制，逐字节相同：301 条记录（130 条 `return`、171 条 `throw`），SHA-256 均为 `a1c7ec1c19b9d8176c05e0815cd1ba801d812f3ccd738c188cc3e72381b2b6cf`。

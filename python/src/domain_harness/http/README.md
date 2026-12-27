@@ -78,7 +78,7 @@ B07 录制了 145 条 TS 参照（`python/tests/http/reference/ts-record-a.jsonl
 
 ## 参照录制与验证
 
-- 参照录制脚本：`python/tests/http/ts/record.mjs`（薄 CLI：`--out <dir> --label a|b [--sdk <dir>] [--ts-sha <40hex>]`，默认 `--sdk` 为 `/d/xDev/_tmp/dh-py010-tsref/src` 或环境变量 `DH_TS_SDK`），场景在 `ts/scenarios.mjs`，白名单在 `ts/doubles.json`（只用内置 `recording-log` 替身，角色 `log`），手工期望在 `manual/expectations.json`。
+- 参照录制脚本：`python/tests/http/ts/record.mjs`（薄 CLI：`--out <dir> --label a|b --sdk <dir> [--ts-sha <40hex>]`；`--sdk` 必填或取环境变量 `DH_TS_SDK`，两者都缺时打印 usage 并非零退出），场景在 `ts/scenarios.mjs`，白名单在 `ts/doubles.json`（只用内置 `recording-log` 替身，角色 `log`），手工期望在 `manual/expectations.json`。
 - 双录一致性：在 Node `v22.23.3` 下用独立进程分别录制 `--label a`、`--label b`，`ts-record-a.jsonl` 与 `ts-record-b.jsonl` 逐字节相同（`sha256` 一致，另做了第三次独立录制也逐字节一致），`manifest.json` 经 `dh_oracle.manifest` 复核 `equal: true`、`manual_total: 145`、`manual_mismatch: []`。手工期望先于录制提交（commit `b1df062e`），首录 2 条手工推理漏看 `Content-Length: 100 > responseBytes: 64` 预检，按 PROTOCOL §7 在独立后续提交（`925042aa`）以 `CORRECTION:` 注记修正手工期望并重录嵌入，原 143 条 TS `expected` 逐条比对零变化。
 - 测试只打 `127.0.0.1` 回环临时端口，结束即关闭全部 socket 与连接任务；不访问任何外网地址，不使用真实凭据（泄漏负例仅用明显占位串 `test-token`）。`reference/.gitattributes` 规则位于 `python/tests/http/.gitattributes`（`reference/*.jsonl -text` 与 `reference/*.json -text`）。
 - 测试包 `python/tests/http/__init__.py` 已建立；模块内辅助模块一律相对导入（`from .loopback import ...`），不导入 `conftest`，路径常量定义在 `helpers.py`。
