@@ -36247,5 +36247,389 @@
   "ids": [
    "intent-1"
   ]
+ },
+ "protocol-boundary/make-prompt-title-bom-only-blank": {
+  "note": "interaction-protocol.ts:99 str() \u7528 ECMAScript trim \u7a7a\u767d\u96c6\u5408\uff08JS_TRIM_CHARS\uff0c\u542b U+FEFF\uff09\uff1atitle '\ufeff' trim \u540e\u4e3a\u7a7a -> invalid()\u3002",
+  "kind": "throw",
+  "value": {
+   "t": "err",
+   "v": {
+    "name": "Error",
+    "message": "INTERACTION_INVALID_DATA",
+    "fields": []
+   }
+  }
+ },
+ "protocol-boundary/make-prompt-title-nel-only-non-blank": {
+  "note": "interaction-protocol.ts:99 ECMAScript trim \u4e0d\u53bb U+0085\uff08NEL\uff09\uff1atitle \u975e\u7a7a -> \u8868\u5355\u901a\u8fc7\uff1bkeyOrder \u4fdd\u6301 spec \u952e\u5e8f + intentId/revision\u3002",
+  "kind": "return",
+  "value": {
+   "t": "obj",
+   "v": [
+    [
+     "prompt",
+     {
+      "t": "obj",
+      "v": [
+       [
+        "decisionKey",
+        {
+         "t": "str",
+         "v": "goal"
+        }
+       ],
+       [
+        "title",
+        {
+         "t": "str",
+         "v": "\u0085"
+        }
+       ],
+       [
+        "actions",
+        {
+         "t": "arr",
+         "v": {
+          "n": 1,
+          "items": [
+           [
+            0,
+            {
+             "t": "str",
+             "v": "submit"
+            }
+           ]
+          ]
+         }
+        }
+       ],
+       [
+        "fields",
+        {
+         "t": "arr",
+         "v": {
+          "n": 0,
+          "items": []
+         }
+        }
+       ],
+       [
+        "intentId",
+        {
+         "t": "str",
+         "v": "i"
+        }
+       ],
+       [
+        "revision",
+        {
+         "t": "num",
+         "v": "3ff0000000000000"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "keyOrder",
+     {
+      "t": "arr",
+      "v": {
+       "n": 6,
+       "items": [
+        [
+         0,
+         {
+          "t": "str",
+          "v": "decisionKey"
+         }
+        ],
+        [
+         1,
+         {
+          "t": "str",
+          "v": "title"
+         }
+        ],
+        [
+         2,
+         {
+          "t": "str",
+          "v": "actions"
+         }
+        ],
+        [
+         3,
+         {
+          "t": "str",
+          "v": "fields"
+         }
+        ],
+        [
+         4,
+         {
+          "t": "str",
+          "v": "intentId"
+         }
+        ],
+        [
+         5,
+         {
+          "t": "str",
+          "v": "revision"
+         }
+        ]
+       ]
+      }
+     }
+    ],
+    [
+     "frozen",
+     {
+      "t": "bool",
+      "v": true
+     }
+    ]
+   ]
+  }
+ },
+ "protocol-boundary/make-prompt-title-separator-only-non-blank": {
+  "note": "interaction-protocol.ts:99 ECMAScript trim \u4e0d\u53bb U+001C-U+001F\uff1atitle \u975e\u7a7a -> \u8868\u5355\u901a\u8fc7\u3002",
+  "kind": "return",
+  "value": {
+   "t": "obj",
+   "v": [
+    [
+     "prompt",
+     {
+      "t": "obj",
+      "v": [
+       [
+        "decisionKey",
+        {
+         "t": "str",
+         "v": "goal"
+        }
+       ],
+       [
+        "title",
+        {
+         "t": "str",
+         "v": "\u001c"
+        }
+       ],
+       [
+        "actions",
+        {
+         "t": "arr",
+         "v": {
+          "n": 1,
+          "items": [
+           [
+            0,
+            {
+             "t": "str",
+             "v": "submit"
+            }
+           ]
+          ]
+         }
+        }
+       ],
+       [
+        "fields",
+        {
+         "t": "arr",
+         "v": {
+          "n": 0,
+          "items": []
+         }
+        }
+       ],
+       [
+        "intentId",
+        {
+         "t": "str",
+         "v": "i"
+        }
+       ],
+       [
+        "revision",
+        {
+         "t": "num",
+         "v": "3ff0000000000000"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "keyOrder",
+     {
+      "t": "arr",
+      "v": {
+       "n": 6,
+       "items": [
+        [
+         0,
+         {
+          "t": "str",
+          "v": "decisionKey"
+         }
+        ],
+        [
+         1,
+         {
+          "t": "str",
+          "v": "title"
+         }
+        ],
+        [
+         2,
+         {
+          "t": "str",
+          "v": "actions"
+         }
+        ],
+        [
+         3,
+         {
+          "t": "str",
+          "v": "fields"
+         }
+        ],
+        [
+         4,
+         {
+          "t": "str",
+          "v": "intentId"
+         }
+        ],
+        [
+         5,
+         {
+          "t": "str",
+          "v": "revision"
+         }
+        ]
+       ]
+      }
+     }
+    ],
+    [
+     "frozen",
+     {
+      "t": "bool",
+      "v": true
+     }
+    ]
+   ]
+  }
+ },
+ "protocol-boundary/read-response-string-utf16-emoji-within-bounds": {
+  "note": "interaction-protocol.ts:142-143 value.length \u662f UTF-16 \u7801\u5143\u6570\uff1aemoji \u5b57\u7b26 = 2 \u7801\u5143\uff0cminLength 2 <= 2 <= maxLength 4 -> \u901a\u8fc7\u5e76\u539f\u6837\u8fd4\u56de\u54cd\u5e94\u5bf9\u8c61\u3002",
+  "kind": "return",
+  "value": {
+   "t": "obj",
+   "v": [
+    [
+     "intentId",
+     {
+      "t": "str",
+      "v": "intent-1"
+     }
+    ],
+    [
+     "revision",
+     {
+      "t": "num",
+      "v": "4000000000000000"
+     }
+    ],
+    [
+     "decisionKey",
+     {
+      "t": "str",
+      "v": "fields"
+     }
+    ],
+    [
+     "action",
+     {
+      "t": "str",
+      "v": "submit"
+     }
+    ],
+    [
+     "values",
+     {
+      "t": "obj",
+      "v": [
+       [
+        "emoji",
+        {
+         "t": "str",
+         "v": "\ud83d\ude00"
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  }
+ },
+ "protocol-boundary/read-response-string-utf16-emoji-over-max": {
+  "note": "interaction-protocol.ts:142-143 'a' + emoji + 'bc' = 1+2+2 = 5 \u7801\u5143 > maxLength 4 -> invalid()\u3002",
+  "kind": "throw",
+  "value": {
+   "t": "err",
+   "v": {
+    "name": "Error",
+    "message": "INTERACTION_INVALID_DATA",
+    "fields": []
+   }
+  }
+ },
+ "protocol-boundary/read-response-string-utf16-emoji-under-min": {
+  "note": "interaction-protocol.ts:142-143 emoji = 2 \u7801\u5143 < minLength 3 -> invalid()\u3002",
+  "kind": "throw",
+  "value": {
+   "t": "err",
+   "v": {
+    "name": "Error",
+    "message": "INTERACTION_INVALID_DATA",
+    "fields": []
+   }
+  }
+ },
+ "clarification-fields/prefill-source-bom-only-failed": {
+  "note": "standard-clarification.ts:90 !projected.source.trim() \u7528 ECMAScript \u7a7a\u767d\u96c6\u5408\uff08\u542b U+FEFF\uff09\uff1asource '\ufeff' trim \u540e\u4e3a\u7a7a -> PREFILL_FAILED\u3002",
+  "kind": "return",
+  "value": {
+   "t": "obj",
+   "v": [
+    [
+     "status",
+     {
+      "t": "str",
+      "v": "failed"
+     }
+    ],
+    [
+     "reason",
+     {
+      "t": "str",
+      "v": "PREFILL_FAILED"
+     }
+    ],
+    [
+     "frozen",
+     {
+      "t": "bool",
+      "v": true
+     }
+    ]
+   ]
+  }
  }
 }

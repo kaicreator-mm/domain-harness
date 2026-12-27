@@ -549,6 +549,10 @@ const stringSpec = () => ({
     { id: 'multi', kind: 'multi-choice', label: 'Multi', required: true, completeness: 'incomplete', options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }] },
     { id: 'free', kind: 'string', label: 'Free' }],
 });
+const emojiSpec = (minLength, maxLength) => ({
+  decisionKey: 'fields', title: 'Fields', actions: ['submit'],
+  fields: [{ id: 'emoji', kind: 'string', label: 'Emoji', required: true, minLength, maxLength }],
+});
 const exitSpec = () => ({ decisionKey: 'fields', title: 'F', actions: ['submit', 'reject', 'cancel'], fields: [] });
 const envelopeOf = (intentId, revision, decisionKey) => ({ intentId, revision, decisionKey });
 const fullValid = () => ({ text: 'ab', file: 'file-1', flag: false, count: 3, single: 'a', multi: ['a', 'b'], free: 'anything' });
@@ -638,6 +642,9 @@ const protocolCases = [
   }, 'i', 1),
   promptThrowCodeCase('make-prompt-oversize-title', () => ({ decisionKey: 'goal', title: 'x'.repeat(70000), actions: ['submit'], fields: [] })),
   promptThrowCase('make-prompt-non-string-field', { decisionKey: 'goal', title: 'T', actions: ['submit'], fields: [{ id: 'x', kind: 'boolean', label: 'X' }, 'junk'] }, 'i', 1),
+  promptThrowCase('make-prompt-title-bom-only-blank', { decisionKey: 'goal', title: '\uFEFF', actions: ['submit'], fields: [] }, 'i', 1),
+  promptCase('make-prompt-title-nel-only-non-blank', { decisionKey: 'goal', title: '\u0085', actions: ['submit'], fields: [] }, 'i', 1),
+  promptCase('make-prompt-title-separator-only-non-blank', { decisionKey: 'goal', title: '\u001C', actions: ['submit'], fields: [] }, 'i', 1),
 
   readCase('read-response-submit-valid', { ...envelopeOf('intent-1', 2, 'fields'), action: 'submit', values: fullValid() }, stringSpec()),
   readCase('read-response-revise-values', { ...envelopeOf('intent-1', 2, 'fields'), action: 'revise', values: { free: 'fix' } }, stringSpec()),
@@ -669,6 +676,9 @@ const protocolCases = [
   readCase('read-response-multi-choice-unknown-option', { ...envelopeOf('intent-1', 2, 'fields'), action: 'submit', values: { ...fullValid(), multi: ['a', 'z'] } }, stringSpec()),
   readCase('read-response-multi-choice-empty-required', { ...envelopeOf('intent-1', 2, 'fields'), action: 'submit', values: { ...fullValid(), multi: [] } }, stringSpec()),
   readCase('read-response-values-array-not-object', { ...envelopeOf('intent-1', 2, 'fields'), action: 'submit', values: ['a'] }, stringSpec()),
+  readCase('read-response-string-utf16-emoji-within-bounds', { ...envelopeOf('intent-1', 2, 'fields'), action: 'submit', values: { emoji: '\u{1F600}' } }, emojiSpec(2, 4)),
+  readCase('read-response-string-utf16-emoji-over-max', { ...envelopeOf('intent-1', 2, 'fields'), action: 'submit', values: { emoji: 'a\u{1F600}bc' } }, emojiSpec(2, 4)),
+  readCase('read-response-string-utf16-emoji-under-min', { ...envelopeOf('intent-1', 2, 'fields'), action: 'submit', values: { emoji: '\u{1F600}' } }, emojiSpec(3, 4)),
 
   dataCase('response-data-plain-passthrough', { intentId: 'i', revision: 1, decisionKey: 'd', action: 'submit', values: { a: 'x', b: 2 } }),
   dataCase('response-data-extra-key', { intentId: 'i', action: 'no-fit', junk: 1 }),
@@ -856,6 +866,9 @@ const clarificationCases = [
   buildCodeCase('prefill-throws-rejected', () => [
     { complete: true, items: [unknownItem('x', 'NO_ACCEPTED_ORIGIN', [known('default', 'v')])] }, selectNext(), template(),
     [{ ...stringField('x'), projectPrefill: () => { throw new Error('secret'); } }]]),
+  buildCodeCase('prefill-source-bom-only-failed', () => [
+    { complete: true, items: [unknownItem('x', 'NO_ACCEPTED_ORIGIN', [known('default', 'v')])] }, selectNext(), template(),
+    [{ ...stringField('x'), projectPrefill: () => ({ value: 'v', source: '\uFEFF' }) }]]),
   buildCodeCase('prefill-blank-source-rejected', () => [
     { complete: true, items: [unknownItem('x', 'NO_ACCEPTED_ORIGIN', [known('default', 'v')])] }, selectNext(), template(),
     [{ ...stringField('x'), projectPrefill: () => ({ value: 'v', source: '  ' }) }]]),
