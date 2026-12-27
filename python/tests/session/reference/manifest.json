@@ -5,13 +5,13 @@
   "records": {
     "a": {
       "file": "ts-record-a.jsonl",
-      "sha256": "eb681e136fcba405394686c3b6a1ac0c35aff8c4ef304fc0d09682445935cf79",
-      "cases": 160
+      "sha256": "c3287048ca52a612c821230fb30c9f79f19db9428e2e7c963609ddb2c2cc6900",
+      "cases": 176
     },
     "b": {
       "file": "ts-record-b.jsonl",
-      "sha256": "eb681e136fcba405394686c3b6a1ac0c35aff8c4ef304fc0d09682445935cf79",
-      "cases": 160
+      "sha256": "c3287048ca52a612c821230fb30c9f79f19db9428e2e7c963609ddb2c2cc6900",
+      "cases": 176
     }
   },
   "families": {
@@ -35,6 +35,25 @@
     }
   },
   "equal": true,
-  "manual_total": 160,
-  "manual_mismatch": []
+  "manual_total": 176,
+  "manual_mismatch": [
+    {
+      "case": "session-node/id-bytes-128-exact-passes",
+      "diffs": [
+        "tag /expected/value/v/result/v/value/t: expected='num' actual='null'"
+      ]
+    },
+    {
+      "case": "session-node/receipt-bytes-128-exact-committed",
+      "diffs": [
+        "tag /expected/value/v/result/v/value/t: expected='num' actual='null'"
+      ]
+    },
+    {
+      "case": "session-model/output-overrun-stops-clock",
+      "diffs": [
+        "extra /expected/effects/invoke: expected=None actual=1"
+      ]
+    }
+  ]
 }
