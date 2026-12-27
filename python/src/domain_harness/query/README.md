@@ -119,6 +119,6 @@ Python 测试文件（`python/tests/query/` 含 `__init__.py` 作为包，辅助
 "$PY" -B -m pytest -q -p no:cacheprovider python
 ```
 
-测试树已随 PR #1985 的测试布局包化改造收敛：`python/` **整树一次收集**（exit 0、0 警告），当前 **4923** passed，其中 `python/validation/oracle/` **238** 项与 `python/tests/base/` **673** 项均已包含在内，无需分开运行。
+测试树已随 PR #1985 的测试布局包化改造收敛：`python/` **整树一次收集**（exit 0、0 警告）；`python/validation/oracle/` 恒为 **238** 项，均已包含在内，无需分开运行。整树项数随版本分支每次集成变化，以命令的实际输出为准，不在本 README 固定。
 
 参照敏感性的负向验证（在内存中临时 monkeypatch 候选，不修改源码文件，验证后立即恢复）：将 `_hypot2` 换成 `math.hypot` 会击中 5 条参照；用 Python 码点序替代 UTF-16 码元序排 `id` 击中 2 条；未截断时也输出 `truncationReason=None` 击中 13 条；`select` 用动态源长度循环击中 15 条；向量先查 `id` 再调 scope 击中 10 条；`topK` 截断误标为 `RESULT_LIMIT` 击中 32 条；图改为预先校验全部边击中 4 条；图在指定 `target` 时输出非目标中间路径击中 5 条。

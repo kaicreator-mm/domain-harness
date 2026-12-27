@@ -976,4 +976,91 @@ const addFamily = (name, cases) => families.push({ name, cases });
   addFamily('files-read-yaml', cases);
 }
 
+// round 7 追加（HYG3a-C，issue #1986 CTRL-OBS-7）：core 1.2 指令行的空白口径。JS 侧规则：
+// lexer.js:253-271 指令 token 的 source 从 '%' 到 dirEnd——行只按 '\n' 分（紧邻 '\n' 的 '\r' 从
+// 行尾去掉，孤 '\r' 在行内）、'# ' 须前邻 ' '/'\t' 才截断、行尾 ' '/'\t' 裁出 token；directives.js:63
+// `line.trim().split(/[ \t]+/)` 的 trim 用 ECMAScript 集合（White_Space ∪ LineTerminator，ES2024
+// §27.1.24：含 U+FEFF/U+2028/U+2029/Zs 类，不含 U+0085/U+200B），split 只认 ' '/'\t'。原 Python 侧
+// `raw.strip()`（含 U+0085、不含 U+FEFF）叠加 PyYAML 原生 scan_directive 的名字/值子扫描边界
+// （post-name 只认 '\0 \r\n\x85\u2028\u2029'）在 %YAML\t1.2、%TAG …:\u00A0、%YAML 1.2\uFEFF 与
+// %YAML 1.2\u0085 四类形态上与 TS 分歧（探针矩阵 111 例实测），Python 侧以 _CoreScanner
+// scan_directive 整行切片 + _ecma_trim 收敛。手工期望先于参照录制提交；本块追加在 scenarios
+// 末尾，既有 1,855 条记录的顺序与内容保持不变。每条期望的值均由 npm yaml@2.9.1 源码规则推导
+// （lexer.js / directives.js / composer.js / compose-collection.js），并与 TS 实际观察逐条核对一致。
+{
+  const note = (detail) => `standard-files.ts:96-104 ${detail}`;
+  const okDoc = okVal({ a: 1 });
+  const rows = [
+    // ---------- name/value 分隔与 trim 集合（ECMAScript：含 U+FEFF/LS/PS/Zs，不含 U+0085/U+200B） ----------
+    ['r7-directive-tab-between-yaml-ok', '%YAML\t1.2\n---\na: 1\n', okDoc, `lexer.js:253-271 整行切片 source='%YAML\\t1.2'（无 '#'、行尾无 ' '/'\\t'）；directives.js:63 split(/[ \\t]+/) 以 tab 分隔 name 与 value -> version '1.2'（:88-93）-> SUCCEEDED {"a":1}。`],
+    ['r7-directive-tab-between-tag-ok', '%TAG\t!e! tag:example.com,2000:\n---\na: 1\n', okDoc, `同上整行切片；directives.js:63 split 后 parts=['!e!','tag:example.com,2000:']，:69-80 两部分 -> handle 表直接覆盖（:78）-> SUCCEEDED {"a":1}。`],
+    ['r7-directive-feff-after-value-yaml-ok', '%YAML 1.2\uFEFF\n---\na: 1\n', okDoc, `U+FEFF（ZWNBSP）∈ ECMAScript trim 集（ES2024 §27.1.24）-> directives.js:63 裁掉 -> version '1.2' -> SUCCEEDED {"a":1}；Python str.strip() 缺省集不含 U+FEFF（HYG3a-C 收敛点）。`],
+    ['r7-directive-nbsp-after-value-yaml-ok', '%YAML 1.2\u00A0\n---\na: 1\n', okDoc, `U+00A0（NBSP，Zs 类）∈ trim 集 -> directives.js:63 裁掉 -> version '1.2' -> SUCCEEDED {"a":1}；PyYAML 原生扫描器 post-value 边界拒绝（探针实测），Python 侧已收敛。`],
+    ['r7-directive-ideospace-after-value-tag-ok', '%TAG !e! tag:example.com,2000:\u3000\n---\na: 1\n', okDoc, `U+3000（表意空格，Zs 类）∈ trim 集 -> prefix 'tag:example.com,2000:' 干净存表（directives.js:78）-> SUCCEEDED {"a":1}。`],
+    ['r7-directive-nel-after-value-yaml-fail', '%YAML 1.2\u0085\n---\na: 1\n', FAIL_INVALID, `U+0085（NEL，Cc 类）∉ White_Space 也非 LineTerminator（ES2024 §27.1.24）-> directives.js:63 trim 保留 -> parts=['1.2\\u0085'] -> 非 '1.1'/'1.2' 且 /^\\d+\\.\\d+$/（directives.js:91）不匹配 -> onError(6,'Unsupported YAML version…',isValid=false) error -> standard-files.ts:101 Unsafe YAML -> FAILED；lexer 行只按 '\\n' 分，U+0085 不截行。`],
+    ['r7-directive-zwnbsp-after-value-tag-ok', '%TAG !e! tag:example.com,2000:\u200B\n---\na: 1\n', okDoc, `U+200B（ZWSP）∉ trim 集 -> prefix 'tag:example.com,2000:\\u200B' 原样存表（directives.js:78 不校验 prefix 字符集）；文档未引用该 tag -> SUCCEEDED {"a":1}。`],
+    ['r7-directive-ls-after-value-yaml-ok', '%YAML 1.2\u2028\n---\na: 1\n', okDoc, `U+2028（LS）∈ LineTerminator -> directives.js:63 裁掉 -> version '1.2' -> SUCCEEDED {"a":1}；lexer 行只按 '\\n' 分（lexer.js:200-211），LS 不截行。`],
+    ['r7-directive-ps-after-value-tag-ok', '%TAG !e! tag:example.com,2000:\u2029\n---\na: 1\n', okDoc, `U+2029（PS）∈ LineTerminator -> 同上 -> prefix 干净存表 -> SUCCEEDED {"a":1}。`],
+    // ---------- '#' 截断规则（须前邻 ' '/'\t'，lexer.js:257-263）与行尾 ' '/'\t'（:265-270） ----------
+    ['r7-directive-feff-comment-yaml-ok', '%YAML 1.2\uFEFF # comment\n---\na: 1\n', okDoc, `'#' 前邻 ' '（lexer.js:258-263）-> dirEnd 截到 ' # comment' 之前 -> source='%YAML 1.2\\uFEFF' -> trim 裁 U+FEFF -> version '1.2' -> SUCCEEDED {"a":1}。`],
+    ['r7-directive-nel-comment-yaml-fail', '%YAML 1.2\u0085 # comment\n---\na: 1\n', FAIL_INVALID, `'#' 前邻 ' ' 截断后 source='%YAML 1.2\\u0085'（U+0085 非 ' '/'\\t'，lexer.js:265-270 不裁）-> trim 保留 -> version 非法（directives.js:88-93）-> FAILED。`],
+    ['r7-directive-hash-adjacent-nbsp-yaml-fail', '%YAML 1.2\u00A0# c\n---\na: 1\n', FAIL_INVALID, `'#' 前是 U+00A0（非 ' '/'\\t'）-> lexer.js:259-263 不截断、继续找下一个 '#'（无）-> source='%YAML 1.2\\u00A0# c'（行尾 'c' 非 ' '/'\\t' 不裁）-> split(/[ \\t]+/) parts=['1.2\\u00A0#','c'] -> %YAML 两部分 -> onError '%YAML directive should contain exactly one part'（directives.js:83-86）-> FAILED。`],
+    ['r7-directive-tab-eof-no-docstart-fail', '%YAML 1.2\t', FAIL_INVALID, `行尾 '\\t' 被 lexer.js:265-270 裁出 token -> version '1.2' 合法；但指令后无 '---' 即流尾 -> composer.js:214-216 end(forceDoc) 时 atDirectives -> onError 'MISSING_CHAR Missing directives-end indicator line' -> FAILED。`],
+    // ---------- tag 引用侧：trim 后 prefix 干净，失败来自未知 tag 而非指令行 ----------
+    ['r7-directive-tag-used-nbsp-prefix-fail', '%TAG !e! tag:example.com,2000:\u00A0\n---\n!e!x 1\n', FAIL_INVALID, `U+00A0 ∈ trim 集 -> prefix 'tag:example.com,2000:' 干净存表；'!e!x 1' 解析为 tag:example.com,2000:x，不在 schema.tags -> TAG_RESOLVE_FAILED warning（compose-collection.js:68-71）-> standard-files.ts:100 对 warnings 同样抛 Unsafe YAML -> FAILED（失败与指令行空白无关）。`],
+  ];
+  const cases = rows.map(([slug, text, outcome, detail]) => ({
+    case: `files/read-yaml/${slug}`,
+    input: [E(text)],
+    manual: M(note(detail), outcome),
+    run: (api, [src]) => api.readYaml(src),
+  }));
+  addFamily('files-read-yaml', cases);
+}
+
+// round 8 追加（HYG3a 第二轮 #1，PR #2006 Review/Validation 门禁事件）：指令行只能在「流首」
+// 或「显式 '...' 文档结束回到 'stream' 态之后」出现。TS 侧机制：lexer.js:245-278 parseStream 只在
+// 'stream' 态把行首 '%' 切成 directive token，:286-309 parseLineStart 无 '%' 分支、:292-307 的
+// '...' 分支回到 'stream' 态；隐式文档内或 '---' 之后的行首 '%' 走 parseDocument 的 plain scalar
+// 路径，compose 期被 compose/resolve-flow-scalar.js:43-68 plainValue 拒绝（:54 case '%'、:68
+// onError BAD_SCALAR_START "Plain value cannot start with directive indicator character %"），
+// 经 standard-files.ts:101 errors 非空收敛为 FAILED / DH_STD_FILE_INVALID。Python 侧原缺陷：
+// PyYAML check_directive（scanner.py:683-688）对任意列 0 '%' 返回 True，_build_ast 对第二个
+// DocumentStartEvent 直接 break（:1002-1003 只取首个文档）——内容后的 '%YAML/%TAG' 行被当作下一
+// 文档指令放行；修复为 _CoreScanner.check_directive 位置门禁（'---' 重开为 False、显式 '...'
+// 重开为 True；块标量/注释里的 '%' 行不经 token 分发，不受影响）。手工期望先于参照录制提交；
+// 本块追加在 scenarios 末尾，既有 1,869 条记录的顺序与内容保持不变。每条期望的值均由 npm
+// yaml@2.9.1 源码规则推导（lexer.js / resolve-flow-scalar.js / composer.js）并与 TS 实际观察
+// （含 15 例 directive-after-content 矩阵）逐条核对一致。
+{
+  const note = (detail) => `standard-files.ts:96-104 ${detail}`;
+  const okDoc = okVal({ a: 1 });
+  const rows = [
+    // ---------- 分歧修复侧：内容之后出现指令行，TS 拒绝（修复前 Python 放行） ----------
+    ['r8-dac-content-then-yaml', 'a: 1\n%YAML 1.2\n---\nb: 2\n', FAIL_INVALID, `隐式文档内行首 '%' 不是指令：lexer.js parseStream（:245-278）只在 'stream' 态切 directive token，内容后的 '%YAML 1.2' 行走 parseDocument 的 plain scalar 路径 -> resolve-flow-scalar.js:43-68 plainValue :54 case '%' -> :68 onError BAD_SCALAR_START（另有 parser 层 MISSING_CHAR）-> standard-files.ts:101 errors 非空 -> FAILED。`],
+    ['r8-dac-content-then-tag', 'a: 1\n%TAG !e! tag:example.com,2000:\n---\nb: 2\n', FAIL_INVALID, `同上：'%TAG' 行在文档内容之后同为 plain scalar 起点 -> BAD_SCALAR_START（resolve-flow-scalar.js:54/:68）-> FAILED。`],
+    ['r8-dac-content-then-yaml-tab', 'a: 1\n%YAML\t1.2\n---\nb: 2\n', FAIL_INVALID, `同上；tab 分隔的指令样行在内容之后仍走 plain scalar -> BAD_SCALAR_START -> FAILED。`],
+    ['r8-dac-blank-line-then-yaml', 'a: 1\n\n%YAML 1.2\n---\nb: 2\n', FAIL_INVALID, `空行不重开指令位置（lexer 'stream' 态只在流首与显式 '...' 之后恢复）-> 同 BAD_SCALAR_START -> FAILED。`],
+    ['r8-dac-dots-merged-scalar', 'a: 1 ...\n%YAML 1.2\n---\nb: 2\n', FAIL_INVALID, `plain scalar '1 ...' 之后（无显式 '...' 文档结束）的 '%YAML 1.2' 行仍非指令位置 -> BAD_SCALAR_START -> FAILED（标量本身 '1 ...' 合法，失败来自指令样行）。`],
+    // ---------- 对照侧：TS 成功，修复后必须保持成功（防「修过头」） ----------
+    ['r8-cons-explicit-doc-end', '---\na: 1\n...\n%YAML 1.2\n---\nb: 2\n', okDoc, `显式 '...'（lexer.js:292-307）回到 'stream' 态 -> 行首 '%' 合法指令（parseStream :253-271 切片）-> 指令合法、第二文档被 parseDocument 单文档语义忽略 -> SUCCEEDED {"a":1}。`],
+    ['r8-cons-block-scalar', 'a: |\n  %YAML 1.2\n', okVal({ a: '%YAML 1.2\n' }), `块标量内容由 fetch_literal 的 scan_block_scalar 消费，不经过行首指示符分发，'%' 行是数据 -> SUCCEEDED {"a":"%YAML 1.2\\n"}。`],
+    ['r8-cons-comment', 'a: 1\n# %YAML 1.2\n', okDoc, `'%YAML 1.2' 在 '# ' 注释内（lexer 注释 token）-> 不是指令也不是 plain scalar 起点 -> SUCCEEDED {"a":1}。`],
+    ['r8-cons-multidoc-no-directive', 'a: 1\n---\nb: 2\n', okDoc, `多文档无指令：parseDocument 只返回首个文档 -> SUCCEEDED {"a":1}。`],
+    ['r8-cons-stream-start-multidoc', '%YAML 1.2\n---\na: 1\n---\nb: 2\n', okDoc, `流首指令合法（directives.js:63 口径）-> parseDocument 首文档语义 -> SUCCEEDED {"a":1}。`],
+    // ---------- 失败侧对照：锁住「不放行」且与 TS 失败原因一致 ----------
+    ['r8-cons-no-docstart-after', 'a: 1\n%YAML 1.2\n', FAIL_INVALID, `指令行无后续 '---'：TS 同为 BAD_SCALAR_START（内容后 '%' 非 plain scalar 起点，resolve-flow-scalar.js:54/:68）-> FAILED。`],
+    ['r8-cons-unknown-after-content', 'a: 1\n%FOO bar\n---\nb: 2\n', FAIL_INVALID, `内容后的未知指令样行：TS 仍是 BAD_SCALAR_START（'%'-行根本没进 Directives.add）-> FAILED。`],
+    ['r8-cons-inline-percent', 'a: %x\n', FAIL_INVALID, `plain scalar 值不能以 '%' 开头（保留指示符）：resolve-flow-scalar.js:54/:68 BAD_SCALAR_START（值位置，line 1 col 4）-> FAILED。`],
+    ['r8-edge-docstart-resets', '%YAML 1.2\n---\n%TAG !e! tag:example.com,2000:\n---\na: 1\n', FAIL_INVALID, `'---'（doc-start）之后指令位置不重开：'%' 行是文档值位置的 plain scalar -> BAD_SCALAR_START -> FAILED（显式 '...' 才重开）。`],
+  ];
+  const cases = rows.map(([slug, text, outcome, detail]) => ({
+    case: `files/read-yaml/${slug}`,
+    input: [E(text)],
+    manual: M(note(detail), outcome),
+    run: (api, [src]) => api.readYaml(src),
+  }));
+  addFamily('files-read-yaml', cases);
+}
+
 export const scenarios = families;

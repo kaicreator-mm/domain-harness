@@ -120,7 +120,13 @@ def _distance(a: list[float], b: list[float], metric: str) -> float:
 
 
 def _compare_match(left: tuple[str, Any, float, int], right: tuple[str, Any, float, int]) -> int:
-    """对应 ``left.distance - right.distance || (id 按 JS UTF-16 比较) || (sourceIndex 差)``。"""
+    """对应 ``left.distance - right.distance || (id 按 JS UTF-16 比较) || (sourceIndex 差)``。
+
+    前提（RV-B03-1）：JS 比较器在距离差为 NaN 时 ``NaN || …`` 会落到 id 比较，而 Python 的
+    ``diff != 0.0`` 对 NaN 会走 ±1 分支——该分歧不可达：进入 matches 的 distance 都已保证有限
+    （L2 在 ``:111-112``、COSINE 的 similarity 在 ``:117-118`` 经 ``VECTOR_OVERFLOW`` 拒绝非有限值，
+    clamp 后结果仍有限）。
+    """
     diff = left[2] - right[2]
     if diff != 0.0:
         return -1 if diff < 0.0 else 1

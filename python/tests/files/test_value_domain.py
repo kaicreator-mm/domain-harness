@@ -203,3 +203,66 @@ def test_readers_reusable_and_stateless() -> None:
         assert yr.read("i: %d\n" % i) == ok({"i": float(i)})
         assert jr.write(i) == ok(f"{i}\n")
         assert yr.write("中") == ok("中\n")
+
+
+def test_yaml_directive_line_whitespace_matches_ecmascript_trim() -> None:
+    """HYG3a-C（#1986 CTRL-OBS-7）：指令行的空白口径与 JS 对齐。
+
+    JS 规则：lexer.js:253-271 指令 token 的 source 从 '%' 到 dirEnd（'# ' 须前邻 ' '/'\t' 才截断、
+    行尾 ' '/'\t' 裁出、行只按 '\n' 分）；directives.js:63 ``line.trim().split(/[ \t]+/)`` 的 trim
+    用 ECMAScript 集合（White_Space ∪ LineTerminator：含 U+FEFF/U+2028/U+2029/Zs 类，不含
+    U+0085/U+200B）。原 ``raw.strip()``（含 U+0085、不含 U+FEFF）叠加 PyYAML 原生 scan_directive
+    的名字/值子扫描边界（post-name 只认 ``'\0 \r\n\x85\u2028\u2029'``）在四类形态上与 TS 分歧
+    （探针矩阵 111 例两端实测一致后收敛，变异自证见模块 README）。
+    """
+    doc = "\n---\na: 1\n"
+    ok_doc = ok({"a": 1.0})
+    # tab 作 name/value 分隔（TS split(/[ \t]+/) 接受；PyYAML 原生 post-name 边界拒绝 tab）
+    assert read_yaml("%YAML\t1.2" + doc) == ok_doc
+    assert read_yaml("%TAG\t!e! tag:example.com,2000:" + doc) == ok_doc
+    # ECMAScript trim 集合内的字符（U+FEFF/Zs/LS/PS）在值末尾被裁掉 -> 正常解析
+    for ch in ("\uFEFF", "\u00A0", "\u3000", "\u1680", "\u2003", "\u202F", "\u205F", "\u2028", "\u2029"):
+        assert read_yaml(f"%YAML 1.2{ch}{doc}") == ok_doc, repr(ch)
+        assert read_yaml(f"%TAG !e! tag:example.com,2000:{ch}{doc}") == ok_doc, repr(ch)
+    # U+0085（NEL）：Python str.strip() 会裁、PyYAML 当行断，JS trim 集不含 -> version 非法
+    assert read_yaml("%YAML 1.2\u0085" + doc) == FAIL_INVALID
+    assert read_yaml("%YAML 1.2\u0085 # comment" + doc) == FAIL_INVALID
+    # U+200B 两端都不算空白：%TAG prefix 原样存表（directives.js:78 不校验），文档未引用仍成功
+    assert read_yaml("%TAG !e! tag:example.com,2000:\u200B" + doc) == ok_doc
+    # '#' 须前邻 ' '/'\t'：前邻 U+00A0 则注释不截断 -> %YAML 出现两部分 -> 拒绝
+    assert read_yaml("%YAML 1.2\u00A0# c" + doc) == FAIL_INVALID
+    # 指令行行尾 tab 被 lexer dirEnd 裁出 token；指令后无 '---' 即流尾 -> MISSING_CHAR
+    assert read_yaml("%YAML 1.2\t") == FAIL_INVALID
+    # 指令行引用侧不变：prefix 干净后未知 tag 仍按 TAG_RESOLVE_FAILED 拒绝
+    assert read_yaml("%TAG !e! tag:example.com,2000:\u00A0\n---\n!e!x 1\n") == FAIL_INVALID
+
+
+def test_yaml_directive_line_only_before_content_or_after_doc_end() -> None:
+    """round 8（HYG3a 第二轮 #1）：指令行只在「流首」或「显式 '...' 之后」合法。
+
+    TS：lexer.js:245-278 parseStream 只在 'stream' 态把行首 '%' 切成 directive token；
+    parseLineStart（:286-309）的 '...' 分支（:292-307）回到 'stream' 态，'---' 不重开；
+    隐式文档内或 '---' 之后的行首 '%' 是 plain scalar 起点，被
+    resolve-flow-scalar.js:43-68 plainValue 拒绝（:54 case '%'、:68 onError BAD_SCALAR_START）。
+    Python 原缺陷：PyYAML check_directive（scanner.py:683-688）对任意列 0 '%' 返回 True，
+    _build_ast 对第二个 DocumentStartEvent break（:1002-1003）——内容后的 '%YAML/%TAG' 行被当作
+    下一文档指令放行（15 例 directive-after-content 矩阵 5 例分歧）。修复为
+    _CoreScanner.check_directive 位置门禁；块标量与注释里的 '%' 行不经 token 分发，不受影响。
+    """
+    ok_doc = ok({"a": 1.0})
+    # 分歧修复侧：内容之后出现指令行 -> FAILED（TS BAD_SCALAR_START）
+    assert read_yaml("a: 1\n%YAML 1.2\n---\nb: 2\n") == FAIL_INVALID
+    assert read_yaml("a: 1\n%TAG !e! tag:example.com,2000:\n---\nb: 2\n") == FAIL_INVALID
+    assert read_yaml("a: 1\n\n%YAML 1.2\n---\nb: 2\n") == FAIL_INVALID
+    assert read_yaml("a: 1\n%YAML\t1.2\n---\nb: 2\n") == FAIL_INVALID
+    assert read_yaml("a: 1 ...\n%YAML 1.2\n---\nb: 2\n") == FAIL_INVALID
+    # 对照侧：显式 '...' 之后指令重新合法；块标量与注释里的 '%' 行是数据/注释
+    assert read_yaml("---\na: 1\n...\n%YAML 1.2\n---\nb: 2\n") == ok_doc
+    assert read_yaml("a: |\n  %YAML 1.2\n") == ok({"a": "%YAML 1.2\n"})
+    assert read_yaml("a: 1\n# %YAML 1.2\n") == ok_doc
+    # 多文档无指令 / 流首指令 + 多文档：parseDocument 首文档语义
+    assert read_yaml("a: 1\n---\nb: 2\n") == ok_doc
+    assert read_yaml("%YAML 1.2\n---\na: 1\n---\nb: 2\n") == ok_doc
+    # 失败侧对照：'---' 不重开指令位置；plain scalar 值不能以 '%' 开头
+    assert read_yaml("%YAML 1.2\n---\n%TAG !e! tag:example.com,2000:\n---\na: 1\n") == FAIL_INVALID
+    assert read_yaml("a: %x\n") == FAIL_INVALID
