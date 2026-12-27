@@ -152,7 +152,8 @@ def test_every_note_carries_source_line_basis_and_corrections_marked() -> None:
 
     live = json.loads(MANUAL_PATH.read_text(encoding="utf-8"))
     corrections = [case for case, entry in live.items() if "CORRECTION:" in entry.get("note", "")]
-    assert len(corrections) == 26
+    # 26 条来自第一轮的 outcome 投影形状修正；1 条来自第二轮 twice note 机制归因更正。
+    assert len(corrections) == 27
     basis = re.compile(r"workflow-[a-z-]+\.ts:[0-9]|managed-runtime\.ts:[0-9]|scenarios\.mjs:[0-9]")
     missing = [case for case, entry in live.items() if not basis.search(entry.get("note", ""))]
     assert missing == [], f"notes without file:line basis: {missing}"
