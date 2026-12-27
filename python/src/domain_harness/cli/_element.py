@@ -226,7 +226,7 @@ class _Execution:
             return
         # exit_code != 0 分支不可达（VAL-B06-2）：exited 只在 _watch_exit（:203，随后同步分流——
         # 非零退出经 :210-212 stop(label)、stopping 路径经 :208 finish）与 _on_grace_timeout
-        # （:318，置位后立即 finish(stopping)）置位；二者都已结算，被上面的守卫拦截——
+        # （:322，置位后立即 finish(stopping)）置位；二者都已结算，被上面的守卫拦截——
         # 能到这里 exit_code 必为 0。
         if self.stdout_done and self.stderr_done:
             self.finish(None if self.exit_code == 0 else f"CLI_EXIT_{self.exit_code}")

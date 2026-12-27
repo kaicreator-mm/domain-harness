@@ -245,7 +245,7 @@ def test_yaml_directive_line_only_before_content_or_after_doc_end() -> None:
     隐式文档内或 '---' 之后的行首 '%' 是 plain scalar 起点，被
     resolve-flow-scalar.js:43-68 plainValue 拒绝（:54 case '%'、:68 onError BAD_SCALAR_START）。
     Python 原缺陷：PyYAML check_directive（scanner.py:683-688）对任意列 0 '%' 返回 True，
-    _build_ast 对第二个 DocumentStartEvent break（:968-970）——内容后的 '%YAML/%TAG' 行被当作
+    _build_ast 对第二个 DocumentStartEvent break（:1002-1003）——内容后的 '%YAML/%TAG' 行被当作
     下一文档指令放行（15 例 directive-after-content 矩阵 5 例分歧）。修复为
     _CoreScanner.check_directive 位置门禁；块标量与注释里的 '%' 行不经 token 分发，不受影响。
     """

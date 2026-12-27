@@ -1026,7 +1026,7 @@ const addFamily = (name, cases) => families.push({ name, cases });
 // onError BAD_SCALAR_START "Plain value cannot start with directive indicator character %"），
 // 经 standard-files.ts:101 errors 非空收敛为 FAILED / DH_STD_FILE_INVALID。Python 侧原缺陷：
 // PyYAML check_directive（scanner.py:683-688）对任意列 0 '%' 返回 True，_build_ast 对第二个
-// DocumentStartEvent 直接 break（:968-970 只取首个文档）——内容后的 '%YAML/%TAG' 行被当作下一
+// DocumentStartEvent 直接 break（:1002-1003 只取首个文档）——内容后的 '%YAML/%TAG' 行被当作下一
 // 文档指令放行；修复为 _CoreScanner.check_directive 位置门禁（'---' 重开为 False、显式 '...'
 // 重开为 True；块标量/注释里的 '%' 行不经 token 分发，不受影响）。手工期望先于参照录制提交；
 // 本块追加在 scenarios 末尾，既有 1,869 条记录的顺序与内容保持不变。每条期望的值均由 npm

@@ -283,7 +283,7 @@ class _CoreScanner(yaml.scanner.Scanner):
         ``BAD_SCALAR_START`` "Plain value cannot start with directive indicator character %"），
         经 ``standard-files.ts:101`` errors 非空收敛为 FAILED / DH_STD_FILE_INVALID。
         PyYAML 原生 ``check_directive``（scanner.py:683-688）对任意列 0 '%' 返回 True，而
-        ``_build_ast`` 对第二个 DocumentStartEvent 直接 break（:968-970，只取首个文档）——
+        ``_build_ast`` 对第二个 DocumentStartEvent 直接 break（:1002-1003，只取首个文档）——
         内容后的 '%YAML/%TAG' 行因此被当作下一文档的指令而放行。此处关闭指令分发后，
         '%' 落入 check_plain 的保留字符拒绝（"found character '%' that cannot start any
         token"），与 TS 同为「指令样行不能出现在文档中间」的失败。块标量与注释里的 '%'
