@@ -2,7 +2,12 @@
 from __future__ import annotations
 
 import inspect
+import json
+import os
+import subprocess
+import sys
 import typing
+from pathlib import Path
 
 import pytest
 from dh_oracle.inventory import (
@@ -17,7 +22,7 @@ import domain_harness.base as base
 import domain_harness.cli as cli_module
 from domain_harness.cli import CliAbortSignal, CliElement, CliRunOptions
 
-from .helpers import API_TSV_PATH, ORACLE_INVENTORY_PATH
+from .helpers import API_TSV_PATH, ORACLE_INVENTORY_PATH, PYTHON_DIR
 
 B06_TS_NAMES = {"CliElement", "CliRunOptions"}
 
@@ -185,9 +190,46 @@ def test_abort_signal_protocol_and_documented_interface() -> None:
         assert token in doc, f"module docstring must document signal interface token {token!r}"
 
 
-def test_importing_cli_submodule_does_not_touch_root_public_surface() -> None:
+def test_importing_cli_submodule_does_not_touch_root_public_surface(tmp_path: Path) -> None:
+    """导入 ``domain_harness.cli`` 只在根包绑定 ``cli`` 属性，不重导出任何 B06 公开名字。
+
+    断言不依赖「当前有哪些兄弟模块」：同一 pytest 进程里，其它测试导入的兄弟子模块会把
+    各自属性挂到根包对象上，写死根包公开面名单会随集成进度失效；因此重导出检查只针对
+    B06 自己的公开名字，「只绑定子模块属性」改用干净子解释器做导入前后快照——pytest
+    进程里 ``domain_harness.cli`` 早已被导入，进程内再导入不会重新绑定任何属性，断言会空转。
+    """
     import domain_harness
 
     public = [n for n in dir(domain_harness) if not n.startswith("_")]
-    assert set(public) <= {"base", "cli"}  # importing submodule binds attribute only, exports nothing new
-    assert not hasattr(domain_harness, "CliElement")
+    for name in ("CliElement", "CliRunOptions", "CliError", "CliAbortSignal"):
+        assert name not in public, f"root package must not re-export {name}"
+
+    src_dir = PYTHON_DIR / "src"
+    probe = (
+        "import json, sys\n"
+        "import domain_harness\n"
+        "before = set(dir(domain_harness))\n"
+        "all_before = getattr(domain_harness, '__all__', None)\n"
+        "import domain_harness.cli\n"
+        "after = set(dir(domain_harness))\n"
+        "all_after = getattr(domain_harness, '__all__', None)\n"
+        "names = {'CliElement', 'CliRunOptions', 'CliError', 'CliAbortSignal'}\n"
+        "print(json.dumps({'new': sorted(after - before),"
+        " 'b06_before': sorted(before & names),"
+        " 'b06_after': sorted(after & names),"
+        " 'all_before': all_before, 'all_after': all_after}, sort_keys=True))\n"
+    )
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(src_dir)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    proc = subprocess.run(
+        [sys.executable, "-B", "-c", probe],
+        cwd=str(tmp_path), env=env, capture_output=True, text=True, timeout=60,
+    )
+    assert proc.returncode == 0, proc.stderr
+    payload = json.loads(proc.stdout)
+    # 干净解释器里兄弟能力模块从未被导入；导入 cli 新增的根包属性只能是 cli 本身及其
+    # 树内依赖 base（cli/__init__ 导入 domain_harness.base），任何其它属性都属越界。
+    assert set(payload["new"]) <= {"base", "cli"}, f"unexpected root attributes: {payload['new']!r}"
+    assert payload["b06_before"] == [] and payload["b06_after"] == []
+    assert payload["all_before"] == payload["all_after"]
