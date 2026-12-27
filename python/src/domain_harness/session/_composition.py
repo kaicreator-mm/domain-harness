@@ -32,6 +32,19 @@ from ._runtime import (
     EVENT_SCAN_WORK,
 )
 
+# ECMAScript String.prototype.trim() 的空白集合（WhiteSpace + LineTerminator，ES2024 §27.1.24）。
+# 与 Python str.strip() 缺省集合不同：JS 额外裁 U+FEFF，不去 U+0085 与 U+001C–U+001F。
+# 模块私有先例：database/_util.py 的 JS_TRIM_CHARS、decision/_js.py 的 _JS_TRIM_CHARS。
+_JS_TRIM_CHARS = (
+    "\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
+    "\u2028\u2029\u202f\u205f\u3000\ufeff"
+)
+
+
+def _js_trim(value: str) -> str:
+    """ECMAScript ``String.prototype.trim()``；集合必须显式给出，不能用缺省 ``str.strip()``。"""
+    return value.strip(_JS_TRIM_CHARS)
+
 __all__ = [
     "AttachedActorScope",
     "AttachedInteractionScope",
@@ -596,7 +609,10 @@ async def managed_model_call(
         or re.fullmatch(r"[a-zA-Z0-9_.:-]{1,128}", key) is None
         or kind not in ("initial", "continue", "retry", "fallback")
         or not isinstance(reason, str)
-        or not reason.strip()
+        # TS `!reason.trim()`（composition.ts:345）用 ECMAScript 空白集合，不是 Python
+        # str.strip() 缺省集合：JS 裁 U+FEFF、不去 U+0085/U+001C–U+001F（RV2-W02-6）。
+        or not _js_trim(reason)
+        # TS Buffer.byteLength(reason) 量未裁剪原串的 UTF-8 字节。
         or len(reason.encode("utf-8")) > 1024
         or not is_safe_integer(output) or output < 1
         or output > profile["limits"]["maxOutputTokens"]
