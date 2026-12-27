@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable
 
 from domain_harness.base import UNDEFINED, is_safe_integer
+from domain_harness.base._numbers import js_number_to_string
 from domain_harness.base._sentinel import is_undefined
 from domain_harness.base._utf import json_quote, utf8_byte_length
 from domain_harness.decision import EvidenceObservation, resolve_evidence
@@ -123,8 +124,58 @@ def redact(value: Any) -> dict:
     return {"status": value["status"], "reason": {"code": NON_SUCCESS_CODE, "message": NON_SUCCESS_MESSAGE}}
 
 
+def _js_key_to_string(key: Any) -> str:
+    """JS ``ToString(own property key)``（RV-M01-2）：字符串原样；``True``/``False``/``None``
+    → ``"true"``/``"false"``/``"null"``；数值键按 binary64 的 ``Number::toString(10)``
+    （``2.0`` → ``"2"``、``2**53+1`` → ``"9007199254740992"``）。其余类型回退 ``str(key)``。"""
+    if isinstance(key, str):
+        return key
+    if key is True:
+        return "true"
+    if key is False:
+        return "false"
+    if key is None:
+        return "null"
+    if isinstance(key, (int, float)):
+        return js_number_to_string(key)
+    return str(key)
+
+
+def _is_js_array_index(key: str) -> bool:
+    """规范数组索引字符串：``"0"`` 或无前导零的 ASCII 十进制且 ≤ 4294967294（ES §6.1.7.1）。"""
+    if not (key.isascii() and key.isdigit()):
+        return False
+    if len(key) > 1 and key[0] == "0":
+        return False
+    return int(key) <= 4294967294
+
+
+def _json_object(entries: list[tuple[Any, Any]]) -> str:
+    """对象序列化（RV-M01-2）：键先按 ``_js_key_to_string`` 字符串化；ToString 后重名的键
+    只保留**后写入**的值（属性位置仍是首次创建处）；规范数组索引键升序在前，其余键按
+    插入序——与 JS ``JSON.stringify`` 的 OwnPropertyKeys 排序逐字一致。"""
+    by_key: dict[str, Any] = {}
+    order: list[str] = []
+    for k, v in entries:
+        key = _js_key_to_string(k)
+        if key in by_key:
+            by_key[key] = v
+        else:
+            by_key[key] = v
+            order.append(key)
+    indices = sorted((k for k in order if _is_js_array_index(k)), key=lambda k: int(k))
+    ordered = indices + [k for k in order if not _is_js_array_index(k)]
+    return "{" + ",".join(json_quote(k) + ":" + json_stringify(by_key[k]) for k in ordered) + "}"
+
+
 def json_stringify(value: Any) -> str:
-    """紧凑 JS ``JSON.stringify`` 等价物（观察元数据均为 JSON 值；字符串走 ``json_quote``）。"""
+    """紧凑 JS ``JSON.stringify`` 等价物（观察元数据均为 JSON 值；字符串走 ``json_quote``）。
+
+    RV-M01-2 口径：数字一律经 ``base._numbers.js_number_to_string``（ECMAScript
+    ``Number::toString(10)``，``1e-7`` 而非 ``1e-07``）；JS number 是 binary64，超出安全整数
+    范围的 int 先按 binary64 舍入再输出、溢出到 ±Infinity 按 JSON 规则为 ``null``；
+    对象键走 ``_json_object`` 的键序/键名/重名规则。非有限数仍为 ``null``。
+    """
     if value is None:
         return "null"
     if value is True:
@@ -134,18 +185,25 @@ def json_stringify(value: Any) -> str:
     if isinstance(value, str):
         return json_quote(value)
     if isinstance(value, int):
+        if not is_safe_integer(value):
+            # JS number 是 binary64：先按 binary64 舍入（溢出到 ±Infinity → null）再输出。
+            try:
+                rounded = float(value)
+            except OverflowError:
+                return "null"
+            if not math.isfinite(rounded):
+                return "null"
+            return js_number_to_string(rounded)
         return str(value)
     if isinstance(value, float):
         # JS JSON.stringify：NaN 与 ±Infinity 一律为 null（含嵌套位置）。
         if not math.isfinite(value):
             return "null"
-        if value == int(value) and abs(value) < 1e21:
-            return str(int(value))
-        return repr(value)
+        return js_number_to_string(value)
     if isinstance(value, list):
         return "[" + ",".join(json_stringify(item) for item in value) + "]"
     if isinstance(value, dict):
-        return "{" + ",".join(json_stringify(str(k)) + ":" + json_stringify(v) for k, v in value.items()) + "}"
+        return _json_object(list(value.items()))
     return "null"
 
 

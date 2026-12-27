@@ -14,12 +14,13 @@ from typing import Any, Callable
 
 from domain_harness.base import UNDEFINED, is_safe_integer
 from domain_harness.base._sentinel import is_undefined
-from domain_harness.base._utf import json_quote, utf8_byte_length
+from domain_harness.base._utf import utf8_byte_length
 from domain_harness.decision import resolve_evidence
 
 from ._resource import EVENT_SCAN_WORK, frame_scan_work, knowledge_scan_work, lease_scan_work, valid as valid_limit
 from ._runtime import (
     FixedNodeChargeSpec,
+    _json_object,
     ManagedRuntime,
     ManagedScope,
     ScopeFrames,
@@ -487,11 +488,8 @@ async def execute_node(
                     "revision": evidence["source"]["revision"],
                     "status": item["status"],
                 }
-                source_bytes += _string_bytes(
-                    "{"
-                    + ",".join(json_quote(k) + ":" + json_stringify(v) for k, v in source.items())
-                    + "}"
-                ) + 1
+                # 与 json_stringify 同一条对象口径（RV-M01-2）：键序/键名/重名规则一致。
+                source_bytes += _string_bytes(_json_object(list(source.items()))) + 1
                 if source_bytes > 65536 - 2048:
                     raise RuntimeError("WORKFLOW_SOURCE_LIMIT")
                 projected_sources.append(source)
