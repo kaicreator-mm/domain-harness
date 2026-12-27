@@ -20,8 +20,9 @@
 python -m pytest -q python/tests/session/
 ```
 
-实测（3.13.12，Windows）：`python/tests/session/` 408 passed、0 警告、约 5s；
-`python/validation/oracle/` 238 passed；整树一次收集 5331 passed、0 警告。
+实测（3.13.12，Windows）：`python/tests/session/` 435 passed、0 警告、约 5s；
+`python/validation/oracle/` 238 passed；整树一次收集 5358 passed、0 警告（版本分支
+a9592cd8 的 5274 + 累计净增 84）。
 
 ## TS 参照与手工期望交叉核对
 
