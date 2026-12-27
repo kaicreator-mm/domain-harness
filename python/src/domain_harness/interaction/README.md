@@ -69,13 +69,16 @@
     `label`/prefill `source`/响应 `text` 的非空校验）；
   - `_clarification.py` 预填 `source` 校验（`standard-clarification.ts:90`）。
   边界：U+FEFF-only 字符串 TS 判空；U+0085 / U+001C–001F-only TS 不去 → 非空——
-  `test_semantics.py::test_str_uses_ecmascript_trim_character_set` 用这四类边界钉住，
-  改回 `str.strip()` 即失败。
+  `test_semantics.py::test_str_uses_ecmascript_trim_character_set` 用这四类边界钉住
+  （含预填 `source` 同口径的正反例），改回 `str.strip()` 即失败。
 - TS `.length` 是 UTF-16 码元数：字段值长度界（`_protocol.py` `_value_matches` 的
   `minLength`/`maxLength`，`interaction-protocol.ts:141-143`）使用
   `domain_harness.base._utf.utf16_length`，非 BMP 字符（如 emoji）按 2 个码元计量；
-  `test_semantics.py::test_value_matches_counts_utf16_units_not_code_points` 钉住，
+  `test_semantics.py::test_value_matches_counts_utf16_units_not_code_points` 钉住
+  （emoji 2 码元过 minLength 2、`a` + emoji + `bc` = 5 码元超 maxLength 4），
   改回 `len()` 即失败。UTF-8 字节口径（65536 上限）仍用 `utf8_byte_length`。
+  参照侧同口径边界由 6 条 `protocol-boundary/*utf16*`/`*bom*`/`*nel*`/`*separator*`
+  与 1 条 `clarification-fields/prefill-source-bom-only-failed` 记录覆盖（见下节）。
 
 ## 冻结约定
 
@@ -107,17 +110,42 @@ TS 的 `Object.freeze`（对象）/冻结数组在 Python 表达为 `MappingProx
 
 ## 参照与手工期望交叉核对
 
-- 参照：`python/tests/interaction/reference/ts-record-{a,b}.jsonl`（210 条，a/b 逐字节一致，
-  SHA-256 `1f97ed1b6fe473c49d27b69825257cdb7111f5b5b2417a25a68bf48a18512497`；TS 基线
-  `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5`）。
-  - 预备草稿首录（手工期望先于录制）：`python/tests/interaction/` 场景 + 手工期望提交
-    `cb36f226`，参照提交 `5446c5d5`（正式工位重录与草稿 `cmp` 逐字节相同）。
-  - 勘误补录（`.trim()`/`.length` 口径四类边界进参照，手工期望先于录制）：提交
-    `trim-boundary` 场景/手工期望提交 SHA 与参照提交 SHA 见 `git log`（`I02 trim/utf16 boundaries`
-    与 `I02 re-record ...`）。
-- 手工期望：`python/tests/interaction/manual/expectations.json`（210 + 5 条，逐条 `note`
+- 参照（终版）：`python/tests/interaction/reference/ts-record-{a,b}.jsonl`——**217 条、5 族**
+  （`protocol-boundary` 77、`clarification-fields` 60、`clarification-validate` 18、
+  `interaction-submit` 40、`interactive-recognition` 22），a/b 逐字节一致，SHA-256
+  `0bdf3cb2e0d8f84b10a3deec620bbd77635642adf4f40157a367cbba21398f0e`；TS 基线
+  `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5`。两次录制均有手工期望先于录制的提交：
+  - **首录（210 条）**：A `cb36f226`（场景 + 初版手工期望 210 条，不含 `reference/`）→
+    B `5446c5d5`（首录 210 条，零不符；与预备草稿参照 `cmp` 逐字节相同，
+    草稿 SHA `1f97ed1b6fe473c49d27b69825257cdb7111f5b5b2417a25a68bf48a18512497`）。
+  - **勘误补录（+7 条 → 217 条）**：A′ `5e09b145`（+7 条场景与初版期望：6 条
+    `protocol-boundary` 的 trim/UTF-16 边界 + 1 条 `clarification-fields/prefill-source-bom-only-failed`，
+    先于录制）→ B′ `919ce1e8`（217 条，零不符，`0bdf3cb2…`；原 210 条按 id 逐条逐字节相同、
+    相对顺序不变，7 条新记录插在各自族内）。
+- 手工期望：`python/tests/interaction/manual/expectations.json`（210 + 7 = 217 条，逐条 `note`
   带源码行号），活文件 ↔ 记录内嵌 `manual` 的精确交叉核对与四种负例自证见
   `test_reference_integrity.py`。
-- 验证入口：`python -m pytest -q python/tests/interaction/`；任务实测 277 + 5 = 282 passed、
-  0 警告；oracle `python -m pytest -q python/validation/oracle/` 238 passed；整树一次收集
-  （含 3.12 复跑）数字见提交后汇报。
+- 验证入口：`python -m pytest -q python/tests/interaction/`——3.13 与 3.12 均
+  **286 passed、0 警告**（`--collect-only` 按文件：`test_reference.py` 222、
+  `test_reference_integrity.py` 12、`test_surface.py` 18、`test_semantics.py` 25、
+  `test_typing.py` 9）；oracle `python -m pytest -q python/validation/oracle/`
+  **238 passed、0 警告**；整树一次收集 3.13 与 3.12 均 **5560 passed、0 警告**
+  （5274 + 286；3.12 venv 需 `build` + `hatchling>=1.27` 才能跑整树 wheel 测试）。
+
+## 变异自证（改坏实现 → 失败的测试，实测）
+
+| 变异 | 捕获用例（举例） |
+|---|---|
+| M1 `make_prompt` 漏 submitOnly 必填空选项拒绝 | `test_interaction_matches_ts_reference[protocol-boundary/make-prompt-required-choice-zero-options-submit-only]`、`[interaction-submit/unsatisfiable-submit-only-rejected-before-wait]` 等 4 |
+| M2 `map_clarification_response` 漏恒等比较 | `[clarification-validate/identity-copy-failed]`、`test_map_clarification_response_identity_and_binding_guards` |
+| M3 `submit` 漏终态检查 | `test_duplicate_submit_two_forms_and_response_snapshot_isolation`、`test_second_run_already_run_and_stale_scope_denied` |
+| M6 `#runScope` 漏 UNJOINED 检查 | `[interaction-submit/concurrent-resolve-unjoined]`、`test_concurrent_resolve_is_denied_and_unjoined_work_never_fakes_complete` |
+| M7 非 COMPLETE 交给 handle | `[interactive-recognition/decide-non-complete-passthrough]`、`[interactive-recognition/binding-failed-tampered-accessor]` 等 3 |
+| M9 prefill 不走 unknown+单提案路径 | `[clarification-fields/prefill-from-single-proposal]`、`[clarification-fields/prefill-async-function-rejected]` 等 9 |
+| M10 invalidate 列表过滤反置 | `[interaction-submit/invalidate-listed-key-only]`、`[interaction-submit/two-rounds-monotonic-revision]` 等 4 |
+| M11 `read_response` 漏 revise 空 values 拒绝 | `[protocol-boundary/read-response-revise-empty-values]` |
+
+另 2 个锚点变异（cancel 先清 pending 的次序、current() 忽略 captured）在本测试集下
+语义等价、无可观察差异，不计入上表；行尾卫生变异（`str.strip()`/`len()` 回退）
+由上文 `test_str_uses_ecmascript_trim_character_set` /
+`test_value_matches_counts_utf16_units_not_code_points` 捕获。
