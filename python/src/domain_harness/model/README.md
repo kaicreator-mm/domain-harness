@@ -90,14 +90,41 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
 7. **托管层与动作层的失败 message 归属不同**（见失败通道）；`MODEL_OUTPUT_OVERRUN`
    会停止托管时钟（native-workflow-composition.ts:383-385），会话信封随之变为
    `UNKNOWN WORKFLOW_STOPPED`（W02 语义，本模块只是如实继承）。
-8. **端点主机解析按 WHATWG/Node v22.23.3 实测对齐**（RV-M01-1，r2b 重做）：
+8. **端点解析（主机 + path）按 WHATWG/Node v22.23.3 实测对齐**（RV-M01-1，r2b/r2c）：
    `_wire.py` 的 `_percent_decode_host` / `_domain_to_ascii` / `_uts46_label_valid` /
-   `_validate_ace_label` / `_host_to_ascii` / `_normalize_url` + 生成数据模块
-   `_uts46_table.py` 按 Node v22.23.3（ICU 78.3，内置 ada）`new URL(...).hostname`
-   的**实测行为**实现。**fail-closed**：任何一步失败（禁止域名码点、UTS46
-   disallowed、C*/Z* 类、组合标记开头、Bidi/ContextJ、ACE 校验、IPv4、空域）一律
-   返回 `None` → `MODEL_INVALID_ENDPOINT`；**不存在「保留原样」的兜底**，规范化后
-   的主机名只含 ASCII。TS 依据是 `model-wire.ts:44-46` 的 `new URL(p.endpoint).href`。
+   `_validate_ace_label` / `_host_to_ascii` / `_normalize_url` / `_serialize_path` +
+   生成数据模块 `_uts46_table.py` 按 Node v22.23.3（ICU 78.3，内置 ada）
+   `new URL(...)` 的**实测行为**实现——主机（`hostname`）与 href 的 path 序列化都对齐。
+   **fail-closed**：任何一步失败（禁止域名码点、UTS46 disallowed、C*/Z* 类、组合标记
+   开头、Bidi/ContextJ、ACE 校验、IPv4、空域）一律返回 `None` →
+   `MODEL_INVALID_ENDPOINT`；**不存在「保留原样」的兜底**，规范化后的主机名只含
+   ASCII。TS 依据是 `model-wire.ts:44-56`：`u = new URL(p.endpoint)`，拒绝
+   `username / password / hash / search`，返回 `endpoint: u.href`（冻结 profile 的
+   公开字段，也是后续请求使用的 URL）。
+   - **path 口径（r2c）**：`(T)` basic URL parser 第一步——整串首尾的 C0 控制字符与
+     空格剥离（CPython `urlsplit` 只 lstrip 不剥尾，显式实现）；`(D)` 点段按 URL
+     Standard「path state」处理，`%2e` / `.%2e` / `%2e.` / `%2e%2e`（大小写不敏感）
+     参与匹配，`%2e%2e%2e` / `%252e` 是普通段，`/..//v1/…` → `//v1/…`；`(P)` path
+     序列化按 path percent-encode set（U+0000–0020、> U+007E 按 UTF-8、大写十六进制、
+     `" < > ` { }`；`^ | ' [ ]` 与既有 `%` 序列原样保留；孤立代理码点编为 U+FFFD）。
+     query / fragment 按 WHATWG 的 query（special 额外编码 `'`）/ fragment
+     percent-encode set 序列化，**空 `?`/`#` 标记保留进 href**（`u.search === ''`
+     在 captureProfile 门里为假值可通过，Node 实测一致）。`captureProfile` 的
+     `pathname.endsWith(...)` 判断用规范化后的 pathname（剥离 + 点段折叠 + 编码后），
+     不是原始串。
+   - **path 的 Node 特有怪癖（按实测与 ada 源码保真）**：ada 的
+     `parse_prepared_path` 有一个 **trivial-path 捷径**——路径含 `.` 但首个 `/.`
+     之后既不是串尾也不是 `.`/`/` 时，整条路径**原样保留**、完全不做点段处理
+     （`//.|/a/.` → `//.|/a/.`、`/0/.a2[/v1/..` → 原样）；fast 分支里 EOF 双点段且
+     path 以 `/` 结尾时直接返回、EOF 双点段且 path 为空时返回 `/`；slow 分支在
+     **编码后的段**上做点段判定。两端 file:line：TS
+     `packages/domain-harness/src/model-wire.ts:44-56`；Python
+     `_wire.py` 的 `_normalize_url` / `_serialize_path`（fast/slow/trivial 三分支 +
+     `_path_signature`，行内注释标注对应 ada 源码）。
+   - **不可达形态（无需对齐，captureProfile 两端都拒绝）**：带非空 query / 非空
+     fragment / userinfo 的 `href`（`?x` / `#x` / `user:pw@` →
+     `MODEL_INVALID_ENDPOINT`）；参照用例 `model-endpoint-path/path-*-rejected`
+     系列钉住该拒绝。
    - **实现结构**（与 Node 自带 ada 的算法逐步对应）：纯 ASCII 整域走快路径——只
      小写化 + `xn--` 校验，不做 UTS46/Bidi/Joiners（`a+`、`ab--cd`、`a"b` 因此被
      接受，与 Node 一致）；非 ASCII 域先整域映射（逐码点 `NFC(NFKC(c).casefold())`
@@ -125,10 +152,13 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
      `_ADA_BIDI_CLASS_OVERRIDES` 钉住七个 ada 与 Python unicodedata 15.x 类别不同
      的码点（U+1171E / U+1734 = NSM、U+1D6C1/U+1D6FB/U+1D735/U+1D76F/U+1D7A9 = L）。
    - **验收数字**（穷举差分，Python 3.13.12 与 3.12.13 双跑，**分歧全为 0**）：
-     单码点（`<cp>`，覆盖长度 1）1,112,024；双基（`a<cp>`、`ا<cp>`）1,112,024；
-     语料 119；Bidi 代表组合（24 个代表 = 22 个 Bidi 类 + L/EN 各一个第二代表，
+     单码点（`<cp>`）1,112,024；双基（`a<cp>`、`ا<cp>`）1,112,024；语料 119；
+     Bidi 代表组合（24 个代表 = 22 个 Bidi 类 + L/EN 各一个第二代表，
      长度 2–3 全组合 14,400 条，长度 1 由单码点列覆盖）；随机多字符 25,000；
-     ContextJ 上下文 890。复跑命令见 `tests/model/host_diff/README.md`。
+     ContextJ 上下文 890；**path 两位置**（`https://a.example/v1/<cp>/chat/completions`
+     与 `https://api.example.com/v1/chat/completions<cp>`，含孤立代理）
+     1,114,112；**path 结构固定集**（Controller 81 条剔除 captureProfile 不可达后）
+     78；**path 随机池** 20,000。复跑命令见 `tests/model/host_diff/README.md`。
    - **残余清单：空**。穷举差分未发现任何行为分歧——不存在「已解释但未对齐」的
      条目。两点维护性说明（非分歧）：(a) ada 的 Bidi 表停在 Unicode 13.0，未来
      Python 的 unicodedata 再新增已赋值码点时需重跑 `generate_tables.py` 把新的
@@ -216,6 +246,20 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
   `model-wire-openai` 72、`model-wire-anthropic` 31、`model-capabilities` 12、
   `model-limits` 13、`model-usage` 17、`model-plan` 6、`model-run` 33、
   `model-endpoint-host` 27。
+- **endpoint path 扩展（r2c）**（两步协议 + 红→绿）：工具 `f0eb68ac`（path 两位置
+  穷举探针 + 固定集 + 随机池 + PATH_PINS）→ A-5 `1890db96`（场景 +20 条
+  `model-endpoint-path` + 初版手工期望，先于录制，`reference/` 不动）→
+  B-5 `b45bbcb9`（在**未修候选**上录制：两个独立 Node 进程，304 条，a/b 逐字节
+  相同，sha256
+  `ecc2d0d4352305ecc55827296267ef193f449c231bd54fd751761160c81fb341`，
+  `manual_mismatch` 空——20 条初版期望与录制全部一致）→ **红**：B-5 提交态跑
+  Python 重放，20 条新用例中 12 条失败（(T) 尾随剥离 3 条、(P) 编码 3 条、
+  (D) %2e 点段 3 条 + 首部 `/..//` 1 条、空 `?`/`#` 标记 2 条）→ fix `ba72cbdf`
+  （`_normalize_url`/`_serialize_path` 按 ada 逐行移植）→ **绿**：304 条全部重放
+  通过。原 284 条按 id 逐条逐字节相同、相对顺序不变。族直方图：`model-profile` 73、
+  `model-wire-openai` 72、`model-wire-anthropic` 31、`model-capabilities` 12、
+  `model-limits` 13、`model-usage` 17、`model-plan` 6、`model-run` 33、
+  `model-endpoint-host` 27、`model-endpoint-path` 20。
 - 测试交叉核对：`tests/model/test_reference_integrity.py::test_live_manual_file_equals_embedded_manual_exactly`
   做「活文件 ↔ 记录内嵌 manual」逐条精确比对（含 note、键集合不多不少、条数 =
   `manual_total`、重算不符清单 = `manual_mismatch`），并以改 value、改 note、删顶层键、
@@ -267,21 +311,38 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
 | 把 `ς` 折成 `σ` | `test_ts_reference_replay[model-endpoint-host/host-final-sigma]`、`…host-sigma-final-sigma` | 4 |
 | 去掉映射后的二次 NFC | `test_ts_reference_replay[model-endpoint-host/host-nfd-eacute]`（NFD 分解不再组合 → punycode 不同） | 4 |
 
+
+第四轮（endpoint path，6 个，全部 DETECTED；逐条「应用 → 跑整个 tests/model 套件
+→ 还原 → 确认恢复全绿」，每行给代表测试与该次失败数）：
+
+| 变异 | 被抓住的测试（代表） | 失败数 |
+|---|---|---|
+| 去掉尾部剥离（(T)） | `test_host_diff.py::test_node_measured_path_pins[…0x20…]` + 参照 `path-trailing-space-accepted` 等 | 11 |
+| 编码集合去掉 `{` / `}` | `test_host_diff.py::test_node_measured_path_pins[…0x7B/0x7D…]` + 参照 `path-brace-encoded` | 4 |
+| 不编码非 ASCII | `test_host_diff.py::test_node_measured_path_pins[…0x7F…、代理、非 BMP…]` + 参照 `path-nonascii-encoded` | 17 |
+| 把 `^` 也编码（过度编码） | `test_host_diff.py::test_node_measured_url_structure[v1/%2e%2e/a^b/…]`（慢分支才能观测到） | 1 |
+| 不把 `%2e%2e` 当点段 | `test_host_diff.py::test_node_measured_url_structure[v1/%2e%2e/…]` + 参照 `path-pct-encoded-dot-double` | 5 |
+| endsWith 改回原串（href）判断 | `test_ts_reference_replay[model-endpoint-path/path-empty-query-kept]`、`…path-empty-fragment-kept` | 2 |
+
 ## 验证入口与实测数字
 
-- `python -B -m pytest -q -p no:cacheprovider python/tests/model/`：**779 passed，0 警告**
-  （Python 3.13.12 与 3.12.13 同数。逐文件条数：test_reference 290、
+- `python -B -m pytest -q -p no:cacheprovider python/tests/model/`：**876 passed，0 警告**
+  （Python 3.13.12 与 3.12.13 同数。逐文件条数：test_reference 310、
   test_reference_integrity 10、test_r2_fixes 12、test_semantics 29、
-  test_surface 7、test_typing 4、test_host_diff 427）。
-- 整树一次收集：**6907 passed**（版本分支 `version/python-v0.1.0@1f96e237dd97611e2fc8eb95d1a8e4765de00663`
+  test_surface 7、test_typing 4、test_host_diff 504）。
+- 整树一次收集：**7004 passed**（版本分支 `version/python-v0.1.0@1f96e237dd97611e2fc8eb95d1a8e4765de00663`
   合并后的树 + 本模块；Python 3.13.12 与 3.12.13 各一次，均 0 警告）。
 - oracle：`python -B -m pytest -q -p no:cacheprovider python/validation/oracle/`
   **238 passed**。
-- 穷举差分（`tests/model/host_diff/`，合并后的树上复跑）：单码点 1,112,024、
+- 穷举差分（`tests/model/host_diff/`，最终 HEAD 复跑）：单码点 1,112,024、
   双基 1,112,024、语料 119、Bidi 代表组合 14,400、随机多字符 25,000、
-  ContextJ 上下文 890——分歧全为 0（3.13 与 3.12 双跑）。
-- 参照重放：284 条逐条 `diff_observation == []`；双录 a/b 逐字节相同
-  （sha256 `a87a619e62e94e2a65cb6c1979abe38bdca356fa93ccb3fc3f3ab170f2672f93`）；
+  ContextJ 上下文 890、path 两位置 1,114,112、path 结构固定集 78、
+  path 随机池 20,000——分歧全为 0（3.13 与 3.12 双跑）。
+- 参照重放：304 条逐条 `diff_observation == []`（红→绿：其中 20 条
+  `model-endpoint-path` 在 B-5 提交态对未修候选为红，fix 后全绿）；双录 a/b
+  逐字节相同（r2c sha256
+  `ecc2d0d4352305ecc55827296267ef193f449c231bd54fd751761160c81fb341`，r2b 为
+  `a87a619e62e94e2a65cb6c1979abe38bdca356fa93ccb3fc3f3ab170f2672f93`）；
   `python -m dh_oracle.manifest --reference python/tests/model/reference --whitelist
-  python/tests/model/ts/doubles.json`：`equal: true`、`manual_total: 284`、
+  python/tests/model/ts/doubles.json`：`equal: true`、`manual_total: 304`、
   `manual_mismatch: []`。

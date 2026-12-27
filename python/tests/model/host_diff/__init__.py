@@ -1,11 +1,13 @@
-"""Endpoint-host differential toolkit (M01 WHATWG alignment, RV-M01-1).
+"""Endpoint (host + path) differential toolkit (M01 WHATWG alignment, RV-M01-1).
 
-Thin, re-runnable tools that pin ``domain_harness.model._wire`` host parsing to
-Node v22.23.3 ``new URL(...).hostname`` byte-for-byte:
+Thin, re-runnable tools that pin ``domain_harness.model._wire`` endpoint parsing to
+Node v22.23.3 ``new URL(...)`` byte-for-byte — hostname (six batteries) and href path
+serialization (two exhaustive positions, fixed set, random pool):
 
 - ``probe_*.mjs``  Node-side probes (single code point, two-base, corpus, bidi
-  representatives, random multi-char, joiner contexts). Each prints its Node/ICU
-  versions to stdout and writes only the probe file given as argument.
+  representatives, random multi-char, joiner contexts, two path positions, fixed
+  href set, random paths). Each prints its Node/ICU versions and writes only the
+  probe file given as argument.
 - ``run_python.py`` Python-side runner over the same inputs (reads the Node probe
   output, re-derives every input, evaluates ``_normalize_url``).
 - ``compare.py``   comparator: divergence counts by class + listings.
@@ -13,7 +15,9 @@ Node v22.23.3 ``new URL(...).hostname`` byte-for-byte:
   ``_uts46_table.py`` and the sampling-pin data ``pins_data.py``; provenance header
   records Node/ICU versions, the TS baseline sha and the input SHA-256s).
 
-Raw probe outputs (several MB each) are NOT committed: keep them under
+The directory keeps its ``host_diff`` name (it grew out of the host battery; the
+probes' provenance hashes and the README commands stay stable) but covers the whole
+endpoint now. Raw probe outputs (several MB each) are NOT committed: keep them under
 ``D:\\xDev\\_tmp\\dh-py010-m01\\host-diff\\`` and re-record with the probe scripts
 when needed. See README.md in this directory for the exact commands.
 """
