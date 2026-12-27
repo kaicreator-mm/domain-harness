@@ -604,7 +604,7 @@
     }
   },
   "region-slot-write/put-conflicts/twice": {
-    "note": "packages/domain-harness/src/workflow-slots.ts:260-283 second put to the same declared name hits values.has(name) -> put fails (failed flag) and the batch ends WORKFLOW_SLOT_CURRENTNESS with nothing staged",
+    "note": "packages/domain-harness/src/workflow-slots.ts:260-283 second put to the same declared name hits values.has(name) -> put fails (failed flag) and the batch ends WORKFLOW_SLOT_CURRENTNESS with nothing staged CORRECTION: the mechanism attribution above was wrong \u2014 with maxBindings=1 the second same-name put never reaches values.has(name) (workflow-slots.ts:265); it is rejected by the ++count LIMIT branch first (:262), and the failed flag still ends the batch WORKFLOW_SLOT_CURRENTNESS (:277). The derived expectation value is unchanged (recorded outcome is identical); the values.has(name) rule is now pinned by the put-conflicts/twice-with-headroom case (maxBindings=2). Basis: workflow-slots.ts:262,265,277 and the Node probe runs of round 2.",
     "kind": "return",
     "value": {
       "t": "obj",
