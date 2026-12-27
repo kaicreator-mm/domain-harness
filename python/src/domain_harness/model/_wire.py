@@ -121,17 +121,194 @@ def _remove_dot_segments(path: str) -> str:
     return result
 
 
+def _percent_decode_host(host: str) -> str | None:
+    """WHATWG host percent-decoding：严格 UTF-8 + 禁止字符集，失败返回 ``None``。"""
+    out = bytearray()
+    index = 0
+    while index < len(host):
+        ch = host[index]
+        if ch == "%":
+            hexpart = host[index + 1:index + 3]
+            if len(hexpart) != 2 or any(c not in "0123456789ABCDEFabcdef" for c in hexpart):
+                return None
+            out.append(int(hexpart, 16))
+            index += 3
+        else:
+            out.extend(ch.encode("utf-8"))
+            index += 1
+    try:
+        decoded = out.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    forbidden = "".join(chr(c) for c in range(0x21)) + '"#/:<>?@[\\]^|'
+    if any(c in forbidden or ord(c) == 0x7F for c in decoded):
+        return None
+    return decoded
+
+
+def _ipv4_number(piece: str) -> int | None:
+    """WHATWG IPv4 number 解析：0x 十六进制 / 前导 0 八进制 / 十进制；非法返回 ``None``。"""
+    if piece == "":
+        return None
+    if piece.startswith("0x") or piece.startswith("0X"):
+        body = piece[2:]
+        if body == "":
+            return None
+        if any(c not in "0123456789ABCDEFabcdef" for c in body):
+            return None
+        return int(body, 16)
+    if piece.startswith("0") and len(piece) > 1:
+        if any(c not in "01234567" for c in piece):
+            if not piece.isdigit():
+                return None
+            return int(piece, 10)
+        return int(piece, 8)
+    if not piece.isdigit():
+        return None
+    return int(piece, 10)
+
+
+def _ends_in_number(host: str) -> bool:
+    parts = host.split(".")
+    if parts and parts[-1] == "" and len(parts) > 1:
+        parts.pop()
+    if not parts:
+        return False
+    return _ipv4_number(parts[-1]) is not None
+
+
+def _parse_ipv4(host: str) -> str | None:
+    """WHATWG IPv4 解析（URL spec §3.5）；失败返回 ``None``。"""
+    parts = host.split(".")
+    if parts and parts[-1] == "" and len(parts) > 1:
+        parts.pop()
+    if len(parts) > 4:
+        return None
+    numbers: list[int] = []
+    for piece in parts:
+        n = _ipv4_number(piece)
+        if n is None:
+            return None
+        numbers.append(n)
+    if any(n > 255 for n in numbers[:-1]):
+        return None
+    last = numbers[-1]
+    if last >= 256 ** (5 - len(numbers)):
+        return None
+    if len(numbers) == 1:
+        # n=1：piece 本身就是 32 位地址，不乘幂
+        value = last
+    else:
+        value = numbers[0]
+        for n in numbers[1:-1]:
+            value = value * 256 + n
+        value = value * (256 ** (5 - len(numbers))) + last
+    if value > 0xFFFFFFFF:
+        return None
+    return ".".join(str((value >> shift) & 0xFF) for shift in (24, 16, 8, 0))
+
+
+def _parse_ipv6(text: str) -> str | None:
+    """WHATWG IPv6 解析与压缩序列化（Node 实测：IPv4 映射段仍以十六进制组输出，无点分）。"""
+    if "%" in text:
+        return None
+    if text.count("::") > 1:
+        return None
+    left_text, sep, right_text = text.partition("::")
+    has_compression = sep == "::"
+    left = left_text.split(":") if left_text != "" else []
+    right = right_text.split(":") if right_text != "" else []
+    if not has_compression and len(left) != 8:
+        return None
+    if has_compression and len(left) + len(right) > 7:
+        return None
+    tail_groups: list[int] = []
+    if right and "." in right[-1]:
+        ipv4 = _parse_ipv4(right[-1])
+        if ipv4 is None:
+            return None
+        octets = [int(x) for x in ipv4.split(".")]
+        right = right[:-1] + [f"{octets[0] * 256 + octets[1]:x}", f"{octets[2] * 256 + octets[3]:x}"]
+    for pieces in (left, right):
+        for piece in pieces:
+            if piece == "" or len(piece) > 4 or any(c not in "0123456789ABCDEFabcdef" for c in piece):
+                return None
+    groups: list[int] = [int(piece, 16) for piece in left]
+    for piece in right:
+        tail_groups.append(int(piece, 16))
+    if has_compression:
+        groups.extend([0] * (8 - len(groups) - len(tail_groups)))
+    groups.extend(tail_groups)
+    if len(groups) != 8:
+        return None
+    # 序列化：小写十六进制去前导零；最长零段（>= 2）压缩为 ::
+    best_start, best_len = -1, 0
+    run_start, run_len = -1, 0
+    for i, g in enumerate(groups):
+        if g == 0:
+            if run_start == -1:
+                run_start = i
+            run_len = i - run_start + 1
+            if run_len > best_len:
+                best_start, best_len = run_start, run_len
+        else:
+            run_start, run_len = -1, 0
+    if best_len >= 2:
+        head = ":".join(f"{g:x}" for g in groups[:best_start])
+        tail_part = ":".join(f"{g:x}" for g in groups[best_start + best_len:])
+        if tail_part:
+            return head + "::" + tail_part
+        return head + "::"
+    return ":".join(f"{g:x}" for g in groups)
+
+
+def _host_to_ascii(host: str, is_ipv6: bool) -> str | None:
+    """WHATWG host 解析主干：IPv6 / 百分号解码 -> IPv4 / IDNA 域名；失败返回 ``None``。"""
+    if is_ipv6:
+        return _parse_ipv6(host)
+    decoded = _percent_decode_host(host)
+    if decoded is None:
+        return None
+    decoded = decoded.lower()
+    if decoded == "":
+        return None
+    if _ends_in_number(decoded):
+        return _parse_ipv4(decoded)
+    labels = decoded.split(".")
+    out_labels = []
+    for label in labels:
+        if label.isascii():
+            out_labels.append(label)
+        else:
+            try:
+                out_labels.append(label.encode("idna").decode("ascii"))
+            except (UnicodeError, ValueError):
+                # UTS46 与 IDNA2003 的偏差（如 ß、超长标签）不静默拒绝：保留原样，见 README。
+                out_labels.append(label)
+    return ".".join(out_labels)
+
+
 def _href_or_none(text: str) -> str | None:
     """复现 ``new URL(input).href`` 在本合同子集上的输出；等价于 TS 构造抛错时返回 ``None``。"""
     try:
         parts = urlsplit(text)
-        port = parts.port  # 端口越界在 WHATWG 构造即抛错
         scheme = parts.scheme.lower()
-        raw_host = parts.hostname
-        if scheme == "" or raw_host is None:
+        if scheme == "" or parts.hostname is None:
             return None
-        host = raw_host.lower()
-        host_display = f"[{host}]" if ":" in host else host
+        port = parts.port  # 端口越界在 WHATWG 构造即抛错
+        netloc_host = parts.netloc.rpartition("@")[2]
+        is_ipv6 = netloc_host.startswith("[")
+        hostname = parts.hostname
+        if is_ipv6:
+            host = _parse_ipv6(hostname)
+            if host is None:
+                return None
+            host_display = "[" + host + "]"
+        else:
+            host = _host_to_ascii(hostname, False)
+            if host is None:
+                return None
+            host_display = host
         netloc = host_display if port is None or (scheme, port) in _HTTP_DEFAULT_PORTS else f"{host_display}:{port}"
         path = _remove_dot_segments(parts.path) if parts.path else "/"
         out = f"{scheme}://{netloc}{path}"
