@@ -131,6 +131,25 @@ def test_scalar_null_bytes_bigint_and_fresh_rows(tmp_path: Path) -> None:
         db.close()
 
 
+def test_duplicate_column_names_last_column_wins() -> None:
+    """RV-B05-r3-2（#1986）：重名列的行里**后者覆盖前者**（与 JS 对象逐键赋值语义一致，README §3）。
+
+    TS 驱动把每行按列序赋进一个普通对象，同名键后值覆盖前值且不报错；Python 端口必须保持
+    同一覆盖行为（首个键的插入位置 + 最后一个键的值），不得抛错、丢弃或改序。
+    """
+    db = SQLiteDatabaseElement(":memory:")
+    try:
+        rows = db.select("SELECT 1 AS c, 'x' AS c", [], 10)
+        assert rows == [{"c": "x"}], "duplicate column: later column value must overwrite the former"
+        rows = db.select("SELECT 'first' AS v, 'second' AS v, 3 AS w", [], 10)
+        assert rows == [{"v": "second", "w": 3}], "first occurrence position kept, last value wins"
+        # 事务路径（tx.run / tx.get）共享同一行构造，覆盖行为一致。
+        got = db.transaction(lambda tx: tx.get("SELECT 10 AS n, 20 AS n", []))
+        assert got == {"n": 20}, "duplicate column in tx.get must also let the later column win"
+    finally:
+        db.close()
+
+
 @pytest.mark.parametrize("label,sql,expect_ok", [
     ("max-safe", "SELECT 9007199254740991 AS v", True),
     ("two-p53", "SELECT 9007199254740992 AS v", False),

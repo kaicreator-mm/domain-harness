@@ -67,7 +67,8 @@ def load_inventory(path: str | Path) -> Inventory:
 
 
 def load_api_tsv(path: str | Path) -> list[dict[str, str]]:
-    rows = list(csv.DictReader(Path(path).open(encoding="utf-8", newline=""), delimiter="\t"))
+    with Path(path).open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle, delimiter="\t"))
     names = [row["ts"] for row in rows]
     if len(rows) != EXPECTED_TOTAL or len(set(names)) != EXPECTED_TOTAL:
         raise ProtocolError("BAD_API_TSV", "/", f"{len(rows)} rows / {len(set(names))} unique names")

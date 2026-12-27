@@ -72,26 +72,21 @@ B07 录制了 145 条 TS 参照（`python/tests/http/reference/ts-record-a.jsonl
 1. **畸形或重复 `Content-Length` 在线上不会走到 `standard-http.ts:56`**：Node 22 `fetch` 底层的 llhttp/undici 在 HTTP 解析/内容长度核对阶段就拒绝非纯数字（如 `abc`、`+5`）、逗号拼接（`5, 5`）、内部空格/制表符、重复 `Content-Length` 头、超出 uint64 的值、`Transfer-Encoding` 与 `Content-Length` 并存等情形，`fetch()` 直接拒绝 -> TS `HttpElement` 实际返回 **`HTTP_TRANSPORT_FAILED`**。因此任务书 §9 中「`content-length` 不是纯数字或重复头经 `, ` 拼接 -> `HTTP_BYTE_LIMIT`」的括号说明，在这些 HTTP/1.1 线码样例上与 TS 实际端到端行为不同。Python 与 TS 线上可观察行为完全一致（同时源码第 56 行的 `/^\d+$/` 检查也保留在 `request_http` 中，并可由**通过了传输分帧但含尾随空格**的值如 `'5  '` 触发 `HTTP_BYTE_LIMIT`——Node `Headers.get('content-length')` 对 `'Content-Length: 5  '` 返回 `'5  '`）。此外前导零 `'005'` 是纯数字可通过 `/^\d+$/` 并正常返回 body。
 2. **WHATWG 空值用户信息与空 fragment 语义**：`url.username`、`url.password`、`url.hash` 为空串时是 JS 假值，源码第 35 行用 `||` 真值判断，因此空用户信息和空 `#` 不会被拒绝——Python 按同样真值规则实现。
 3. **2xx 内特殊无 body 状态**：`204`、`205`、`304` 在 undici 中 `response.body` 为 `null`，但 `content-length` 响应头仍可见并参与第 56 行预检；`200` 带 `Content-Length: 0` 的 `response.body` 非 `null`（走空流读取并检查第 74 行取消信号）。两者 Python 均一致复现。
-4. **Windows 回环「连接已关闭端口」耗时特性**：本机 Windows TCP 对回环已关闭端口的 `ECONNREFUSED` 可能延迟约 2 秒返回；若 `timeoutMs` 设得比该延迟小（如 `1000`ms），按优先级超时先生效返回 `HTTP_TIMEOUT`（这是预期行为而非错误映射），`timeoutMs` 足够大（如 `5000`）时正常返回 `HTTP_TRANSPORT_FAILED`。
+4. **Windows 回环「连接已关闭端口」的时序与超时优先级**：连接失败在本机何时浮出（毫秒级到秒级）取决于宿主 TCP 栈与当时的系统负载，**不承诺任何具体延迟**；唯一确定的事实是：`timeoutMs` 先于连接失败到期时按优先级返回 `HTTP_TIMEOUT`（这是预期行为而非错误映射），超时上限足够大时正常返回 `HTTP_TRANSPORT_FAILED`。
 
 以上均为已解释的 TS/平台行为对齐项，未发现 TS `standard-http.ts` 源码自相矛盾之处；上述第 1 点属于任务书 §9 文字描述与 TS 实际 `fetch` 栈行为的差异，证据保留在参照记录 `http/response/cl-*-raw`、`te-and-cl-raw`、`cl-trailing-space`、`cl-big-uint64-digits` 等条目中。
 
 ## 参照录制与验证
 
-- 参照录制脚本：`python/tests/http/ts/record.mjs`（薄 CLI：`--out <dir> --label a|b [--sdk <dir>] [--ts-sha <40hex>]`，默认 `--sdk` 为 `/d/xDev/_tmp/dh-py010-tsref/src` 或环境变量 `DH_TS_SDK`），场景在 `ts/scenarios.mjs`，白名单在 `ts/doubles.json`（只用内置 `recording-log` 替身，角色 `log`），手工期望在 `manual/expectations.json`。
+- 参照录制脚本：`python/tests/http/ts/record.mjs`（薄 CLI：`--out <dir> --label a|b --sdk <dir> [--ts-sha <40hex>]`；`--sdk` 必填或取环境变量 `DH_TS_SDK`，两者都缺时打印 usage 并非零退出），场景在 `ts/scenarios.mjs`，白名单在 `ts/doubles.json`（只用内置 `recording-log` 替身，角色 `log`），手工期望在 `manual/expectations.json`。
 - 双录一致性：在 Node `v22.23.3` 下用独立进程分别录制 `--label a`、`--label b`，`ts-record-a.jsonl` 与 `ts-record-b.jsonl` 逐字节相同（`sha256` 一致，另做了第三次独立录制也逐字节一致），`manifest.json` 经 `dh_oracle.manifest` 复核 `equal: true`、`manual_total: 145`、`manual_mismatch: []`。手工期望先于录制提交（commit `b1df062e`），首录 2 条手工推理漏看 `Content-Length: 100 > responseBytes: 64` 预检，按 PROTOCOL §7 在独立后续提交（`925042aa`）以 `CORRECTION:` 注记修正手工期望并重录嵌入，原 143 条 TS `expected` 逐条比对零变化。
 - 测试只打 `127.0.0.1` 回环临时端口，结束即关闭全部 socket 与连接任务；不访问任何外网地址，不使用真实凭据（泄漏负例仅用明显占位串 `test-token`）。`reference/.gitattributes` 规则位于 `python/tests/http/.gitattributes`（`reference/*.jsonl -text` 与 `reference/*.json -text`）。
 - 测试包 `python/tests/http/__init__.py` 已建立；模块内辅助模块一律相对导入（`from .loopback import ...`），不导入 `conftest`，路径常量定义在 `helpers.py`。
 
-在当前工位（基线早于 PR #1985，测试树需分开跑）验证命令（在工位根目录执行，Python 为指定 venv）：
+验证命令（在工位根目录执行，`PY` 为带 pytest 的 Python 3.13 解释器）：
 
 ```bash
-PY=/d/xDev/_tmp/dh-py010-b07/venv313/Scripts/python.exe
-export PATH="/c/Users/cc/.local/bin:$PATH"   # wheel 回归测试需要 uv 在 PATH 上
-export PYTHONDONTWRITEBYTECODE=1
-$PY -B -m pytest -q -p no:cacheprovider python/tests/http/
-$PY -B -m pytest -q -p no:cacheprovider python/validation/oracle/
-$PY -B -m pytest -q -p no:cacheprovider python/tests/base/
+"$PY" -B -m pytest -q -p no:cacheprovider python
 ```
 
-预期结果分别为 `175 passed`、`237 passed`、`645 passed`（均无警告、无跳过或预期失败用例）。HTTP 边界直接返回 `{status, body}` 或抛带稳定错误码的异常，从不包装成 Workflow 六态结果。
+测试树已随 PR #1985 的测试布局包化改造收敛，`python/` **整树一次收集**（exit 0、0 警告），当前 **4923** passed：本模块入口 **175** 项、`python/validation/oracle/` **238** 项、`python/tests/base/` **673** 项均已包含在内，无需分开运行（wheel 回归测试需要 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。HTTP 边界直接返回 `{status, body}` 或抛带稳定错误码的异常，从不包装成 Workflow 六态结果。
