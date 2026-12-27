@@ -4567,7 +4567,7 @@
     }
   },
   "region-run/no-progress-limit": {
-    "note": "packages/domain-harness/src/workflow-region.ts:643-653 an empty layout with a continue-only plan increments noProgress past maxNoProgress (3) -> WORKFLOW_REGION_NO_PROGRESS, no events",
+    "note": "packages/domain-harness/src/workflow-region.ts:643-653 an empty layout with a continue-only plan increments noProgress past maxNoProgress (3) -> WORKFLOW_REGION_NO_PROGRESS, no events CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_REGION_NO_PROGRESS, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4575,23 +4575,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_REGION_NO_PROGRESS"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_REGION_NO_PROGRESS"
           }
         ],
         [
@@ -4608,7 +4600,7 @@
     }
   },
   "region-run/clarify-without-callback": {
-    "note": "packages/domain-harness/src/workflow-region.ts:629-631 a clarify action without a clarify callback fails with WORKFLOW_REGION_CLARIFY_REQUIRED before any feedback bookkeeping",
+    "note": "packages/domain-harness/src/workflow-region.ts:629-631 a clarify action without a clarify callback fails with WORKFLOW_REGION_CLARIFY_REQUIRED before any feedback bookkeeping CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_REGION_CLARIFY_REQUIRED, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4616,23 +4608,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_REGION_CLARIFY_REQUIRED"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_REGION_CLARIFY_REQUIRED"
           }
         ],
         [
@@ -4649,7 +4633,7 @@
     }
   },
   "region-run/premature-finish": {
-    "note": "packages/domain-harness/src/workflow-region.ts:585-586 finish with the required anchor still pending fails WORKFLOW_REGION_OBLIGATION and nothing executes",
+    "note": "packages/domain-harness/src/workflow-region.ts:585-586 finish with the required anchor still pending fails WORKFLOW_REGION_OBLIGATION and nothing executes CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_REGION_OBLIGATION, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4657,23 +4641,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_REGION_OBLIGATION"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_REGION_OBLIGATION"
           }
         ],
         [
@@ -4707,7 +4683,7 @@
     }
   },
   "region-run/definition-invalid/limits-bad": {
-    "note": "packages/domain-harness/src/workflow-region.ts:40-43,224-230,671-677 maxCandidateBytes=0 violates 0 < maxCandidateBytes -> the entry validation (or the swallowed initLayout throw) returns WORKFLOW_REGION_INVALID before any event",
+    "note": "packages/domain-harness/src/workflow-region.ts:40-43,224-230,671-677 maxCandidateBytes=0 violates 0 < maxCandidateBytes -> the entry validation (or the swallowed initLayout throw) returns WORKFLOW_REGION_INVALID before any event CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_REGION_INVALID, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4715,23 +4691,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_REGION_INVALID"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_REGION_INVALID"
           }
         ],
         [
@@ -4748,7 +4716,7 @@
     }
   },
   "region-run/definition-invalid/missing-callback": {
-    "note": "packages/domain-harness/src/workflow-region.ts:40-43,224-230,671-677 admit is not a function -> the entry validation (or the swallowed initLayout throw) returns WORKFLOW_REGION_INVALID before any event",
+    "note": "packages/domain-harness/src/workflow-region.ts:40-43,224-230,671-677 admit is not a function -> the entry validation (or the swallowed initLayout throw) returns WORKFLOW_REGION_INVALID before any event CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_REGION_INVALID, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4756,23 +4724,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_REGION_INVALID"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_REGION_INVALID"
           }
         ],
         [
@@ -4789,7 +4749,7 @@
     }
   },
   "region-run/definition-invalid/knowledge-oversize": {
-    "note": "packages/domain-harness/src/workflow-region.ts:40-43,224-230,671-677 required knowledge (3) exceeds knowledge.maxItems (2) -> the entry validation (or the swallowed initLayout throw) returns WORKFLOW_REGION_INVALID before any event",
+    "note": "packages/domain-harness/src/workflow-region.ts:40-43,224-230,671-677 required knowledge (3) exceeds knowledge.maxItems (2) -> the entry validation (or the swallowed initLayout throw) returns WORKFLOW_REGION_INVALID before any event CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_REGION_INVALID, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4797,23 +4757,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_REGION_INVALID"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_REGION_INVALID"
           }
         ],
         [
@@ -4830,7 +4782,7 @@
     }
   },
   "region-run/definition-invalid/bad-replay": {
-    "note": "packages/domain-harness/src/workflow-region.ts:40-43,224-230,671-677 replay 'sometimes' is neither never nor pure-read-only; initLayout's throw is swallowed into the same code -> the entry validation (or the swallowed initLayout throw) returns WORKFLOW_REGION_INVALID before any event",
+    "note": "packages/domain-harness/src/workflow-region.ts:40-43,224-230,671-677 replay 'sometimes' is neither never nor pure-read-only; initLayout's throw is swallowed into the same code -> the entry validation (or the swallowed initLayout throw) returns WORKFLOW_REGION_INVALID before any event CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_REGION_INVALID, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4838,23 +4790,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_REGION_INVALID"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_REGION_INVALID"
           }
         ],
         [
@@ -4871,7 +4815,7 @@
     }
   },
   "region-run/work-budget-starved": {
-    "note": "packages/domain-harness/src/workflow-region.ts:266-268 refresh reserves structural+view+3*graph+scans (~206k units with these limits); root maxWork 150000 (above the ~99k root admission) denies at packages/domain-harness/src/workflow-resource-control.ts:233 -> WORKFLOW_WORK_BUDGET",
+    "note": "packages/domain-harness/src/workflow-region.ts:266-268 refresh reserves structural+view+3*graph+scans (~206k units with these limits); root maxWork 150000 (above the ~99k root admission) denies at packages/domain-harness/src/workflow-resource-control.ts:233 -> WORKFLOW_WORK_BUDGET CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_WORK_BUDGET, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4879,23 +4823,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_WORK_BUDGET"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_WORK_BUDGET"
           }
         ],
         [
@@ -4912,7 +4848,7 @@
     }
   },
   "region-run/abort-mid-run": {
-    "note": "packages/domain-harness/src/native-workflow-composition.ts:262-334 aborting during the delivery of the first region event makes the post-delivery admissible() check fail -> WORKFLOW_CURRENTNESS; a cancelled region never becomes COMPLETE",
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:262-334 aborting during the delivery of the first region event makes the post-delivery admissible() check fail -> WORKFLOW_CURRENTNESS; a cancelled region never becomes COMPLETE CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_CURRENTNESS, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -4920,23 +4856,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_CURRENTNESS"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_CURRENTNESS"
           }
         ],
         [
@@ -5990,7 +5918,7 @@
     }
   },
   "region-proposal/invalid-batch-atomic": {
-    "note": "packages/domain-harness/src/workflow-region.ts:383-421 removing the seeded producer breaks the final anchor's dataflow; validate fails -> WORKFLOW_BINDING_INVALID, the whole batch is dropped (no node ran, no edit event) and one proposal-rejected event is emitted",
+    "note": "packages/domain-harness/src/workflow-region.ts:383-421 removing the seeded producer breaks the final anchor's dataflow; validate fails -> WORKFLOW_BINDING_INVALID, the whole batch is dropped (no node ran, no edit event) and one proposal-rejected event is emitted CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_BINDING_INVALID, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -5998,23 +5926,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_BINDING_INVALID"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_BINDING_INVALID"
           }
         ],
         [
@@ -6085,7 +6005,7 @@
     }
   },
   "region-proposal/edit-rejections/gap-behind-cursor": {
-    "note": "packages/domain-harness/src/workflow-region.ts:377-378 inserting into a gap whose section (0) is below the cursor (2, after the accepted required anchor) fails WORKFLOW_EDIT_GAP and the batch never commits",
+    "note": "packages/domain-harness/src/workflow-region.ts:377-378 inserting into a gap whose section (0) is below the cursor (2, after the accepted required anchor) fails WORKFLOW_EDIT_GAP and the batch never commits CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_EDIT_GAP, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6093,23 +6013,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_EDIT_GAP"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_EDIT_GAP"
           }
         ],
         [
@@ -6217,7 +6129,7 @@
     }
   },
   "region-proposal/edit-rejections/template-missing": {
-    "note": "packages/domain-harness/src/workflow-region.ts:379-380 reuse of an unknown template fails WORKFLOW_TEMPLATE_INVALID",
+    "note": "packages/domain-harness/src/workflow-region.ts:379-380 reuse of an unknown template fails WORKFLOW_TEMPLATE_INVALID CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_TEMPLATE_INVALID, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6225,23 +6137,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_TEMPLATE_INVALID"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_TEMPLATE_INVALID"
           }
         ],
         [
@@ -6349,7 +6253,7 @@
     }
   },
   "region-proposal/edit-rejections/skip-required": {
-    "note": "packages/domain-harness/src/workflow-region.ts:384-401 skipping a required anchor -> WORKFLOW_EDIT_TARGET; the batch stays atomic",
+    "note": "packages/domain-harness/src/workflow-region.ts:384-401 skipping a required anchor -> WORKFLOW_EDIT_TARGET; the batch stays atomic CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_EDIT_TARGET, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6357,23 +6261,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_EDIT_TARGET"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_EDIT_TARGET"
           }
         ],
         [
@@ -6481,7 +6377,7 @@
     }
   },
   "region-proposal/edit-rejections/move-stale": {
-    "note": "packages/domain-harness/src/workflow-region.ts:384-401 moving a node already skipped in the same batch (no longer pending) -> WORKFLOW_EDIT_TARGET; the batch stays atomic",
+    "note": "packages/domain-harness/src/workflow-region.ts:384-401 moving a node already skipped in the same batch (no longer pending) -> WORKFLOW_EDIT_TARGET; the batch stays atomic CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_EDIT_TARGET, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6489,23 +6385,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_EDIT_TARGET"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_EDIT_TARGET"
           }
         ],
         [
@@ -6613,7 +6501,7 @@
     }
   },
   "region-proposal/edit-rejections/rebind-missing-input": {
-    "note": "packages/domain-harness/src/workflow-region.ts:384-401 rebinding an unknown input name -> WORKFLOW_EDIT_TARGET; the batch stays atomic",
+    "note": "packages/domain-harness/src/workflow-region.ts:384-401 rebinding an unknown input name -> WORKFLOW_EDIT_TARGET; the batch stays atomic CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_EDIT_TARGET, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6621,23 +6509,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_EDIT_TARGET"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_EDIT_TARGET"
           }
         ],
         [
@@ -6745,7 +6625,7 @@
     }
   },
   "region-proposal/edit-rejections/before-not-pending": {
-    "note": "packages/domain-harness/src/workflow-region.ts:369-372 insert with before= an accepted anchor of a different section throws WORKFLOW_EDIT_ORDER; regionOperation's catch (packages/domain-harness/src/native-workflow-composition.ts:278) swallows it into WORKFLOW_REGION_INVALID (the raw code never surfaces)",
+    "note": "packages/domain-harness/src/workflow-region.ts:369-372 insert with before= an accepted anchor of a different section throws WORKFLOW_EDIT_ORDER; regionOperation's catch (packages/domain-harness/src/native-workflow-composition.ts:278) swallows it into WORKFLOW_REGION_INVALID (the raw code never surfaces) CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_REGION_INVALID, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -6753,23 +6633,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_REGION_INVALID"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_REGION_INVALID"
           }
         ],
         [
@@ -7161,7 +7033,7 @@
     }
   },
   "region-model/model-access-denied/unprojected-capability": {
-    "note": "packages/domain-harness/src/workflow-region.ts:479-536 modelAccess denies edits whose capability is outside access.capabilities -> WORKFLOW_MODEL_ACCESS_DENIED before any node runs",
+    "note": "packages/domain-harness/src/workflow-region.ts:479-536 modelAccess denies edits whose capability is outside access.capabilities -> WORKFLOW_MODEL_ACCESS_DENIED before any node runs CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_MODEL_ACCESS_DENIED, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7169,23 +7041,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_MODEL_ACCESS_DENIED"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_MODEL_ACCESS_DENIED"
           }
         ],
         [
@@ -7256,7 +7120,7 @@
     }
   },
   "region-model/model-access-denied/unprojected-slot": {
-    "note": "packages/domain-harness/src/workflow-region.ts:479-536 modelAccess denies edits whose input references a context slot outside access.contextSlots -> WORKFLOW_MODEL_ACCESS_DENIED before any node runs",
+    "note": "packages/domain-harness/src/workflow-region.ts:479-536 modelAccess denies edits whose input references a context slot outside access.contextSlots -> WORKFLOW_MODEL_ACCESS_DENIED before any node runs CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_MODEL_ACCESS_DENIED, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7264,23 +7128,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_MODEL_ACCESS_DENIED"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_MODEL_ACCESS_DENIED"
           }
         ],
         [
@@ -7351,7 +7207,7 @@
     }
   },
   "region-model/relabeled-native-model-json": {
-    "note": "packages/domain-harness/src/workflow-region.ts:554 a proposal registered as model output cannot be relabeled source:'native' (isModelJson guard) -> WORKFLOW_MODEL_ACCESS_DENIED",
+    "note": "packages/domain-harness/src/workflow-region.ts:554 a proposal registered as model output cannot be relabeled source:'native' (isModelJson guard) -> WORKFLOW_MODEL_ACCESS_DENIED CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_MODEL_ACCESS_DENIED, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7359,23 +7215,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_MODEL_ACCESS_DENIED"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_MODEL_ACCESS_DENIED"
           }
         ],
         [
@@ -7446,7 +7294,7 @@
     }
   },
   "region-model/forged-model-object": {
-    "note": "packages/domain-harness/src/model-wire.ts:26-31 a source:'model' proposal that was never registered fails consumeModelJson -> WORKFLOW_MODEL_ACCESS_DENIED",
+    "note": "packages/domain-harness/src/model-wire.ts:26-31 a source:'model' proposal that was never registered fails consumeModelJson -> WORKFLOW_MODEL_ACCESS_DENIED CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_MODEL_ACCESS_DENIED, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7454,23 +7302,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_MODEL_ACCESS_DENIED"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_MODEL_ACCESS_DENIED"
           }
         ],
         [
@@ -7541,7 +7381,7 @@
     }
   },
   "region-model/model-json-single-consumption": {
-    "note": "packages/domain-harness/src/model-wire.ts:26-31 the model JSON is consumed by the first choose (proof.consumed=true); returning the same object on the second choose without re-registering fails single consumption -> WORKFLOW_MODEL_ACCESS_DENIED after the first edit had committed",
+    "note": "packages/domain-harness/src/model-wire.ts:26-31 the model JSON is consumed by the first choose (proof.consumed=true); returning the same object on the second choose without re-registering fails single consumption -> WORKFLOW_MODEL_ACCESS_DENIED after the first edit had committed CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_MODEL_ACCESS_DENIED, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7549,23 +7389,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_MODEL_ACCESS_DENIED"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_MODEL_ACCESS_DENIED"
           }
         ],
         [
@@ -7716,7 +7548,7 @@
     }
   },
   "region-model/model-json-foreign-run": {
-    "note": "packages/domain-harness/src/model-wire.ts:26-31 registration under a foreign runId never matches root.runId at consume time -> WORKFLOW_MODEL_ACCESS_DENIED",
+    "note": "packages/domain-harness/src/model-wire.ts:26-31 registration under a foreign runId never matches root.runId at consume time -> WORKFLOW_MODEL_ACCESS_DENIED CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_MODEL_ACCESS_DENIED, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7724,23 +7556,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_MODEL_ACCESS_DENIED"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_MODEL_ACCESS_DENIED"
           }
         ],
         [
@@ -7811,7 +7635,7 @@
     }
   },
   "region-failure-channels/controlled-failed-stop": {
-    "note": "packages/domain-harness/src/workflow-region.ts:584 action 'stop' is a controlled FAILED (WORKFLOW_REGION_STOPPED) returned as an Outcome, not a thrown error",
+    "note": "packages/domain-harness/src/workflow-region.ts:584 action 'stop' is a controlled FAILED (WORKFLOW_REGION_STOPPED) returned as an Outcome, not a thrown error CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_REGION_STOPPED, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7819,23 +7643,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_REGION_STOPPED"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_REGION_STOPPED"
           }
         ],
         [
@@ -7869,7 +7685,7 @@
     }
   },
   "region-failure-channels/sync-throw-swallowed/layout-bad-kind": {
-    "note": "packages/domain-harness/src/workflow-region.ts:244-261 an unknown layout part kind throws WORKFLOW_LAYOUT_INVALID inside initLayout; regionOperation's catch (packages/domain-harness/src/native-workflow-composition.ts:278) maps it to WORKFLOW_REGION_INVALID (the raw code never surfaces)",
+    "note": "packages/domain-harness/src/workflow-region.ts:244-261 an unknown layout part kind throws WORKFLOW_LAYOUT_INVALID inside initLayout; regionOperation's catch (packages/domain-harness/src/native-workflow-composition.ts:278) maps it to WORKFLOW_REGION_INVALID (the raw code never surfaces) CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_REGION_INVALID, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7877,23 +7693,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_REGION_INVALID"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_REGION_INVALID"
           }
         ],
         [
@@ -7910,7 +7718,7 @@
     }
   },
   "region-failure-channels/sync-throw-swallowed/proposal-malformed": {
-    "note": "packages/domain-harness/src/workflow-region.ts:548 a malformed raw proposal makes proposal() throw WORKFLOW_REGION_PROPOSAL_INVALID; choose's regionOperation catch maps it to WORKFLOW_REGION_INVALID and emits one proposal-rejected event",
+    "note": "packages/domain-harness/src/workflow-region.ts:548 a malformed raw proposal makes proposal() throw WORKFLOW_REGION_PROPOSAL_INVALID; choose's regionOperation catch maps it to WORKFLOW_REGION_INVALID and emits one proposal-rejected event CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_REGION_INVALID, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -7918,23 +7726,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_REGION_INVALID"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_REGION_INVALID"
           }
         ],
         [
@@ -8206,7 +8006,7 @@
     }
   },
   "region-failure-channels/feedback-not-observed": {
-    "note": "packages/domain-harness/src/native-workflow-composition.ts:292 a clarify that changes facts without a real interaction never bumps scope.feedbackCount, so the feedback operation fails WORKFLOW_FEEDBACK_NOT_OBSERVED",
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:292 a clarify that changes facts without a real interaction never bumps scope.feedbackCount, so the feedback operation fails WORKFLOW_FEEDBACK_NOT_OBSERVED CORRECTION: the initial expectation wrapped this projected outcome one level too deep (status holding a nested {status, code} object); the TS scenario projection emits a flat {status, code} object, so only the envelope shape was wrong and every derived field of this entry (status=FAILED, code=WORKFLOW_FEEDBACK_NOT_OBSERVED, trace/runs/skips and the rest) is unchanged; shape per packages/domain-harness/src/workflow-managed-runtime.ts:20-22 (managedFailure) and the flat projections codeOf/regionOutcome in python/tests/region/ts/scenarios.mjs:52,202.",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8214,23 +8014,15 @@
         [
           "status",
           {
-            "t": "obj",
-            "v": [
-              [
-                "status",
-                {
-                  "t": "str",
-                  "v": "FAILED"
-                }
-              ],
-              [
-                "code",
-                {
-                  "t": "str",
-                  "v": "WORKFLOW_FEEDBACK_NOT_OBSERVED"
-                }
-              ]
-            ]
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "WORKFLOW_FEEDBACK_NOT_OBSERVED"
           }
         ],
         [
