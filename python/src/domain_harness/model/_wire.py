@@ -71,11 +71,16 @@ def _text(v: object, max: int = 1024) -> str:
     return s
 
 
-def count(v: object, max: int = 2147483647) -> int:
-    """``model-wire.ts:39``：``typeof v === 'number' && Number.isSafeInteger && 0<=v<=max``。"""
-    if isinstance(v, bool) or not isinstance(v, int):
+def count(v: object, max: int = 2147483647) -> Any:
+    """``model-wire.ts:39``：``typeof v === 'number' && Number.isSafeInteger && 0<=v<=max``。
+
+    TV 线码把数还原为 float；JS 的 ``typeof 0.0 === 'number'`` 且 ``0.0 === 0``，
+    所以整数性交由 ``is_safe_integer``（base 的 ``Number.isSafeInteger`` 等价物）判定，
+    布尔仍被排除。返回值按 JS 语义保持原值（int/float 在 TV 编码下不可区分）。
+    """
+    if isinstance(v, bool) or not is_safe_integer(v):
         invalid("MODEL_INVALID_LIMIT")
-    if not is_safe_integer(v) or v < 0 or v > max:
+    if v < 0 or v > max:
         invalid("MODEL_INVALID_LIMIT")
     return v
 
