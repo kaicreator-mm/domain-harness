@@ -263,6 +263,29 @@ def _parse_ipv6(text: str) -> str | None:
     return ":".join(f"{g:x}" for g in groups)
 
 
+def _idna_label_with_eszett(label: str) -> str | None:
+    """UTS46 有界修正：当标签 NFKC+lower 后含 ``ß`` 且其余非 ASCII 字符均为 nameprep
+    恒等时，跳过 IDNA2003 的 ``ß``→ss 折叠，直接 punycode 编码（Node 实测口径）。
+
+    返回 ``None`` 表示不适用（走现有 idna 路径）。
+    """
+    import unicodedata as _ud
+    import encodings.idna as _idna_mod
+    nfkc = _ud.normalize("NFKC", label)
+    lowered = nfkc.lower()
+    if "ß" not in lowered:
+        return None
+    for c in lowered:
+        if c.isascii() or c == "ß":
+            continue
+        if _idna_mod.nameprep(c) != c:
+            return None
+    try:
+        return "xn--" + lowered.encode("punycode").decode("ascii")
+    except (UnicodeError, ValueError):
+        return None
+
+
 def _host_to_ascii(host: str, is_ipv6: bool) -> str | None:
     """WHATWG host 解析主干：IPv6 / 百分号解码 -> IPv4 / IDNA 域名；失败返回 ``None``。"""
     if is_ipv6:
@@ -281,10 +304,14 @@ def _host_to_ascii(host: str, is_ipv6: bool) -> str | None:
         if label.isascii():
             out_labels.append(label)
         else:
+            eszett_result = _idna_label_with_eszett(label)
+            if eszett_result is not None:
+                out_labels.append(eszett_result)
+                continue
             try:
                 out_labels.append(label.encode("idna").decode("ascii"))
             except (UnicodeError, ValueError):
-                # UTS46 与 IDNA2003 的偏差（如 ß、超长标签）不静默拒绝：保留原样，见 README。
+                # UTS46 与 IDNA2003 的其它偏差（如 ς、超长标签）不静默拒绝：保留原样。
                 out_labels.append(label)
     return ".".join(out_labels)
 
