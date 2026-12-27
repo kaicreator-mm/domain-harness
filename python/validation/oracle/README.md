@@ -8,7 +8,7 @@
   - Windows Git Bash + fnm：`eval "$(fnm env)" && fnm use 22.23.3`。
 - **Python**：3.12 或 3.13（本工位实测 `3.13.12`，`pytest 9.2.0`；无第三方运行时依赖，仅标准库 + 测试用 pytest）。下文 `PY` 指 Python 解释器。
 - **npm 网络**：仅干净构建执行 `npm ci` 需要网络（若本机走代理）：`export HTTPS_PROXY=http://127.0.0.1:10808 HTTP_PROXY=http://127.0.0.1:10808 NO_PROXY=localhost,127.0.0.1`。
-- **临时产物**：构建目录与临时录制目录放在仓库外（如 `/d/xDev/_tmp/dh-py010-a01/`），不要写进工作区。
+- **临时产物**：构建目录与临时录制目录放在仓库外（如 `<仓库外临时目录>`，下文的 `<干净构建目录>`、`<独立临时目录>`、`<oracle venv>` 均指读者本机的对应位置），不要写进工作区。
 - **固定 TS 基线**：`7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5`。
 
 ## 2. 目录与角色
@@ -54,17 +54,19 @@ eval "$(fnm env)" && fnm use 22.23.3 >/dev/null 2>&1
 export HTTPS_PROXY=http://127.0.0.1:10808 HTTP_PROXY=http://127.0.0.1:10808 NO_PROXY=localhost,127.0.0.1
 SHA=7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5
 bash python/validation/oracle/ts/build-ts-reference.sh \
-  /d/xDev/domain-harness/dh-i1957-builder $SHA /d/xDev/_tmp/dh-py010-a01/tsref-b1
+  <带基线提交的仓库工作副本> $SHA <干净构建目录>
 ```
 
 ### 两份独立构建的 inventory sha256
 
-分别对脚本干净构建目录（`/d/xDev/_tmp/dh-py010-a01/tsref-b1`）与 Controller 预置构建目录（`/d/xDev/_tmp/dh-py010-tsref/src`）录制 `inventory.json`，`sha256sum` 结果完全相同：
+本节的构建目录均指 TS 基线 `7775242a` 的构建产物目录（`<干净构建目录>` 即 `ts/build-ts-reference.sh` 的产出目录，`$TS_SDK` 即预置固定 TS 构建，读者以本机路径代入）。
+
+分别对脚本干净构建目录（`<干净构建目录>`）与 Controller 预置构建目录（`$TS_SDK`）录制 `inventory.json`，`sha256sum` 结果完全相同：
 
 | 来源构建目录 | `inventory.json` sha256 |
 |---|---|
-| `/d/xDev/_tmp/dh-py010-a01/tsref-b1`（`ts/build-ts-reference.sh` 干净构建） | `1b6e9ce96de1d89440961cc19b126bd4e06c931bb164222518b46d9b669369ff` |
-| `/d/xDev/_tmp/dh-py010-tsref/src`（预置固定 TS 构建） | `1b6e9ce96de1d89440961cc19b126bd4e06c931bb164222518b46d9b669369ff` |
+| `<干净构建目录>`（`ts/build-ts-reference.sh` 干净构建） | `1b6e9ce96de1d89440961cc19b126bd4e06c931bb164222518b46d9b669369ff` |
+| `$TS_SDK`（预置固定 TS 构建） | `1b6e9ce96de1d89440961cc19b126bd4e06c931bb164222518b46d9b669369ff` |
 
 本仓库提交的 `reference/inventory.json` 的 sha256 同为 `1b6e9ce96de1d89440961cc19b126bd4e06c931bb164222518b46d9b669369ff`（同时等于 `reference/manifest.json` 的 `inventory_sha256`）。
 
@@ -72,10 +74,10 @@ bash python/validation/oracle/ts/build-ts-reference.sh \
 
 ```bash
 O=python/validation/oracle
-node $O/ts/record.mjs --sdk /d/xDev/_tmp/dh-py010-a01/tsref-b1 --ts-sha $SHA --out /d/xDev/_tmp/dh-py010-a01/invcheck-b1 --label a
-node $O/ts/record.mjs --sdk /d/xDev/_tmp/dh-py010-tsref/src --ts-sha $SHA --out /d/xDev/_tmp/dh-py010-a01/invcheck-tsref --label a
-sha256sum /d/xDev/_tmp/dh-py010-a01/invcheck-b1/inventory.json /d/xDev/_tmp/dh-py010-a01/invcheck-tsref/inventory.json
-cmp /d/xDev/_tmp/dh-py010-a01/invcheck-b1/inventory.json /d/xDev/_tmp/dh-py010-a01/invcheck-tsref/inventory.json
+node $O/ts/record.mjs --sdk <干净构建目录> --ts-sha $SHA --out <独立临时目录>/invcheck-b1 --label a
+node $O/ts/record.mjs --sdk $TS_SDK --ts-sha $SHA --out <独立临时目录>/invcheck-tsref --label a
+sha256sum <独立临时目录>/invcheck-b1/inventory.json <独立临时目录>/invcheck-tsref/inventory.json
+cmp <独立临时目录>/invcheck-b1/inventory.json <独立临时目录>/invcheck-tsref/inventory.json
 ```
 
 ## 4. 录制参照与清单
@@ -91,9 +93,9 @@ cmp /d/xDev/_tmp/dh-py010-a01/invcheck-b1/inventory.json /d/xDev/_tmp/dh-py010-a
 
 ```bash
 eval "$(fnm env)" && fnm use 22.23.3 >/dev/null 2>&1
-PY=/d/xDev/_tmp/dh-py010-a01/venv313/Scripts/python.exe   # 换成任意 Python 3.12/3.13（含 pytest 时亦可跑测试）
+PY=<oracle venv>/Scripts/python.exe                       # 换成任意 Python 3.12/3.13（含 pytest 时亦可跑测试）
 O=python/validation/oracle
-SDK=/d/xDev/_tmp/dh-py010-tsref/src                       # 或上面脚本构建出的 tsref-b1
+SDK=$TS_SDK                                               # 指 TS 基线 7775242a 的构建产物目录；或上面脚本构建出的 tsref-b1
 SHA=7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5
 
 node $O/ts/record.mjs --sdk $SDK --ts-sha $SHA --out $O/reference --label a
@@ -116,7 +118,7 @@ PYTHONPATH=$O $PY -m dh_oracle.manifest --reference $O/reference --whitelist $O/
 在仓库根目录执行（`conftest.py` 自动处理 `sys.path`）：
 
 ```bash
-PY=/d/xDev/_tmp/dh-py010-a01/venv313/Scripts/python.exe
+PY=<oracle venv>/Scripts/python.exe
 $PY -m pytest -q python/validation/oracle/
 ```
 

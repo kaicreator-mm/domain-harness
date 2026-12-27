@@ -109,9 +109,6 @@ class ClarificationPreparation(TypedDict, Generic[_E]):
     clarification: NotRequired["ClarificationElement"]
 
 
-__all_clarification_types: list[str] = []
-
-
 # ---------------------------------------------------------------- 内部帮助（SC:37-44）
 
 def _failure(reason: str) -> Any:
