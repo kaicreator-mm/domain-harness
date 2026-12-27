@@ -59,7 +59,7 @@
   - TEXT 用 `conn.text_factory` 以 `errors='replace'` 解码 UTF-8（无效 UTF-8 字节变 U+FFFD，与 TS 一致；不影响 BLOB 返回 `bytes`）。
   - REAL → `float`（保留 `inf`、`-inf`、直接查询的 `-0.0` 位模式）；BLOB → `bytes`；NULL → `None`。
   - INTEGER：`[-(2^53-1), 2^53-1]` 内返回 Python `int`（TV 编码与 TS `num` 完全一致）；**超出 JS 安全整数范围（如 `2^53`、`2^53+1`、`2^63-1`、`-2^63`）TS 驱动不是舍入而是抛 `RangeError`**，SDK 归类为 `SQL`/`read`（本实现按参照同样拒绝，不静默截断或近似）。`tx.run` 对 `RETURNING` 行只步进到完成、丢弃列不解码（与 TS `Statement.run` 一致）。
-  - `tx.get` 无匹配行返回 `base.UNDEFINED`（对应 JS `undefined`，不返回 `None`）；重名列后者覆盖（参照记录 `database/literal/dup-col`：`SELECT 1 AS a, 2 AS a` 两端 select 与 tx.get 均为后出现的列胜出；Python 侧另由源码驱动断言 `test_database_behavior.py::test_duplicate_column_names_last_column_wins` 钉住——Python 行构造在 `_element.py:310`（`_use_get`）与 `:505`（`select`）的字典推导按列序赋键，与 TS `standard-sqlite.ts:326`（`tx.get` 透传 node:sqlite 行对象）及 `:281-294`（`select` 行收集）一致）；每次返回新构造的 list/dict。
+  - `tx.get` 无匹配行返回 `base.UNDEFINED`（对应 JS `undefined`，不返回 `None`）；重名列后者覆盖（参照记录 `database/literal/dup-col`：`SELECT 1 AS a, 2 AS a` 两端 select 与 tx.get 均为后出现的列胜出；Python 侧另由源码驱动断言 `test_database_behavior.py::test_duplicate_column_names_last_column_wins` 钉住——Python 行构造在 `_element.py:331`（`_use_get`）与 `:549`（`select`）的字典推导按列序赋键，与 TS `standard-sqlite.ts:326`（`tx.get` 透传 node:sqlite 行对象）及 `:281-294`（`select` 行收集）一致）；每次返回新构造的 list/dict。
 
 ## 4. 持久库守卫与内部 durable 接缝（供 D 任务对接）
 
@@ -92,8 +92,8 @@ durable 打开成功后在该连接上完成 `initializeDurableConnection`（`cr
 6. **`durableSQLiteLength` 的数值来源**：Python 标准库 `sqlite3` 不暴露 `sqlite3_limit`，返回未修改过的默认 `SQLITE_LIMIT_LENGTH`（`1_000_000_000`）；durable `geometry` 的 `pageSize`/`pageCount` 在跨端记录中投影为正整数不变量（避免不同 SQLite 小版本页计数差异），具体值在 Python 单测中检查。文件级 pragma（`application_id`、`journal_mode`）在独立裸连接上核对；连接级 pragma（`synchronous`、`temp_store`）只由打开方自身连接复核（避免裸读连接自身默认值不同的干扰）。
 7. **终态故障注入方式**：TS 使用临时目录里的 `standard-sqlite.js` 单控制位点 instrumented 副本（正式 `dist` 与源码目录完全不动，进程退出清理临时目录）；Python 不往生产类加任何 hook/参数，测试在实例私有 `_conn` 上包一层委托真实 `sqlite3.Connection` 的控制代理注入 `BEGIN IMMEDIATE`/`COMMIT`/`ROLLBACK` 边界故障（与 TS 自己的 `CONTROLLED_FAULT_INJECTION` 同类，且 `COMMIT` 与 `ROLLBACK` 的真实物理效果经独立连接回读核对）。
 8. **`length` 在事务内行为**：TS `length()` 内部调用 `#assertIdle()`，而事务期间 `#busy == true`，因此事务内 `durableSQLiteLength` 抛 `REENTRANT`/`connection`（参照 `lengthInside` 已录制确认），与 `geometry()` 正好相反——实现忠实保留该行为。
-9. **冻结返回对象 vs 普通 `list`/`dict`**（RV-B05-r3-1）：TS 驱动对结果行与 durable `geometry()`/连接选项调用 `Object.freeze`（`standard-sqlite.ts:214` geometry、`:292` select 行数组；连接选项同理；调用方改写会被静默忽略或在严格模式下抛错）；Python 端口返回的是普通可变 `list[dict]`/`dict`（`_element.py:98` geometry、`:493`/`:505` select；每次调用新分配，与输入和后续调用不共享内部容器），只读语义靠文档约定与测试钉住（如 `test_scalar_null_bytes_bigint_and_fresh_rows` 断言「改写返回行不串改 DB 状态与后续结果」），不提供运行时冻结。
-10. **构造器对 `BaseException` 只清理不映射**（RV-B05-r3-3）：构造器路径只对 `Exception` 走 `providerError` 归类映射（`_element.py:369-374`）；`except BaseException` 分支（`_element.py:375-383`；如 `KeyboardInterrupt`/`SystemExit`/取消）仅关闭已建连接、注销 durable 登记、复位 `_conn` 后**原样重抛**，不包装成 `SQLiteDatabaseError`——TS 参照会把一切异常都映射为错误对象，此处是宿主语言层面的有意差异，`Ctrl+C` 等控制流异常必须保持原类型透传。
+9. **冻结返回对象 vs 普通 `list`/`dict`**（RV-B05-r3-1）：TS 驱动对结果行与 durable `geometry()`/连接选项调用 `Object.freeze`（`standard-sqlite.ts:214` geometry、`:292` select 行数组；连接选项同理；调用方改写会被静默忽略或在严格模式下抛错）；Python 端口返回的是普通可变 `list[dict]`/`dict`（`_element.py:119` geometry、`:542`/`:549` select；每次调用新分配，与输入和后续调用不共享内部容器），只读语义靠文档约定与测试钉住（如 `test_scalar_null_bytes_bigint_and_fresh_rows` 断言「改写返回行不串改 DB 状态与后续结果」），不提供运行时冻结。
+10. **构造器对 `BaseException` 只清理不映射**（RV-B05-r3-3）：构造器路径只对 `Exception` 走 `providerError` 归类映射（`_element.py:384-395`）；`except BaseException` 分支（`_element.py:396-405`；如 `KeyboardInterrupt`/`SystemExit`/取消）仅关闭已建连接、注销 durable 登记、复位 `_conn` 后**原样重抛**，不包装成 `SQLiteDatabaseError`——TS 参照会把一切异常都映射为错误对象，此处是宿主语言层面的有意差异，`Ctrl+C` 等控制流异常必须保持原类型透传。
 
 ## 6. 参照录制与验证
 
