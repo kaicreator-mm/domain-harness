@@ -334,7 +334,7 @@ def make_notify(plan: dict, element_of: Callable[[], Any], name_intent: Callable
             return holder["promise"]
         if mode == "then-getter":
             return _ThenGetter(plan.get("notifyMessage", "notification failure"))
-        return UNDEFINED
+        return None
 
     return notify
 
@@ -700,7 +700,7 @@ async def run_recognition_case(api: dict, plan: dict, ctx: Any) -> dict[str, Any
     await finish_run(api, plan, probe, holder, None, decide_fn)
     if "secondInteraction" in plan:
         second_plan = plan["secondInteraction"]
-        second = api["InteractionElement"]({"onPrompt": lambda _p, _i: UNDEFINED})
+        second = api["InteractionElement"]({"onPrompt": lambda _p, _i: None})
         second_result = await api["runInteractiveRecognitionHandling"](
             second, second_plan["limits"], second_plan.get("initial", 0),
             make_decide(api, second_plan, name_intent, probe),
