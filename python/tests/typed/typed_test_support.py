@@ -118,12 +118,15 @@ def _materialize(value: Any, env: dict[str, Any]) -> Any:
 
 
 async def _settle_infer(spec: dict[str, Any], signal: Any, env: dict[str, Any]) -> Any:
-    """``infer`` 描述符的五种模式（与 TS 端 ``settle`` 相同的语义与次序）。"""
+    """``infer`` 描述符的六种模式（与 TS 端 ``settle`` 相同的语义与次序）。"""
     mode = spec["mode"]
     if mode == "abort-root":
         env["controller"].abort()
-    if mode in ("wait-abort", "abort-root"):
+    if mode in ("wait-abort", "abort-root", "late-cancel"):
         await _wait_aborted(signal)
+        if mode == "late-cancel":
+            # 适配器超时定时器已先触发，这里再取消根：结算时两个取消源都已发生。
+            env["controller"].abort()
         if spec.get("then") == "throw":
             raise _DomainError(str(spec.get("message", "PRIVATE")))
         return _materialize(spec.get("value"), env)
