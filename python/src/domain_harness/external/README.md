@@ -67,10 +67,15 @@
 1. **根取消（signal 分支）**：TS `:81`/`:85` 的 `root.signal.aborted` 在 native 会话不可达
    （native `ScopeLifetime` 无 upstream，signal 永不 abort，
    `native-workflow-composition.ts:113-124`），因此 TS 参照只能经 `current()` 表达根取消；
-   照合同实现了 signal 分支，由 Python 测试覆盖
-   （`test_behavior.py::test_invoke_signal_branch_returns_stale_when_root_aborted`：真实
-   abort 根 signal → `UNKNOWN/WORKFLOW_CALL_STALE`）。TS 侧：`standard-external-workflow.ts:81,85`；
-   Python 侧：`_caller.py` 相应分支。
+   照合同实现了 signal 分支，由 Python 测试覆盖。TS 侧：`standard-external-workflow.ts:81,85`；
+   Python 侧：`_caller.py:41`（传输前首查）与 `:70`（应答后复核）。两种形态都有测试点名：
+   传输前取消 → `UNKNOWN/WORKFLOW_CALL_STALE`（stub 根直接钉住第一析取支，
+   `test_behavior.py::test_invoke_pre_transport_cancelled_root_yields_stale_with_zero_transport_calls`，
+   transport 0 次）；真实会话里同一检查被准入遮蔽——预 abort 的根 → `FAILED` /
+   `WORKFLOW_SCOPE_CLOSED` 且 transport 0 次
+   （`test_behavior.py::test_invoke_pre_aborted_root_yields_failed_scope_closed_without_side_effects`）；
+   传输**中途** abort 根 signal 的 signal 分支本身 → `UNKNOWN/WORKFLOW_CALL_STALE`
+   （`test_behavior.py::test_invoke_signal_branch_returns_stale_when_root_aborted_midflight`）。
 2. **TypeError 文案**：`validIdentity(null)` / `options === null` 等在 TS 里是 V8
    `TypeError`（如 ``Cannot read properties of null (reading 'contract')``），不是
    `WORKFLOW_*_CONFIG`。Python 复刻同一文案口径并抛 `TypeError`（`_checks.py` /
@@ -86,6 +91,22 @@
    `_checks.py::valid_identity`、`_endpoint.py`/`_caller.py` 构造器）。
 5. **undefined 哨兵**：TS `undefined` 在 Python 由 `base.UNDEFINED` 表示；`$undefined`
    场景标记在驱动里映射为该哨兵，`snapshot_json` 照常拒绝（`MODEL_INVALID_JSON`）。
+
+### 已知重复与不可达分支
+
+- **重复**：`_endpoint.py:28-42` 的 `_identity_checked` 与 `_checks.py:27-39` 的
+  `valid_identity` 校验体逐行相同。无行为差异：`None`/`undefined` 两端最终产出的
+  TypeError 文案逐字相同（`_identity_checked` 的 None 分支 + `property_read_undefined_error()`
+  与 `valid_identity` 经 `property_read_type_error` 的 null/undefined 显示分支同串）；非 dict
+  一律 `False`；dict 分支的判定序列一致。保留原因：两处对应 TS 的两个不同调用点
+  （`:33` 身份校验与 `:50` 构造器），各自的文件内 TS 行号映射保持局部；收敛为纯委托
+  需删除 13 行（超过预先核定的 ≤ 10 行），故不动代码。
+- **不可达分支**：`_checks.py:82-96` `property_read_type_error` 的
+  bool/int/float/str 显示分支（`:88-93`）从调用点不可达——全部三个调用点
+  （`_checks.py:29-30`、`_endpoint.py:30-31`、`_endpoint.py:54-55`）都在调用前把实参
+  收窄到 None/undefined。保留原因：这是共享的 V8 文案格式化器，收窄只在当前调用点成立，
+  函数本身按完整 V8 口径实现（与 TS `String(x)` 语义对齐），删除分支会让未来的调用点
+  静默产出错误文案。
 
 ## 参照与手工期望交叉核对
 
@@ -137,8 +158,8 @@
   | 合计 | **238** |
 
 - oracle `python/validation/oracle/`：**238 passed**。
-- 整树一次收集 `python`：**5512 passed、0 警告**（版本分支 `a9592cd8` 基线 5274 +
-  本模块 238）；3.13 与 3.12 各跑一次，同数。
+- 整树一次收集 `python`：exit 0、0 警告（整树项数随版本分支每次集成变化，以命令的
+  实际输出为准，不在本 README 固定）；3.13 与 3.12 各跑一次。
 - Python 3.12 环境：`uv venv --python 3.12`，装 pytest/pyyaml/build/hatchling
   （B01 wheel 测试声明的 dev extra）。
 - 门禁：`python/` 无警告过滤记号；写集内无占位符记号（整词匹配）。
@@ -156,5 +177,5 @@
 | 7 | COMPLETE 不再要求自有 value | `test_reference.py[external-endpoint/child/outcome-complete-no-value]`、`[external-run/reply/outcome-complete-no-value]` |
 | 8 | null options 报 CONFIG 而非 V8 TypeError | `test_reference.py[external-endpoint/ctor/options-null]` |
 | 9 | REPLY_UNPROVEN 改 FAILED 六态 | `test_reference.py[external-run/reply/contract-mismatch]` |
-| 10 | WFH:11 判定放宽为 `200 <= status < 300`（VAL-N01-1） | `test_reference.py[external-transport/response/status-202]`、`[status-201]`、`[status-204]`、`test_behavior.py::test_http_transport_202_and_204_are_2xx_but_not_success_no_retry` |
+| 10 | WFH:11 判定放宽为 `200 <= status < 300`（VAL-N01-1） | `test_reference.py[external-transport/response/status-202]`、`[status-201]`、`[status-204]`、`test_behavior.py::test_http_transport_202_and_204_are_2xx_but_not_success_no_retry`、`test_behavior.py::test_http_transport_non_200_invalid_json_and_http_errors`（入口实测 5 failed / 233 passed） |
 | 11 | 只删传输前的 root.signal.aborted 检查（EW:81 第一析取支） | `test_behavior.py::test_invoke_pre_transport_cancelled_root_yields_stale_with_zero_transport_calls`（应答后复核仍在，其余用例不受影响——冗余防线，与 Validation 记录一致） |

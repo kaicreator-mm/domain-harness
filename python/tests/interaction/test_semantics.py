@@ -858,7 +858,7 @@ MUTATION_PROOFS = [
     "submit 先解析后查终态 -> test_submit_reject_codes_pin_the_full_code_table 的 ALREADY_SETTLED 顺序失败",
     "map_clarification_response 漏掉绑定与 current 字段一一对应 -> test_map_clarification_response_identity_and_binding_guards 的 bindings 计数断言失败",
     "make_prompt 漏掉 choice 的 comparison !== undefined 检查 -> protocol 族 make-prompt-choice-comparison-null 失败",
-    "_get 改回 .get（缺失与 null 再次合并）-> null 负例 9 条全部失败（protocol-boundary/make-prompt-*-null、clarification-fields/*-null）",
+    "_get 改回 .get（缺失与 null 合并为 None）-> 入口实测 132 failed / 167 passed；9 条 null 负例仅 3 条失败（clarification-fields/build-choice-comparison-null-invalid-mapping、prefill-projectprefill-null-failed、prefill-projected-null-failed），6 条 make-prompt-*-null 因注入的是显式 null（.get 下同为 None、拒绝路径不变）仍通过",
     "_value_matches 的 ?? 0 / ?? MAX_BYTES 默认值去掉 -> read-response-string-*-bounds 与 null 注入用例失败",
     "预算改为只预留 call 不预留 step -> test_budget_table_pins_call_and_step_reservation_order 的 STEP_BUDGET 档失败",
     "run_interactive_recognition_handling 把非 COMPLETE 交给 handle -> test_run_interactive_recognition_handling_passthrough_and_checkpoint 失败",

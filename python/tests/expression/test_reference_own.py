@@ -1,6 +1,9 @@
 """本任务自有录制的 364 条 B04 边界 TS 参照、双录一致性、清单与手工期望核对。"""
 from __future__ import annotations
 
+import json
+from typing import Any
+
 import pytest
 from dh_oracle import decode, diff_manual, manifest as oracle_manifest
 from dh_oracle.doubles import Context
@@ -14,6 +17,7 @@ from .helpers import (
     LIMIT,
     MANUAL_PATH,
     OWN_DOUBLES_PATH,
+    OWN_MANIFEST_PATH,
     OWN_REFERENCE_A,
     OWN_REFERENCE_B,
     OWN_REFERENCE_DIR,
@@ -131,3 +135,44 @@ def test_expected_and_manual_observations_carry_zero_traces() -> None:
         e = r.expected
         assert e.events == [] and e.effects == [] and e.cost == {}
         assert e.clock == [] and e.ids == [] and e.authz == []
+
+def _families_cross_check(manifest: dict[str, Any], loaded: list[Any], label: str = "a") -> None:
+    """manifest 的 ``families`` 必须与记录按 ``record.scenario`` 统计的族直方图逐项一致。
+
+    session ``test_reference_integrity.py::_families_cross_check`` 同款断言（HYG3a K，
+    HYG2 独立 Validation 负例 (p) 的同类缺口：expression 此前没有 ``families`` 断言，
+    改坏 manifest 族计数后入口仍全绿）。
+    """
+    histogram: dict[str, int] = {}
+    for record in loaded:
+        histogram[record.scenario] = histogram.get(record.scenario, 0) + 1
+    families = manifest.get("families")
+    assert isinstance(families, dict), "manifest.families must be a JSON object"
+    assert families == histogram, (
+        "manifest.families must equal the per-scenario histogram of the records: "
+        f"manifest={families} records={histogram}"
+    )
+    assert sum(families.values()) == len(loaded) == manifest["records"][label]["cases"], (
+        "manifest.families total must equal the record count and manifest cases: "
+        f"sum={sum(families.values())} records={len(loaded)} "
+        f"cases={manifest['records'][label]['cases']}"
+    )
+
+
+def test_own_manifest_families_equal_record_histogram_a_and_b() -> None:
+    manifest = json.loads(OWN_MANIFEST_PATH.read_text(encoding="utf-8"))
+    _families_cross_check(manifest, OWN_A, label="a")
+    _families_cross_check(manifest, load_own_records("b"), label="b")
+
+
+def test_own_negative_stale_manifest_family_count_fails_cross_check() -> None:
+    """负例自证（HYG3a K）：manifest 族计数陈旧（expression 少 1）必须失败。"""
+    manifest = json.loads(OWN_MANIFEST_PATH.read_text(encoding="utf-8"))
+    mutated = dict(manifest)
+    mutated["families"] = dict(manifest["families"])
+    mutated["families"]["expression"] -= 1
+    try:
+        _families_cross_check(mutated, OWN_A, label="a")
+    except AssertionError:
+        return
+    raise AssertionError("stale family count in manifest must fail the families cross check")

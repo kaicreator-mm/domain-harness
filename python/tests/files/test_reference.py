@@ -61,7 +61,7 @@ def test_dual_recordings_byte_identical_and_manifest_valid() -> None:
 
 
 def test_reference_counts_and_outcome_coverage() -> None:
-    assert len(RECORDS) == 1855
+    assert len(RECORDS) == 1883
     assert len({r.case for r in RECORDS}) == len(RECORDS)
     assert {r.scenario for r in RECORDS} == EXPECTED_FAMILIES
     for r in RECORDS:

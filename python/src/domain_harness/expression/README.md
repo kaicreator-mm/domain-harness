@@ -158,16 +158,16 @@ TS 在 `fail(code)`（`standard-expression.ts:23`）抛出 `new TypeError(code)`
 "$PY" -B -m pytest -q -p no:cacheprovider python
 ```
 
-当前整树 **4923** passed（exit 0、0 警告）；其中 `python/validation/oracle/` 为 **238** 项、`python/tests/base/` 为 **673** 项（其 wheel 测试要求 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。
+整树项数随版本分支每次集成变化（exit 0、0 警告），以命令的实际输出为准，不在本 README 固定；其中 `python/validation/oracle/` 恒为 **238** 项（`python/tests/base/` 的 wheel 测试要求 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。
 
 需要额外禁止字节码写入时可在解释器层加 `-B` 或在环境变量中设 `PYTHONDONTWRITEBYTECODE=1`（`python/tests/conftest.py` 本身也会设置 `sys.dont_write_bytecode = True`）。
 
 - `python/tests/expression/` 覆盖：
   - A01 已录 114 条 `expression` 参照（含 18 条特殊非线码输入、35 条内嵌手工期望核验）；
-  - 本任务在 Node 22 下独立录制 a/b 两次、逐字节相同的 364 条边界参照（`reference/ts-record-a.jsonl` 与 `ts-record-b.jsonl`，内嵌手工期望 304 条均与源码推导一致，`manifest.json` 经 `dh_oracle.manifest.verify_manifest` 验证），并提交 `ts/scenarios.mjs`、`ts/record.mjs`、`ts/doubles.json`、`manual/expectations.json` 与 `-text` 保护的 `.gitattributes`；
+  - 本任务在 Node 22 下独立录制 a/b 两次、逐字节相同的 364 条边界参照（`reference/ts-record-a.jsonl` 与 `ts-record-b.jsonl`，内嵌手工期望 304 条均与源码推导一致；两个独立进程各录 a/b 与提交版逐字节相同，单 label 录制写出的 manifest 为单边结构，须按 `python/validation/oracle/README.md` §4.2 流程以 `dh_oracle.manifest` 重算合并后 `manifest.json` 才与提交版逐字节相同，并经 `verify_manifest` 验证），并提交 `ts/scenarios.mjs`、`ts/record.mjs`、`ts/doubles.json`、`manual/expectations.json` 与 `-text` 保护的 `.gitattributes`；
   - 从 TS 测试与源码直接推导的正例/边界/拒绝/异常分类测试、精确运算步数与深度边界测试；
   - `API.tsv` + `inventory.json` 表面核对与类型注解测试；
   - 宿主调用为零与审计钩子子进程测试；
   - `typing.assert_type` 类型样例与运行期类型负例。
   全部用例无跳过或预期失败标记，运行无警告（并以 `recwarn` 断言零警告）。
-- 回归基线数量：`python/validation/oracle/` 为 238 项，`python/tests/base/` 为 673 项（均已并入整树一次收集，见上）。
+- 回归基线数量：`python/validation/oracle/` 恒为 238 项（已并入整树一次收集，见上）。

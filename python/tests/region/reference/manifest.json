@@ -1,0 +1,41 @@
+{
+  "protocol": "dh-oracle/manifest/v1",
+  "ts_sha": "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5",
+  "records": {
+    "a": {
+      "file": "ts-record-a.jsonl",
+      "sha256": "e1dfcf2d03a0d89d720896e763f0e1f82848508a21ffac2bc75c40f53fd9e657",
+      "cases": 170
+    },
+    "b": {
+      "file": "ts-record-b.jsonl",
+      "sha256": "e1dfcf2d03a0d89d720896e763f0e1f82848508a21ffac2bc75c40f53fd9e657",
+      "cases": 170
+    }
+  },
+  "families": {
+    "region-slot": 23,
+    "region-slot-write": 16,
+    "region-slot-read": 35,
+    "region-bind": 17,
+    "region-run": 18,
+    "region-proposal": 47,
+    "region-model": 8,
+    "region-failure-channels": 6
+  },
+  "env": {
+    "a": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "b": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    }
+  },
+  "equal": true,
+  "manual_total": 170,
+  "manual_mismatch": []
+}

@@ -15,6 +15,7 @@ from domain_harness.base import UNDEFINED
 from domain_harness.base._sentinel import is_undefined
 from domain_harness.interaction._clarification import ClarificationElement, map_clarification_response
 from domain_harness.interaction._protocol import (
+    InteractionError,
     InteractionPrompt,
     InteractionPromptSpec,
     InteractionRecord,
