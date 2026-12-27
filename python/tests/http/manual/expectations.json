@@ -2312,5 +2312,74 @@
         ]
       ]
     }
+  },
+  "http/headers/num-value-tostring": {
+    "note": "HYG2-A4\uff08\u8ffd\u52a0\u88c1\u5b9a\uff09\uff1astandard-http.ts:48 record \u5f62\u5f0f\u7684\u503c\u7ecf undici ByteString \u8f6c\u6362 \uff08ECMAScript ToString\uff09\uff1a1 \u2192 \"1\" \u7167\u5e38\u53d1\u9001\uff08Node v22.23.3 \u56de\u73af\u5b9e\u6d4b H4/H14\uff09\uff0cserver \u89c2\u5bdf\u7684 watched \u5934 a \u56de\u663e \"1\"\uff1b\u65e7\u5b9e\u73b0\u628a\u975e\u5b57\u7b26\u4e32\u503c\u5224 HTTP_TRANSPORT_FAILED",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/headers/null-value-tostring": {
+    "note": "HYG2-A4\uff1astandard-http.ts:48 record \u503c null \u7ecf undici ByteString \u8f6c\u6362\uff08ECMAScript ToString\uff09\u2192 \"null\" \u7167\u5e38\u53d1\u9001\uff08Node v22.23.3 \u56de\u73af\u5b9e\u6d4b H1/H15\uff09\uff0cserver \u89c2\u5bdf\u7684 watched \u5934 a \u56de\u663e \"null\"\uff1b\u4e0e headers \u672c\u8eab\u4e3a null \u7684 TRANSPORT_FAILED\uff08null-headers-transport-failed\uff09\u662f\u4e24\u4e2a\u4e0d\u540c\u5c42\u9762",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
+  },
+  "http/headers/sequence-form-pairs": {
+    "note": "HYG2-A4\uff1astandard-http.ts:48 \u7684 HeadersInit \u4ea6\u63a5\u53d7 sequence<sequence<ByteString>>\uff08Node \u5b9e\u6d4b H12 [[\"x-custom\",\"alpha\"]] \u7167\u5e38\u53d1\u9001\uff09\uff1b\u5185\u9879\u957f\u5ea6\u975e 2 / \u975e\u6cd5\u540d / \u975e latin-1 \u503c\u4ecd\u5931\u8d25\uff08H17-H21\uff09\u3002sequence \u5f62\u5f0f\u7684 watchedKeys \u53d6\u6570\u7ec4\u4e0b\u6807\uff08\"0\"/\"1\"\uff09\uff0c\u56de\u663e\u4e3a null\u2014\u2014\u672c\u6761\u53ea\u9501\u5b9a\u300c\u5e8f\u5217\u5f62\u5f0f\u53ef\u53d1\u9001\u300d",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "num",
+            "v": "4069000000000000"
+          }
+        ],
+        [
+          "body",
+          {
+            "t": "str",
+            "v": ""
+          }
+        ]
+      ]
+    }
   }
 }

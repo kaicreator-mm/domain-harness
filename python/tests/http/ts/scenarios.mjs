@@ -436,6 +436,18 @@ add('headers/null-headers-transport-failed', BASE_LIMITS, {
 add('headers/undefined-headers-no-headers', BASE_LIMITS, {
   url: 'http://127.0.0.1:0/echo', method: 'GET', headers: undefined,
 }, { server: srv({}) });
+// HYG2-A4（CTRL-OBS-10 追加裁定）：undici HeadersInit 的 record 值经 ToString（1→"1"、
+// null→"null"，Node H4/H1 实测照常发送）；sequence<sequence<ByteString>> 形式同样合法
+// （H12）。echo 可确定性观察（watched 头回显进 server details）。
+add('headers/num-value-tostring', BASE_LIMITS, {
+  url: 'http://127.0.0.1:0/echo', method: 'GET', headers: { a: 1 },
+}, { server: srv({}) });
+add('headers/null-value-tostring', BASE_LIMITS, {
+  url: 'http://127.0.0.1:0/echo', method: 'GET', headers: { a: null },
+}, { server: srv({}) });
+add('headers/sequence-form-pairs', BASE_LIMITS, {
+  url: 'http://127.0.0.1:0/echo', method: 'GET', headers: [['x-custom', 'alpha']],
+}, { server: srv({}) });
 
 // 5. Status, redirect, framing, stream limits and UTF-8 decoding
 add('response/status-404', BASE_LIMITS, loop('/status'), { server: srv({ '/status': { status: 404, body: '拒绝' } }) });
