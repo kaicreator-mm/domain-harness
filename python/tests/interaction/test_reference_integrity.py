@@ -17,7 +17,7 @@ DOUBLES_PATH = INTERACTION_TESTS_DIR / "ts" / "doubles.json"
 MANUAL_PATH = INTERACTION_TESTS_DIR / "manual" / "expectations.json"
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
 EXPECTED_FAMILIES = {
-    "protocol-boundary": 78,
+    "protocol-boundary": 77,
     "clarification-fields": 60,
     "clarification-validate": 18,
     "interaction-submit": 40,
