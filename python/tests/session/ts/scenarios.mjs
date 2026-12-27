@@ -1462,6 +1462,49 @@ export const scenarios = [
         exec: 'plain', limits: { maxCalls: 2, maxSteps: 4, maxDepth: 2 },
         rootOps: [{ op: 'borrow-workflow-scope', depth: 0, local: 5, ops: [], return: { v: 'ok', value: 1 } }],
       }),
+
+      // ---------------------------------------------------------------- HYG2（CTRL-OBS-10）
+      // 「键缺失 ≠ null」字段级参照负例：显式 null 穿透到 SDK（TS 行号见 manual 期望 note；
+      // 形态先经 Node v22.23.3 对 dist@7775242a 实测：构造 TypeError / run FAILED
+      // WORKFLOW_INVALID_LIMIT / snapshotControl 展开归一）。
+      makeCase('session-runtime', 'hyg2-control-null-constructor-typeerror', {
+        exec: 'plain', limits: MANAGED_LIMITS, control: null, rootOps: [],
+      }),
+      makeCase('session-runtime', 'hyg2-control-limits-null-constructor-typeerror', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: null },
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-control-limits-model-string-spread-normalized', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: 'x' } },
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-control-limits-model-null-spread-empty-object', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: null } },
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-control-executionflow-null-run-invalid-limit', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { executionFlow: null }, projectFlow: true,
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-control-executionflow-absent-flow-disabled', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        projectFlow: true,
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-control-evidence-null-run-invalid-limit', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { evidence: null },
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-control-observe-null-run-invalid-limit', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { observe: 'null' },
+        rootOps: [],
+      })),
     ],
   },
   {

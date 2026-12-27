@@ -18971,5 +18971,346 @@
         ]
       ]
     }
+  },
+  "session-runtime/hyg2-control-null-constructor-typeerror": {
+    "note": "HYG2 CTRL-OBS-10\uff1acomposition.ts:825 control===undefined?undefined:snapshotControl(control) \u53ea\u8c41\u514d\u7f3a\u5931\uff1bruntime.ts:100-107 snapshotControl \u9996\u884c\u8bfb control.limits \u2192 \u663e\u5f0f null \u629b TypeError \"Cannot read properties of null (reading 'limits')\"\uff08Node v22.23.3 dist@7775242a \u5b9e\u6d4b G1\uff09\uff0c\u6784\u9020\u671f\u5373\u629b\u3001root-enter \u4e0d\u6267\u884c",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'limits')",
+        "fields": []
+      }
+    }
+  },
+  "session-runtime/hyg2-control-limits-null-constructor-typeerror": {
+    "note": "HYG2\uff1aruntime.ts:101-103 const limits=control.limits\uff08null\uff09\u2192 {...limits} \u5c55\u5f00\u4e0d\u629b\uff08{}\uff09\u3001\u968f\u540e\u7684 limits.model \u5c5e\u6027\u8bfb\u53d6\u629b TypeError \"Cannot read properties of null (reading 'model')\"\uff08Node \u5b9e\u6d4b B1/G2\uff09\uff1bcomposition.ts:825 \u6784\u9020\u671f\u629b\u51fa\uff0croot-enter \u4e0d\u6267\u884c",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'model')",
+        "fields": []
+      }
+    }
+  },
+  "session-runtime/hyg2-control-limits-model-string-spread-normalized": {
+    "note": "HYG2\uff08RV-W02FIX-1 \u6539\u5224\uff09\uff1aruntime.ts:103 {...limits.model} \u5bf9\u5b57\u7b26\u4e32 'x' \u5f52\u4e00\u4e3a {0:'x'} \u952e\u4ecd\u5728\uff08Node \u5b9e\u6d4b B3\uff09\uff0cruntime.ts:110-119 \u6821\u9a8c\u4e0d\u8bfb model\uff0cresource-control.ts:155 limits?.model?.maxCalls ?? 0 \u2192 0 \u2192 \u4f1a\u8bdd\u7167\u5e38 COMPLETE\uff08\u65e7\u5b9e\u73b0 dict('x') \u6784\u9020\u671f ValueError\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "session-runtime/hyg2-control-limits-model-null-spread-empty-object": {
+    "note": "HYG2\uff1aruntime.ts:103 {...null} \u2192 {model:{}} \u952e\u4ecd\u5728\uff08Node \u5b9e\u6d4b B2\uff09\u2192 \u8d26\u672c\u96f6\u6a21\u578b\u9884\u7b97\u3001\u4f1a\u8bdd\u7167\u5e38 COMPLETE\uff08\u4e0e\u952e\u7f3a\u5931\u540c\u503c\uff1b\u9501\u5b9a\u5feb\u7167\u952e\u5b58\u5728\u6027\u53e3\u5f84\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "session-runtime/hyg2-control-executionflow-null-run-invalid-limit": {
+    "note": "HYG2\uff1aruntime.ts:105 ...(executionFlow===undefined?{}:{executionFlow:freeze({...null})}) \u2192 null \u5f52\u4e00 {} \u952e\u4ecd\u5728\uff08Node \u5b9e\u6d4b B8\uff09\uff1bruntime.ts:116 valid({}.maxRecords)=valid(undefined) \u5047 \u2192 \u6784\u9020 RangeError('Invalid managed workflow options') \u2192 composition.ts:877 \u6355\u83b7 \u2192 WORKFLOW_INVALID_LIMIT\uff1bcomposition.ts:832 session.executionFlow() \u8bfb\u5feb\u7167 {}\uff08\u975e undefined\uff09\u2192 incomplete\uff08Node \u5b9e\u6d4b G3\uff1b\u65e7\u5b9e\u73b0\u7701\u952e \u2192 disabled \u4e14 run \u7167\u5e38\u8fdb\u884c\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "FAILED"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_INVALID_LIMIT"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Managed workflow did not complete"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "flow",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "incomplete"
+                }
+              ],
+              [
+                "records",
+                {
+                  "t": "arr",
+                  "v": {
+                    "n": 0,
+                    "items": []
+                  }
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "session-runtime/hyg2-control-executionflow-absent-flow-disabled": {
+    "note": "HYG2 \u952e\u7f3a\u5931\u5bf9\u7167\u7ec4\uff1aruntime.ts:116 executionFlow === undefined \u8c41\u514d \u2192 \u4f1a\u8bdd COMPLETE\uff1bcomposition.ts:832 executionFlow undefined \u2192 disabled\uff08\u4e0e\u663e\u5f0f null \u7684 incomplete \u5f62\u6210\u5bf9\u7167\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ],
+        [
+          "flow",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "disabled"
+                }
+              ],
+              [
+                "records",
+                {
+                  "t": "arr",
+                  "v": {
+                    "n": 0,
+                    "items": []
+                  }
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "session-runtime/hyg2-control-evidence-null-run-invalid-limit": {
+    "note": "HYG2\uff1aruntime.ts:106 evidence null \u5f52\u4e00 {} \u952e\u4ecd\u5728\uff08Node \u5b9e\u6d4b B9\uff09\u2192 runtime.ts:118 typeof {}.emit \u2260 function \u2192 RangeError \u2192 composition.ts:877 \u6355\u83b7 \u2192 WORKFLOW_INVALID_LIMIT\uff08Node \u5b9e\u6d4b G4 \u7684 run \u5f62\u6001\uff1b\u65e7\u5b9e\u73b0\u7701\u952e \u2192 \u89c6\u540c\u672a\u58f0\u660e\u653e\u884c\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "FAILED"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_INVALID_LIMIT"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Managed workflow did not complete"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "session-runtime/hyg2-control-observe-null-run-invalid-limit": {
+    "note": "HYG2\uff08RV2-W02-3 \u9501\u5b9a\uff09\uff1aruntime.ts:117 observe === undefined \u53ea\u8c41\u514d\u7f3a\u5931\uff1b\u663e\u5f0f null \u975e undefined \u975e function \u2192 RangeError \u2192 composition.ts:877 \u2192 WORKFLOW_INVALID_LIMIT\uff08Node \u5b9e\u6d4b D4/G6\uff09",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "FAILED"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_INVALID_LIMIT"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Managed workflow did not complete"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 0,
+              "items": []
+            }
+          }
+        ]
+      ]
+    }
   }
 }
