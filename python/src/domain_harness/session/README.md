@@ -22,7 +22,7 @@ python -m pytest -q python/tests/session/
 
 实测（3.13.12，Windows，HYG2-A 轮 + version/python-v0.1.0@1f96e237 合并后）：
 `python/tests/session/` 492 passed、0 警告、约 5s；`python/validation/oracle/` 238 passed；
-整树一次收集 6215 passed、0 警告。
+整树用 `python -m pytest -q -p no:cacheprovider python` 一次收集。整树项数随版本分支每次集成变化，以命令的实际输出为准，不在本 README 固定。
 
 ## TS 参照与手工期望交叉核对
 
@@ -245,11 +245,8 @@ python -m pytest -q python/tests/session/
 - `python -m pytest -q python/tests/session/` → **492 passed**（含 190 条参照重放），0 警告
   （HYG2 基线 435 + 参照重放 10 + 语义测试 `test_hyg2_null_shapes.py` 47）。
 - `python -m pytest -q python/validation/oracle/` → **238 passed**。
-- 整树一次收集（HYG2-A 轮 + I02 合并树）→ **6215 passed**、0 警告（3.13 与 3.12 同数）；
-  相对 HYG2 基线 d533e031 的 5830：本模块 +57（参照 10 + 语义 47）、lifecycle +11、
-  typed +4、http +10、interaction（I02 并入）+303。
-- Python 3.12 任务入口 → 492 passed、0 警告（3.12.13；lifecycle 99、typed 238、http 191、
-  interaction 298 同绿；oracle 238）。
+- 整树一次收集：`python -m pytest -q -p no:cacheprovider python`（exit 0、0 警告）。{NOTE}
+- Python 3.12 任务入口 → 492 passed、0 警告（3.12.13）。
 
 ### 变异自证小表
 

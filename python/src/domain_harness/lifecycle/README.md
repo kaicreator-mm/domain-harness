@@ -98,7 +98,7 @@
 ```bash
 export PYTHONDONTWRITEBYTECODE=1
 PY=<python-3.13-venv-解释器路径>
-$PY -B -m pytest -q -p no:cacheprovider python                    # 整树一次收集（当前 5893 passed）
+$PY -B -m pytest -q -p no:cacheprovider python                    # 整树一次收集（整树项数随版本分支每次集成变化，以命令的实际输出为准，不在本 README 固定。）
 $PY -B -m pytest -q -p no:cacheprovider python/tests/lifecycle/   # 任务入口（当前 99 passed）
 $PY -B -m pytest -q -p no:cacheprovider python/validation/oracle/ # oracle 单独入口（当前 238 passed）
 ```

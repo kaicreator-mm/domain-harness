@@ -146,8 +146,7 @@ undefined」为唯一豁免。Python 取值口径：`_declared_semantics` 缺失
   （Python 3.13.12 与 3.12.13 双环境同数；HYG2 基线 234 + 参照重放 1 + 语义测试
   `test_hyg2_null_shapes.py` 3）。
 - oracle：`python -m pytest -q -p no:cacheprovider python/validation/oracle/` → **238 passed**。
-- 整树一次收集（HYG2 基线 `d533e031` = 5830）：`python -m pytest -q -p no:cacheprovider
-  python` → **5893 passed、0 警告**（5830 + 四模块净增 63；3.13 与 3.12 同数）。
+- 整树一次收集：`python -m pytest -q -p no:cacheprovider python`（exit 0、0 警告）。整树项数随版本分支每次集成变化，以命令的实际输出为准，不在本 README 固定。
 - 变异自证：`test_semantics.py` 共 18 个刻意做错的子类——第一轮 9 个（放宽语义/放行未知候选/
   放宽 abstain/跳过响应快照/放弃新鲜度/改坏 catch 优先级/无视控制层拒绝/漏写 verification/
   丢失超时上限）+ 第二轮 7 个（码点长度 `CodePointStripId`、裁剪后长度 `TrimmedLengthId`、
