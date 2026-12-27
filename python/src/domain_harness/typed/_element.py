@@ -11,7 +11,7 @@ import uuid
 from dataclasses import dataclass
 from typing import Any, Callable
 
-from domain_harness.base import is_finite, is_safe_integer, snapshot_json
+from domain_harness.base import is_finite, is_safe_integer, snapshot_json, utf16_length
 from domain_harness.base._sentinel import is_undefined
 
 from ._types import DecisionHost, TypedDecisionProjection
@@ -27,6 +27,14 @@ TYPED_DECISION_TIMEOUT = "TYPED_DECISION_TIMEOUT"
 
 _MAX_ID_LENGTH = 1024
 _MAX_TIMEOUT_MS = 2147483647
+
+#: ECMAScript WhiteSpace（TAB/VT/FF/SP/NBSP/ZWNBSP + Zs 类）与 LineTerminator（LF/CR/LS/PS）全集
+#: （ECMA-262 ``String.prototype.trim``；与 ``decision/_js.py`` 的集合一致，模块私有副本不跨模块导入）。
+#: 与 Python ``str.strip()`` 缺省集合双向不同：本集合去 U+FEFF、不去 U+0085 与 U+001C–U+001F。
+_JS_TRIM_CHARS = (
+    "\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
+    "\u2028\u2029\u202f\u205f\u3000\ufeff"
+)
 
 
 class TypedDecisionAdapterInvalidError(ValueError):
@@ -48,13 +56,6 @@ class TypedDecisionAdapterInvalidError(ValueError):
 def _stop(status: str, code: str) -> dict[str, Any]:
     """复现 ``stop``（:44）：非完成终态，``reason.code == reason.message == 码``。"""
     return {"status": status, "reason": {"code": code, "message": code}}
-
-
-def _is_id(value: Any) -> bool:
-    """复现 ``id``（:45）：非空白字符串且 UTF-16 长度 ≤ 1024；只校验不回写。"""
-    if not isinstance(value, str):
-        return False
-    return len(value.strip()) > 0 and len(value) <= _MAX_ID_LENGTH
 
 
 def _is_positive(value: Any) -> bool:
@@ -180,16 +181,32 @@ class TypedDecisionElement:
 
     __slots__ = ("_adapter",)
 
+    def _is_id(self, value: Any) -> bool:
+        """复现 ``id``（:45）：``typeof v==='string' && v.trim().length>0 && v.length<=1024``。
+
+        三处逐字对齐 TS：① 长度按 **UTF-16 码元**（``base._utf.utf16_length``）；
+        ② 上限量的是**未裁剪的原串** ``v.length``；③ ``trim`` 用 ECMAScript 空白集合
+        ``_JS_TRIM_CHARS``（去 U+FEFF；不去 U+0085 与 U+001C–U+001F——Python
+        ``str.strip()`` 缺省集合恰好相反）。只校验不回写；适配器 ``id``/``revision``/
+        ``scoreSemantics`` 与请求 ``decisionId``/``revision``/``goal``/``factsRef``/
+        ``planRef``/``assetRefs`` 项/候选 ``id`` 全部经由本判据。
+        """
+        if not isinstance(value, str):
+            return False
+        if value.strip(_JS_TRIM_CHARS) == "":
+            return False
+        return utf16_length(value) <= _MAX_ID_LENGTH
+
     def __init__(self, adapter: Any) -> None:
         limits = adapter.limits
         semantics = _declared_semantics(adapter)
-        if not _is_id(adapter.id) or not _is_id(adapter.revision) \
+        if not self._is_id(adapter.id) or not self._is_id(adapter.revision) \
                 or not callable(getattr(adapter, "infer", None)) \
                 or not _is_positive(limits.get("requestBytes")) \
                 or not _is_positive(limits.get("responseBytes")) \
                 or not _is_positive(limits.get("timeoutMs")) \
                 or limits.get("timeoutMs") > _MAX_TIMEOUT_MS \
-                or (semantics is not None and not _is_id(semantics)):
+                or (semantics is not None and not self._is_id(semantics)):
             raise TypedDecisionAdapterInvalidError()
         # 冻结副本（:60-61）：infer 以绑定方法保存；scoreSemantics 未声明则不携带。
         self._adapter = _FrozenAdapter(
@@ -237,18 +254,18 @@ class TypedDecisionElement:
         ``r`` 是 ``snapshot_json`` 的全新副本：键访问失败（非对象/缺键）与 TS 读属性得到
         ``undefined`` 的 TypeError/失败同走 ``TYPED_DECISION_REQUEST_INVALID``。
         """
-        if not _is_id(r["decisionId"]) or not _is_id(r["revision"]) or not _is_id(r["goal"]) \
-                or not _is_id(r["factsRef"]) or not _is_id(r["planRef"]):
+        if not self._is_id(r["decisionId"]) or not self._is_id(r["revision"]) or not self._is_id(r["goal"]) \
+                or not self._is_id(r["factsRef"]) or not self._is_id(r["planRef"]):
             raise ValueError(TYPED_DECISION_REQUEST_INVALID)
         asset_refs = r["assetRefs"]
-        if not isinstance(asset_refs, list) or not all(_is_id(item) for item in asset_refs):
+        if not isinstance(asset_refs, list) or not all(self._is_id(item) for item in asset_refs):
             raise ValueError(TYPED_DECISION_REQUEST_INVALID)
         candidates = r["candidates"]
         if not isinstance(candidates, list) or len(candidates) == 0:
             raise ValueError(TYPED_DECISION_REQUEST_INVALID)
         for candidate in candidates:
-            if not isinstance(candidate, dict) or not _is_id(candidate.get("id")) \
-                    or not _is_id(candidate.get("definition")):
+            if not isinstance(candidate, dict) or not self._is_id(candidate.get("id")) \
+                    or not self._is_id(candidate.get("definition")):
                 raise ValueError(TYPED_DECISION_REQUEST_INVALID)
         if len({candidate["id"] for candidate in candidates}) != len(candidates):
             raise ValueError(TYPED_DECISION_REQUEST_INVALID)

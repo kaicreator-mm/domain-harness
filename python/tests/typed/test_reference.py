@@ -19,11 +19,12 @@ REFERENCE_PATH = TYPED_TESTS_DIR / "reference" / "ts-record-a.jsonl"
 REFERENCE_B_PATH = TYPED_TESTS_DIR / "reference" / "ts-record-b.jsonl"
 DOUBLES_PATH = TYPED_TESTS_DIR / "ts" / "doubles.json"
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
-EXPECTED_CASES = 75
+EXPECTED_CASES = 92
 EXPECTED_FAMILIES = {
     "typed-decision-valid": 10,
     "typed-decision-unknown": 12,
-    "typed-decision-adapter": 20,
+    "typed-decision-adapter": 21,
+    "typed-decision-id": 16,
     "typed-decision-semantics": 9,
     "typed-decision-effects": 6,
     "typed-decision-request": 18,
@@ -93,6 +94,12 @@ def test_semantic_checklist_is_represented_in_reference() -> None:
     assert has("typed-decision-unknown/response-bytes-overflow-inference-failed"), "snapshot_json 响应侧超限"
     assert has("typed-decision-effects/reject-unknown-no-actions"), "拒绝结果不触发动作"
     assert has("typed-decision-effects/record-sequence-complete-choice"), "recordDecision 调用序列"
+    assert has("typed-decision-id/adapter-id-512-emoji-ok"), "id 长度按 UTF-16 码元（原串）"
+    assert has("typed-decision-id/adapter-id-513-emoji-invalid"), "UTF-16 上限越界"
+    assert has("typed-decision-id/adapter-id-bom-only-invalid"), "ECMAScript trim 去 U+FEFF"
+    assert has("typed-decision-id/adapter-id-nel-only-ok"), "ECMAScript trim 不去 U+0085/U+001C–U+001F"
+    assert has("typed-decision-id/adapter-revision-trailing-spaces-1025-invalid"), "上限量未裁剪原串"
+    assert has("typed-decision-adapter/timeout-then-root-cancel-returns-cancelled"), "超时后根取消（两者都已发生）"
 
 
 def test_outcome_status_coverage_over_reference() -> None:
@@ -120,8 +127,9 @@ def test_outcome_status_coverage_over_reference() -> None:
         assert expected.kind == "return", case
         assert _outcome_status(expected) == status, f"{case}: {_outcome_status(expected)} != {status}"
     throw_cases = [r.case for r in RECORDS if r.expected.kind == "throw"]
-    assert len(throw_cases) == 7, throw_cases
-    assert all(case.startswith("typed-decision-adapter/ctor-") for case in throw_cases)
+    assert len(throw_cases) == 11, throw_cases
+    assert all(case.startswith(("typed-decision-adapter/ctor-", "typed-decision-id/"))
+               for case in throw_cases), throw_cases
 
 
 def test_decoded_input_round_trips_to_same_wire() -> None:

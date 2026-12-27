@@ -616,6 +616,130 @@ def test_no_token_ledger_and_no_extra_host_surface() -> None:
     assert result["outcome"]["status"] == "COMPLETE"
 
 
+# ---------------------------------------------------------------- id 边界（RV-M02-1）
+
+EMOJI = "\U0001F642"  # U+1F642：UTF-16 占 2 个码元
+
+
+@pytest.mark.parametrize("label, mutate, expect_valid", [
+    ("adapter-id-512-emoji", lambda a: setattr(a, "id", EMOJI * 512), True),      # UTF-16 1024
+    ("adapter-id-513-emoji", lambda a: setattr(a, "id", EMOJI * 513), False),     # UTF-16 1026
+    ("adapter-id-bom-only", lambda a: setattr(a, "id", "\uFEFF"), False),         # ECMAScript trim 后为空
+    ("adapter-id-bom-wrapped", lambda a: setattr(a, "id", "\uFEFFa\uFEFF"), True),  # trim 后 'a'
+    ("adapter-id-nel-only", lambda a: setattr(a, "id", "\u0085"), True),          # ECMAScript trim 不去 NEL
+    ("adapter-id-file-separator-only", lambda a: setattr(a, "id", "\u001C"), True),
+    ("adapter-revision-trailing-1024", lambda a: setattr(a, "revision", "a" + " " * 1023), True),
+    ("adapter-revision-trailing-1025", lambda a: setattr(a, "revision", "a" + " " * 1024), False),
+    ("adapter-score-semantics-bom-only", lambda a: setattr(a, "scoreSemantics", "\uFEFF"), False),
+    ("adapter-score-semantics-bom-wrapped", lambda a: setattr(a, "scoreSemantics", "\uFEFFu\uFEFF"), True),
+], ids=["id-512-emoji", "id-513-emoji", "id-bom-only", "id-bom-wrapped", "id-nel-only",
+        "id-file-sep-only", "revision-trailing-1024", "revision-trailing-1025",
+        "semantics-bom-only", "semantics-bom-wrapped"])
+def test_constructor_id_boundaries_utf16_original_length_ecma_trim(label: str, mutate: Any,
+                                                                   expect_valid: bool) -> None:
+    """id()（standard-typed-decision.ts:45）三条件逐项：UTF-16 码元长度量**原串**、ECMAScript trim 集合。"""
+    adapter = Adapter()
+    mutate(adapter)
+    if expect_valid:
+        host = Host()
+        result = run_with_adapter(TypedDecisionElement, host, adapter)
+        assert result["outcome"]["status"] == "COMPLETE"
+        assert result["counts"]["applyAction"] == 0
+    else:
+        with pytest.raises(TypedDecisionAdapterInvalidError):
+            TypedDecisionElement(adapter)
+
+
+@pytest.mark.parametrize("label, request_payload, expect_valid", [
+    ("decision-id-512-emoji", {**REQUEST, "decisionId": EMOJI * 512}, True),
+    ("decision-id-513-emoji", {**REQUEST, "decisionId": EMOJI * 513}, False),
+    ("decision-id-bom-wrapped", {**REQUEST, "decisionId": "\uFEFFpreview\uFEFF"}, True),
+    ("decision-id-trailing-1024", {**REQUEST, "decisionId": "a" + " " * 1023}, True),
+    ("decision-id-trailing-1025", {**REQUEST, "decisionId": "a" + " " * 1024}, False),
+    ("goal-bom-wrapped", {**REQUEST, "goal": "\uFEFFpreview\uFEFF"}, True),
+    ("candidate-id-nel-only", {**REQUEST, "candidates": [{"id": "\u0085", "definition": "d"}]}, True),
+], ids=["decision-id-512-emoji", "decision-id-513-emoji", "decision-id-bom-wrapped",
+        "decision-id-trailing-1024", "decision-id-trailing-1025", "goal-bom-wrapped",
+        "candidate-id-nel-only"])
+def test_request_id_boundaries_utf16_original_length_ecma_trim(label: str, request_payload: dict[str, Any],
+                                                                expect_valid: bool) -> None:
+    host = Host()
+    infer = resolve_choice("\u0085") if label == "candidate-id-nel-only" else None
+    adapter = Adapter(infer) if infer is not None else Adapter()
+    result = run_with_adapter(TypedDecisionElement, host, adapter, request_payload)
+    if expect_valid:
+        assert result["outcome"]["status"] == "COMPLETE"
+        if label == "decision-id-bom-wrapped":
+            assert host.records[0]["rule"] == "\uFEFFpreview\uFEFF"  # id() 只校验不回写
+    else:
+        assert result["outcome"] == _stop("FAILED", TYPED_DECISION_REQUEST_INVALID)
+        assert result["counts"]["current"] == 1 and result["counts"]["infer"] == 0
+
+
+class CodePointStripId(TypedDecisionElement):
+    """RV-M02-1 变异 A：回到第一轮的错误实现——长度按**码点** ``len()`` 量原串、Python 缺省 ``strip`` 集合。"""
+
+    def _is_id(self, value: Any) -> bool:
+        if not isinstance(value, str):
+            return False
+        return len(value.strip()) > 0 and len(value) <= 1024
+
+
+class TrimmedLengthId(TypedDecisionElement):
+    """RV-M02-1 变异 B：长度量**裁剪后**的串（第一轮若写 ``len(value.strip()) <= 1024`` 即此错）。"""
+
+    def _is_id(self, value: Any) -> bool:
+        if not isinstance(value, str):
+            return False
+        trimmed = value.strip()
+        return len(trimmed) > 0 and len(trimmed) <= 1024
+
+
+def _adapter_with(**fields: Any) -> Adapter:
+    adapter = Adapter()
+    for key, value in fields.items():
+        setattr(adapter, key, value)
+    return adapter
+
+
+def test_mutation_codepoint_strip_id_is_detected() -> None:
+    """变异 A 自证：改回码点 len() 量原串 + str.strip 集合即失败。"""
+    # 513 个 🙂（UTF-16 1026、码点 513）：正确实现拒，变异按码点放行。
+    with pytest.raises(TypedDecisionAdapterInvalidError):
+        TypedDecisionElement(_adapter_with(id=EMOJI * 513))
+    CodePointStripId(_adapter_with(id=EMOJI * 513))  # 变异不抛
+
+    # NEL-only（Python strip 去掉 NEL 后为空）：正确实现收，变异拒。
+    TypedDecisionElement(_adapter_with(id="\u0085"))
+    with pytest.raises(TypedDecisionAdapterInvalidError):
+        CodePointStripId(_adapter_with(id="\u0085"))
+
+    # 请求侧：decisionId=513 🙂 正确实现 REQUEST_INVALID，变异一路放行到 COMPLETE。
+    host = Host()
+    real = run_with_adapter(TypedDecisionElement, host, Adapter(),
+                            {**REQUEST, "decisionId": EMOJI * 513})
+    assert real["outcome"] == _stop("FAILED", TYPED_DECISION_REQUEST_INVALID)
+    mutated = run_with_adapter(CodePointStripId, Host(), Adapter(),
+                               {**REQUEST, "decisionId": EMOJI * 513})
+    assert mutated["outcome"]["status"] == "COMPLETE"
+
+
+def test_mutation_trimmed_length_id_is_detected() -> None:
+    """变异 B 自证：长度量裁剪后串即失败（未裁剪原串上限是 TS 合同）。"""
+    # 'a'+1024 空格 revision（原串 1025、裁剪后 1）：正确实现拒，变异按裁剪后长度放行。
+    with pytest.raises(TypedDecisionAdapterInvalidError):
+        TypedDecisionElement(_adapter_with(revision="a" + " " * 1024))
+    TrimmedLengthId(_adapter_with(revision="a" + " " * 1024))  # 变异不抛
+
+    # 请求侧：decisionId='a'+1024 空格 正确实现 REQUEST_INVALID，变异放行到 COMPLETE。
+    real = run_with_adapter(TypedDecisionElement, Host(), Adapter(),
+                            {**REQUEST, "decisionId": "a" + " " * 1024})
+    assert real["outcome"] == _stop("FAILED", TYPED_DECISION_REQUEST_INVALID)
+    mutated = run_with_adapter(TrimmedLengthId, Host(), Adapter(),
+                               {**REQUEST, "decisionId": "a" + " " * 1024})
+    assert mutated["outcome"]["status"] == "COMPLETE"
+
+
 # ---------------------------------------------------------------- 变异自证（9 个错误实现）
 
 def is_finite_score(score: Any) -> bool:
@@ -690,19 +814,19 @@ class SkipVerification(TypedDecisionElement):
 
 
 class UncappedTimeout(TypedDecisionElement):
-    """变异九：构造期丢失 timeoutMs ≤ 2^31-1 上限（复刻常见错误实现）。"""
+    """变异九：构造期丢失 timeoutMs ≤ 2^31-1 上限（复刻常见错误实现：其余校验照抄、漏掉上限分支）。"""
 
     def __init__(self, adapter: Any) -> None:
         from domain_harness.typed._element import (_FrozenAdapter, _FrozenLimits, _declared_semantics,
-                                                   _is_id, _is_positive)
+                                                   _is_positive)
         limits = adapter.limits
         semantics = _declared_semantics(adapter)
-        if not _is_id(adapter.id) or not _is_id(adapter.revision) \
+        if not self._is_id(adapter.id) or not self._is_id(adapter.revision) \
                 or not callable(getattr(adapter, "infer", None)) \
                 or not _is_positive(limits.get("requestBytes")) \
                 or not _is_positive(limits.get("responseBytes")) \
                 or not _is_positive(limits.get("timeoutMs")) \
-                or (semantics is not None and not _is_id(semantics)):
+                or (semantics is not None and not self._is_id(semantics)):
             raise TypedDecisionAdapterInvalidError()
         self._adapter = _FrozenAdapter(
             id=adapter.id, revision=adapter.revision,
