@@ -174,61 +174,6 @@ def _declared_semantics(adapter: Any) -> str | None:
     return semantics
 
 
-def _validate_request_snapshot(r: Any) -> None:
-    """结构校验（:71-74）；任何不合法都抛 :class:`ValueError`，由 :meth:`decide` 统一捕获。
-
-    ``r`` 是 ``snapshot_json`` 的全新副本：键访问失败（非对象/缺键）与 TS 读属性得到
-    ``undefined`` 的 TypeError/失败同走 ``TYPED_DECISION_REQUEST_INVALID``。
-    """
-    if not _is_id(r["decisionId"]) or not _is_id(r["revision"]) or not _is_id(r["goal"]) \
-            or not _is_id(r["factsRef"]) or not _is_id(r["planRef"]):
-        raise ValueError(TYPED_DECISION_REQUEST_INVALID)
-    asset_refs = r["assetRefs"]
-    if not isinstance(asset_refs, list) or not all(_is_id(item) for item in asset_refs):
-        raise ValueError(TYPED_DECISION_REQUEST_INVALID)
-    candidates = r["candidates"]
-    if not isinstance(candidates, list) or len(candidates) == 0:
-        raise ValueError(TYPED_DECISION_REQUEST_INVALID)
-    for candidate in candidates:
-        if not isinstance(candidate, dict) or not _is_id(candidate.get("id")) \
-                or not _is_id(candidate.get("definition")):
-            raise ValueError(TYPED_DECISION_REQUEST_INVALID)
-    if len({candidate["id"] for candidate in candidates}) != len(candidates):
-        raise ValueError(TYPED_DECISION_REQUEST_INVALID)
-    # TS ``r.context === undefined``：快照不会产生 undefined，但缺键在 JS 读出 undefined
-    # 同样失败——Python 对应「键必须存在」（null 是合法 JSON 值，允许）。
-    if "context" not in r:
-        raise ValueError(TYPED_DECISION_REQUEST_INVALID)
-
-
-def _classify(value: Any, candidates: Any, semantics: str | None) -> dict[str, Any] | None:
-    """结果裁决（:95-100）。返回 ``COMPLETE`` 结果，或 ``None``（→ ``UNKNOWN/INVALID_RESULT``）。
-
-    ``abstain`` 要求恰好一个键（:96）；``choice`` 键 ⊆ {kind, candidateId, score}（:97）、
-    ``candidateId`` 必须在候选内（:98）、带 ``score`` 时适配器必须已声明 ``scoreSemantics``
-    且分值有限（:99，``Number.isFinite`` 不做布尔/字符串强转）。非有限 ``score`` 在到达
-    本函数前已被响应快照拒绝（CTRL-ERR-8）。``null.kind`` 在 TS 抛 TypeError、被
-    :meth:`TypedDecisionElement._settle` 的 catch 归为 ``INFERENCE_FAILED``，此处镜像。
-    """
-    if value is None:
-        raise TypeError("Cannot read properties of null (reading 'kind')")
-    if not isinstance(value, dict):
-        return None
-    keys = set(value.keys())
-    if value.get("kind") == "abstain" and len(keys) == 1:
-        return {"status": "COMPLETE", "value": value}
-    if value.get("kind") == "choice" and keys <= {"kind", "candidateId", "score"}:
-        candidate_id = value.get("candidateId")
-        if not any(candidate["id"] == candidate_id for candidate in candidates):
-            return None
-        if "score" not in value:
-            return {"status": "COMPLETE", "value": value}
-        if semantics is not None and is_finite(value["score"]):
-            return {"status": "COMPLETE", "value": value}
-        return None
-    return None
-
-
 class TypedDecisionElement:
     """单次有界非对话推理；使用原根 Workflow 预算与记录，不增加模型 token 账本（:49-112）。"""
 
@@ -261,20 +206,13 @@ class TypedDecisionElement:
     async def decide(self, root: DecisionHost, request: Any, current: Callable[[], bool]) -> dict[str, Any]:
         """裁决一次类型化决策，返回 ``StandardWorkflowOutcome[TypedDecisionResult]`` 形状的字典。"""
         adapter = self._adapter
-
-        def fresh() -> bool:
-            try:
-                return current() is True
-            except Exception:
-                return False
-
         if root.signal.aborted:
             return _stop("FAILED", TYPED_DECISION_CANCELLED)
-        if not fresh():
+        if not self._is_fresh(current):
             return _stop("UNKNOWN", TYPED_DECISION_STALE)
         try:
             r = snapshot_json(request, adapter.limits.requestBytes)
-            _validate_request_snapshot(r)
+            self._validate_request(r)
             projection: TypedDecisionProjection = {
                 "decisionId": r["decisionId"],
                 "goal": r["goal"],
@@ -283,15 +221,100 @@ class TypedDecisionElement:
             }
         except Exception:
             return _stop("FAILED", TYPED_DECISION_REQUEST_INVALID)
-        return await root.invoke_outcome(lambda: self._settle(root, r, projection, fresh))
+        return await root.invoke_outcome(lambda: self._settle(root, r, projection, current))
+
+    def _is_fresh(self, current: Callable[[], bool]) -> bool:
+        """复现 ``fresh``（:65）：``current() === true``，抛错或非严格真一律视为不新鲜。"""
+        try:
+            return current() is True
+        except Exception:
+            return False
+
+    def _validate_request(self, r: Any) -> None:
+        """结构校验（:71-74）；任何不合法都抛 :class:`ValueError`，由 :meth:`decide` 统一捕获。
+
+        ``r`` 是 ``snapshot_json`` 的全新副本：键访问失败（非对象/缺键）与 TS 读属性得到
+        ``undefined`` 的 TypeError/失败同走 ``TYPED_DECISION_REQUEST_INVALID``。
+        """
+        if not _is_id(r["decisionId"]) or not _is_id(r["revision"]) or not _is_id(r["goal"]) \
+                or not _is_id(r["factsRef"]) or not _is_id(r["planRef"]):
+            raise ValueError(TYPED_DECISION_REQUEST_INVALID)
+        asset_refs = r["assetRefs"]
+        if not isinstance(asset_refs, list) or not all(_is_id(item) for item in asset_refs):
+            raise ValueError(TYPED_DECISION_REQUEST_INVALID)
+        candidates = r["candidates"]
+        if not isinstance(candidates, list) or len(candidates) == 0:
+            raise ValueError(TYPED_DECISION_REQUEST_INVALID)
+        for candidate in candidates:
+            if not isinstance(candidate, dict) or not _is_id(candidate.get("id")) \
+                    or not _is_id(candidate.get("definition")):
+                raise ValueError(TYPED_DECISION_REQUEST_INVALID)
+        if len({candidate["id"] for candidate in candidates}) != len(candidates):
+            raise ValueError(TYPED_DECISION_REQUEST_INVALID)
+        # TS ``r.context === undefined``：快照不会产生 undefined，但缺键在 JS 读出 undefined
+        # 同样失败——Python 对应「键必须存在」（null 是合法 JSON 值，允许）。
+        if "context" not in r:
+            raise ValueError(TYPED_DECISION_REQUEST_INVALID)
+
+    def _record_selected(self, root: DecisionHost, record: dict[str, Any]) -> dict[str, Any]:
+        """selected 阶段记录（:84）；宿主非 COMPLETE ⇒ 控制层拒绝（:85）。"""
+        return root.record_decision(record)
+
+    def _record_verification(self, root: DecisionHost, record: dict[str, Any]) -> dict[str, Any]:
+        """verification 阶段记录（:106-108）：只记录合同接纳，不声称领域验证通过。"""
+        return root.record_decision(record)
+
+    @staticmethod
+    def _failure_code(root_aborted: bool, timer_aborted: bool) -> str:
+        """catch 路径的失败码优先级（:103）：取消 > 超时 > 推理失败。"""
+        if root_aborted:
+            return TYPED_DECISION_CANCELLED
+        if timer_aborted:
+            return TYPED_DECISION_TIMEOUT
+        return TYPED_DECISION_INFERENCE_FAILED
+
+    def _admit_result(self, raw: Any, r: Any) -> dict[str, Any] | None:
+        """响应快照（:95）与结果裁决（:96-100）；``None`` ⇒ ``UNKNOWN/INVALID_RESULT``。
+
+        非有限 ``score`` 与非 JSON 结果在快照层抛出，由 catch 归 ``INFERENCE_FAILED``
+        （CTRL-ERR-8：不是 ``UNKNOWN``）。
+        """
+        value = snapshot_json(raw, self._adapter.limits.responseBytes)
+        return self._classify(value, r["candidates"], self._adapter.scoreSemantics)
+
+    def _classify(self, value: Any, candidates: Any, semantics: str | None) -> dict[str, Any] | None:
+        """结果裁决（:96-100）。返回 ``COMPLETE`` 结果，或 ``None``（→ ``UNKNOWN/INVALID_RESULT``）。
+
+        ``abstain`` 要求恰好一个键（:96）；``choice`` 键 ⊆ {kind, candidateId, score}（:97）、
+        ``candidateId`` 必须在候选内（:98）、带 ``score`` 时适配器必须已声明 ``scoreSemantics``
+        且分值有限（:99，``Number.isFinite`` 不做布尔/字符串强转）。``null.kind`` 在 TS 抛
+        TypeError、被 catch 归为 ``INFERENCE_FAILED``，此处镜像。
+        """
+        if value is None:
+            raise TypeError("Cannot read properties of null (reading 'kind')")
+        if not isinstance(value, dict):
+            return None
+        keys = set(value.keys())
+        if value.get("kind") == "abstain" and len(keys) == 1:
+            return {"status": "COMPLETE", "value": value}
+        if value.get("kind") == "choice" and keys <= {"kind", "candidateId", "score"}:
+            candidate_id = value.get("candidateId")
+            if not any(candidate["id"] == candidate_id for candidate in candidates):
+                return None
+            if "score" not in value:
+                return {"status": "COMPLETE", "value": value}
+            if semantics is not None and is_finite(value["score"]):
+                return {"status": "COMPLETE", "value": value}
+            return None
+        return None
 
     async def _settle(self, root: DecisionHost, r: Any, projection: TypedDecisionProjection,
-                      fresh: Callable[[], bool]) -> dict[str, Any]:
-        """在 ``invoke_outcome`` 内结算：取消/新鲜复查 → selected 记录 → 有界推理 → 裁决 → verification 记录。"""
+                      current: Callable[[], bool]) -> dict[str, Any]:
+        """在 ``invoke_outcome`` 内结算：复查 → selected 记录 → 有界推理 → 裁决 → verification 记录。"""
         adapter = self._adapter
         if root.signal.aborted:
             return _stop("FAILED", TYPED_DECISION_CANCELLED)
-        if not fresh():
+        if not self._is_fresh(current):
             return _stop("UNKNOWN", TYPED_DECISION_STALE)
         metadata = {
             "rule": r["decisionId"],
@@ -303,8 +326,8 @@ class TypedDecisionElement:
             "guardRef": r["planRef"],
             "occurrenceRef": str(uuid.uuid4()),
         }
-        admitted = root.record_decision({**metadata, "selected": adapter.id,
-                                         "reason": "typed-inference-admitted", "phase": "selected"})
+        admitted = self._record_selected(root, {**metadata, "selected": adapter.id,
+                                                "reason": "typed-inference-admitted", "phase": "selected"})
         if admitted["status"] != "COMPLETE":
             return _stop("FAILED", TYPED_DECISION_CONTROL_REQUIRED)
         timer = _TimeoutSignal(adapter.limits.timeoutMs)
@@ -316,17 +339,12 @@ class TypedDecisionElement:
                 result = _stop("FAILED", TYPED_DECISION_CANCELLED)
             elif timer.aborted:
                 result = _stop("FAILED", TYPED_DECISION_TIMEOUT)
-            elif not fresh():
+            elif not self._is_fresh(current):
                 result = _stop("UNKNOWN", TYPED_DECISION_STALE)
             else:
-                value = snapshot_json(raw, adapter.limits.responseBytes)
-                verdict = _classify(value, r["candidates"], adapter.scoreSemantics)
-                result = verdict if verdict is not None else _stop("UNKNOWN", TYPED_DECISION_INVALID_RESULT)
+                result = self._admit_result(raw, r) or _stop("UNKNOWN", TYPED_DECISION_INVALID_RESULT)
         except Exception:
-            code = ("TYPED_DECISION_CANCELLED" if root.signal.aborted
-                    else "TYPED_DECISION_TIMEOUT" if timer.aborted
-                    else "TYPED_DECISION_INFERENCE_FAILED")
-            result = _stop("FAILED", code)
+            result = _stop("FAILED", self._failure_code(root.signal.aborted, timer.aborted))
         finally:
             timer.cancel()
         # 记录返回结果是否被合同接纳，不能声称领域验证已经通过（:105-108）。
@@ -336,7 +354,7 @@ class TypedDecisionElement:
         else:
             selected = adapter.id
             reason = result["reason"]["code"]
-        root.record_decision({**metadata, "phase": "verification", "verification": "unknown",
-                              "selected": selected, "reason": reason,
-                              "outcomeStatus": result["status"]})
+        self._record_verification(root, {**metadata, "phase": "verification", "verification": "unknown",
+                                         "selected": selected, "reason": reason,
+                                         "outcomeStatus": result["status"]})
         return result
