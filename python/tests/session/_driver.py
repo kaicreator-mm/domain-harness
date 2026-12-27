@@ -654,6 +654,48 @@ async def run_op(op: dict, env: dict, steps: list) -> None:
         result = await env["session"].run(rerun_action)
         steps.append({"op": "run-again", **proj_outcome(result)})
         return
+    if kind == "model":
+        profile_spec = op["profile"]
+        # profile 按 id 缓存（引用身份），镜像真实调用方复用同一对象
+        profile = env["get_profile"](profile_spec["id"])
+        profile.update({
+            "id": profile_spec["id"], "protocol": profile_spec["protocol"],
+            "endpoint": "https://example.invalid/v1", "model": profile_spec["model"],
+            "credential": lambda: "test-credential",
+            "features": {"tools": False, "jsonSchema": False, "toolsWithJsonSchema": False},
+            "limits": {
+                "requestBytes": profile_spec["requestBytes"], "responseBytes": profile_spec["responseBytes"],
+                "maxOutputTokens": profile_spec["maxOutputTokens"], "timeoutMs": 30000,
+            },
+        })
+        request = {
+            "system": "test", "input": [], "tools": [], "output": {"kind": "text"},
+            "maxOutputTokens": op["request"]["maxOutputTokens"], "requestKey": op["request"]["key"],
+            "action": op["request"]["action"], "reason": op["request"]["reason"],
+        }
+        usage = op.get("usage") or {"input": None, "output": None, "total": None, "kind": "unavailable"}
+        action_verbs = op.get("actionVerbs")
+
+        async def action_fn(id_: str, attempt: int, check: Any, signal: Any, stamp: str, prepared: Any) -> Any:
+            env["fx"].effect(f"model-action-{op['request']['action']}")
+            if action_verbs:
+                verb = action_verbs[min(attempt - 1, len(action_verbs) - 1)]
+                if verb["v"] == "ok":
+                    return {"outcome": ok_outcome(verb["value"]), "usage": usage, "retryable": False}
+                if verb["v"] == "overrun":
+                    return {"outcome": stop_outcome("FAILED", "MODEL_OUTPUT_OVERRUN", "Model output overrun"), "usage": usage, "retryable": False}
+                return {"outcome": stop_outcome("FAILED", verb["code"], verb["message"]), "usage": usage, "retryable": verb.get("retryable") is True}
+            return {"outcome": ok_outcome(None), "usage": usage, "retryable": False}
+
+        def prepare_fn(stamp_text: str, output_tokens: int) -> Any:
+            env["fx"].effect("model-prepare")
+            env["log"].log("model-prepare", {"outputTokens": output_tokens})
+            return ok_outcome(None)
+
+        result = await env["api"].managed_model_call(ctx, profile, request, prepare_fn, action_fn)
+        steps.append({"op": "model", **proj_outcome(result)})
+        return
+        return
     if kind == "scope-info":
         steps.append({
             "op": "scope-info",
@@ -675,8 +717,19 @@ async def exec_plain_or_managed(plan: dict, log: Any, fx: Any) -> dict:
     steps: list = []
     state = make_fact_state(plan)
     views: list = []
-    env: dict = {"api": None, "state": state, "views": views, "fx": fx, "log": log,
-                 "retained": {}, "fired": {}, "session": None, "root": None, "ctxRef": None}
+    from domain_harness.session import _composition as _composition_module
+
+    model_profiles: dict = {}
+
+    def get_profile(pid: str) -> Any:
+        """profile 按 id 缓存：实现以引用相等判断「同一 profile」（composition:351）。"""
+        if pid not in model_profiles:
+            model_profiles[pid] = {}
+        return model_profiles[pid]
+
+    env: dict = {"api": _composition_module, "state": state, "views": views, "fx": fx, "log": log,
+                 "retained": {}, "fired": {}, "session": None, "root": None, "ctxRef": None,
+                 "model_profiles": model_profiles, "get_profile": get_profile}
     limits_object = to_limits(plan["limits"])
     session = StandardWorkflowSession(limits_object, None if plan.get("control") is None else make_control(plan, state, log, fx))
     env["session"] = session

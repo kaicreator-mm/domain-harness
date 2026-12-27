@@ -261,6 +261,26 @@ def test_clock_wall_deadline_fires_even_when_active_paused() -> None:
     assert clock.reason == "wall-timeout"
 
 
+def test_clock_idle_without_published_wait_keeps_accruing_active() -> None:
+    """WorkflowClock running 规则（resource-control.ts:338）：只有「真实已发布的用户等待」
+    才暂停 active；空闲（无活动叶子）且无已发布等待时 active 时间继续累计。
+
+    钉住 VAL-W02-1 的缺口：把 running 规则改成「空闲也暂停」时本用例必须失败。
+    """
+    now = FakeNow()
+    clock = WorkflowClock(900, None, 100, now=now)
+    assert clock.activity(0, 1) is True  # published wait → 暂停 active
+    paused = clock.remaining()["activeMs"]
+    now.t += 100.0
+    assert clock.remaining()["activeMs"] == paused  # 暂停期间不累计
+    assert clock.activity(0, 0) is True  # 空闲且无已发布等待 → running，active 继续累计
+    now.t += 100.0
+    assert clock.remaining()["activeMs"] == paused - 100
+    now.t += 800.0  # 累计满 900 → active-timeout
+    assert clock.check() is False
+    assert clock.reason == "active-timeout"
+
+
 def test_clock_settlement_window_is_not_reset_and_finish_is_once() -> None:
     now = FakeNow()
     clock = WorkflowClock(30, None, 50, now=now)

@@ -23,8 +23,9 @@ EXPECTED_FAMILIES = {
     "session-recognition": 22,
     "session-context": 40,
     "session-resource": 14,
-    "session-node": 28,
+    "session-node": 36,
     "session-runtime": 37,
+    "session-model": 8,
 }
 EXPECTED_CASES = sum(EXPECTED_FAMILIES.values())
 EXPECTED_MANUAL_TOTAL = EXPECTED_CASES
@@ -80,7 +81,8 @@ def test_every_note_carries_source_line_basis_and_corrections_marked() -> None:
 
     live = json.loads(MANUAL_PATH.read_text(encoding="utf-8"))
     corrections = [case for case, entry in live.items() if "CORRECTION:" in entry.get("note", "")]
-    assert len(corrections) == 37
+    # 37 条来自首轮 A′/C′ 协议；3 条来自本轮 C′（2 条 result 槽位笔误 + 1 条 fx 补录）
+    assert len(corrections) == 40
     basis = re.compile(r'[A-Za-z_-]+[.]ts:[0-9]'
         r'|(composition|runtime|resource-control|node|contract|recognition|scope|remaining'
         r'|reserveCall|close|complete|deliver|admit|execute|routeWorkflow|managedRootCharge'
@@ -90,8 +92,10 @@ def test_every_note_carries_source_line_basis_and_corrections_marked() -> None:
         'session-route/outcome-via-input-tv': '输入 TV 直传 outcome，无行号依据的驱动机制条目',
         'session-node/knowledge-resolves-and-runs': '镜像算术（mirror*2），值由参照观察交叉核对',
         'session-runtime/evidence-required-late-failure': 'open/candidate 事件计数语义，值由参照观察交叉核对',
+        'session-model/retry-success-after-retryable-failure': '模型调用预算余额（8/9、7/8）为计费公式算术，值由参照观察交叉核对',
+        'session-model/output-overrun-stops-clock': '时钟取消传播语义，值由参照观察交叉核对',
     }
-    assert len(exempt) <= 3
+    assert len(exempt) <= 5
     for case, entry in live.items():
         note = entry.get("note", "")
         assert basis.search(note) or case in exempt, (
