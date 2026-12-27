@@ -25,7 +25,7 @@ EXPECTED_FAMILIES = {
     "session-resource": 14,
     "session-node": 36,
     "session-runtime": 37,
-    "session-model": 8,
+    "session-model": 12,
 }
 EXPECTED_CASES = sum(EXPECTED_FAMILIES.values())
 EXPECTED_MANUAL_TOTAL = EXPECTED_CASES
