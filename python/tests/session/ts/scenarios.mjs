@@ -195,7 +195,9 @@ function makeKnowledgePolicy(plan, state) {
 function makeControl(plan, state, log, fx) {
   const raw = plan.control ?? {};
   const control = {
-    limits: { ...raw.limits },
+    // HYG2：limits 逐字传递（键缺失 → {}），显式 null 原样保留（快照抛 V8 同文案 TypeError）；
+    // 旧实现的 `{...raw.limits}` 会把 null 掩蔽成 {}，无法驱动账本/快照的 null 形态。
+    limits: raw.limits === undefined ? {} : raw.limits,
     knowledge: makeKnowledgePolicy(plan, state),
     current: () => state.currentOk !== false,
   };
@@ -215,8 +217,14 @@ function makeControl(plan, state, log, fx) {
       fx.effect('observe');
       log.log('observe', { kind: record.kind, phase: record.phase ?? null, seq: record.seq });
     };
+  } else if (observeMode === 'null') {
+    control.observe = null; // HYG2：显式 null 观察者（构造期校验拒绝 → run FAILED INVALID_LIMIT）
   }
-  if (raw.evidence !== undefined) {
+  if (raw.evidence === undefined) {
+    // 键缺失：不带 evidence。
+  } else if (raw.evidence === null) {
+    control.evidence = null; // HYG2：显式 null（快照归一 {} → 构造期校验拒绝）
+  } else {
     const required = raw.evidence.required === true;
     const mode = raw.evidence.emit;
     control.evidence = {
@@ -236,7 +244,13 @@ function makeControl(plan, state, log, fx) {
       },
     };
   }
-  if (raw.executionFlow !== undefined) control.executionFlow = { maxRecords: raw.executionFlow.maxRecords };
+  if (raw.executionFlow === undefined) {
+    // 键缺失：不带 executionFlow。
+  } else if (raw.executionFlow === null) {
+    control.executionFlow = null; // HYG2：显式 null（快照归一 {} → 构造期校验拒绝；flow 状态 incomplete）
+  } else {
+    control.executionFlow = { maxRecords: raw.executionFlow.maxRecords };
+  }
   return control;
 }
 
@@ -589,7 +603,12 @@ async function execPlainOrManaged(api, plan, log, fx) {
   // 构造期快照语义：会话复制 seed 值；随后只改写运行时副本，计划本体保持构造期种子，
   // 因此参照序列化（doubles.plan）可以复现（R151：构造后改写不能越过已复制的上限）。
   const limitsObject = toLimits(plan.limits);
-  const session = new api.StandardWorkflowSession(limitsObject, plan.control === undefined ? undefined : makeControl(plan, state, log, fx));
+  // HYG2：`control` 键缺失传 undefined；显式 JSON null 原样传入（快照按 TS 属性读取顺序抛
+  // V8 同文案 TypeError），其余经 makeControl 构建。
+  const controlArg = plan.control === undefined ? undefined
+    : plan.control === null ? null
+      : makeControl(plan, state, log, fx);
+  const session = new api.StandardWorkflowSession(limitsObject, controlArg);
   env.session = session;
   if (plan.mutateLimitsAfter !== undefined) {
     for (const [key, value] of Object.entries(plan.mutateLimitsAfter)) limitsObject[key] = value;
@@ -1443,6 +1462,63 @@ export const scenarios = [
         exec: 'plain', limits: { maxCalls: 2, maxSteps: 4, maxDepth: 2 },
         rootOps: [{ op: 'borrow-workflow-scope', depth: 0, local: 5, ops: [], return: { v: 'ok', value: 1 } }],
       }),
+
+      // ---------------------------------------------------------------- HYG2（CTRL-OBS-10）
+      // 「键缺失 ≠ null」字段级参照负例：显式 null 穿透到 SDK（TS 行号见 manual 期望 note；
+      // 形态先经 Node v22.23.3 对 dist@7775242a 实测：构造 TypeError / run FAILED
+      // WORKFLOW_INVALID_LIMIT / snapshotControl 展开归一）。
+      makeCase('session-runtime', 'hyg2-control-null-constructor-typeerror', {
+        exec: 'plain', limits: MANAGED_LIMITS, control: null, rootOps: [],
+      }),
+      makeCase('session-runtime', 'hyg2-control-limits-null-constructor-typeerror', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: null },
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-control-limits-model-string-spread-normalized', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: 'x' } },
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-control-limits-model-null-spread-empty-object', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, model: null } },
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-control-executionflow-null-run-invalid-limit', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { executionFlow: null }, projectFlow: true,
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-control-executionflow-absent-flow-disabled', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        projectFlow: true,
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-control-evidence-null-run-invalid-limit', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { evidence: null },
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-control-observe-null-run-invalid-limit', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { observe: 'null' },
+        rootOps: [],
+      })),
+      // HYG2-A1（CTRL-OBS-10 追加裁定）：`limits.maxWallMs: null` 是已提供的非法限额
+      // （resource-control.ts:293-294 `maxWallMs !== undefined && !valid(...)`，Node W1/R5 实测
+      // `Invalid workflow clock limit`）→ composition.ts:877 捕获 → WORKFLOW_INVALID_LIMIT；
+      // 不得静默当作无 wall 放行。键缺失对照组：无 maxWallMs → 无 wall 照常完成（R6）。
+      makeCase('session-runtime', 'hyg2-wallms-null-run-invalid-limit', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: { ...CONTROL.limits, maxWallMs: null } },
+        rootOps: [],
+      })),
+      makeCase('session-runtime', 'hyg2-wallms-absent-no-wall-completes', managed({
+        exec: 'plain', limits: MANAGED_LIMITS,
+        control: { limits: (() => { const l = { ...CONTROL.limits }; delete l.maxWallMs; return l; })() },
+        rootOps: [],
+      })),
     ],
   },
   {

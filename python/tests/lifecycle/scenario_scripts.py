@@ -987,6 +987,23 @@ async def s_execute_before_start_escapes_closing_error(ctx: Any, _args: list) ->
     return await kernel.execute(lambda: 1)
 
 
+async def s_init_null_start_rejects_typeerror(ctx: Any, _args: list) -> Any:
+    # HYG2：`Init: None` 是显式 JSON null（kernel-lifecycle.ts:142 只豁免缺失）→
+    # `new core.Init()` 失败形态 → start 记 DH_KDP_UNHANDLED 后重抛 V8 同文案 TypeError。
+    cores = [{"packageMeta": {"id": "kdp", "role": "core", "order": 0}, "Init": None}]
+    kernel = KernelLifecycle(cores, _def_logger(ctx))
+    await kernel.start({"appId": "hyg2-init-null"})
+
+
+async def s_logger_null_silent(ctx: Any, _args: list) -> Any:
+    # HYG2：logger 参数默认值只替换 undefined（kernel-lifecycle.ts:110）；显式 null 保留 →
+    # log() 抛错被 try/except 吞掉 → init/exit 失败全程静默，原始 err 照常重抛。
+    cores = [traced_core(ctx, "bad", 0, failInit=True, initMessage="init boom",
+                         failExit=True, exitMessage="exit boom")]
+    kernel = KernelLifecycle(cores, None)
+    await kernel.start({"appId": "hyg2-logger-null"})
+
+
 SCRIPTS = {
     "lifecycle/order-skip-reverse-exit": s_order_skip_reverse_exit,
     "lifecycle/stable-order-ties": s_stable_order_ties,
@@ -1024,4 +1041,6 @@ SCRIPTS = {
     "lifecycle/order-negative-fractional-numeric": s_order_negative_fractional_numeric,
     "lifecycle/enter-after-start-phase-rejected": s_enter_after_start_phase_rejected,
     "lifecycle/execute-before-start-escapes-closing-error": s_execute_before_start_escapes_closing_error,
+    "lifecycle/init-null-start-rejects-typeerror": s_init_null_start_rejects_typeerror,
+    "lifecycle/logger-null-silent": s_logger_null_silent,
 }

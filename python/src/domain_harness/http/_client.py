@@ -18,6 +18,8 @@ from types import MappingProxyType
 from typing import Any
 
 from domain_harness.base import UNDEFINED, Undefined, to_well_formed
+from domain_harness.base._numbers import js_number_to_string
+from domain_harness.base._sentinel import is_undefined
 
 from ._errors import _HttpError
 from ._types import HttpLimits, HttpRequest, HttpResponse
@@ -355,27 +357,69 @@ async def _read_response_head(
     return _ResponseHead(status, headers, cl_exposed, body_is_none, framing)
 
 
+def _js_tostring(value: Any) -> str:
+    """ECMAScript ``ToString`` 在 JSON 值域上的等价（HYG2-A4，fetch record/sequence 初始化）：
+    ``null``→``"null"``、布尔→``"true"/"false"``、数值→ ``Number::toString(10)``（``1e21``→
+    ``"1e+21"``、NaN→``"NaN"``、Infinity→``"Infinity"``）、数组→元素 ToString 后 ``,`` 连接
+    （null/undefined 元素为空串，``[null,"x"]``→``",x"``）、普通对象→``"[object Object]"``。
+    ``undefined`` 哨兵（HYG2-A4 追加，undici 实测 record/sequence 值 undefined 均以字符串
+    ``"undefined"`` 发出）→ ``"undefined"``。其余 Python 对象不对应任何 JS 头部初始化形态，
+    交由调用方按失败处理。"""
+    if is_undefined(value):
+        return "undefined"
+    if value is None:
+        return "null"
+    if value is True:
+        return "true"
+    if value is False:
+        return "false"
+    if isinstance(value, str):
+        return value
+    if isinstance(value, (int, float)):
+        return js_number_to_string(value)
+    if isinstance(value, list):
+        return ",".join("" if item is None or is_undefined(item) else _js_tostring(item) for item in value)
+    if isinstance(value, dict):
+        return "[object Object]"
+    raise _ProtocolFailure()
+
+
 def _serialize_caller_headers(headers_in: Any) -> tuple[list[bytes], set[str]]:
-    if headers_in is None or _is_undefined(headers_in):
+    # TS `...(input.headers === undefined ? {} : { headers: input.headers })`（standard-http.ts:48）：
+    # 只有缺失豁免；显式 null 传给 undici 后 fetch 抛错（HeadersInit 不接受 null）→
+    # HTTP_TRANSPORT_FAILED（Node v22.23.3 回环实测 H1/H7）。
+    # HYG2-A4：HeadersInit 的两种合法形态都对齐 undici——record（Mapping）与
+    # sequence<sequence<ByteString>>（list/tuple，内项长度恰为 2，否则 fetch 抛错 →
+    # TRANSPORT_FAILED，Node 实测 H17-H19）；键与值经 ``_js_tostring`` 转换（record 数值值
+    # `"1"`、null→`"null"`、对象→`"[object Object]"`、数组→逗号连接，Node H2-H8/H14-H16），
+    # 非法名/非法值（非 latin-1、控制字符）仍按 TS 失败形态收敛为 HTTP_TRANSPORT_FAILED。
+    if _is_undefined(headers_in):
         return [], set()
-    if not isinstance(headers_in, Mapping):
+    if isinstance(headers_in, Mapping):
+        entries: list[tuple[Any, Any]] = list(headers_in.items())
+    elif isinstance(headers_in, (list, tuple)):
+        entries = []
+        for pair in headers_in:
+            if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+                raise _ProtocolFailure()
+            entries.append((pair[0], pair[1]))
+    else:
         raise _ProtocolFailure()
     out: list[bytes] = []
     names: set[str] = set()
-    for key, value in headers_in.items():
-        if not isinstance(key, str) or not _TOKEN_RE.fullmatch(key):
+    for key, value in entries:
+        lower_name = _js_tostring(key).lower()
+        if not _TOKEN_RE.fullmatch(lower_name):
             raise _ProtocolFailure()
-        if not isinstance(value, str):
-            raise _ProtocolFailure()
-        for ch in value:
+        raw_value = _js_tostring(value)
+        for ch in raw_value:
             if ord(ch) > 255:
                 raise _ProtocolFailure()
-        trimmed = value.strip(" \t")
+        trimmed = raw_value.strip(" \t")
         for ch in trimmed:
             code = ord(ch)
             if (code < 32 and ch != "\t") or code == 127:
                 raise _ProtocolFailure()
-        lower_name = key.lower()
         line = lower_name.encode("ascii") + b": " + trimmed.encode("latin-1") + b"\r\n"
         out.append(line)
         names.add(lower_name)

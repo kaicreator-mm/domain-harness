@@ -48,6 +48,25 @@
 
 ## 协议与边界行为要点
 
+### 可选字段「键缺失 ≠ `null`」（HYG2，CTRL-OBS-10）
+
+TS `...(input.headers === undefined ? {} : {headers: input.headers})`（standard-http.ts:48）与
+`limits.allowTrustedHttp !== undefined && typeof … !== 'boolean'`（:93）都以「键缺失 → undefined」
+为唯一豁免。Python 取值口径：`input.get("headers", UNDEFINED)` 只把缺失/undefined 当「无头」；
+显式 `null`（`None`）是已提供的 HeadersInit → 序列化层非 Mapping → `_ProtocolFailure` →
+fetch 相位 `HTTP_TRANSPORT_FAILED`（与 TS undici HeadersInit 转换抛错同码，Node v22.23.3
+回环实测 H1/H7），请求不会发出；显式 `undefined` 与键缺失同为无头正常请求（对照用例）。
+`allowTrustedHttp: null` 在构造期拒绝（`HTTP_INVALID_LIMIT`，基线已对齐）。
+HYG2-A4：HeadersInit 的两种合法形态对齐 undici——record（Mapping）与
+sequence<sequence<ByteString>>（内项长度恰 2，否则失败）；键与值经 ECMAScript `ToString`
+等价转换（`_js_tostring`：1→`"1"`、null→`"null"`、`{}`→`"[object Object]"`、数组逗号连接
+且 null/undefined 元素为空串、`1e21`→`"1e+21"`），非法名/非 latin-1/控制字符仍失败
+（Node 回环实测 H1-H22）。
+TS 声明为 void 的宿主回调不受此条影响（Controller 裁定）。参照：
+`http/headers/null-headers-transport-failed`、`http/headers/undefined-headers-no-headers`、
+`http/headers/num-value-tostring`、`http/headers/null-value-tostring`、
+`http/headers/sequence-form-pairs` + 语义测试 `test_hyg2_null_shapes.py`。
+
 - **协议与端点**：`https:` 始终允许；`http:` 仅当 `limits.allowTrustedHttp is True` 时允许。按 WHATWG `new URL` 规则做输入预处理（剥离首尾 C0 控制字符与空格、去除所有制表/换行符、特殊 scheme 忽略 `/` 与 `\`、解析 `userinfo`/`port`/IPv6/IDNA/百分号编码路径与查询）。
   - `username` 或 `password` 非空字符串拒绝（因此 `http://user@`、`http://:pw@` 拒绝，而 WHATWG 下两者均为空串的 `http://:@host`、`http://@host` 通过）。
   - `hash` 非空拒绝（带非空 fragment 的 URL 拒绝；末尾裸 `#` 的 WHATWG `.hash` 为 `""`，通过且 fragment 从不发往服务端）。
@@ -67,7 +86,7 @@
 
 ## 已核实的 Node `fetch`（undici/llhttp）边界事实（与任务书括号说明的对照）
 
-B07 录制了 145 条 TS 参照（`python/tests/http/reference/ts-record-a.jsonl` / `b.jsonl`），全部按 `diff_observation` 逐字段零差异通过。录制过程中确认以下平台层事实：
+B07 录制了 150 条 TS 参照（`python/tests/http/reference/ts-record-a.jsonl` / `b.jsonl`），全部按 `diff_observation` 逐字段零差异通过（HYG2 基线 145 + headers 轮 2 + A4 轮 3）。录制过程中确认以下平台层事实：
 
 1. **畸形或重复 `Content-Length` 在线上不会走到 `standard-http.ts:56`**：Node 22 `fetch` 底层的 llhttp/undici 在 HTTP 解析/内容长度核对阶段就拒绝非纯数字（如 `abc`、`+5`）、逗号拼接（`5, 5`）、内部空格/制表符、重复 `Content-Length` 头、超出 uint64 的值、`Transfer-Encoding` 与 `Content-Length` 并存等情形，`fetch()` 直接拒绝 -> TS `HttpElement` 实际返回 **`HTTP_TRANSPORT_FAILED`**。因此任务书 §9 中「`content-length` 不是纯数字或重复头经 `, ` 拼接 -> `HTTP_BYTE_LIMIT`」的括号说明，在这些 HTTP/1.1 线码样例上与 TS 实际端到端行为不同。Python 与 TS 线上可观察行为完全一致（同时源码第 56 行的 `/^\d+$/` 检查也保留在 `request_http` 中，并可由**通过了传输分帧但含尾随空格**的值如 `'5  '` 触发 `HTTP_BYTE_LIMIT`——Node `Headers.get('content-length')` 对 `'Content-Length: 5  '` 返回 `'5  '`）。此外前导零 `'005'` 是纯数字可通过 `/^\d+$/` 并正常返回 body。
 2. **WHATWG 空值用户信息与空 fragment 语义**：`url.username`、`url.password`、`url.hash` 为空串时是 JS 假值，源码第 35 行用 `||` 真值判断，因此空用户信息和空 `#` 不会被拒绝——Python 按同样真值规则实现。
@@ -79,7 +98,9 @@ B07 录制了 145 条 TS 参照（`python/tests/http/reference/ts-record-a.jsonl
 ## 参照录制与验证
 
 - 参照录制脚本：`python/tests/http/ts/record.mjs`（薄 CLI：`--out <dir> --label a|b --sdk <dir> [--ts-sha <40hex>]`；`--sdk` 必填或取环境变量 `DH_TS_SDK`，两者都缺时打印 usage 并非零退出），场景在 `ts/scenarios.mjs`，白名单在 `ts/doubles.json`（只用内置 `recording-log` 替身，角色 `log`），手工期望在 `manual/expectations.json`。
-- 双录一致性：在 Node `v22.23.3` 下用独立进程分别录制 `--label a`、`--label b`，`ts-record-a.jsonl` 与 `ts-record-b.jsonl` 逐字节相同（`sha256` 一致，另做了第三次独立录制也逐字节一致），`manifest.json` 经 `dh_oracle.manifest` 复核 `equal: true`、`manual_total: 145`、`manual_mismatch: []`。手工期望先于录制提交（commit `b1df062e`），首录 2 条手工推理漏看 `Content-Length: 100 > responseBytes: 64` 预检，按 PROTOCOL §7 在独立后续提交（`925042aa`）以 `CORRECTION:` 注记修正手工期望并重录嵌入，原 143 条 TS `expected` 逐条比对零变化。
+- 双录一致性：在 Node `v22.23.3` 下用独立进程分别录制 `--label a`、`--label b`，`ts-record-a.jsonl` 与 `ts-record-b.jsonl` 逐字节相同（`sha256` 一致，另做了第三次独立录制也逐字节一致），`manifest.json` 经 `dh_oracle.manifest` 复核 `equal: true`、`manual_total: 150`、`manual_mismatch: []`。手工期望先于录制提交（commit `b1df062e`），首录 2 条手工推理漏看 `Content-Length: 100 > responseBytes: 64` 预检，按 PROTOCOL §7 在独立后续提交（`925042aa`）以 `CORRECTION:` 注记修正手工期望并重录嵌入，原 143 条 TS `expected` 逐条比对零变化。
+HYG2 headers 轮按「A → B（首录）→ CORRECTION → D（重录）」四步协议重建：**A** `38286ec3`（2 条场景 + 初版期望）→ **B** `68b7b7df`（首录 147 条，a/b SHA-256 `062056649ecf27e785cc1d06b4f3dbc071e907c01ce9625de2e4972a97e92a42`，`manual_mismatch` 如实保留 **1 条**）→ **CORRECTION** `534a91d6`（只改 `manual/expectations.json`：`undefined-headers` 的 echo body 原值误钉为收到的请求头清单——取自直连 requestHttp 对临时服务器探针；harness `/echo` 回显的是请求体，无头 GET 回显空串——note 追加 `CORRECTION:` 写明原值与依据）→ **D** `7087bce9`（重录，a/b SHA-256 `af4704edd8a90c5da06bd0ec7503a70d7c3f41af1d8ffb4ac3dc8088343bc6a8`，`manual_mismatch` 清空；脚本证明 B→D 全部 147 条 `expected` 逐条相同，仅该条嵌入 manual/digest 变化）。原 145 条按 id 逐条逐字节相同、相对顺序不变。
+HYG2-A4 轮按两步协议补 3 条：**A** `f61c69bf`（num/null/sequence 三条场景 + 初版期望与 loopback watched-keys 镜像，先于录制）→ **B** `bc559c6e`（重录 150 条，a/b SHA-256 `fa005bacec8f5dc4dee46d022a197b2e1814cd7aa864ac9274296d91ab1e259a`，`manual_mismatch` 为空；前 147 条按 id 逐条逐字节相同、相对顺序不变）。
 - 测试只打 `127.0.0.1` 回环临时端口，结束即关闭全部 socket 与连接任务；不访问任何外网地址，不使用真实凭据（泄漏负例仅用明显占位串 `test-token`）。`reference/.gitattributes` 规则位于 `python/tests/http/.gitattributes`（`reference/*.jsonl -text` 与 `reference/*.json -text`）。
 - 测试包 `python/tests/http/__init__.py` 已建立；模块内辅助模块一律相对导入（`from .loopback import ...`），不导入 `conftest`，路径常量定义在 `helpers.py`。
 
@@ -89,4 +110,4 @@ B07 录制了 145 条 TS 参照（`python/tests/http/reference/ts-record-a.jsonl
 "$PY" -B -m pytest -q -p no:cacheprovider python
 ```
 
-测试树已随 PR #1985 的测试布局包化改造收敛，`python/` **整树一次收集**（exit 0、0 警告），当前 **4923** passed：本模块入口 **175** 项、`python/validation/oracle/` **238** 项、`python/tests/base/` **673** 项均已包含在内，无需分开运行（wheel 回归测试需要 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。HTTP 边界直接返回 `{status, body}` 或抛带稳定错误码的异常，从不包装成 Workflow 六态结果。
+测试树已随 PR #1985 的测试布局包化改造收敛，`python/` **整树一次收集**（exit 0、0 警告）：本模块入口 **193** 项（含 families 直方图交叉核对）、`python/validation/oracle/` **238** 项均已包含在内，无需分开运行（wheel 回归测试需要 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。整树项数随版本分支每次集成变化，以命令的实际输出为准，不在本 README 固定。HTTP 边界直接返回 `{status, body}` 或抛带稳定错误码的异常，从不包装成 Workflow 六态结果。

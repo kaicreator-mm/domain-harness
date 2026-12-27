@@ -2660,5 +2660,29 @@
     },
     "events": [],
     "effects": []
+  },
+  "lifecycle/init-null-start-rejects-typeerror": {
+    "note": "HYG2 CTRL-OBS-10\uff1akernel-lifecycle.ts:142 `if (core.Init === undefined) continue;` \u53ea\u8c41\u514d\u7f3a\u5931/undefined\uff1bInit: null \u8d70 :143 `new core.Init()` \u2192 TypeError \"core.Init is not a constructor\"\uff1bstart \u7684 catch\uff08:121-131\uff09\u7ecf logger \u8bb0 DH_KDP_UNHANDLED \u2192 aclose \u2192 \u539f\u6837\u91cd\u629b\uff08Node v22.23.3 dist@7775242a \u5b9e\u6d4b L1\uff1b\u65e7\u5b9e\u73b0\u89c6\u540c\u7f3a\u5931\u9759\u9ed8\u8df3\u8fc7\u8be5 Core\uff09",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "core.Init is not a constructor",
+        "fields": []
+      }
+    }
+  },
+  "lifecycle/logger-null-silent": {
+    "note": "HYG2\uff1akernel-lifecycle.ts:110 `private readonly logger: LifecycleLogger = console` \u53c2\u6570\u9ed8\u8ba4\u503c\u53ea\u66ff\u6362 undefined\uff1b\u663e\u5f0f null \u4fdd\u7559 \u2192 log() \u5185 this.logger.error \u8bfb\u53d6\u629b\u9519\u88ab :285-290 try/catch \u541e\u6389 \u2192 init \u5931\u8d25\uff08:123-127\uff09\u4e0e exit \u5931\u8d25\uff08:261-269\uff09\u7684\u65e5\u5fd7\u5168\u7a0b\u9759\u9ed8\uff0c\u4ec5 trace/fx \u843d\u53cc\uff0c\u539f\u59cb init \u9519\u8bef\u7167\u5e38\u91cd\u629b\uff08Node \u5b9e\u6d4b L4-L6\uff1b\u65e7\u5b9e\u73b0 null \u9009\u7528 console \u6253\u65e5\u5fd7\uff09",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "init boom",
+        "fields": []
+      }
+    }
   }
 }

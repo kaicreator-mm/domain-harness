@@ -10,6 +10,7 @@ import weakref
 from collections.abc import Callable, Coroutine, Iterable, Mapping
 from typing import Any, Generic, Self
 
+from domain_harness.base import UNDEFINED
 from domain_harness.base._sentinel import is_undefined
 
 from ._types import ContextT, LifecycleLogRecord, LifecycleLogger, StaticCorePackage
@@ -18,6 +19,7 @@ _ID_RE = re.compile(r"[a-zA-Z0-9._-]{1,100}")
 START_ONCE_MESSAGE = "Domain App lifecycle can only start once"
 CLOSING_MESSAGE = "The Domain App lifecycle is closing"
 INIT_LOG_MESSAGE = "A Core Init raised an unhandled error"
+INIT_NOT_CONSTRUCTOR_MESSAGE = "core.Init is not a constructor"
 BUSINESS_LOG_MESSAGE = "An unhandled business execution error reached KDP"
 EXIT_LOG_MESSAGE = "An Exit Hook failed; continuing cleanup"
 
@@ -242,13 +244,19 @@ def _core_order(core: Any) -> Any:
 
 
 def _core_factory(core: Any) -> Any:
-    """读取零参 Init 工厂；兼容 ``Init`` 键/属性与 ``init_factory`` 键/属性别名。"""
-    factory = _field(core, "Init", None)
-    if factory is None or is_undefined(factory):
+    """读取零参 Init 工厂；兼容 ``Init`` 键/属性与 ``init_factory`` 键/属性别名。
+
+    HYG2 字段级口径：``core.Init === undefined``（TS kernel-lifecycle.ts:142）只豁免**缺失/
+    undefined**；显式 null（None）原样返回，由调用点按 TS ``new core.Init()`` 的失败形态抛
+    ``TypeError: core.Init is not a constructor``。``init_factory`` 别名仅在 Init 缺失时生效；
+    别名为 None 视作未提供（Python 特有扩展的既有口径，键缺失行为不变）。
+    """
+    factory = _field(core, "Init", UNDEFINED)
+    if is_undefined(factory):
         alias = _field(core, "init_factory", None)
         if alias is not None and not is_undefined(alias):
             return alias
-        return None
+        return UNDEFINED
     return factory
 
 
@@ -272,12 +280,13 @@ class KernelLifecycle(Generic[ContextT]):
     def __init__(
         self,
         cores: Iterable[StaticCorePackage],
-        logger: LifecycleLogger | None = None,
+        logger: Any = UNDEFINED,
     ) -> None:
         self._cores = cores
-        self._logger: LifecycleLogger = (
-            _ConsoleLogger() if (logger is None or is_undefined(logger)) else logger
-        )
+        # TS 参数默认值 `logger: LifecycleLogger = console`（kernel-lifecycle.ts:110）只替换
+        # undefined：显式 null 保留为 null 记录器，``log()`` 里的属性读取抛错被 :285-290 的
+        # try/catch 吞掉 → 全程静默（HYG2）。
+        self._logger: Any = _ConsoleLogger() if is_undefined(logger) else logger
         self._entered: list[_Entered] = []
         self._pending: set[asyncio.Future] = set()
         self._business_flights: set[asyncio.Future] = set()
@@ -315,8 +324,12 @@ class KernelLifecycle(Generic[ContextT]):
         for core in ordered:
             self._ensure_starting()
             factory = _core_factory(core)
-            if factory is None or is_undefined(factory):
+            # TS `if (core.Init === undefined) continue;`（kernel-lifecycle.ts:142）：只有缺失/
+            # undefined 跳过（HYG2）；显式 null/原始值走 `new core.Init()` 失败形态。
+            if is_undefined(factory):
                 continue
+            if factory is None or not callable(factory):
+                raise TypeError(INIT_NOT_CONSTRUCTOR_MESSAGE)
             element = factory()
             package_id = _field(_package_meta(core), "id")
             await self._enter(element, init_context, package_id)
