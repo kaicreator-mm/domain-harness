@@ -195,7 +195,9 @@ function makeKnowledgePolicy(plan, state) {
 function makeControl(plan, state, log, fx) {
   const raw = plan.control ?? {};
   const control = {
-    limits: { ...raw.limits },
+    // HYG2：limits 逐字传递（键缺失 → {}），显式 null 原样保留（快照抛 V8 同文案 TypeError）；
+    // 旧实现的 `{...raw.limits}` 会把 null 掩蔽成 {}，无法驱动账本/快照的 null 形态。
+    limits: raw.limits === undefined ? {} : raw.limits,
     knowledge: makeKnowledgePolicy(plan, state),
     current: () => state.currentOk !== false,
   };
@@ -215,8 +217,14 @@ function makeControl(plan, state, log, fx) {
       fx.effect('observe');
       log.log('observe', { kind: record.kind, phase: record.phase ?? null, seq: record.seq });
     };
+  } else if (observeMode === 'null') {
+    control.observe = null; // HYG2：显式 null 观察者（构造期校验拒绝 → run FAILED INVALID_LIMIT）
   }
-  if (raw.evidence !== undefined) {
+  if (raw.evidence === undefined) {
+    // 键缺失：不带 evidence。
+  } else if (raw.evidence === null) {
+    control.evidence = null; // HYG2：显式 null（快照归一 {} → 构造期校验拒绝）
+  } else {
     const required = raw.evidence.required === true;
     const mode = raw.evidence.emit;
     control.evidence = {
@@ -236,7 +244,13 @@ function makeControl(plan, state, log, fx) {
       },
     };
   }
-  if (raw.executionFlow !== undefined) control.executionFlow = { maxRecords: raw.executionFlow.maxRecords };
+  if (raw.executionFlow === undefined) {
+    // 键缺失：不带 executionFlow。
+  } else if (raw.executionFlow === null) {
+    control.executionFlow = null; // HYG2：显式 null（快照归一 {} → 构造期校验拒绝；flow 状态 incomplete）
+  } else {
+    control.executionFlow = { maxRecords: raw.executionFlow.maxRecords };
+  }
   return control;
 }
 
@@ -589,7 +603,12 @@ async function execPlainOrManaged(api, plan, log, fx) {
   // 构造期快照语义：会话复制 seed 值；随后只改写运行时副本，计划本体保持构造期种子，
   // 因此参照序列化（doubles.plan）可以复现（R151：构造后改写不能越过已复制的上限）。
   const limitsObject = toLimits(plan.limits);
-  const session = new api.StandardWorkflowSession(limitsObject, plan.control === undefined ? undefined : makeControl(plan, state, log, fx));
+  // HYG2：`control` 键缺失传 undefined；显式 JSON null 原样传入（快照按 TS 属性读取顺序抛
+  // V8 同文案 TypeError），其余经 makeControl 构建。
+  const controlArg = plan.control === undefined ? undefined
+    : plan.control === null ? null
+      : makeControl(plan, state, log, fx);
+  const session = new api.StandardWorkflowSession(limitsObject, controlArg);
   env.session = session;
   if (plan.mutateLimitsAfter !== undefined) {
     for (const [key, value] of Object.entries(plan.mutateLimitsAfter)) limitsObject[key] = value;

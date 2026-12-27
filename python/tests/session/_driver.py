@@ -285,7 +285,9 @@ def make_knowledge_policy(plan: dict, state: dict) -> dict:
 def make_control(plan: dict, state: dict, log: Any, fx: Any) -> dict:
     raw = plan.get("control") or {}
     control: dict = {
-        "limits": dict(raw.get("limits") or {}),
+        # HYG2：limits 逐字传递（键缺失 → {}），显式 null 原样保留（快照抛 V8 同文案 TypeError）；
+        # 旧实现的 ``dict(raw.get("limits") or {})`` 会把 null 掩蔽成 {}。
+        "limits": raw.get("limits", {}),
         "knowledge": make_knowledge_policy(plan, state),
         "current": lambda: state["currentOk"] is not False,
     }
@@ -312,7 +314,13 @@ def make_control(plan: dict, state: dict, log: Any, fx: Any) -> dict:
             fx.effect("observe")
             log.log("observe", {"kind": record["kind"], "phase": record.get("phase"), "seq": record["seq"]})
         control["observe"] = observe
-    if raw.get("evidence") is not None:
+    elif observe_mode == "null":
+        control["observe"] = None  # HYG2：显式 null 观察者（构造期校验拒绝 → run FAILED INVALID_LIMIT）
+    if "evidence" not in raw:
+        pass  # 键缺失：不带 evidence
+    elif raw["evidence"] is None:
+        control["evidence"] = None  # HYG2：显式 null（快照归一 {} → 构造期校验拒绝）
+    else:
         required = raw["evidence"].get("required") is True
         mode = raw["evidence"].get("emit")
 
@@ -330,7 +338,11 @@ def make_control(plan: dict, state: dict, log: Any, fx: Any) -> dict:
             return ok_outcome(None)
 
         control["evidence"] = {"required": required, "emit": emit}
-    if raw.get("executionFlow") is not None:
+    if "executionFlow" not in raw:
+        pass  # 键缺失：不带 executionFlow
+    elif raw["executionFlow"] is None:
+        control["executionFlow"] = None  # HYG2：显式 null（快照归一 {}；flow 状态 incomplete）
+    else:
         control["executionFlow"] = {"maxRecords": raw["executionFlow"]["maxRecords"]}
     return control
 
@@ -731,7 +743,15 @@ async def exec_plain_or_managed(plan: dict, log: Any, fx: Any) -> dict:
                  "retained": {}, "fired": {}, "session": None, "root": None, "ctxRef": None,
                  "model_profiles": model_profiles, "get_profile": get_profile}
     limits_object = to_limits(plan["limits"])
-    session = StandardWorkflowSession(limits_object, None if plan.get("control") is None else make_control(plan, state, log, fx))
+    # TS `plan.control === undefined ? undefined : plan.control === null ? null : makeControl(...)`
+    # （scenarios.mjs execPlainOrManaged，HYG2）：「键缺失」传 UNDEFINED 哨兵（会话缺省即无控制），
+    # 显式 JSON null 原样传入 → 快照按 TS 属性读取顺序抛 V8 同文案 TypeError。
+    if "control" in plan:
+        raw_control = plan["control"]
+        control_arg = None if raw_control is None else make_control(plan, state, log, fx)
+    else:
+        control_arg = UNDEFINED
+    session = StandardWorkflowSession(limits_object, control_arg)
     env["session"] = session
     # 构造期快照语义：只改写运行时副本，计划本体保持构造期种子值（与 TS 解释器一致）。
     if plan.get("mutateLimitsAfter") is not None:

@@ -15,6 +15,7 @@ from typing import Any, Callable
 from weakref import WeakKeyDictionary, WeakSet
 
 from domain_harness.base import UNDEFINED, is_safe_integer
+from domain_harness.base._numbers import js_number_to_string
 from domain_harness.base._sentinel import is_undefined
 
 __all__ = [
@@ -63,6 +64,44 @@ ResourceCharge = dict
 def valid(n: Any, max_value: int = 2**53 - 1) -> bool:
     """TS ``valid``：``Number.isSafeInteger(n) && n >= 0 && n <= max``。"""
     return is_safe_integer(n) and n >= 0 and n <= max_value
+
+
+def js_display(value: Any) -> str:
+    """V8 错误文案里的值渲染（``Cannot use 'in' operator …`` 等）：字符串原样、
+    ``true``/``false``/``null``、数字走 ``Number::toString(10)``。"""
+    if value is None:
+        return "null"
+    if value is True:
+        return "true"
+    if value is False:
+        return "false"
+    if isinstance(value, str):
+        return value
+    if isinstance(value, (int, float)):
+        return js_number_to_string(value)
+    return str(value)
+
+
+def _model_reserved_ok(model_value: Any) -> bool:
+    """TS ``!(model && 'maxReservedTokens' in model && model.maxReservedTokens !== undefined)``
+    （workflow-resource-control.ts:165；HYG2 字段级 null 口径）。
+
+    JS falsy（缺失/None/``''``/0/False）短路放行；dict 按键存在且「非 undefined」判定；
+    **truthy 原始值**（非空串/非零数/True）在 TS 里 ``'x' in model`` 直接抛
+    ``TypeError: Cannot use 'in' operator to search for 'maxReservedTokens' in x``，此处同位
+    同文案复刻；list 按下标语义查不到字符串键，恒放行。
+    """
+    if model_value is None or is_undefined(model_value):
+        return True
+    if not model_value:
+        return True
+    if isinstance(model_value, dict):
+        return not ("maxReservedTokens" in model_value and not is_undefined(model_value["maxReservedTokens"]))
+    if isinstance(model_value, (str, int, float)):
+        raise TypeError(
+            f"Cannot use 'in' operator to search for 'maxReservedTokens' in {js_display(model_value)}"
+        )
+    return "maxReservedTokens" not in model_value
 
 
 def frame_scan_work(max_items: int) -> int:
@@ -224,13 +263,11 @@ class WorkflowResourceLedger:
             and valid(self._active_scopes, 4096)
             and valid(self._model_calls, MAX_LIMIT)
             and valid(self._model_retries, MAX_LIMIT)
-            and (is_undefined(self._output_limit) or valid(self._output_limit, MAX_LIMIT))
-            and not (
-                model_map is not None
-                and "maxReservedTokens" in model_map
-                and not is_undefined(model_map["maxReservedTokens"])
-            )
-        )
+        and (is_undefined(self._output_limit) or valid(self._output_limit, MAX_LIMIT))
+        # TS `!(model && 'maxReservedTokens' in model && model.maxReservedTokens !== undefined)`
+        # （resource-control.ts:165）：null/缺失短路；truthy 原始值抛 V8 同文案 TypeError（HYG2）。
+        and _model_reserved_ok(model)
+    )
         self._locals: "WeakKeyDictionary[LocalWorkQuota, _LocalBalance]" = WeakKeyDictionary()
 
     def remaining(self) -> dict:
@@ -291,7 +328,9 @@ class WorkflowResourceLedger:
         managed_dimensions = (work, events, active_scopes, model_calls, model_retries, output_tokens, terminal_reads)
         if (
             not self._valid
-            or ("reservedTokens" in charge and charge["reservedTokens"] is not None)
+            # TS `'reservedTokens' in charge && charge.reservedTokens !== undefined`（:216）：
+            # 显式 null（None）也是「已提供的保留额」→ WORKFLOW_INVALID_LIMIT；只有缺失豁免（HYG2）。
+            or ("reservedTokens" in charge and not is_undefined(charge["reservedTokens"]))
             or not valid(calls)
             or not valid(steps)
             or not all(valid(n) for n in managed_dimensions)
