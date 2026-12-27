@@ -125,8 +125,9 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
      `_ADA_BIDI_CLASS_OVERRIDES` 钉住七个 ada 与 Python unicodedata 15.x 类别不同
      的码点（U+1171E / U+1734 = NSM、U+1D6C1/U+1D6FB/U+1D735/U+1D76F/U+1D7A9 = L）。
    - **验收数字**（穷举差分，Python 3.13.12 与 3.12.13 双跑，**分歧全为 0**）：
-     单码点（`<cp>`）1,112,024；双基（`a<cp>`、`ا<cp>`）1,112,024；语料 119；
-     Bidi 类代表组合（23 类，长度 1–3 全组合）14,400；随机多字符 25,000；
+     单码点（`<cp>`，覆盖长度 1）1,112,024；双基（`a<cp>`、`ا<cp>`）1,112,024；
+     语料 119；Bidi 代表组合（24 个代表 = 22 个 Bidi 类 + L/EN 各一个第二代表，
+     长度 2–3 全组合 14,400 条，长度 1 由单码点列覆盖）；随机多字符 25,000；
      ContextJ 上下文 890。复跑命令见 `tests/model/host_diff/README.md`。
    - **残余清单：空**。穷举差分未发现任何行为分歧——不存在「已解释但未对齐」的
      条目。两点维护性说明（非分歧）：(a) ada 的 Bidi 表停在 Unicode 13.0，未来
