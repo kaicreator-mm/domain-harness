@@ -75,7 +75,7 @@
 
 ## 6. 测试覆盖与变异自检
 
-验证入口 `python -m pytest -q python/tests/lifecycle/` 共 **99** 项测试（默认运行零警告；`--collect-only -q` 实测基线 89 + 参照重放 2 + 语义测试 8）：
+验证入口 `python -m pytest -q python/tests/lifecycle/` 共 **100** 项测试（默认运行零警告；`--collect-only -q` 实测：基线 89（含 `test_close_init_flight.py` 1 条）+ 参照重放 2 + 语义测试 8 + families 直方图交叉核对 1 = 100）：
 
 | 测试文件 | 用例数 | 覆盖重点 |
 |---|---:|---|
@@ -86,8 +86,9 @@
 | `test_surface.py` | 12 | API.tsv 8 行 `api_members` 与 `inventory.json` 成员/可选性/源码行号核对、`get_type_hints` 与 `__annotations__` 类型成员、`Literal`/`NotRequired`/`__required_keys__`/`__optional_keys__`、awaitable 实际调用、`async with`、隔离子进程（`-I -B` + `PYTHONDONTWRITEBYTECODE=1`）导入审计无网络/子进程/写文件副作用及独立运行 |
 | `test_guards.py` | 4 | 本模块两目录占位/警告过滤记号零命中自检（自检文件内记号用拼接片段构造，文件本身也不含字面记号）、无 `conftest`/`testkit` 导入与裸名辅助导入、`__init__.py`/`.gitattributes`、运行源码无 `dh_oracle`/第三方导入 |
 | `test_typing_assertions.py` | 1 | 执行 `typing_assertions.py`（`assert_type` ≥ 15 处、8 个公开名全引用）并 AST 核对 |
+| `test_close_init_flight.py` | 1 | VAL-B01-1：`_close_entered` 必须先 `await _init_flight` 收敛再排空 `_pending` 进入 Exit——「只排空 `_pending`」的弱化实现下 exit trace 会抢在 init 收敛/`UNHANDLED` 日志之前，本用例失败；同时钉住 C 从未进入、start 以原异常对象结束、关闭屏障共享同一退出 awaitable、零警告与零事件循环异常上报 |
 | `test_wheel_lifecycle.py` | 1 | 离线 `--no-isolation` 构建 wheel，检查含全部 lifecycle 文件与 `py.typed`、不含 `dh_oracle` 或测试文件，解压到独立目录在 `-I -B` 子进程中脱离源码树运行生命周期 |
-| **合计** | **99** | |
+| **合计** | **100** | |
 
 此外在仓库外的临时目录对 `_kernel.py` 做了 11 个故障变异自检（取消同步 `stopping` 置位、正向而非逆序 Exit、把 `LifecycleClosingError` 也记为 `UNHANDLED`、业务日志塞 `None` 可选键、把错误原文写进 init 日志 message、去掉 `disposed` 去重、不等待 `business_flights`、降序排序、`enter` 失败不压栈、二次 `start` 抛 `LifecycleClosingError`、按 `hash` 而非身份去重）：**11/11 全部被现有测试杀死**（每个变异除触发自拷贝环境缺文件的账本路径外，均至少使 1 个以上行为或参照用例失败）。B01-r2 另对 `_Flight.__await__` 做了第 12 个变异自证——还原为修复前的直接委托 `return self._ensure().__await__()`（等待者取消经 `_fut_waiter` 链传染共享 Task）：`test_cancellation.py` 8 项中 7 项失败、全部命中「共享 Task 未取消/其余等待者拿到同一结果/同一异常原对象」的隔离断言（唯一通过的 abandoned 用例不含取消路径，符合预期），其余 81 项不受影响；验证后已还原，工作树无残留。HYG2 另做 2 个变异自检：① `_core_factory` 回退「`Init: None` 合并缺失」→ `test_hyg2_null_shapes.py::test_start_rejects_non_constructor_init_with_v8_message[None]` 与参照 `lifecycle/init-null-start-rejects-typeerror` 各 1 failed；② logger 缺省回退「`None` 选 console」→ 行为级测试不可见（console 写 stderr，oracle 不观测；参照 `lifecycle/logger-null-silent` 重放也不变），故补白盒保留性断言 `test_hyg2_null_shapes.py::test_null_logger_is_kept_not_replaced_by_console` 后 1 failed。两者验证后已还原，工作树无残留。
 
