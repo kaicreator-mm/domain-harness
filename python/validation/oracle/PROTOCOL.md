@@ -100,6 +100,7 @@
 4. 录制器只发出本协议的标签；遇到不可表示值直接失败并指出路径，不做投影——返回值与抛出值的编码都在 `try` 之外，不可表示的结果不会被记成候选 `throw`。
 5. 参照文件是 LF 精确字节：所在目录用 `.gitattributes`（`*.jsonl -text`、`*.json -text`）禁止任何检出改写行尾（Windows `core.autocrlf=true` 会把 LF 变成 CRLF，严格加载器随即以 `BAD_JSONL` 拒绝）。
 6. 记录内嵌的 `env {node, platform, arch}` 只作环境说明，不参与摘要。同一环境的双录必须逐字节相同；在另一平台或 Node 版本上重放时，用 `dh_oracle.manifest.compare_record_files(a, b)` 判定：`env_only=True` 表示除 `env` 外逐条一致（行为已复现），`diff_cases` 非空才是行为差异。
+7. 手工期望与 TS 观察不符时，仅当偏差能被**独立复核为推导笔误**（依据源码规则重推出正确期望，而不是以「TS 的输出就是这样」反推）时才允许更正，并按以下程序执行：① 首录（含不符）先提交留痕，不符保留在第 3 条的 `manual_mismatch`；② 更正只改手工期望文件并**独立提交**，每条改动追加 `CORRECTION:` 注记写明原值与依据（源码文件:行）；③ 随后重录参照，并以逐条比对证明全部 TS `expected` 与输入零变化；④ 模块 README 引用首录与更正两个提交。无法证明是笔误的不符不更正，按第 3 条默认保留期望与观察两者，并继续列在 `manual_mismatch`。
 
 ## 8. 失败处理
 
