@@ -67,6 +67,18 @@ def test_null_logger_is_silent_not_console() -> None:
     asyncio.run(scenario())
 
 
+def test_null_logger_is_kept_not_replaced_by_console() -> None:
+    # kernel-lifecycle.ts:110 `= console` 是参数默认值：显式 null 必须原样保留（HYG2），
+    # 仅缺失/undefined 选择 console。记录器写出对 oracle 不可见（stderr），故对保留性做
+    # 白盒断言；静默行为由参照 lifecycle/logger-null-silent 端到端锁定。
+    from domain_harness.base import UNDEFINED
+    from domain_harness.lifecycle._kernel import _ConsoleLogger
+
+    assert KernelLifecycle([], None)._logger is None
+    assert isinstance(KernelLifecycle([])._logger, _ConsoleLogger)
+    assert isinstance(KernelLifecycle([], UNDEFINED)._logger, _ConsoleLogger)
+
+
 def test_default_logger_still_used_when_logger_omitted() -> None:
     # 键缺失对照组：不传 logger → console 等价物照常记录（TS `= console`）。
     console_calls: list[Any] = []
