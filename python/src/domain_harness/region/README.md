@@ -1,0 +1,185 @@
+# domain_harness.region — 槽位与动态区域（W03，Issue #1973）
+
+移植固定 TS 基线 `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5` 的五个文件：
+`workflow-slots.ts`、`workflow-capabilities.ts`、`workflow-region-contract.ts`、
+`workflow-region-proposal.ts`、`workflow-region.ts`。冻结合同见
+`docs/implementation/python/0.1.0/{L3.md,L2.md,API.tsv}`（`task == "W03"`）。
+
+## 公开接口与类型映射
+
+`__all__` 恰为 API.tsv 的 16 项声明（运行值 4 / 类型 12）：
+
+| TS | Python | 形态 |
+|---|---|---|
+| `createWorkflowSlot` | `create_workflow_slot` | 同步工厂（workflow-slots.ts:53） |
+| `bindWorkflowFunction` | `bind_workflow_function` | 同步工厂（workflow-capabilities.ts:121） |
+| `bindWorkflowRegion` | `bind_workflow_region` | 同步工厂（workflow-capabilities.ts:130） |
+| `runWorkflowRegion` | `run_workflow_region` | async（TS `Promise`，workflow-region.ts:663） |
+| 12 项类型 | `WorkflowSlot` / `WorkflowSlotReader` / `WorkflowSlotWriter` / `WorkflowSlotBinding` / `WorkflowNodeProposal` / `WorkflowEdit` / `WorkflowRegionProposal` / `WorkflowRegionLimits` / `WorkflowRegionView` / `WorkflowFunctionBinding` / `WorkflowCapability` / `WorkflowRegionDefinition` | `_contract.py`：`TypedDict` / `Protocol` / `TypeAlias` |
+
+模块划分（TS 文件 → Python 子模块）：
+
+- `_slots.py` ← workflow-slots.ts：`create_workflow_slot`、`slot_declarations`、
+  `SlotLeaseScope`（frame/execute/entriesCurrent/literal/retain/viewLease/read/write/
+  resultEntries/contextEntries）。
+- `_capabilities.py` ← workflow-capabilities.ts：`bind_workflow_function`、
+  `bind_workflow_region`、内部接缝 `capability_data` / `invoke_capability`。
+- `_proposal.py` ← workflow-region-proposal.ts：内部接缝 `candidate` / `node_proposal` /
+  `proposal`。
+- `_region.py` ← workflow-region.ts：`run_workflow_region`、内部入口
+  `run_declared_workflow_region`（D01/D02/D03 复用）、`Region` 运行时。
+- `_contract.py` ← workflow-region-contract.ts 的 12 项类型。
+
+内部入口（不在 16 项里，后续任务从已集成结果 import）：
+`region._region.run_declared_workflow_region`、`region._capabilities.capability_data` /
+`invoke_capability`、`region._slots.SlotLeaseScope` / `slot_declarations`、
+`region._proposal.candidate` / `node_proposal` / `proposal`。
+
+只 import 已集成模块、不重写其语义：W02（`session` 的 `StandardWorkflowSession`、
+`NativeWorkflowContext`、`execute_bound_node`、`region_operation`、`borrow_region_scope`、
+`guard_bound_factory`、`capture_region_structure`、`region_disposition`、
+`verify_region_proofs`、`region_replay_safe`、`prepare_region_proofs`、
+`prepay_region_proofs`、`region_observation_sequence`、`has_flow_decision`、
+`managed_failure`、`snapshot_outcome`、`json_stringify`、`valid`、`lease_scan_work`、
+`knowledge_scan_work`、`safe_detail`、`PredecessorFence`、`BoundNodePreparation`）、
+M01（`model._wire` 的 `begin_model_plan` / `end_model_plan` / `model_plan` /
+`register_model_json` / `is_model_json` / `consume_model_json` / `consumed_model_origin`）、
+I01（`decision` 的 `resolve_evidence` / `invalidate_evidence` / `opaque_id` / `valid_limit`
+/ `dense`）、semantic-data 与 I02（`interaction.InteractionElement`）。
+
+## 失败通道（三通道分离）
+
+- **受控 FAILED**：`fail(code)` = `managedFailure(code)`；默认码
+  `WORKFLOW_SLOT_INVALID`（slots）、`WORKFLOW_BINDING_INVALID`（capabilities）、
+  `WORKFLOW_REGION_INVALID`（region）。
+- **同步异常**：守卫/定义/布局/提案解析的构造期 throw（`_RegionError` /
+  `_ProposalError`，message 即停止码）——在区域边界（`region_operation` 的 try/except
+  或 `guard_bound_factory`）被吞成 `WORKFLOW_REGION_INVALID` /
+  `WORKFLOW_BINDING_INVALID`，或穿透到节点 envelope。
+- **明文 UNKNOWN**：`stale()` = `{status: 'UNKNOWN', reason: {code:
+  'WORKFLOW_REGION_STALE', message: 'Current region obligations not accepted'}}`
+  （workflow-region.ts:22）——保持 UNKNOWN，绝不转 FAILED/COMPLETE。
+
+任何失败、未知、取消、未验证结果都不是 COMPLETE。测试对
+`region-failure-channels/stale-wrong-fact-revision` 断言记录状态是 UNKNOWN。
+
+## 关键语义核对（源码行号）
+
+- epoch 校验是 `valid(n, max) = Number.isSafeInteger(n) && n >= 0 && n <= max`
+  （workflow-managed-runtime.ts:27 → `session._resource.valid`）：**epoch = 0 合法**
+  （CTRL-ERR-10，以源码为准）；非整数（1.5）抛 `WORKFLOW_SLOT_CURRENTNESS`。
+- `runDeclaredWorkflowRegion`（workflow-region.ts:668）定义校验失败直接返回
+  `FAILED` / `WORKFLOW_REGION_INVALID`（:677、:694 的 `fail()`，默认码 :21）——
+  不是「COMPLETE 包装」（CTRL-ERR-10）；Python 内部入口
+  `run_declared_workflow_region(root, definition, input, occurrence_id, capture)`。
+- 模型输出标记走 `model-wire` 的 `register_model_json` + `model_plan`（TS 参照侧
+  `registerModelJson` + `modelPlan`），Python 侧为 `domain_harness.model._wire`
+  内部函数，不是根导出；区域只接纳已消费且来源匹配的模型 json。
+- `stale()` 的三条触发线：edit 的 runId/regionId/planRevision/factRevision 不符
+  （:360）、choose 的 `frame.epoch !== factRevision`（:540）、execute 预备的
+  义务/数据流不当前（:443）。
+- 资源票务公式逐项照抄 :104-113 与各阶段公式（refresh/probe/choose/edit/execute/finish/
+  feedback）；每阶段结束 `validate(now)` 重检 `obligationsCurrent(now)`。
+- 编辑批次在 `commit` 前只改副本（:361-415）：任何校验失败时区域状态、revision、
+  事件轨迹保持不变（`region-proposal/invalid-batch-atomic` 参照钉住）。
+- 视图元数据字节上限只算结构名称（:166-168），不含 knowledge 与 reader。
+- 能力身份按对象同一性（`WeakKeyDictionary` + 身份哈希 `_Frozen`），不按名称查找；
+  `slotDeclarations` 接受 `__proto__` 键名（TS-OBS-6，`region-slot/declarations/proto-key`
+  参照记录 size=1）。
+- `sync()`（workflow-slots.ts:14-22）：async 函数回调抛 `WORKFLOW_SLOT_ASYNC`；
+  返回 awaitable 的回调先安静消费（协程 `close()`，不留 "never awaited" 警告）再抛。
+- 字符串口径：`trim()` 用模块私有 `_JS_TRIM_CHARS`（ECMAScript 集合，≠ Python
+  `strip()`）；长度按 UTF-16 码元（`base._utf.utf16_length`）；字节按 UTF-8
+  （`base._utf.utf8_byte_length`）。语义测试钉住 U+FEFF / U+0085 / U+001C–U+001F /
+  非 BMP emoji 四类边界，每类改回 `strip()` / `len()` 即失败。
+- `undefined ≠ null`（#1986 RV2-W02-3 / RV-I02-1）：TS `=== undefined`、`?? x` 与
+  可选字段键缺失一律用 `base` 的 `UNDEFINED` 哨兵判断（如 `_proposal` 的
+  `before/initial`、`_capabilities` 的 `model`、`_slots` 的 `validity`/`asOf`）；
+  JSON `null` 是显式值，走它自己的路径（抛 TypeError 或拒绝）。TS 声明为 `void`
+  的宿主回调（如 `onPrompt`）返回 `None` 即 void——`None` 只在「数据」上表示
+  JSON `null`。
+- JSON 字节序列化复用 session/base 的 JS 口径（CTRL-OBS-9）：`json_stringify` /
+  `json_quote`（`captureStructure` 的 `JSON.stringify`、`_edit` 的 rebind 文本比较、
+  `_view` 的元数据字节上限），不另写 `json.dumps` / `repr`。
+
+## 已解释差异（TS → Python）
+
+1. **`Object.freeze` → `_Frozen`**（`_common.py`）：拒绝写入的 `dict` 子类，
+   `__hash__` 按对象身份，支持 `weakref`（`database._durable._FrozenOptions` 先例）。
+   冻结数组以 `tuple` 表达。原因：`MappingProxyType` 不可弱引用也不可哈希，而 W03
+   的 `WeakSet`/`WeakMap`/`Set` 全部按对象身份登记。
+2. **访问器属性拒绝（workflow-slots.ts:91 `!d || !('value' in d)`）**：Python dict 键
+   全部是自有数据属性；带 `property` 的类实例不是普通对象，由 `is_plain_object` 门
+   先行拒绝（同一停止码 `WORKFLOW_SLOT_INVALID`，可观察行为一致）。
+3. **TS-OBS-6（照 TS 实际行为复刻）**：返回 awaitable 的回调其
+   `WORKFLOW_SLOT_ASYNC` 在 `execute` 的 catch 被吞成 `WORKFLOW_SLOT_INVALID`
+   （async 函数回调才是原样 ASYNC）；proposal/编辑层的细粒度码在区域边界塌缩为
+   `WORKFLOW_REGION_INVALID`（`region-failure-channels/sync-throw-swallowed/*`
+   参照钉住）；`slotDeclarations` 接受 `__proto__` 键名；公开签名
+   `runWorkflowRegion` 不转发子证明 → region encode 处 `WORKFLOW_CHILD_PROVENANCE`
+   （workflow-capabilities.ts:95，`region-bind/region-runner-proof-required` 参照钉住）。
+4. **viewLease 与 read 的 LIMIT 码不同通道**（workflow-slots.ts:200 vs 228）：
+   `view_lease` 的 `WORKFLOW_SLOT_LIMIT` 以同步异常穿出；`read` 的 `reader.read`
+   超限回调内返回 Outcome `WORKFLOW_SLOT_LIMIT`，整体 Outcome 收敛为
+   `WORKFLOW_SLOT_CURRENTNESS`。
+5. **M01 提案表的寿命（#1986 RV-M01-5，Controller 裁定为已解释差异）**：TS 的模型
+   提案表以 json 值对象为 WeakMap 键；Python（M01）的 JSON 值是 dict / list、无法
+   弱引用，提案寿命绑定在承载它的 `ModelTurn` 上（调用方保留 `turn.json` 而丢弃
+   turn 时，TS 的条目仍活、Python 的已清）。W03 在 `choose`（`source == 'model'`）
+   把模型产出的 json 交给 `consume_model_json`（`domain_harness.model._wire`）时，
+   登记侧（测试驱动与生产适配器）必须保留拿到提案时的那个 `ModelTurn` 对象本身
+   （不要只保留 `turn.json`）；`region_test_support` 把每次 `register_model_json`
+   的 turn 保存在 `RegionEnv.turns` 贯穿用例，`test_model_turn_lifetime_held_turn_
+   keeps_proposal_usable` 钉住「持有 turn 的正常路径可用」。
+6. **请求体 / 观察元数据的 JSON 字节口径（#1986 CTRL-OBS-9）**：W03 需要字节精确
+   序列化处一律复用 session/base 的 JS 口径（`json_stringify` / `json_quote`），
+   不另写 `json.dumps` / `repr`。
+7. **W02 节点绑定的混合接缝**：`execute_bound_node` 的 runner 读 `binding["input"]`
+   （dict 键），节点接纳/执行内部读属性（`binding.maxBindings` 等）；W03 以
+   `_HybridBinding`（dict 子类 + 同名属性）同时满足两者。
+8. **`admit_node` 的 `requiredKnowledge` 须为 `list`**：W02 以
+   `isinstance(required, list)` 校验节点声明；`node_snapshot` 保持 `list`（逐项
+   `_Frozen`），TS 的「冻结数组」语义由逐项冻结表达。
+9. **`predecessorFence` 复用 W02 的 `PredecessorFence` 数据类**：节点接纳以属性
+   （`.work` / `.check`）读取 fence，不自造 dict 形状。
+10. **TS `.trim()` / `.length` 口径**：ECMAScript trim 空白集合与 Python `strip()`
+    互有出入（去 U+FEFF、留 U+0085 与 U+001C–U+001F）；字符串长度按 UTF-16 码元。
+    语义测试钉住四类边界。
+
+## 参照与手工期望交叉核对
+
+参照由 `python/tests/region/ts/record.mjs`（`--sdk` 必填或环境变量 `DH_TS_SDK`，
+无本机默认路径）在 Node v22.23.3 下两次独立录制：`reference/ts-record-a.jsonl` 与
+`ts-record-b.jsonl` 逐字节相同（sha256
+`1070ca10cd6320ca7ef5b62d592893dc73b4f4f3dfad404ec386088ca47c7343`），164 条、8 族
+（region-slot 23 / region-slot-write 15 / region-slot-read 35 / region-bind 17 /
+region-run 15 / region-proposal 45 / region-model 8 / region-failure-channels 6）。
+
+协议四步提交：**首录**（提交 `eaae3931`，使用初版手工期望，26 条不符原样保存在
+`manifest.json` 的 `manual_mismatch`）→ **CORRECTION**（提交 `84442cf8`，仅替换
+`manual/expectations.json`，26 条受影响条目的 `note` 末尾追加 `CORRECTION:` 说明原
+值形状错误、推导值不变与依据）→ **重录**（本 manifest，`manual_mismatch: []`）。
+草稿区的首录没有保留在 git 历史里；正式工位按协议顺序重新走了一遍四步提交，首录
+使用初版手工期望与最终版场景。
+
+交叉核对（`python/tests/region/test_reference_integrity.py`）：
+
+- a/b 逐字节一致、`.gitattributes`（`reference/*.jsonl -text`、`reference/*.json -text`、
+  `manual/expectations.json -text`）保护字节。
+- `manifest.json` 经 `dh_oracle.manifest.verify_manifest` 重校 sha256；
+  `families` 与 a（及 b）记录按 `record.scenario` 统计的直方图逐项相等、各项之和 =
+  记录条数 = manifest 的 cases（#1986 CTRL-OBS-15）；两条注入负例自证：某族计数 −1
+  与总数不变的两族互挪都必须失败。
+- 活文件 `manual/expectations.json` ↔ 记录内嵌 `manual` 精确相等（写法参照 I01 的
+  `test_live_manual_file_equals_embedded_manual_exactly`），四种负例自证（改 value、
+  改 note、删顶层键、多顶层键都必须失败）。
+
+## 验证入口与实测数字
+
+- 任务入口：`python -m pytest -q python/tests/region/` → **230 passed, 0 warnings**
+  （Python 3.13.12；含 164 条参照、完整性、表面、语义、类型）。
+- oracle：`python -m pytest -q python/validation/oracle/` → 238 passed。
+- 整树一次收集：`python -m pytest -q python` → 全绿、0 警告（基线 = 版本分支整树数
+  + 本模块 230）。
+- Python 3.12：任务入口在 3.12 venv 复跑（见任务汇报实测数字）；写集无 3.13 专有
+  标准库 API。
