@@ -36705,7 +36705,7 @@
   }
  },
  "clarification-fields/build-choice-comparison-null-invalid-mapping": {
-  "note": "packages/domain-harness/src/standard-clarification.ts:71 field.comparison !== undefined -> null \u5224\u4e3a\u5df2\u63d0\u4f9b -> INVALID_MAPPING\uff1b\u7b2c\u4e00\u8f6e Python _present \u628a null \u5f53\u7f3a\u5931\uff08RV-I02-1 #6\uff09\u3002",
+  "note": "packages/domain-harness/src/standard-clarification.ts:71 field.comparison !== undefined -> null \u5224\u4e3a\u5df2\u63d0\u4f9b -> INVALID_MAPPING\uff1b\u7b2c\u4e00\u8f6e Python _present \u628a null \u5f53\u7f3a\u5931\uff08RV-I02-1 #6\uff09\u3002 CORRECTION: \u539f\u671f\u671b INVALID_MAPPING \u7cfb\u63a8\u5bfc\u7b14\u8bef\u2014\u2014\u91cd\u8bfb standard-clarification.ts:70-76\uff0cSC:71 \u7684 comparison !== undefined \u68c0\u67e5\u8bfb\u7684\u662f\u539f\u59cb\u5b57\u6bb5\uff08\u65e0 comparison \u952e\uff09\u800c\u653e\u884c\uff0cnull \u7ecf :75 \u8fdb\u5165 result.comparison \u540e\u968f :104 make_prompt \u9884\u89c8\u6821\u9a8c\u88ab\u62d2 -> INVALID_PROMPT\uff08standard-clarification.ts:102-108 catch\uff09\u3002\u4f9d\u636e B\u2033 \u5b9e\u5f55 TS \u89c2\u5bdf\u4fee\u6b63\u3002",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -36721,7 +36721,7 @@
      "reason",
      {
       "t": "str",
-      "v": "INVALID_MAPPING"
+      "v": "INVALID_PROMPT"
      }
     ],
     [
