@@ -5,20 +5,20 @@
   "records": {
     "a": {
       "file": "ts-record-a.jsonl",
-      "sha256": "5ca8069233958d8ac58b8e88418c6806dbd5033f088f6422d93f371a01a8ef5b",
-      "cases": 93
+      "sha256": "986251bbcf7619b4cd7639e5eb7bd8c85220ea1fdc56cf369d94a751c3a8d6d6",
+      "cases": 94
     },
     "b": {
       "file": "ts-record-b.jsonl",
-      "sha256": "5ca8069233958d8ac58b8e88418c6806dbd5033f088f6422d93f371a01a8ef5b",
-      "cases": 93
+      "sha256": "986251bbcf7619b4cd7639e5eb7bd8c85220ea1fdc56cf369d94a751c3a8d6d6",
+      "cases": 94
     }
   },
   "families": {
     "typed-decision-valid": 10,
     "typed-decision-unknown": 12,
     "typed-decision-adapter": 21,
-    "typed-decision-id": 16,
+    "typed-decision-id": 17,
     "typed-decision-semantics": 9,
     "typed-decision-effects": 6,
     "typed-decision-request": 19
@@ -36,6 +36,6 @@
     }
   },
   "equal": true,
-  "manual_total": 93,
+  "manual_total": 94,
   "manual_mismatch": []
 }
