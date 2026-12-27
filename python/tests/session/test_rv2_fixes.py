@@ -17,6 +17,7 @@ from domain_harness.base import UNDEFINED
 from domain_harness.session._composition import (
     StandardWorkflowSession,
     borrow_declared_child_scope,
+    scope_lifetimes,
 )
 from domain_harness.session._node import admit_node
 from domain_harness.session._resource import WorkflowResourceLedger
@@ -193,12 +194,12 @@ _BASE_INPUT = {"rule": "r", "version": "v", "applicability": "a", "selected": "s
 @pytest.mark.parametrize(
     "extra,recorded",
     [
-        ({"verification": None}, False),
-        ({"phase": None}, False),
-        ({"domain": None}, False),
-        ({"planRevision": None}, False),
-        ({}, True),
-        ({"planRevision": 2}, True),
+        pytest.param({"verification": None}, False, id="verification-null"),
+        pytest.param({"phase": None}, False, id="phase-null"),
+        pytest.param({"domain": None}, False, id="domain-null"),
+        pytest.param({"planRevision": None}, False, id="planRevision-null"),
+        pytest.param({}, True, id="absent"),
+        pytest.param({"planRevision": 2}, True, id="planRevision-2"),
     ],
 )
 def test_capture_decision_null_fields_drop_flow(extra: dict, recorded: bool) -> None:
@@ -290,14 +291,19 @@ def test_borrow_declared_child_rejects_null_observe_completion() -> None:
         session = _admission_bound_session()
 
         async def action(root: Any) -> Any:
+            runtime = scope_lifetimes[root].managed
+            before = runtime.ledger.remaining()
             async def child_action(child: Any) -> Any:
                 return ok(None)
 
-            return await borrow_declared_child_scope(
+            result = await borrow_declared_child_scope(
                 root, "declared-null-observe", 1, 200000,
                 {"knowledge": dict(NODE_OPTS["knowledge"]), "current": NODE_OPTS["current"]},
                 {**COMPLETION, "observe": None}, child_action,
             )
+            # TS composition.ts:657 在 reserveScope 之前拒绝：null observe 不消耗任何额度。
+            assert runtime.ledger.remaining() == before, (before, runtime.ledger.remaining())
+            return result
 
         return await session.run(action, COMPLETION)
 
