@@ -1,9 +1,10 @@
 /** Thin W01 reference recorder CLI (Issue #1966).
  *
- *   node python/tests/actor/ts/record.mjs --sdk /d/xDev/_tmp/dh-py010-tsref/src --out <dir> --label a
+ *   node python/tests/actor/ts/record.mjs --sdk <dir> --out <dir> --label a
  *
  * Uses the A01 recorder primitives (observe, buildRecord, toLine) from
- * python/validation/oracle/ts/record.mjs against the fixed TS build under --sdk.
+ * python/validation/oracle/ts/record.mjs against the fixed TS build under --sdk
+ * (`--sdk` is required, or set env DH_TS_SDK; there is no machine-local default).
  * Writes ts-record-<label>.jsonl and a minimal manifest.json (without inventory.json:
  * brief section 5 says inventory.json need not be re-committed; loadInventory is not an
  * export of A01's record.mjs). After recording both labels a and b, run:
@@ -47,12 +48,12 @@ export async function main(argv = process.argv) {
     const i = argv.indexOf(`--${name}`);
     return i === -1 ? fallback : argv[i + 1];
   };
-  const sdkRoot = get('sdk', '/d/xDev/_tmp/dh-py010-tsref/src');
+  const sdkRoot = get('sdk', process.env.DH_TS_SDK);
   const tsSha = get('ts-sha', DEFAULT_TS_SHA);
   const outDir = toNativePath(get('out', join(here, '..', 'reference')));
   const label = get('label', 'a');
-  if (!/^[0-9a-f]{40}$/u.test(tsSha) || !/^[a-z]$/u.test(label)) {
-    throw new Error('usage: record.mjs --sdk <dir> --ts-sha <40hex> --out <dir> [--label a]');
+  if (!sdkRoot || !/^[0-9a-f]{40}$/u.test(tsSha) || !/^[a-z]$/u.test(label)) {
+    throw new Error('usage: record.mjs --sdk <dir> --ts-sha <40hex> --out <dir> [--label a] (--sdk or env DH_TS_SDK required)');
   }
   mkdirSync(outDir, { recursive: true });
   const api = await loadApiAndXstate(sdkRoot);

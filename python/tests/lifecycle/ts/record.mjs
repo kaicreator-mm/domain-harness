@@ -1,7 +1,8 @@
 /** Thin TS reference recorder CLI for B01 lifecycle scenarios.
  *
- *   node python/tests/lifecycle/ts/record.mjs --out python/tests/lifecycle/reference --label a \
- *     --sdk /d/xDev/_tmp/dh-py010-tsref/src
+ *   node python/tests/lifecycle/ts/record.mjs --sdk <dir> --out python/tests/lifecycle/reference --label a
+ *
+ * (`--sdk` is required, or set env DH_TS_SDK; there is no machine-local default.)
  *
  * Reuses observe / buildRecord / toLine from python/validation/oracle/ts/record.mjs. Only writes
  * ts-record-<label>.jsonl and updates manifest.json's per-label sha256/count fields; manifest summary
@@ -15,7 +16,6 @@ import { observe, buildRecord, toLine } from '../../../validation/oracle/ts/reco
 import { scenarios } from './scenarios.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const DEFAULT_SDK = '/d/xDev/_tmp/dh-py010-tsref/src';
 const DEFAULT_TS_SHA = '7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5';
 
 function nativePath(p) {
@@ -35,10 +35,10 @@ export async function main(argv = process.argv) {
   };
   const outDir = nativePath(get('out', ''));
   const label = get('label', 'a');
-  const sdkRoot = nativePath(get('sdk', DEFAULT_SDK));
+  const sdkRoot = nativePath(get('sdk', process.env.DH_TS_SDK));
   const tsSha = get('ts-sha', DEFAULT_TS_SHA);
-  if (!outDir || !/^[a-z]$/.test(label) || !/^[0-9a-f]{40}$/.test(tsSha)) {
-    throw new Error('usage: record.mjs --out <dir> --label a|b [--sdk <dir>] [--ts-sha <40hex>]');
+  if (!sdkRoot || !outDir || !/^[a-z]$/.test(label) || !/^[0-9a-f]{40}$/.test(tsSha)) {
+    throw new Error('usage: record.mjs --sdk <dir> --out <dir> --label a|b [--ts-sha <40hex>] (--sdk or env DH_TS_SDK required)');
   }
 
   const distDir = join(sdkRoot, 'packages', 'domain-harness', 'dist');
@@ -48,7 +48,7 @@ export async function main(argv = process.argv) {
   };
   if (typeof api.KernelLifecycle !== 'function') throw new Error('MISSING_KERNEL_LIFECYCLE');
 
-  const manual = JSON.parse(readFileSync(join(here, 'manual.json'), 'utf8'));
+  const manual = JSON.parse(readFileSync(join(here, '..', 'manual', 'expectations.json'), 'utf8'));
   mkdirSync(outDir, { recursive: true });
 
   const lines = [];

@@ -133,13 +133,13 @@ python/tests/actor/
     └── doubles.json  # 白名单：A01 7 个内置替身 + 族级 actor-plan（params: ["plan"]）
 ```
 
-重录参照（Node 22.23.3，`--sdk` 只读参考构建）与 manifest 校验：
+重录参照（Node 22.23.3，`--sdk` 必填或设置环境变量 `DH_TS_SDK`，指向只读参考构建；示例中写作 `<固定 TS 构建目录>` 占位）与 manifest 校验：
 
 ```bash
 eval "$(fnm env)" && fnm use 22.23.3 >/dev/null 2>&1
 REF_DIR="python/tests/actor/reference"
-node python/tests/actor/ts/record.mjs --sdk /d/xDev/_tmp/dh-py010-tsref/src --out "$REF_DIR" --label a
-node python/tests/actor/ts/record.mjs --sdk /d/xDev/_tmp/dh-py010-tsref/src --out "$REF_DIR" --label b
+node python/tests/actor/ts/record.mjs --sdk <固定 TS 构建目录> --out "$REF_DIR" --label a
+node python/tests/actor/ts/record.mjs --sdk <固定 TS 构建目录> --out "$REF_DIR" --label b
 cmp "$REF_DIR/ts-record-a.jsonl" "$REF_DIR/ts-record-b.jsonl"   # 逐字节一致
 PYTHONPATH=python/validation/oracle python -m dh_oracle.manifest \
   --reference "$REF_DIR" --whitelist python/tests/actor/ts/doubles.json
