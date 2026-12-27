@@ -114,11 +114,37 @@
   逐条结构完全相等（含 `note`）、键集合不多不少、条数 = `manual_total`、重算不符清单 =
   `manual_mismatch`，并做四种负例自证（改 value、改 note、删顶层键、多顶层键都必须失败）。
 
-## 验证入口与实测数字
+## 验证入口与实测数字（合并树 `dd67d36b`，解释器 3.13.12 / 3.12.13）
 
-- `python -B -m pytest -q -p no:cacheprovider python/tests/external/` → 全绿、0 警告
-  （数字见下）。
-- `python -B -m pytest -q -p no:cacheprovider python/validation/oracle/` → 238 passed。
-- 整树一次收集 `python` → 版本分支基线 5269 项 + 本模块测试数，全绿、0 警告。
-- Python 3.12 入口：任务入口在 `uv venv --python 3.12` 环境重跑，全部通过（实测数字见下）。
+- 任务入口 `python -B -m pytest -q -p no:cacheprovider python/tests/external/`：
+  **235 passed、0 警告**（3.13.12 与 3.12.13 同数）。按文件实测条数（`--collect-only -q`）：
+
+  | 文件 | 条数 |
+  |---|---|
+  | `test_reference.py`（178 条逐条重放 + 套件级覆盖断言） | 183 |
+  | `test_reference_integrity.py`（双录一致、manifest、活文件交叉核对 + 四负例） | 13 |
+  | `test_surface.py`（API.tsv/成员/签名/TypedDict/Protocol/根公开面） | 9 |
+  | `test_behavior.py`（按族语义与变异敏感断言） | 23 |
+  | `test_typing.py`（assert_type 样例与负形状） | 7 |
+  | 合计 | **235** |
+
+- oracle `python/validation/oracle/`：**238 passed**。
+- 整树一次收集 `python`：**5509 passed、0 警告**（版本分支 `a9592cd8` 基线 5274 +
+  本模块 235）；3.13 与 3.12 各跑一次，同数。
+- Python 3.12 环境：`uv venv --python 3.12`，装 pytest/pyyaml/build/hatchling
+  （B01 wheel 测试声明的 dev extra）。
 - 门禁：`python/` 无警告过滤记号；写集内无占位符记号（整词匹配）。
+
+### 变异自证（9 处实现变异，逐处被下列测试捕获后恢复）
+
+| # | 变异 | 捕获用例 |
+|---|---|---|
+| 1 | 删除应答后新鲜度复核（EW:85） | `test_reference.py[external-run/stale/current-flips-after-reply]` |
+| 2 | 传输盲重发（调用两次） | `test_reference.py[external-run/budget/parallel-two-ok]`（effects 计数 2→4） |
+| 3 | 传输成功当业务完成（一律改报 COMPLETE） | `test_reference.py[external-run/invoke/reject-echo]` |
+| 4 | authorize 改严格 True 判断 | `test_reference.py[external-endpoint/allow/authorize-truthy-one]` |
+| 5 | current 改假值判断 | `test_reference.py[external-run/stale/current-one-initial]` |
+| 6 | 加交叉比较（childRun vs parentScope） | `test_reference.py[external-run/reply/childrun-equals-parentscope-passes]` |
+| 7 | COMPLETE 不再要求自有 value | `test_reference.py[external-endpoint/child/outcome-complete-no-value]`、`[external-run/reply/outcome-complete-no-value]` |
+| 8 | null options 报 CONFIG 而非 V8 TypeError | `test_reference.py[external-endpoint/ctor/options-null]` |
+| 9 | REPLY_UNPROVEN 改 FAILED 六态 | `test_reference.py[external-run/reply/contract-mismatch]` |
