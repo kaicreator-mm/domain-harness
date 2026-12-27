@@ -13,7 +13,7 @@ from . import _driver
 from .conftest import REFERENCE_DIR, WHITELIST_PATH, SessionContext
 
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
-EXPECTED_CASES = 176
+EXPECTED_CASES = 180
 
 _WHITELIST = records.load_doubles_whitelist(WHITELIST_PATH)
 RECORDS_A = records.load_records(REFERENCE_DIR / "ts-record-a.jsonl", whitelist=_WHITELIST)

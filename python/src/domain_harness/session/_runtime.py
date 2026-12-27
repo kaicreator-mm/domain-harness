@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable
 
 from domain_harness.base import UNDEFINED, is_safe_integer
+from domain_harness.base._numbers import js_number_to_string
 from domain_harness.base._sentinel import is_undefined
 from domain_harness.base._utf import json_quote, utf8_byte_length
 from domain_harness.decision import EvidenceObservation, resolve_evidence
@@ -123,8 +124,58 @@ def redact(value: Any) -> dict:
     return {"status": value["status"], "reason": {"code": NON_SUCCESS_CODE, "message": NON_SUCCESS_MESSAGE}}
 
 
+def _js_key_to_string(key: Any) -> str:
+    """JS ``ToString(own property key)``（RV-M01-2）：字符串原样；``True``/``False``/``None``
+    → ``"true"``/``"false"``/``"null"``；数值键按 binary64 的 ``Number::toString(10)``
+    （``2.0`` → ``"2"``、``2**53+1`` → ``"9007199254740992"``）。其余类型回退 ``str(key)``。"""
+    if isinstance(key, str):
+        return key
+    if key is True:
+        return "true"
+    if key is False:
+        return "false"
+    if key is None:
+        return "null"
+    if isinstance(key, (int, float)):
+        return js_number_to_string(key)
+    return str(key)
+
+
+def _is_js_array_index(key: str) -> bool:
+    """规范数组索引字符串：``"0"`` 或无前导零的 ASCII 十进制且 ≤ 4294967294（ES §6.1.7.1）。"""
+    if not (key.isascii() and key.isdigit()):
+        return False
+    if len(key) > 1 and key[0] == "0":
+        return False
+    return int(key) <= 4294967294
+
+
+def _json_object(entries: list[tuple[Any, Any]]) -> str:
+    """对象序列化（RV-M01-2）：键先按 ``_js_key_to_string`` 字符串化；ToString 后重名的键
+    只保留**后写入**的值（属性位置仍是首次创建处）；规范数组索引键升序在前，其余键按
+    插入序——与 JS ``JSON.stringify`` 的 OwnPropertyKeys 排序逐字一致。"""
+    by_key: dict[str, Any] = {}
+    order: list[str] = []
+    for k, v in entries:
+        key = _js_key_to_string(k)
+        if key in by_key:
+            by_key[key] = v
+        else:
+            by_key[key] = v
+            order.append(key)
+    indices = sorted((k for k in order if _is_js_array_index(k)), key=lambda k: int(k))
+    ordered = indices + [k for k in order if not _is_js_array_index(k)]
+    return "{" + ",".join(json_quote(k) + ":" + json_stringify(by_key[k]) for k in ordered) + "}"
+
+
 def json_stringify(value: Any) -> str:
-    """紧凑 JS ``JSON.stringify`` 等价物（观察元数据均为 JSON 值；字符串走 ``json_quote``）。"""
+    """紧凑 JS ``JSON.stringify`` 等价物（观察元数据均为 JSON 值；字符串走 ``json_quote``）。
+
+    RV-M01-2 口径：数字一律经 ``base._numbers.js_number_to_string``（ECMAScript
+    ``Number::toString(10)``，``1e-7`` 而非 ``1e-07``）；JS number 是 binary64，超出安全整数
+    范围的 int 先按 binary64 舍入再输出、溢出到 ±Infinity 按 JSON 规则为 ``null``；
+    对象键走 ``_json_object`` 的键序/键名/重名规则。非有限数仍为 ``null``。
+    """
     if value is None:
         return "null"
     if value is True:
@@ -134,18 +185,25 @@ def json_stringify(value: Any) -> str:
     if isinstance(value, str):
         return json_quote(value)
     if isinstance(value, int):
+        if not is_safe_integer(value):
+            # JS number 是 binary64：先按 binary64 舍入（溢出到 ±Infinity → null）再输出。
+            try:
+                rounded = float(value)
+            except OverflowError:
+                return "null"
+            if not math.isfinite(rounded):
+                return "null"
+            return js_number_to_string(rounded)
         return str(value)
     if isinstance(value, float):
         # JS JSON.stringify：NaN 与 ±Infinity 一律为 null（含嵌套位置）。
         if not math.isfinite(value):
             return "null"
-        if value == int(value) and abs(value) < 1e21:
-            return str(int(value))
-        return repr(value)
+        return js_number_to_string(value)
     if isinstance(value, list):
         return "[" + ",".join(json_stringify(item) for item in value) + "]"
     if isinstance(value, dict):
-        return "{" + ",".join(json_stringify(str(k)) + ":" + json_stringify(v) for k, v in value.items()) + "}"
+        return _json_object(list(value.items()))
     return "null"
 
 
@@ -179,19 +237,20 @@ def valid_managed_control(control: Any) -> bool:
     knowledge = control["knowledge"]
     execution_flow = control.get("executionFlow")
     evidence = control.get("evidence")
-    observe = control.get("observe")
+    # TS `=== undefined` 只豁免缺失；显式 null（None）必须拒绝（RV2-W02-3，runtime.ts:115/:119）。
+    observe = control.get("observe", UNDEFINED)
     return bool(
         valid_limit_31(limits.get("maxNoProgress"))
         and valid_limit_31(knowledge.get("maxItems"), 4096)
         and callable(control.get("current"))
         and callable(knowledge.get("current"))
         and callable(knowledge.get("equal"))
-        and (knowledge.get("rank") is None or callable(knowledge.get("rank")))
+        and (is_undefined(knowledge.get("rank", UNDEFINED)) or callable(knowledge.get("rank")))
         and (
             execution_flow is None
             or (valid_limit_31(execution_flow.get("maxRecords"), limits.get("maxEvents")) and execution_flow.get("maxRecords") > 0)
         )
-        and (observe is None or callable(observe))
+        and (is_undefined(observe) or callable(observe))
         and (evidence is None or (callable(evidence.get("emit")) and isinstance(evidence.get("required"), bool)))
     )
 
@@ -205,7 +264,7 @@ def valid_managed_completion(policy: Any, max_items: int) -> bool:
         required = policy["requiredKnowledge"]
         terminal_reads = policy["terminalReads"]
         validate = policy["validate"]
-        observe = policy.get("observe")
+        observe = policy.get("observe", UNDEFINED)
     except (KeyError, TypeError):
         return False
     return bool(
@@ -214,7 +273,9 @@ def valid_managed_completion(policy: Any, max_items: int) -> bool:
         and len(required) <= max_items
         and valid_limit_31(terminal_reads)
         and (len(required) == 0 or callable(observe))
-        and (observe is None or callable(observe))
+        # TS `policy.observe === undefined || typeof policy.observe === 'function'`（runtime.ts:127）：
+        # 显式 null 不豁免（RV2-W02-3）。
+        and (is_undefined(observe) or callable(observe))
         and callable(validate)
         and not inspect.iscoroutinefunction(validate)
     )
@@ -875,12 +936,15 @@ class ManagedRuntime:
         actor_calls = 1 if has_actor else 0
         owner = object()
         reads = completion.get("terminalReads", 0) if has_completion else 0
-        final_calls = 0 if not has_completion else 1 + int(completion.get("observe") is not None) + reads
+        # TS `Number(completion.observe !== undefined)`（runtime.ts:556/:558）：显式 null 也算已提供
+        # 的观察者，只有缺失豁免（RV2-W02-3）。
+        has_observer = has_completion and not is_undefined(completion.get("observe", UNDEFINED))
+        final_calls = 0 if not has_completion else 1 + int(has_observer) + reads
         is_root = parent is None and is_undefined(parent_id) and has_completion and not has_actor and not has_region
         if is_root:
             charge = managed_root_charge(
                 self.control["knowledge"]["maxItems"], self._limits["maxEvents"], reads,
-                completion.get("observe") is not None,
+                has_observer,
             )
         elif declared_child and has_region:
             charge = managed_child_entry_charge(
@@ -1115,6 +1179,7 @@ class ManagedRuntime:
                 return unknown_outcome("WORKFLOW_CURRENTNESS")
             if not admission["ticket"].event(scope.owner):
                 return managed_failure("WORKFLOW_EVENT_BUDGET")
+            # TS 键序（runtime.ts:681-683）：parentScopeId 在 scopeId 后、seq 前（RV2-W02-5）。
             record = {
                 "kind": "model",
                 "action": action,
@@ -1124,12 +1189,12 @@ class ManagedRuntime:
                 "detail": None,
                 "runId": self.run_id,
                 "scopeId": scope.id,
-                "seq": self.sequence(),
-                "factRevision": (frame.locals[-1]["frame"]["epoch"] if frame.locals else frame.root["epoch"]),
-                "stage": "model-decision",
             }
             if scope.parent_id is not None:
                 record["parentScopeId"] = scope.parent_id
+            record["seq"] = self.sequence()
+            record["factRevision"] = (frame.locals[-1]["frame"]["epoch"] if frame.locals else frame.root["epoch"])
+            record["stage"] = "model-decision"
             if not self.deliver(scope, record):
                 return managed_failure("WORKFLOW_EVIDENCE_FAILED")
             return _ok(None) if self.check_frames(scope, frame) else unknown_outcome("WORKFLOW_CURRENTNESS")
@@ -1148,21 +1213,23 @@ class ManagedRuntime:
         value: dict | None = None,
         candidate_seq: int | None = None,
     ) -> dict:
+        # TS 键序（runtime.ts:692-698）：parentScopeId 在 seq 前，outcome 在 delivery 后，
+        # candidateSeq 最后（RV2-W02-5）。
         record: dict = {
             "kind": "scope",
             "phase": phase,
             "runId": self.run_id,
             "scopeId": scope.id,
-            "seq": self._seq + 1,
-            "factRevision": self._last["epoch"] if self._last is not None else 0,
-            "stage": "root" if scope.parent_id is None else "child",
-            "reason": reason,
-            "localQuiescent": quiescent,
-            "delivery": delivery,
         }
-        self._seq += 1
         if scope.parent_id is not None:
             record["parentScopeId"] = scope.parent_id
+        self._seq += 1
+        record["seq"] = self._seq
+        record["factRevision"] = self._last["epoch"] if self._last is not None else 0
+        record["stage"] = "root" if scope.parent_id is None else "child"
+        record["reason"] = reason
+        record["localQuiescent"] = quiescent
+        record["delivery"] = delivery
         if value is not None:
             record["outcome"] = redact(value)
         if candidate_seq is not None:
@@ -1345,7 +1412,8 @@ class ManagedRuntime:
             return {"result": unknown_outcome("WORKFLOW_STOPPED")}
         if local and (
             not any(seen is scope for seen in self._durable_children)
-            or policy.get("observe") is not None
+            # TS `policy.observe !== undefined`（runtime.ts:799）：显式 null 也算已提供（RV2-W02-3）。
+            or not is_undefined(policy.get("observe", UNDEFINED))
             or policy["terminalReads"] != 0
             or len(requirements) != 0
         ):
@@ -1362,7 +1430,9 @@ class ManagedRuntime:
             return self.check(frame, resolution)
 
         raw: list = []
-        if policy.get("observe") is not None:
+        # TS `if (policy.observe !== undefined)`（runtime.ts:806）：显式 null 进入观察分支后调用
+        # `policy.observe(...)` 抛错，被 catch 归为 WORKFLOW_COMPLETION_OBSERVATION（RV2-W02-3）。
+        if not is_undefined(policy.get("observe", UNDEFINED)):
             terminal = self.terminal(scope, frame)
             try:
                 observed = policy["observe"](value["value"], terminal["context"])
@@ -1411,14 +1481,15 @@ class ManagedRuntime:
             "constraints": [],
             "progress": self.progress(scope.id),
             "feedbackRevision": 0,
+            # TS 键序（runtime.ts:832-834）：clock.remaining() 展开在 localWork 之前（RV2-W02-5）。
             "remaining": {
                 "calls": remaining["calls"],
                 "steps": remaining["steps"],
                 "maxDescendantDepth": depth,
                 "work": remaining["work"],
                 "events": remaining["events"],
-                "localWork": self.local_remaining(scope),
                 **self.clock.remaining(),
+                "localWork": self.local_remaining(scope),
             },
         }
         try:
@@ -1591,17 +1662,18 @@ class ManagedRuntime:
             elif kind == "model":
                 if "requestId" in record:
                     phase = record["action"]
+                    # TS 键序（runtime.ts:320）：result 展开在 protocol 后、usage 前（RV2-W02-5）。
                     metadata = {
                         "requestId": record["requestId"],
                         "attempt": record["attempt"],
                         "profileId": record["profileId"],
                         "model": record["model"],
                         "protocol": record["protocol"],
-                        "usage": dict(record["usage"]),
-                        "reason": record.get("reason") is not None and record.get("reason") or None,
                     }
                     if record["action"] == "result":
                         metadata["result"] = record["detail"]
+                    metadata["usage"] = dict(record["usage"])
+                    metadata["reason"] = record.get("reason") is not None and record.get("reason") or None
                 else:
                     phase = record["action"]
                     metadata = {
@@ -1673,23 +1745,27 @@ class ManagedRuntime:
             optional = {
                 k: decision_input[k]
                 for k in (
-                    "domain", "package", "strategy", "feedback", "domainVersion", "packageVersion", "strategyVersion",
-                    "workflowRef", "factsRef", "resultRef", "guardRef", "validityRef", "occurrenceRef", "requestRef",
-                    "decisionRef", "outcomeStatus", "hostCostRef",
+                    "domain", "package", "strategy", "verification", "feedback", "domainVersion", "packageVersion",
+                    "strategyVersion", "workflowRef", "factsRef", "resultRef", "guardRef", "validityRef",
+                    "occurrenceRef", "requestRef", "decisionRef", "outcomeStatus", "hostCostRef",
                 )
-                if decision_input.get(k) is not None
+                # TS `.filter(x => x !== undefined)`（runtime.ts:355）：显式 null 保留并随后因
+                # 非字符串被丢弃；缺失（undefined）被过滤（RV2-W02-3）。
+                # TS metadata 的键序把 verification 放在 strategy 与 feedback 之间
+                # （runtime.ts:362 的展开顺序，RV2-W02-5）。
+                if not is_undefined(decision_input.get(k, UNDEFINED))
             }
-            verification = decision_input.get("verification")
-            phase_in = decision_input.get("phase")
-            plan_revision = decision_input.get("planRevision")
+            verification = decision_input.get("verification", UNDEFINED)
+            phase_in = decision_input.get("phase", UNDEFINED)
+            plan_revision = decision_input.get("planRevision", UNDEFINED)
             texts = [rule, version, applicability, selected, reason, *optional.values()]
             if not all(bounded_text(t) for t in texts):
                 self._flow_dropped = True
                 return _ok(None)
-            if verification is not None and verification not in ("authority-readback", "app-assertion", "model-assessment", "unknown"):
+            if not is_undefined(verification) and verification not in ("authority-readback", "app-assertion", "model-assessment", "unknown"):
                 self._flow_dropped = True
                 return _ok(None)
-            if phase_in is not None and phase_in not in ("selected", "tool-proposed", "tool-actual", "verification", "feedback"):
+            if not is_undefined(phase_in) and phase_in not in ("selected", "tool-proposed", "tool-actual", "verification", "feedback"):
                 self._flow_dropped = True
                 return _ok(None)
             fact_revision = None
@@ -1702,7 +1778,9 @@ class ManagedRuntime:
             elif self._last is not None:
                 fact_revision = self._last["epoch"]
             if fact_revision is None or (
-                plan_revision is not None and not (is_safe_integer(plan_revision) and plan_revision >= 0)
+                # TS `planRevision !== undefined && (!isSafeInteger || < 0)`（runtime.ts:359）：
+                # 显式 null 也判非法丢弃（RV2-W02-3）。
+                not is_undefined(plan_revision) and not (is_safe_integer(plan_revision) and plan_revision >= 0)
             ):
                 self._flow_dropped = True
                 return _ok(None)
@@ -1711,19 +1789,20 @@ class ManagedRuntime:
                 "rule": rule, "version": version, "applicability": applicability,
                 "selected": selected, "reason": reason, **optional,
             }
+            # TS 键序（runtime.ts:363）：parentScopeId 在 seq 前、planRevision 在 kind 前（RV2-W02-5）。
             record = {
                 "runId": self.run_id,
                 "scopeId": scope.id,
-                "seq": seq,
-                "factRevision": fact_revision,
-                "kind": "decision",
-                "phase": phase_in if phase_in is not None else "selected",
-                "metadata": metadata,
             }
             if scope.parent_id is not None:
                 record["parentScopeId"] = scope.parent_id
-            if plan_revision is not None:
+            record["seq"] = seq
+            record["factRevision"] = fact_revision
+            if not is_undefined(plan_revision):
                 record["planRevision"] = plan_revision
+            record["kind"] = "decision"
+            record["phase"] = phase_in if (phase_in is not None and not is_undefined(phase_in)) else "selected"
+            record["metadata"] = metadata
             if self._flow is None:
                 self._flow = []
             self._flow.append(record)
@@ -1749,18 +1828,19 @@ class ManagedRuntime:
             return
         try:
             metadata = {"regionId": region_id, "structure": project()}
+            # TS 键序（runtime.ts:370）：parentScopeId 在 seq 前、planRevision 在 kind 前（RV2-W02-5）。
             record = {
                 "runId": self.run_id,
                 "scopeId": scope.id,
-                "seq": self.sequence(),
-                "factRevision": fact_revision,
-                "planRevision": revision,
-                "kind": "region",
-                "phase": phase,
-                "metadata": metadata,
             }
             if scope.parent_id is not None:
                 record["parentScopeId"] = scope.parent_id
+            record["seq"] = self.sequence()
+            record["factRevision"] = fact_revision
+            record["planRevision"] = revision
+            record["kind"] = "region"
+            record["phase"] = phase
+            record["metadata"] = metadata
             if self._flow is None:
                 self._flow = []
             self._flow.append(record)

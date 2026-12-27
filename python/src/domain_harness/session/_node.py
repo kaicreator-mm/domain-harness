@@ -14,12 +14,13 @@ from typing import Any, Callable
 
 from domain_harness.base import UNDEFINED, is_safe_integer
 from domain_harness.base._sentinel import is_undefined
-from domain_harness.base._utf import json_quote, utf8_byte_length
+from domain_harness.base._utf import utf8_byte_length
 from domain_harness.decision import resolve_evidence
 
 from ._resource import EVENT_SCAN_WORK, frame_scan_work, knowledge_scan_work, lease_scan_work, valid as valid_limit
 from ._runtime import (
     FixedNodeChargeSpec,
+    _json_object,
     ManagedRuntime,
     ManagedScope,
     ScopeFrames,
@@ -169,8 +170,8 @@ def admit_node(
     node_goal = definition.get("goal") if isinstance(definition, dict) else None
     required = definition.get("requiredKnowledge") if isinstance(definition, dict) else None
     terminal_reads = definition.get("terminalReads") if isinstance(definition, dict) else None
-    replay = definition.get("replay") if isinstance(definition, dict) else None
-    plan_revision = options.get("planRevision") if isinstance(options, dict) else None
+    replay = definition.get("replay", UNDEFINED) if isinstance(definition, dict) else None
+    plan_revision = options.get("planRevision", UNDEFINED) if isinstance(options, dict) else None
     if (
         not isinstance(definition, dict)
         or not isinstance(options, dict)
@@ -183,17 +184,21 @@ def admit_node(
         or len(required) > node_knowledge.get("maxItems", 0)
         or (len(required) > 0 and not callable(definition.get("knowledge")))
         or not valid_limit(terminal_reads if terminal_reads is not None else 0)
-        or (plan_revision is not None and binding is None)
+        # TS `options.planRevision !== undefined`（node.ts:95）：显式 null 也视为已提供并拒绝；
+        # 缺失（undefined）放行。UNDEFINED 哨兵即 JS undefined，None 即 JS null（RV2-W02-3）。
+        or (not is_undefined(plan_revision) and binding is None)
         or not callable(options.get("current"))
         or not callable(node_knowledge.get("current"))
         or not callable(node_knowledge.get("equal"))
         or any(not callable(definition.get(name)) for name in ("before", "run", "after", "project"))
         or any(
-            definition.get(name) is not None and not callable(definition.get(name))
+            # TS `x !== undefined && typeof x !== 'function'`（node.ts:99）：显式 null 必须拒绝，
+            # 只有缺失/undefined 豁免（RV2-W02-3）。
+            not is_undefined(definition.get(name, UNDEFINED)) and not callable(definition.get(name))
             for name in ("knowledge", "cleanup", "context")
         )
-        or (node_knowledge.get("rank") is not None and not callable(node_knowledge.get("rank")))
-        or (replay is not None and replay not in ("pure-read-only", "never"))
+        or (not is_undefined(node_knowledge.get("rank", UNDEFINED)) and not callable(node_knowledge.get("rank")))
+        or (not is_undefined(replay) and replay not in ("pure-read-only", "never"))
     ):
         return {"code": "WORKFLOW_NODE_INVALID"}
     node = dict(definition)
@@ -202,9 +207,10 @@ def admit_node(
     bound_options["knowledge"] = local_knowledge
     owner = object()
     reads = terminal_reads if terminal_reads is not None else 0
-    has_knowledge = definition.get("knowledge") is not None
-    has_cleanup = definition.get("cleanup") is not None
-    has_context = definition.get("context") is not None
+    # TS `node.knowledge !== undefined`（node.ts:108）；null 已在上方准入被拒，此处仅剩缺失/回调。
+    has_knowledge = not is_undefined(definition.get("knowledge", UNDEFINED))
+    has_cleanup = not is_undefined(definition.get("cleanup", UNDEFINED))
+    has_context = not is_undefined(definition.get("context", UNDEFINED))
     has_binding = binding is not None
     binding_child = bool(binding.child) if has_binding else False
     n = 4 + int(has_knowledge) + int(has_cleanup) + reads + int(has_context) + (2 + int(binding_child) if has_binding else 0)
@@ -330,6 +336,8 @@ async def execute_node(
         )
 
     def record(phase: str, acceptance: str, value: dict | None = None) -> dict:
+        # TS 键序（node.ts:147-153）：planRevision 在 stage 后、receiptId 在 effect 后、
+        # detail/sources 在 reason/delivery 前、outcome/candidateSeq 最后（RV2-W02-5）。
         rec: dict = {
             "kind": "node",
             "phase": phase,
@@ -340,25 +348,25 @@ async def execute_node(
             "seq": runtime.sequence(),
             "factRevision": (frames.locals[-1]["frame"]["epoch"] if frames is not None and frames.locals else 0),
             "stage": node["id"],
-            "entered": entered,
-            "acceptance": acceptance,
-            "post": post,
-            "effect": projection["effect"],
-            "reason": (
-                "WORKFLOW_OBSERVER_FAILED" if scope.diagnostic
-                else ("WORKFLOW_NODE_CANDIDATE" if value is not None and value["status"] == "COMPLETE" else "WORKFLOW_NODE_OBSERVATION")
-            ),
-            "delivery": (
-                scope.delivery if phase == "disposition"
-                else ("not-required" if runtime.control.get("evidence") is None else "pending")
-            ),
         }
         if binding is not None and binding.occurrence is not None:
             rec["planRevision"] = binding.occurrence["planRevision"]
-        if projection.get("receiptId") is not None:
+        rec["entered"] = entered
+        rec["acceptance"] = acceptance
+        rec["post"] = post
+        rec["effect"] = projection["effect"]
+        if not is_undefined(projection.get("receiptId", UNDEFINED)):
             rec["receiptId"] = projection["receiptId"]
         rec["detail"] = None if phase == "disposition" else projection.get("detail")
         rec["sources"] = [] if phase == "disposition" else list(sources)
+        rec["reason"] = (
+            "WORKFLOW_OBSERVER_FAILED" if scope.diagnostic
+            else ("WORKFLOW_NODE_CANDIDATE" if value is not None and value["status"] == "COMPLETE" else "WORKFLOW_NODE_OBSERVATION")
+        )
+        rec["delivery"] = (
+            scope.delivery if phase == "disposition"
+            else ("not-required" if runtime.control.get("evidence") is None else "pending")
+        )
         if value is not None:
             rec["outcome"] = redact(value)
         if candidate_seq is not None and phase != "candidate":
@@ -480,11 +488,8 @@ async def execute_node(
                     "revision": evidence["source"]["revision"],
                     "status": item["status"],
                 }
-                source_bytes += _string_bytes(
-                    "{"
-                    + ",".join(json_quote(k) + ":" + json_stringify(v) for k, v in source.items())
-                    + "}"
-                ) + 1
+                # 与 json_stringify 同一条对象口径（RV-M01-2）：键序/键名/重名规则一致。
+                source_bytes += _string_bytes(_json_object(list(source.items()))) + 1
                 if source_bytes > 65536 - 2048:
                     raise RuntimeError("WORKFLOW_SOURCE_LIMIT")
                 projected_sources.append(source)
@@ -583,7 +588,9 @@ async def execute_node(
                         not isinstance(value, dict)
                         or value.get("effect") not in ("none", "committed", "unknown", "not-applicable")
                         or (
-                            value.get("receiptId") is not None
+                            # TS `value.receiptId !== undefined && (!boundedText || bytes>128)`
+                            # （node.ts:271）：显式 null 必须拒绝，只有缺失豁免（RV2-W02-3）。
+                            not is_undefined(value.get("receiptId", UNDEFINED))
                             and (not bounded_text(value["receiptId"]) or utf8_byte_length(value["receiptId"]) > 128)
                         )
                     ):
@@ -592,7 +599,8 @@ async def execute_node(
 
                 p = runtime.guarded(run_project, validate_project)
                 projection = {"effect": p["effect"]}
-                if p.get("receiptId") is not None:
+                # TS `...(p.receiptId === undefined ? {} : { receiptId: p.receiptId })`（node.ts:274）。
+                if not is_undefined(p.get("receiptId", UNDEFINED)):
                     projection["receiptId"] = p["receiptId"]
                 projection["detail"] = None
                 try:

@@ -18680,5 +18680,296 @@
         1
       ]
     ]
+  },
+  "session-model/invalid-request-reason-bom-only": {
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:345 reason.trim() \u6309 ECMAScript \u7a7a\u767d\u96c6\u5408\u88c1\u6389 U+FEFF \u2192 \u7a7a\u4e32 \u2192 MODEL_INVALID_REQUEST\uff08\u5148\u6821\u9a8c\u540e\u6263\u8d39\uff09\uff1bBuffer.byteLength(reason) \u91cf\u672a\u88c1\u526a\u539f\u4e32",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "MODEL_INVALID_REQUEST"
+                        }
+                      ],
+                      [
+                        "message",
+                        {
+                          "t": "str",
+                          "v": "Managed workflow did not complete"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "session-model/reason-nel-only-accepted": {
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:345 ECMAScript \u7a7a\u767d\u96c6\u5408\u4e0d\u542b U+0085(NEL) \u2192 trim \u540e\u975e\u7a7a\u3001\u901a\u8fc7\u6821\u9a8c\uff1b\u5b57\u8282\u6570\u6309\u539f\u4e32 3 \u2264 1024\uff0c\u6a21\u578b\u8c03\u7528\u6210\u529f ok('v2')",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "str",
+                          "v": "v2"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "session-model/reason-fs-only-accepted": {
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:345 ECMAScript \u7a7a\u767d\u96c6\u5408\u4e0d\u542b U+001C \u2192 trim \u540e\u975e\u7a7a\u3001\u901a\u8fc7\u6821\u9a8c\uff1b\u5b57\u8282\u6570\u6309\u539f\u4e32 3 \u2264 1024\uff0c\u6a21\u578b\u8c03\u7528\u6210\u529f ok('v2')",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "str",
+                          "v": "v2"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "session-model/reason-padded-accepted": {
+    "note": "packages/domain-harness/src/native-workflow-composition.ts:345 \u524d\u540e\u666e\u901a\u7a7a\u683c\u88ab\u88c1\u6389\u4f46\u4e2d\u95f4\u975e\u7a7a \u2192 \u901a\u8fc7\u6821\u9a8c\uff1bBuffer.byteLength(reason) \u91cf\u672a\u88c1\u526a\u539f\u4e32\uff0c\u6a21\u578b\u8c03\u7528\u6210\u529f ok('v2')",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "null",
+                  "v": null
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "steps",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "op",
+                        {
+                          "t": "str",
+                          "v": "model"
+                        }
+                      ],
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "str",
+                          "v": "v2"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
   }
 }
