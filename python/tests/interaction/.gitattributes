@@ -1,0 +1,3 @@
+reference/*.jsonl -text
+reference/*.json -text
+manual/expectations.json -text
