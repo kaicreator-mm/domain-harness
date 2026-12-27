@@ -288,8 +288,8 @@ def _host_to_ascii(host: str, is_ipv6: bool) -> str | None:
     return ".".join(out_labels)
 
 
-def _href_or_none(text: str) -> str | None:
-    """复现 ``new URL(input).href`` 在本合同子集上的输出；等价于 TS 构造抛错时返回 ``None``。"""
+def _normalize_url(text: str) -> dict[str, Any] | None:
+    """复现 ``new URL(input)`` 的全部规范化；解析失败返回 ``None``。"""
     try:
         parts = urlsplit(text)
         scheme = parts.scheme.lower()
@@ -311,14 +311,20 @@ def _href_or_none(text: str) -> str | None:
             host_display = host
         netloc = host_display if port is None or (scheme, port) in _HTTP_DEFAULT_PORTS else f"{host_display}:{port}"
         path = _remove_dot_segments(parts.path) if parts.path else "/"
-        out = f"{scheme}://{netloc}{path}"
+        href = f"{scheme}://{netloc}{path}"
         if parts.query:
-            out += f"?{parts.query}"
+            href += f"?{parts.query}"
         if parts.fragment:
-            out += f"#{parts.fragment}"
-        return out
+            href += f"#{parts.fragment}"
+        return {"scheme": scheme, "host_display": host_display, "port": port, "href": href}
     except ValueError:
         return None
+
+
+def _href_or_none(text: str) -> str | None:
+    """复现 ``new URL(input).href`` 在本合同子集上的输出；等价于 TS 构造抛错时返回 ``None``。"""
+    normalized = _normalize_url(text)
+    return None if normalized is None else normalized["href"]
 
 
 def capture_profile(p: Any) -> MappingProxyType:
@@ -336,16 +342,15 @@ def capture_profile(p: Any) -> MappingProxyType:
     if not isinstance(endpoint_value, str):
         invalid("MODEL_INVALID_ENDPOINT")
     # TS:44 new URL(input) 构造失败 -> MODEL_INVALID_ENDPOINT
-    href = _href_or_none(endpoint_value)
-    if href is None:
+    normalized = _normalize_url(endpoint_value)
+    if normalized is None:
         invalid("MODEL_INVALID_ENDPOINT")
-    parsed = urlsplit(endpoint_value)
-    # TS:46 用户名/密码/fragment/query 与 scheme/host 策略
-    if parsed.username or parsed.password or parsed.fragment or parsed.query:
+    href = normalized["href"]
+    scheme = normalized["scheme"]
+    host_display = normalized["host_display"]
+    # TS:46 用户名/密码/fragment/query（urlsplit 的 username/password 为空串/None 时均不触发）
+    if urlsplit(endpoint_value).username or urlsplit(endpoint_value).password or urlsplit(endpoint_value).fragment or urlsplit(endpoint_value).query:
         invalid("MODEL_INVALID_ENDPOINT")
-    scheme = parsed.scheme.lower()
-    raw_host = parsed.hostname or ""
-    host_display = f"[{raw_host}]" if ":" in raw_host else raw_host
     if scheme == "https":
         pass
     elif scheme == "http":
