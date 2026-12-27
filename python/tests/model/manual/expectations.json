@@ -2473,6 +2473,610 @@
       ]
     }
   },
+  "model-profile/endpoint-idna-eszett-stra": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-46 Node v22.23.3 实测：straß.de UTS46 非过渡模式保留 ß 不映射为 ss -> punycode xn--stra-yna（解码 = straß）；https -> 接受。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://xn--stra-yna.de/v1/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-profile/endpoint-idna-eszett-strasse": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-46 Node 实测：straße.de UTS46 非过渡模式保留 ß（有 e 后缀 punycode 编码不同）-> xn--strae-oqa（解码 = straße）；https -> 接受。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://xn--strae-oqa.de/v1/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-profile/endpoint-idna-eszett-strasse-trailling-hyphen": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-46 Node 实测：straße-1.de UTS46 保留 ß -> punycode xn--strae-1-3va（解码 = straße-1）；https -> 接受。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://xn--strae-1-3va.de/v1/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "model-profile/endpoint-idna-eszett-trailling-hyphen": {
+    "note": "packages/domain-harness/src/model-wire.ts:44-46 Node 实测：straß-1.de UTS46 保留 ß -> punycode xn--stra-1-eta（解码 = straß-1）；https -> 接受。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "id",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "protocol",
+          {
+            "t": "str",
+            "v": "openai-chat"
+          }
+        ],
+        [
+          "model",
+          {
+            "t": "str",
+            "v": "fixture-model"
+          }
+        ],
+        [
+          "endpoint",
+          {
+            "t": "str",
+            "v": "https://xn--stra-1-eta.de/v1/chat/completions"
+          }
+        ],
+        [
+          "thinking",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "tokenField",
+          {
+            "t": "str",
+            "v": "max_tokens"
+          }
+        ],
+        [
+          "anthropicVersion",
+          {
+            "t": "null",
+            "v": null
+          }
+        ],
+        [
+          "features",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "tools",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "jsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ],
+              [
+                "toolsWithJsonSchema",
+                {
+                  "t": "bool",
+                  "v": true
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "limits",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "requestBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "responseBytes",
+                {
+                  "t": "num",
+                  "v": "40b0000000000000"
+                }
+              ],
+              [
+                "maxOutputTokens",
+                {
+                  "t": "num",
+                  "v": "4040000000000000"
+                }
+              ],
+              [
+                "timeoutMs",
+                {
+                  "t": "num",
+                  "v": "408f400000000000"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "frozenProfile",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenFeatures",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "frozenLimits",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "credentialKept",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
   "model-profile/endpoint-idna-uts46-cjk": {
     "note": "packages/domain-harness/src/model-wire.ts:44-46 Node 实测 UTS46：白.com -> xn--9wy.com（与 Python idna 编码器一致）；https -> 接受。",
     "kind": "return",

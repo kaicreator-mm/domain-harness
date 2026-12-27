@@ -456,6 +456,8 @@ profileCase('endpoint-idna-eszett-stra', { protocol: 'openai-chat', endpoint: 'h
 profileCase('endpoint-idna-eszett-eszett', { protocol: 'openai-chat', endpoint: 'https://ßß.de/v1/chat/completions', tokenField: 'max_tokens' });
 profileCase('endpoint-idna-eszett-trailling-hyphen', { protocol: 'openai-chat', endpoint: 'https://straß-1.de/v1/chat/completions', tokenField: 'max_tokens' });
 profileCase('endpoint-idna-beta-eszett', { protocol: 'openai-chat', endpoint: 'https://βß.de/v1/chat/completions', tokenField: 'max_tokens' });
+profileCase('endpoint-idna-eszett-strasse', { protocol: 'openai-chat', endpoint: 'https://straße.de/v1/chat/completions', tokenField: 'max_tokens' });
+profileCase('endpoint-idna-eszett-strasse-trailling-hyphen', { protocol: 'openai-chat', endpoint: 'https://straße-1.de/v1/chat/completions', tokenField: 'max_tokens' });
 profileCase('endpoint-host-leading-hyphen-kept', { protocol: 'openai-chat', endpoint: 'https://-example.com/v1/chat/completions', tokenField: 'max_tokens' });
 profileCase('endpoint-host-empty-labels-kept', { protocol: 'openai-chat', endpoint: 'https://ex..ample.com/v1/chat/completions', tokenField: 'max_tokens' });
 profileCase('endpoint-no-path', { protocol: 'openai-chat', endpoint: 'https://example.com', tokenField: 'max_tokens' });
