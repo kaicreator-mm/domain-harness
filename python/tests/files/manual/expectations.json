@@ -9179,5 +9179,474 @@
         ]
       ]
     }
+  },
+  "files/read-yaml/r7-directive-tab-between-yaml-ok": {
+    "note": "standard-files.ts:96-104 lexer.js:253-271 整行切片 source='%YAML\\t1.2'（无 '#'、行尾无 ' '/'\\t'）；directives.js:63 split(/[ \\t]+/) 以 tab 分隔 name 与 value -> version '1.2'（:88-93）-> SUCCEEDED {\"a\":1}。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r7-directive-tab-between-tag-ok": {
+    "note": "standard-files.ts:96-104 同上整行切片；directives.js:63 split 后 parts=['!e!','tag:example.com,2000:']，:69-80 两部分 -> handle 表直接覆盖（:78）-> SUCCEEDED {\"a\":1}。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r7-directive-feff-after-value-yaml-ok": {
+    "note": "standard-files.ts:96-104 U+FEFF（ZWNBSP）∈ ECMAScript trim 集（ES2024 §27.1.24）-> directives.js:63 裁掉 -> version '1.2' -> SUCCEEDED {\"a\":1}；Python str.strip() 缺省集不含 U+FEFF（HYG3a-C 收敛点）。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r7-directive-nbsp-after-value-yaml-ok": {
+    "note": "standard-files.ts:96-104 U+00A0（NBSP，Zs 类）∈ trim 集 -> directives.js:63 裁掉 -> version '1.2' -> SUCCEEDED {\"a\":1}；PyYAML 原生扫描器 post-value 边界拒绝（探针实测），Python 侧已收敛。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r7-directive-ideospace-after-value-tag-ok": {
+    "note": "standard-files.ts:96-104 U+3000（表意空格，Zs 类）∈ trim 集 -> prefix 'tag:example.com,2000:' 干净存表（directives.js:78）-> SUCCEEDED {\"a\":1}。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r7-directive-nel-after-value-yaml-fail": {
+    "note": "standard-files.ts:96-104 U+0085（NEL，Cc 类）∉ White_Space 也非 LineTerminator（ES2024 §27.1.24）-> directives.js:63 trim 保留 -> parts=['1.2\\u0085'] -> 非 '1.1'/'1.2' 且 /^\\d+\\.\\d+$/（directives.js:91）不匹配 -> onError(6,'Unsupported YAML version…',isValid=false) error -> standard-files.ts:101 Unsafe YAML -> FAILED；lexer 行只按 '\\n' 分，U+0085 不截行。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r7-directive-zwnbsp-after-value-tag-ok": {
+    "note": "standard-files.ts:96-104 U+200B（ZWSP）∉ trim 集 -> prefix 'tag:example.com,2000:\\u200B' 原样存表（directives.js:78 不校验 prefix 字符集）；文档未引用该 tag -> SUCCEEDED {\"a\":1}。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r7-directive-ls-after-value-yaml-ok": {
+    "note": "standard-files.ts:96-104 U+2028（LS）∈ LineTerminator -> directives.js:63 裁掉 -> version '1.2' -> SUCCEEDED {\"a\":1}；lexer 行只按 '\\n' 分（lexer.js:200-211），LS 不截行。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r7-directive-ps-after-value-tag-ok": {
+    "note": "standard-files.ts:96-104 U+2029（PS）∈ LineTerminator -> 同上 -> prefix 干净存表 -> SUCCEEDED {\"a\":1}。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r7-directive-feff-comment-yaml-ok": {
+    "note": "standard-files.ts:96-104 '#' 前邻 ' '（lexer.js:258-263）-> dirEnd 截到 ' # comment' 之前 -> source='%YAML 1.2\\uFEFF' -> trim 裁 U+FEFF -> version '1.2' -> SUCCEEDED {\"a\":1}。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "SUCCEEDED"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r7-directive-nel-comment-yaml-fail": {
+    "note": "standard-files.ts:96-104 '#' 前邻 ' ' 截断后 source='%YAML 1.2\\u0085'（U+0085 非 ' '/'\\t'，lexer.js:265-270 不裁）-> trim 保留 -> version 非法（directives.js:88-93）-> FAILED。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r7-directive-hash-adjacent-nbsp-yaml-fail": {
+    "note": "standard-files.ts:96-104 '#' 前是 U+00A0（非 ' '/'\\t'）-> lexer.js:259-263 不截断、继续找下一个 '#'（无）-> source='%YAML 1.2\\u00A0# c'（行尾 'c' 非 ' '/'\\t' 不裁）-> split(/[ \\t]+/) parts=['1.2\\u00A0#','c'] -> %YAML 两部分 -> onError '%YAML directive should contain exactly one part'（directives.js:83-86）-> FAILED。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r7-directive-tab-eof-no-docstart-fail": {
+    "note": "standard-files.ts:96-104 行尾 '\\t' 被 lexer.js:265-270 裁出 token -> version '1.2' 合法；但指令后无 '---' 即流尾 -> composer.js:214-216 end(forceDoc) 时 atDirectives -> onError 'MISSING_CHAR Missing directives-end indicator line' -> FAILED。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "files/read-yaml/r7-directive-tag-used-nbsp-prefix-fail": {
+    "note": "standard-files.ts:96-104 U+00A0 ∈ trim 集 -> prefix 'tag:example.com,2000:' 干净存表；'!e!x 1' 解析为 tag:example.com,2000:x，不在 schema.tags -> TAG_RESOLVE_FAILED warning（compose-collection.js:68-71）-> standard-files.ts:100 对 warnings 同样抛 Unsafe YAML -> FAILED（失败与指令行空白无关）。",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "FAILED"
+          }
+        ],
+        [
+          "failure",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "DH_STD_FILE_INVALID"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Invalid or unsafe file value"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
   }
 }

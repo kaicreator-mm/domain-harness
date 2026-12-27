@@ -1,6 +1,6 @@
 """CTRL-OBS-4（#1986）：活文件 ``manual/expectations.json`` ↔ 内嵌 ``manual`` 精确交叉核对。
 
-B02 的 232 条手工期望原先只写在 ``ts/scenarios.mjs`` 的用例定义里（录制时内嵌进参照并受
+B02 的 246 条手工期望原先只写在 ``ts/scenarios.mjs`` 的用例定义里（录制时内嵌进参照并受
 record ``digest`` 保护），pytest 不读任何活文件；本测试把按参照内嵌 ``manual`` 导出的活文件
 ``manual/expectations.json`` 与内嵌值逐条比对（做法同 I01
 ``decision/test_reference_integrity.py::test_live_manual_file_equals_embedded_manual_exactly``
@@ -16,7 +16,7 @@ from dh_oracle.manifest import verify_manifest
 from . import helpers
 
 MANUAL_PATH = helpers.FILES_TEST_DIR / "manual" / "expectations.json"
-EXPECTED_MANUAL_TOTAL = 232
+EXPECTED_MANUAL_TOTAL = 246
 
 RECORDS = helpers.load_reference("a")
 
