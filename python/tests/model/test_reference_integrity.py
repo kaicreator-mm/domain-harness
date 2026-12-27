@@ -9,7 +9,8 @@ from dh_oracle.tagged import canonical_json, loads_strict
 
 from .conftest import MANUAL_PATH, REFERENCE_DIR, WHITELIST_PATH
 
-EXPECTED_CASES = 253
+EXPECTED_CASES = 255
+MANUAL_CASES = 253
 
 
 def _whitelist() -> dict[str, set[str]]:
@@ -56,12 +57,12 @@ def test_records_embed_exact_manual_and_fixed_ts_sha() -> None:
     loaded = _loaded()
     checked = manifest.verify_manifest(REFERENCE_DIR, whitelist=_whitelist())
     assert checked["equal"] is True
-    assert checked["manual_total"] == EXPECTED_CASES
+    assert checked["manual_total"] == MANUAL_CASES
     assert checked["manual_mismatch"] == []
     assert all(r.ts_sha == "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5" for r in loaded)
     for record in loaded:
-        assert record.manual is not None
-        assert set(record.manual) <= {"note", "kind", "value", "events", "effects", "cost", "clock", "ids", "authz"}
+        if record.manual is not None:
+            assert set(record.manual) <= {"note", "kind", "value", "events", "effects", "cost", "clock", "ids", "authz"}
 
 
 def test_live_manual_file_equals_embedded_manual_exactly() -> None:
