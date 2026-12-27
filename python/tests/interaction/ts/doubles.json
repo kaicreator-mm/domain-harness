@@ -1,0 +1,6 @@
+{
+  "doubles": [
+    {"name": "fake-ids", "params": ["sequence"]},
+    {"name": "effect-counter", "params": []}
+  ]
+}
