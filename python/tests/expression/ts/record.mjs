@@ -1,7 +1,8 @@
 /** B04 TS reference recorder CLI (thin wrapper around A01's oracle recorder primitives).
  *
  * Usage (Node 22):
- *   node python/tests/expression/ts/record.mjs --out <dir> --label a [--sdk <dir>] [--ts-sha <40hex>]
+ *   node python/tests/expression/ts/record.mjs --sdk <dir> --out <dir> --label a [--ts-sha <40hex>]
+ * (`--sdk` is required, or set env DH_TS_SDK; there is no machine-local default.)
  *
  * Records only the scenario families exported from ./scenarios.mjs. Does not emit inventory.json
  * (A01 owns inventory). Run `python -m dh_oracle.manifest --reference <dir> --whitelist <doubles.json>`
@@ -14,7 +15,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { observe, buildRecord, toLine } from '../../../validation/oracle/ts/record.mjs';
 import { scenarios } from './scenarios.mjs';
 
-const DEFAULT_SDK = 'D:/xDev/_tmp/dh-py010-tsref/src';
 const DEFAULT_TS_SHA = '7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5';
 const TS_SHA_RE = /^[0-9a-f]{40}$/u;
 const LABEL_RE = /^[a-z]$/u;
@@ -35,12 +35,12 @@ export async function recordMain(argv = process.argv) {
     const i = argv.indexOf(`--${name}`);
     return i === -1 ? fallback : argv[i + 1];
   };
-  const sdkRoot = platformPath(get('sdk', DEFAULT_SDK));
+  const sdkRoot = platformPath(get('sdk', process.env.DH_TS_SDK));
   const tsSha = get('ts-sha', DEFAULT_TS_SHA);
   const outDir = platformPath(get('out', ''));
   const label = get('label', 'a');
-  if (!outDir || !TS_SHA_RE.test(tsSha) || !LABEL_RE.test(label)) {
-    throw new Error('usage: record.mjs --out <dir> --label <a|b> [--sdk <dir>] [--ts-sha <40hex>]');
+  if (!sdkRoot || !outDir || !TS_SHA_RE.test(tsSha) || !LABEL_RE.test(label)) {
+    throw new Error('usage: record.mjs --sdk <dir> --out <dir> --label <a|b> [--ts-sha <40hex>] (--sdk or env DH_TS_SDK required)');
   }
 
   mkdirSync(outDir, { recursive: true });

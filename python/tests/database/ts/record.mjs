@@ -1,10 +1,12 @@
 // Thin CLI recorder for B05 database TS reference records.
 //
-//   node python/tests/database/ts/record.mjs --out <dir> --label a|b \
-//     [--sdk /d/xDev/_tmp/dh-py010-tsref/src] [--ts-sha 7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5]
+//   node python/tests/database/ts/record.mjs --sdk <dir> --out <dir> --label a|b \
+//     [--ts-sha 7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5]
 //
-// Uses the shared oracle observe/buildRecord/toLine protocol helpers. `--sdk` defaults to
-// /d/xDev/_tmp/dh-py010-tsref/src (or DH_B05_SDK_ROOT) and `ts_sha` defaults to the frozen TS SHA.
+// (`--sdk` is required, or set env DH_TS_SDK; there is no machine-local default.)
+//
+// Uses the shared oracle observe/buildRecord/toLine protocol helpers; `ts_sha` defaults to the
+// frozen TS SHA. The resolved SDK root is exported to scenarios.mjs via DH_B05_SDK_ROOT.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve, isAbsolute } from 'node:path';
@@ -12,7 +14,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { observe, buildRecord, toLine } from '../../../validation/oracle/ts/record.mjs';
 
-const DEFAULT_SDK = '/d/xDev/_tmp/dh-py010-tsref/src';
 const DEFAULT_TS_SHA = '7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5';
 
 function winPath(p) {
@@ -24,13 +25,15 @@ export async function main(argv = process.argv) {
     const i = argv.indexOf(`--${name}`);
     return i === -1 ? fallback : argv[i + 1];
   };
-  const sdkRoot = winPath(get('sdk', process.env.DH_B05_SDK_ROOT || DEFAULT_SDK));
+  const sdkArg = get('sdk', process.env.DH_TS_SDK);
   const tsSha = get('ts-sha', DEFAULT_TS_SHA);
   const outDir = resolve(get('out', ''));
   const label = get('label', 'a');
-  if (!outDir || !/^[0-9a-f]{40}$/u.test(tsSha) || !/^[a-z]$/u.test(label)) {
-    throw new Error('usage: record.mjs --out <dir> --label a|b [--sdk <dir>] [--ts-sha <40hex>]');
+  if (!sdkArg || !outDir || !/^[0-9a-f]{40}$/u.test(tsSha) || !/^[a-z]$/u.test(label)) {
+    throw new Error('usage: record.mjs --sdk <dir> --out <dir> --label a|b [--ts-sha <40hex>] (--sdk or env DH_TS_SDK required)');
   }
+  const sdkRoot = winPath(sdkArg);
+  // scenarios.mjs reads DH_B05_SDK_ROOT at import time to locate the fixed TS build.
   process.env.DH_B05_SDK_ROOT = sdkRoot;
 
   const distDir = join(sdkRoot, 'packages', 'domain-harness', 'dist');
