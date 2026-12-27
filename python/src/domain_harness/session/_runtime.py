@@ -1121,6 +1121,7 @@ class ManagedRuntime:
                 return unknown_outcome("WORKFLOW_CURRENTNESS")
             if not admission["ticket"].event(scope.owner):
                 return managed_failure("WORKFLOW_EVENT_BUDGET")
+            # TS 键序（runtime.ts:681-683）：parentScopeId 在 scopeId 后、seq 前（RV2-W02-5）。
             record = {
                 "kind": "model",
                 "action": action,
@@ -1130,12 +1131,12 @@ class ManagedRuntime:
                 "detail": None,
                 "runId": self.run_id,
                 "scopeId": scope.id,
-                "seq": self.sequence(),
-                "factRevision": (frame.locals[-1]["frame"]["epoch"] if frame.locals else frame.root["epoch"]),
-                "stage": "model-decision",
             }
             if scope.parent_id is not None:
                 record["parentScopeId"] = scope.parent_id
+            record["seq"] = self.sequence()
+            record["factRevision"] = (frame.locals[-1]["frame"]["epoch"] if frame.locals else frame.root["epoch"])
+            record["stage"] = "model-decision"
             if not self.deliver(scope, record):
                 return managed_failure("WORKFLOW_EVIDENCE_FAILED")
             return _ok(None) if self.check_frames(scope, frame) else unknown_outcome("WORKFLOW_CURRENTNESS")
@@ -1154,21 +1155,23 @@ class ManagedRuntime:
         value: dict | None = None,
         candidate_seq: int | None = None,
     ) -> dict:
+        # TS 键序（runtime.ts:692-698）：parentScopeId 在 seq 前，outcome 在 delivery 后，
+        # candidateSeq 最后（RV2-W02-5）。
         record: dict = {
             "kind": "scope",
             "phase": phase,
             "runId": self.run_id,
             "scopeId": scope.id,
-            "seq": self._seq + 1,
-            "factRevision": self._last["epoch"] if self._last is not None else 0,
-            "stage": "root" if scope.parent_id is None else "child",
-            "reason": reason,
-            "localQuiescent": quiescent,
-            "delivery": delivery,
         }
-        self._seq += 1
         if scope.parent_id is not None:
             record["parentScopeId"] = scope.parent_id
+        self._seq += 1
+        record["seq"] = self._seq
+        record["factRevision"] = self._last["epoch"] if self._last is not None else 0
+        record["stage"] = "root" if scope.parent_id is None else "child"
+        record["reason"] = reason
+        record["localQuiescent"] = quiescent
+        record["delivery"] = delivery
         if value is not None:
             record["outcome"] = redact(value)
         if candidate_seq is not None:
@@ -1420,14 +1423,15 @@ class ManagedRuntime:
             "constraints": [],
             "progress": self.progress(scope.id),
             "feedbackRevision": 0,
+            # TS 键序（runtime.ts:832-834）：clock.remaining() 展开在 localWork 之前（RV2-W02-5）。
             "remaining": {
                 "calls": remaining["calls"],
                 "steps": remaining["steps"],
                 "maxDescendantDepth": depth,
                 "work": remaining["work"],
                 "events": remaining["events"],
-                "localWork": self.local_remaining(scope),
                 **self.clock.remaining(),
+                "localWork": self.local_remaining(scope),
             },
         }
         try:
@@ -1600,17 +1604,18 @@ class ManagedRuntime:
             elif kind == "model":
                 if "requestId" in record:
                     phase = record["action"]
+                    # TS 键序（runtime.ts:320）：result 展开在 protocol 后、usage 前（RV2-W02-5）。
                     metadata = {
                         "requestId": record["requestId"],
                         "attempt": record["attempt"],
                         "profileId": record["profileId"],
                         "model": record["model"],
                         "protocol": record["protocol"],
-                        "usage": dict(record["usage"]),
-                        "reason": record.get("reason") is not None and record.get("reason") or None,
                     }
                     if record["action"] == "result":
                         metadata["result"] = record["detail"]
+                    metadata["usage"] = dict(record["usage"])
+                    metadata["reason"] = record.get("reason") is not None and record.get("reason") or None
                 else:
                     phase = record["action"]
                     metadata = {
@@ -1726,19 +1731,20 @@ class ManagedRuntime:
                 "rule": rule, "version": version, "applicability": applicability,
                 "selected": selected, "reason": reason, **optional,
             }
+            # TS 键序（runtime.ts:363）：parentScopeId 在 seq 前、planRevision 在 kind 前（RV2-W02-5）。
             record = {
                 "runId": self.run_id,
                 "scopeId": scope.id,
-                "seq": seq,
-                "factRevision": fact_revision,
-                "kind": "decision",
-                "phase": phase_in if (phase_in is not None and not is_undefined(phase_in)) else "selected",
-                "metadata": metadata,
             }
             if scope.parent_id is not None:
                 record["parentScopeId"] = scope.parent_id
+            record["seq"] = seq
+            record["factRevision"] = fact_revision
             if not is_undefined(plan_revision):
                 record["planRevision"] = plan_revision
+            record["kind"] = "decision"
+            record["phase"] = phase_in if (phase_in is not None and not is_undefined(phase_in)) else "selected"
+            record["metadata"] = metadata
             if self._flow is None:
                 self._flow = []
             self._flow.append(record)
@@ -1764,18 +1770,19 @@ class ManagedRuntime:
             return
         try:
             metadata = {"regionId": region_id, "structure": project()}
+            # TS 键序（runtime.ts:370）：parentScopeId 在 seq 前、planRevision 在 kind 前（RV2-W02-5）。
             record = {
                 "runId": self.run_id,
                 "scopeId": scope.id,
-                "seq": self.sequence(),
-                "factRevision": fact_revision,
-                "planRevision": revision,
-                "kind": "region",
-                "phase": phase,
-                "metadata": metadata,
             }
             if scope.parent_id is not None:
                 record["parentScopeId"] = scope.parent_id
+            record["seq"] = self.sequence()
+            record["factRevision"] = fact_revision
+            record["planRevision"] = revision
+            record["kind"] = "region"
+            record["phase"] = phase
+            record["metadata"] = metadata
             if self._flow is None:
                 self._flow = []
             self._flow.append(record)

@@ -335,6 +335,8 @@ async def execute_node(
         )
 
     def record(phase: str, acceptance: str, value: dict | None = None) -> dict:
+        # TS 键序（node.ts:147-153）：planRevision 在 stage 后、receiptId 在 effect 后、
+        # detail/sources 在 reason/delivery 前、outcome/candidateSeq 最后（RV2-W02-5）。
         rec: dict = {
             "kind": "node",
             "phase": phase,
@@ -345,25 +347,25 @@ async def execute_node(
             "seq": runtime.sequence(),
             "factRevision": (frames.locals[-1]["frame"]["epoch"] if frames is not None and frames.locals else 0),
             "stage": node["id"],
-            "entered": entered,
-            "acceptance": acceptance,
-            "post": post,
-            "effect": projection["effect"],
-            "reason": (
-                "WORKFLOW_OBSERVER_FAILED" if scope.diagnostic
-                else ("WORKFLOW_NODE_CANDIDATE" if value is not None and value["status"] == "COMPLETE" else "WORKFLOW_NODE_OBSERVATION")
-            ),
-            "delivery": (
-                scope.delivery if phase == "disposition"
-                else ("not-required" if runtime.control.get("evidence") is None else "pending")
-            ),
         }
         if binding is not None and binding.occurrence is not None:
             rec["planRevision"] = binding.occurrence["planRevision"]
+        rec["entered"] = entered
+        rec["acceptance"] = acceptance
+        rec["post"] = post
+        rec["effect"] = projection["effect"]
         if not is_undefined(projection.get("receiptId", UNDEFINED)):
             rec["receiptId"] = projection["receiptId"]
         rec["detail"] = None if phase == "disposition" else projection.get("detail")
         rec["sources"] = [] if phase == "disposition" else list(sources)
+        rec["reason"] = (
+            "WORKFLOW_OBSERVER_FAILED" if scope.diagnostic
+            else ("WORKFLOW_NODE_CANDIDATE" if value is not None and value["status"] == "COMPLETE" else "WORKFLOW_NODE_OBSERVATION")
+        )
+        rec["delivery"] = (
+            scope.delivery if phase == "disposition"
+            else ("not-required" if runtime.control.get("evidence") is None else "pending")
+        )
         if value is not None:
             rec["outcome"] = redact(value)
         if candidate_seq is not None and phase != "candidate":

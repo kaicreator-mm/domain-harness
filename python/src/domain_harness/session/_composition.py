@@ -644,6 +644,7 @@ async def managed_model_call(
         def emit(phase: str, usage: dict, detail: Any) -> bool:
             if not charge["ticket"].event(scope.owner):
                 return False
+            # TS 键序（composition.ts:369-373）：parentScopeId 在 scopeId 后、seq 前（RV2-W02-5）。
             record: dict = {
                 "kind": "model",
                 "action": phase,
@@ -657,12 +658,12 @@ async def managed_model_call(
                 "detail": detail,
                 "runId": root.run_id,
                 "scopeId": root.scope_id,
-                "seq": runtime.sequence(),
-                "factRevision": (frame.locals[-1]["frame"]["epoch"] if frame is not None and frame.locals else (frame.root["epoch"] if frame is not None else 0)),
-                "stage": "model",
             }
             if scope.parent_id is not None:
                 record["parentScopeId"] = scope.parent_id
+            record["seq"] = runtime.sequence()
+            record["factRevision"] = (frame.locals[-1]["frame"]["epoch"] if frame is not None and frame.locals else (frame.root["epoch"] if frame is not None else 0))
+            record["stage"] = "model"
             return runtime.deliver(scope, record)
 
         if frame is None or not check():
