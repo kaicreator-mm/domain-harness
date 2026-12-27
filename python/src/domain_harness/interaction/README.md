@@ -154,11 +154,15 @@ TS 显式 falsy 判断（如 SC:71 `!binding.candidates`）移植为 `_js_falsy(
     两条一致钉）→ CORRECTION `e491771f`（`build-choice-comparison-null` 期望修正为
     INVALID_PROMPT，推导笔误）→ B″ `d04a0bec`（226 条，零不符，
     `53dd93b2…`；原 217 条按 id 逐条逐字节相同、相对顺序不变，9 条新记录插在各自族内）。
-    剩余 3 处分歧（read_response `?? 0`、onPrompt 返回 null、invalidate null）写成
-    Python 语义测试（期望从 TS 源码行推导，dist@7775242a 实测核对）：
-    `test_semantics.py::test_read_response_treats_null_bounds_as_nullish_defaults`（#5）、
-    `::test_on_prompt_returning_null_ends_with_notification_failed`（#9）、
-    `::test_invalidate_null_raises_decision_failed_after_publish`（#10）。
+    剩余 3 处分歧（read_response `?? 0`、onPrompt 返回 null、invalidate null）按 r2c
+    口径处理（期望从 TS 源码行推导，dist@7775242a 实测核对）：
+    `test_semantics.py::test_read_response_treats_null_bounds_as_nullish_defaults`（#5，
+    read_response 的 `?? 0` / `?? MAX_BYTES` / ToNumber(null)=0）、
+    `::test_void_on_prompt_returning_none_proceeds`（#9 按裁定改写：Python void 回调
+    返回 `None` 即 void，正常进行；JS 侧返回 `null` 的失败路径在 Python 不可达，
+    见已解释差异 #8）、
+    `::test_invalidate_null_raises_decision_failed_after_publish`（#10，
+    含零记录 `COMPLETE` / 有记录 `DECISION_FAILED` 两半）。
 - 手工期望：`python/tests/interaction/manual/expectations.json`（210 + 7 + 9 = 226 条，逐条 `note`
   带源码行号），活文件 ↔ 记录内嵌 `manual` 的精确交叉核对与四种负例自证见
   `test_reference_integrity.py`。
