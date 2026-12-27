@@ -1,7 +1,8 @@
 /** B03 thin TS reference recorder (PROTOCOL.md §7).
  *
  * Usage (from worktree root, Node 22):
- *   node python/tests/query/ts/record.mjs --out <dir> --label a|b [--sdk D:/xDev/_tmp/dh-py010-tsref/src]
+ *   node python/tests/query/ts/record.mjs --sdk <dir> --out <dir> --label a|b [--ts-sha <40hex>]
+ * (`--sdk` is required, or set env DH_TS_SDK; there is no machine-local default.)
  *
  * Reuses A01's `observe`, `buildRecord`, `toLine` from validation/oracle/ts/record.mjs.
  * `loadInventory` is defined locally because A01's record.mjs does not export its private helper.
@@ -15,7 +16,6 @@ import { scenarios } from './scenarios.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_TS_SHA = '7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5';
-const DEFAULT_SDK = 'D:/xDev/_tmp/dh-py010-tsref/src';
 const EXPECTED = { total: 206, values: 49, types: 157 };
 const sha256 = data => createHash('sha256').update(data).digest('hex');
 const env = { node: process.version, platform: process.platform, arch: process.arch };
@@ -42,12 +42,12 @@ async function loadApi(sdkRoot) {
 
 export async function main(argv = process.argv) {
   const get = (name, fallback) => { const i = argv.indexOf(`--${name}`); return i === -1 ? fallback : argv[i + 1]; };
-  const sdkRoot = get('sdk', process.env.DH_TS_SDK || DEFAULT_SDK);
+  const sdkRoot = get('sdk', process.env.DH_TS_SDK);
   const tsSha = get('ts-sha', DEFAULT_TS_SHA);
   const outDir = get('out', join(here, '..', 'reference'));
   const label = get('label', 'a');
-  if (!outDir || !/^[0-9a-f]{40}$/u.test(tsSha) || !/^[a-z]$/u.test(label)) {
-    throw new Error('usage: record.mjs [--out <dir>] [--label a|b] [--sdk <dir>] [--ts-sha <40hex>]');
+  if (!sdkRoot || !outDir || !/^[0-9a-f]{40}$/u.test(tsSha) || !/^[a-z]$/u.test(label)) {
+    throw new Error('usage: record.mjs --sdk <dir> --out <dir> --label a|b [--ts-sha <40hex>] (--sdk or env DH_TS_SDK required)');
   }
   mkdirSync(outDir, { recursive: true });
   const inventoryText = `${JSON.stringify(await loadInventory(sdkRoot, tsSha))}\n`;

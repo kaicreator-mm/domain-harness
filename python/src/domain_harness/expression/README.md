@@ -152,14 +152,13 @@ TS 在 `fail(code)`（`standard-expression.ts:23`）抛出 `new TypeError(code)`
 
 测试目录是 Python 包（含 `__init__.py`），模块间辅助导入全部使用相对导入（`from .helpers import ...`），不依赖上级目录共享辅助模块；路径常量与四步驱动器在 `python/tests/expression/helpers.py` 自有实现。
 
-在本工位基线上（早于测试布局合并修复），按以下三个入口**分开**运行（均在工位根目录，使用带 pytest 的解释器）：
+测试树已随 PR #1985 的测试布局包化改造收敛，`python/` **整树一次收集**即可，无需分开运行。在工位根目录执行（`PY` 为带 pytest 的 Python 3.13 解释器）：
 
 ```bash
-PY=/d/xDev/_tmp/dh-py010-b04/venv313/Scripts/python.exe
-$PY -m pytest -q -p no:cacheprovider python/tests/expression/
-$PY -m pytest -q -p no:cacheprovider python/validation/oracle/
-$PY -m pytest -q -p no:cacheprovider python/tests/base/
+"$PY" -B -m pytest -q -p no:cacheprovider python
 ```
+
+当前整树 **4923** passed（exit 0、0 警告）；其中 `python/validation/oracle/` 为 **238** 项、`python/tests/base/` 为 **673** 项（其 wheel 测试要求 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。
 
 需要额外禁止字节码写入时可在解释器层加 `-B` 或在环境变量中设 `PYTHONDONTWRITEBYTECODE=1`（`python/tests/conftest.py` 本身也会设置 `sys.dont_write_bytecode = True`）。
 
@@ -171,4 +170,4 @@ $PY -m pytest -q -p no:cacheprovider python/tests/base/
   - 宿主调用为零与审计钩子子进程测试；
   - `typing.assert_type` 类型样例与运行期类型负例。
   全部用例无跳过或预期失败标记，运行无警告（并以 `recwarn` 断言零警告）。
-- 回归基线数量：`python/validation/oracle/` 为 237 项，`python/tests/base/` 为 645 项（其 wheel 测试要求 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。
+- 回归基线数量：`python/validation/oracle/` 为 238 项，`python/tests/base/` 为 673 项（均已并入整树一次收集，见上）。

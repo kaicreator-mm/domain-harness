@@ -8,7 +8,7 @@
  *   --out <dir>       output directory (required)
  *   --label <a|b>     run label, one letter (required)
  *   --sdk <dir>       TS reference root containing packages/domain-harness/dist and scripts
- *                     (default: env DH_TS_SDK or /d/xDev/_tmp/dh-py010-tsref/src)
+ *                     (required, or set env DH_TS_SDK; there is no machine-local default)
  *   --ts-sha <40hex>  recorded TS commit sha (default 7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5)
  *
  * Delegates observation/digest/line encoding to validation/oracle/ts/record.mjs and never writes
@@ -22,7 +22,6 @@ import { observe, buildRecord, toLine } from '../../../validation/oracle/ts/reco
 import { scenarios } from './scenarios.mjs';
 
 const DEFAULT_TS_SHA = '7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5';
-const DEFAULT_SDK = '/d/xDev/_tmp/dh-py010-tsref/src';
 const sha256 = data => createHash('sha256').update(data).digest('hex');
 
 function winPath(p) {
@@ -37,11 +36,12 @@ async function main(argv = process.argv) {
   };
   const outArg = get('out', null);
   const label = get('label', null);
-  const sdkRoot = resolve(winPath(get('sdk', process.env.DH_TS_SDK ?? DEFAULT_SDK)));
+  const sdkArg = get('sdk', process.env.DH_TS_SDK);
   const tsSha = get('ts-sha', DEFAULT_TS_SHA);
-  if (!outArg || !label || !/^[a-z]$/u.test(label) || !/^[0-9a-f]{40}$/u.test(tsSha)) {
-    throw new Error('usage: record.mjs --out <dir> --label <a|b> [--sdk <dir>] [--ts-sha <40hex>]');
+  if (!sdkArg || !outArg || !label || !/^[a-z]$/u.test(label) || !/^[0-9a-f]{40}$/u.test(tsSha)) {
+    throw new Error('usage: record.mjs --sdk <dir> --out <dir> --label <a|b> [--ts-sha <40hex>] (--sdk or env DH_TS_SDK required)');
   }
+  const sdkRoot = resolve(winPath(sdkArg));
   const outDir = resolve(winPath(outArg));
   mkdirSync(outDir, { recursive: true });
 
