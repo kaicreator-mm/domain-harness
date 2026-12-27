@@ -141,8 +141,9 @@ def run_special_args(args: list[Any], element: BoundedExpressionElement | None =
 def project_error_shape(element: BoundedExpressionElement, a: Any, i: Any, o: Any) -> dict[str, Any]:
     """与 ``ts/scenarios.mjs`` ``errShape`` 的 ``run`` 完全对应的返回投影。
 
-    - ``ownKeys``：实例自有可枚举属性（Python ``vars(exc)`` 去掉类属性名 ``name`` 的防御性过滤；
-      ``ExpressionError`` 的实例字典恒为空，与 TS ``Object.keys(err) == []`` 对应）。
+    - ``ownKeys``：实例自有可枚举属性（Python ``vars(exc)`` 全量，不过滤——把 ``name`` 写进
+      实例字典的错误实现必须在此暴露；``ExpressionError`` 的实例字典恒为空，与
+      TS ``Object.keys(err) == []`` 对应）。
     - ``protoIsTypeError``：直接原型为 ``TypeError.prototype`` 的 Python 对应——立即基类恰为 ``TypeError``
       （``ExpressionError`` 直接继承 ``TypeError`` 且 ``__base__ is TypeError``）。
     """
@@ -154,7 +155,7 @@ def project_error_shape(element: BoundedExpressionElement, a: Any, i: Any, o: An
             "threw": True,
             "name": getattr(err, "name", type(err).__name__),
             "message": str(err),
-            "ownKeys": [k for k in vars(err) if k != "name"],
+            "ownKeys": list(vars(err)),
             "isTypeError": isinstance(err, TypeError),
             "protoIsTypeError": type(err).__base__ is TypeError,
         }
@@ -223,15 +224,8 @@ def load_own_records(label: str = "a") -> list[Any]:
 
 
 def default_tmp_base() -> Path:
-    """临时目录根：Windows 本环境固定在 ``D:/xDev/_tmp/dh-py010-b04``（可由 ``DH_B04_TMP_DIR`` 覆盖）。"""
+    """临时目录根（与 lifecycle 的惯例一致）：``DH_B04_TMP_DIR`` 或系统临时目录下 ``dh-py010-b04``。"""
     import os
-
-    override = os.environ.get("DH_B04_TMP_DIR")
-    if override:
-        return Path(override)
-    win_tmp = Path("D:/xDev/_tmp/dh-py010-b04")
-    if win_tmp.parent.is_dir():
-        return win_tmp
     import tempfile
 
-    return Path(tempfile.gettempdir()) / "dh-py010-b04"
+    return Path(os.environ.get("DH_B04_TMP_DIR") or str(Path(tempfile.gettempdir()) / "dh-py010-b04"))
