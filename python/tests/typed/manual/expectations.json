@@ -8279,7 +8279,7 @@
     ]
   },
   "typed-decision-id/adapter-id-512-emoji-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(512 个 U+1F642 = UTF-16 1024 码元)",
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(512 个 U+1F642 = UTF-16 1024 码元) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8287,8 +8287,31 @@
         [
           "outcome",
           {
-            "t": "str",
-            "v": "return"
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "abstain"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
           }
         ],
         [
@@ -8297,76 +8320,38 @@
             "t": "obj",
             "v": [
               [
-                "outcome",
+                "infer",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "COMPLETE"
-                      }
-                    ],
-                    [
-                      "value",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "kind",
-                            {
-                              "t": "str",
-                              "v": "abstain"
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "3ff0000000000000"
                 }
               ],
               [
-                "counts",
+                "current",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "infer",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "current",
-                      {
-                        "t": "num",
-                        "v": "4008000000000000"
-                      }
-                    ],
-                    [
-                      "recordDecision",
-                      {
-                        "t": "num",
-                        "v": "4000000000000000"
-                      }
-                    ],
-                    [
-                      "invokeOutcome",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "applyAction",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "4008000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "4000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ]
             ]
@@ -8418,7 +8403,7 @@
     }
   },
   "typed-decision-id/adapter-id-bom-wrapped-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(U+FEFFaU+FEFF:trim 后 'a' 非空、原串 UTF-16 3)",
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(U+FEFFaU+FEFF:trim 后 'a' 非空、原串 UTF-16 3) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8426,8 +8411,31 @@
         [
           "outcome",
           {
-            "t": "str",
-            "v": "return"
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "abstain"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
           }
         ],
         [
@@ -8436,76 +8444,38 @@
             "t": "obj",
             "v": [
               [
-                "outcome",
+                "infer",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "COMPLETE"
-                      }
-                    ],
-                    [
-                      "value",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "kind",
-                            {
-                              "t": "str",
-                              "v": "abstain"
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "3ff0000000000000"
                 }
               ],
               [
-                "counts",
+                "current",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "infer",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "current",
-                      {
-                        "t": "num",
-                        "v": "4008000000000000"
-                      }
-                    ],
-                    [
-                      "recordDecision",
-                      {
-                        "t": "num",
-                        "v": "4000000000000000"
-                      }
-                    ],
-                    [
-                      "invokeOutcome",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "applyAction",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "4008000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "4000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ]
             ]
@@ -8533,7 +8503,7 @@
     ]
   },
   "typed-decision-id/adapter-id-nel-only-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(U+0085 不在 ECMAScript trim 集合,trim 后仍非空;Python str.strip 会去掉它,双向分歧点)",
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(U+0085 不在 ECMAScript trim 集合,trim 后仍非空;Python str.strip 会去掉它,双向分歧点) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8541,8 +8511,31 @@
         [
           "outcome",
           {
-            "t": "str",
-            "v": "return"
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "abstain"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
           }
         ],
         [
@@ -8551,76 +8544,38 @@
             "t": "obj",
             "v": [
               [
-                "outcome",
+                "infer",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "COMPLETE"
-                      }
-                    ],
-                    [
-                      "value",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "kind",
-                            {
-                              "t": "str",
-                              "v": "abstain"
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "3ff0000000000000"
                 }
               ],
               [
-                "counts",
+                "current",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "infer",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "current",
-                      {
-                        "t": "num",
-                        "v": "4008000000000000"
-                      }
-                    ],
-                    [
-                      "recordDecision",
-                      {
-                        "t": "num",
-                        "v": "4000000000000000"
-                      }
-                    ],
-                    [
-                      "invokeOutcome",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "applyAction",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "4008000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "4000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ]
             ]
@@ -8648,7 +8603,7 @@
     ]
   },
   "typed-decision-id/adapter-id-file-separator-only-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(U+001C 同 NEL:不在 ECMAScript trim 集合,合法)",
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(U+001C 同 NEL:不在 ECMAScript trim 集合,合法) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8656,8 +8611,31 @@
         [
           "outcome",
           {
-            "t": "str",
-            "v": "return"
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "abstain"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
           }
         ],
         [
@@ -8666,76 +8644,38 @@
             "t": "obj",
             "v": [
               [
-                "outcome",
+                "infer",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "COMPLETE"
-                      }
-                    ],
-                    [
-                      "value",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "kind",
-                            {
-                              "t": "str",
-                              "v": "abstain"
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "3ff0000000000000"
                 }
               ],
               [
-                "counts",
+                "current",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "infer",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "current",
-                      {
-                        "t": "num",
-                        "v": "4008000000000000"
-                      }
-                    ],
-                    [
-                      "recordDecision",
-                      {
-                        "t": "num",
-                        "v": "4000000000000000"
-                      }
-                    ],
-                    [
-                      "invokeOutcome",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "applyAction",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "4008000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "4000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ]
             ]
@@ -8763,7 +8703,7 @@
     ]
   },
   "typed-decision-id/adapter-revision-trailing-spaces-1024-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法('a'+1023 空格:上限量未裁剪原串,UTF-16 1024 恰好通过)",
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法('a'+1023 空格:上限量未裁剪原串,UTF-16 1024 恰好通过) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8771,8 +8711,31 @@
         [
           "outcome",
           {
-            "t": "str",
-            "v": "return"
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "abstain"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
           }
         ],
         [
@@ -8781,76 +8744,38 @@
             "t": "obj",
             "v": [
               [
-                "outcome",
+                "infer",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "COMPLETE"
-                      }
-                    ],
-                    [
-                      "value",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "kind",
-                            {
-                              "t": "str",
-                              "v": "abstain"
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "3ff0000000000000"
                 }
               ],
               [
-                "counts",
+                "current",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "infer",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "current",
-                      {
-                        "t": "num",
-                        "v": "4008000000000000"
-                      }
-                    ],
-                    [
-                      "recordDecision",
-                      {
-                        "t": "num",
-                        "v": "4000000000000000"
-                      }
-                    ],
-                    [
-                      "invokeOutcome",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "applyAction",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "4008000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "4000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ]
             ]
@@ -8902,7 +8827,7 @@
     }
   },
   "typed-decision-id/adapter-score-semantics-bom-wrapped-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(scoreSemantics=U+FEFF...U+FEFF trim 后非空)",
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法(scoreSemantics=U+FEFF...U+FEFF trim 后非空) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -8910,8 +8835,31 @@
         [
           "outcome",
           {
-            "t": "str",
-            "v": "return"
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "abstain"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
           }
         ],
         [
@@ -8920,76 +8868,38 @@
             "t": "obj",
             "v": [
               [
-                "outcome",
+                "infer",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "COMPLETE"
-                      }
-                    ],
-                    [
-                      "value",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "kind",
-                            {
-                              "t": "str",
-                              "v": "abstain"
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "3ff0000000000000"
                 }
               ],
               [
-                "counts",
+                "current",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "infer",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "current",
-                      {
-                        "t": "num",
-                        "v": "4008000000000000"
-                      }
-                    ],
-                    [
-                      "recordDecision",
-                      {
-                        "t": "num",
-                        "v": "4000000000000000"
-                      }
-                    ],
-                    [
-                      "invokeOutcome",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "applyAction",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "4008000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "4000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ]
             ]
@@ -9017,7 +8927,7 @@
     ]
   },
   "typed-decision-id/decision-id-512-emoji-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法、standard-typed-decision.ts:70-74 decisionId 走同一校验(512 个 U+1F642 = UTF-16 1024)",
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法、standard-typed-decision.ts:70-74 decisionId 走同一校验(512 个 U+1F642 = UTF-16 1024) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9025,8 +8935,31 @@
         [
           "outcome",
           {
-            "t": "str",
-            "v": "return"
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "abstain"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
           }
         ],
         [
@@ -9035,76 +8968,38 @@
             "t": "obj",
             "v": [
               [
-                "outcome",
+                "infer",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "COMPLETE"
-                      }
-                    ],
-                    [
-                      "value",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "kind",
-                            {
-                              "t": "str",
-                              "v": "abstain"
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "3ff0000000000000"
                 }
               ],
               [
-                "counts",
+                "current",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "infer",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "current",
-                      {
-                        "t": "num",
-                        "v": "4008000000000000"
-                      }
-                    ],
-                    [
-                      "recordDecision",
-                      {
-                        "t": "num",
-                        "v": "4000000000000000"
-                      }
-                    ],
-                    [
-                      "invokeOutcome",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "applyAction",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "4008000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "4000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ]
             ]
@@ -9132,7 +9027,7 @@
     ]
   },
   "typed-decision-id/decision-id-513-emoji-request-invalid": {
-    "note": "standard-typed-decision.ts:45,70-74,77 请求 id 校验按同一 id()(513 个 U+1F642 = UTF-16 1026 > 1024) -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次",
+    "note": "standard-typed-decision.ts:45,70-74,77 请求 id 校验按同一 id()(513 个 U+1F642 = UTF-16 1026 > 1024) -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次 CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9140,8 +9035,38 @@
         [
           "outcome",
           {
-            "t": "str",
-            "v": "return"
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "FAILED"
+                }
+              ],
+              [
+                "reason",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "code",
+                      {
+                        "t": "str",
+                        "v": "TYPED_DECISION_REQUEST_INVALID"
+                      }
+                    ],
+                    [
+                      "message",
+                      {
+                        "t": "str",
+                        "v": "TYPED_DECISION_REQUEST_INVALID"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
           }
         ],
         [
@@ -9150,83 +9075,38 @@
             "t": "obj",
             "v": [
               [
-                "outcome",
+                "infer",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "FAILED"
-                      }
-                    ],
-                    [
-                      "reason",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "code",
-                            {
-                              "t": "str",
-                              "v": "TYPED_DECISION_REQUEST_INVALID"
-                            }
-                          ],
-                          [
-                            "message",
-                            {
-                              "t": "str",
-                              "v": "TYPED_DECISION_REQUEST_INVALID"
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ],
               [
-                "counts",
+                "current",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "infer",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ],
-                    [
-                      "current",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "recordDecision",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ],
-                    [
-                      "invokeOutcome",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ],
-                    [
-                      "applyAction",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ]
             ]
@@ -9242,7 +9122,7 @@
     ]
   },
   "typed-decision-id/decision-id-bom-wrapped-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法;standard-typed-decision.ts:82 元数据 rule 保留未裁剪原串",
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法;standard-typed-decision.ts:82 元数据 rule 保留未裁剪原串 CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9250,8 +9130,31 @@
         [
           "outcome",
           {
-            "t": "str",
-            "v": "return"
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "abstain"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
           }
         ],
         [
@@ -9260,76 +9163,38 @@
             "t": "obj",
             "v": [
               [
-                "outcome",
+                "infer",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "COMPLETE"
-                      }
-                    ],
-                    [
-                      "value",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "kind",
-                            {
-                              "t": "str",
-                              "v": "abstain"
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "3ff0000000000000"
                 }
               ],
               [
-                "counts",
+                "current",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "infer",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "current",
-                      {
-                        "t": "num",
-                        "v": "4008000000000000"
-                      }
-                    ],
-                    [
-                      "recordDecision",
-                      {
-                        "t": "num",
-                        "v": "4000000000000000"
-                      }
-                    ],
-                    [
-                      "invokeOutcome",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "applyAction",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "4008000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "4000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ]
             ]
@@ -9357,7 +9222,7 @@
     ]
   },
   "typed-decision-id/decision-id-trailing-spaces-1025-request-invalid": {
-    "note": "standard-typed-decision.ts:45,70-74,77 请求 id 校验按同一 id()('a'+1024 空格:未裁剪原串 UTF-16 1025) -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次",
+    "note": "standard-typed-decision.ts:45,70-74,77 请求 id 校验按同一 id()('a'+1024 空格:未裁剪原串 UTF-16 1025) -> FAILED/TYPED_DECISION_REQUEST_INVALID;current 仅首查 1 次 CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9365,8 +9230,38 @@
         [
           "outcome",
           {
-            "t": "str",
-            "v": "return"
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "FAILED"
+                }
+              ],
+              [
+                "reason",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "code",
+                      {
+                        "t": "str",
+                        "v": "TYPED_DECISION_REQUEST_INVALID"
+                      }
+                    ],
+                    [
+                      "message",
+                      {
+                        "t": "str",
+                        "v": "TYPED_DECISION_REQUEST_INVALID"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
           }
         ],
         [
@@ -9375,83 +9270,38 @@
             "t": "obj",
             "v": [
               [
-                "outcome",
+                "infer",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "FAILED"
-                      }
-                    ],
-                    [
-                      "reason",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "code",
-                            {
-                              "t": "str",
-                              "v": "TYPED_DECISION_REQUEST_INVALID"
-                            }
-                          ],
-                          [
-                            "message",
-                            {
-                              "t": "str",
-                              "v": "TYPED_DECISION_REQUEST_INVALID"
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ],
               [
-                "counts",
+                "current",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "infer",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ],
-                    [
-                      "current",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "recordDecision",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ],
-                    [
-                      "invokeOutcome",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ],
-                    [
-                      "applyAction",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ]
             ]
@@ -9467,7 +9317,7 @@
     ]
   },
   "typed-decision-id/goal-bom-wrapped-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法;standard-typed-decision.ts:75 投影 goal 保留未裁剪原串",
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法;standard-typed-decision.ts:75 投影 goal 保留未裁剪原串 CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9475,8 +9325,31 @@
         [
           "outcome",
           {
-            "t": "str",
-            "v": "return"
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "abstain"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
           }
         ],
         [
@@ -9485,76 +9358,38 @@
             "t": "obj",
             "v": [
               [
-                "outcome",
+                "infer",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "COMPLETE"
-                      }
-                    ],
-                    [
-                      "value",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "kind",
-                            {
-                              "t": "str",
-                              "v": "abstain"
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "3ff0000000000000"
                 }
               ],
               [
-                "counts",
+                "current",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "infer",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "current",
-                      {
-                        "t": "num",
-                        "v": "4008000000000000"
-                      }
-                    ],
-                    [
-                      "recordDecision",
-                      {
-                        "t": "num",
-                        "v": "4000000000000000"
-                      }
-                    ],
-                    [
-                      "invokeOutcome",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "applyAction",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "4008000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "4000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ]
             ]
@@ -9582,7 +9417,7 @@
     ]
   },
   "typed-decision-id/candidate-id-nel-only-ok": {
-    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法;standard-typed-decision.ts:73,98 候选 id=NEL 合法且被接纳(standard-typed-decision.ts:96-99 COMPLETE 携带该 candidateId)",
+    "note": "standard-typed-decision.ts:45 typeof string、ECMAScript trim(去 U+FEFF、不去 U+0085/U+001C-U+001F)后非空、UTF-16 码元长度<=1024 且量未裁剪原串 -> 合法;standard-typed-decision.ts:73,98 候选 id=NEL 合法且被接纳(standard-typed-decision.ts:96-99 COMPLETE 携带该 candidateId) CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9590,8 +9425,38 @@
         [
           "outcome",
           {
-            "t": "str",
-            "v": "return"
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "choice"
+                      }
+                    ],
+                    [
+                      "candidateId",
+                      {
+                        "t": "str",
+                        "v": ""
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
           }
         ],
         [
@@ -9600,83 +9465,38 @@
             "t": "obj",
             "v": [
               [
-                "outcome",
+                "infer",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "COMPLETE"
-                      }
-                    ],
-                    [
-                      "value",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "kind",
-                            {
-                              "t": "str",
-                              "v": "choice"
-                            }
-                          ],
-                          [
-                            "candidateId",
-                            {
-                              "t": "str",
-                              "v": ""
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "3ff0000000000000"
                 }
               ],
               [
-                "counts",
+                "current",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "infer",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "current",
-                      {
-                        "t": "num",
-                        "v": "4008000000000000"
-                      }
-                    ],
-                    [
-                      "recordDecision",
-                      {
-                        "t": "num",
-                        "v": "4000000000000000"
-                      }
-                    ],
-                    [
-                      "invokeOutcome",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "applyAction",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "4008000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "4000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ]
             ]
@@ -9704,7 +9524,7 @@
     ]
   },
   "typed-decision-adapter/timeout-then-root-cancel-returns-cancelled": {
-    "note": "standard-typed-decision.ts:90-93 结算优先级:根取消(:91)先于超时(:92)——定时器已触发、根已取消、适配器正常返回时判 CANCELLED;:93 未执行故 current 只调 2 次",
+    "note": "standard-typed-decision.ts:90-93 结算优先级:根取消(:91)先于超时(:92)——定时器已触发、根已取消、适配器正常返回时判 CANCELLED;:93 未执行故 current 只调 2 次 CORRECTION: 初版本条 value 的实参顺序填错——outcome 位误填 kind 字符串 \"return\"、counts 位误填整个 {outcome,counts} 投影（原值可在 B-prime 记录 bad47593 的内嵌 manual 中查到）；语义推导不变，依据 standard-typed-decision.ts:44/:96（COMPLETE 形状）、:77（REQUEST_INVALID）、:91-93（结算优先级与 current 次数），修正为 outcome={status, value|reason}、counts={infer,current,recordDecision,invokeOutcome,applyAction}。",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9712,8 +9532,38 @@
         [
           "outcome",
           {
-            "t": "str",
-            "v": "return"
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "FAILED"
+                }
+              ],
+              [
+                "reason",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "code",
+                      {
+                        "t": "str",
+                        "v": "TYPED_DECISION_CANCELLED"
+                      }
+                    ],
+                    [
+                      "message",
+                      {
+                        "t": "str",
+                        "v": "TYPED_DECISION_CANCELLED"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
           }
         ],
         [
@@ -9722,83 +9572,38 @@
             "t": "obj",
             "v": [
               [
-                "outcome",
+                "infer",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "status",
-                      {
-                        "t": "str",
-                        "v": "FAILED"
-                      }
-                    ],
-                    [
-                      "reason",
-                      {
-                        "t": "obj",
-                        "v": [
-                          [
-                            "code",
-                            {
-                              "t": "str",
-                              "v": "TYPED_DECISION_CANCELLED"
-                            }
-                          ],
-                          [
-                            "message",
-                            {
-                              "t": "str",
-                              "v": "TYPED_DECISION_CANCELLED"
-                            }
-                          ]
-                        ]
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "3ff0000000000000"
                 }
               ],
               [
-                "counts",
+                "current",
                 {
-                  "t": "obj",
-                  "v": [
-                    [
-                      "infer",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "current",
-                      {
-                        "t": "num",
-                        "v": "4000000000000000"
-                      }
-                    ],
-                    [
-                      "recordDecision",
-                      {
-                        "t": "num",
-                        "v": "4000000000000000"
-                      }
-                    ],
-                    [
-                      "invokeOutcome",
-                      {
-                        "t": "num",
-                        "v": "3ff0000000000000"
-                      }
-                    ],
-                    [
-                      "applyAction",
-                      {
-                        "t": "num",
-                        "v": "0000000000000000"
-                      }
-                    ]
-                  ]
+                  "t": "num",
+                  "v": "4000000000000000"
+                }
+              ],
+              [
+                "recordDecision",
+                {
+                  "t": "num",
+                  "v": "4000000000000000"
+                }
+              ],
+              [
+                "invokeOutcome",
+                {
+                  "t": "num",
+                  "v": "3ff0000000000000"
+                }
+              ],
+              [
+                "applyAction",
+                {
+                  "t": "num",
+                  "v": "0000000000000000"
                 }
               ]
             ]
