@@ -102,7 +102,8 @@ TS 显式 falsy 判断（如 SC:71 `!binding.candidates`）移植为 `_js_falsy(
 同一口径只适用于**数据**：JSON 对象的可选字段与返回数据的回调。`onPrompt` 的契约是
 `=> void`（`standard-interaction.ts:59,67`）——它不返回数据，Python 的 void 回调
 自然返回 `None` 即 JS 的 undefined，因此 `#wait`（`_element.py` `_wait`）以
-`returned is not None` 判「有无返回值」；类型正确的 Python 回调（`Callable[..., None]`）
+`returned is not None and not is_undefined(returned)` 判「有无返回值」；类型正确的
+Python 回调（`Callable[..., None]`）
 不会触发 `INTERACTION_ASYNC_NOTIFICATION`（由
 `test_void_on_prompt_returning_none_proceeds` 钉住）。
 
@@ -167,9 +168,9 @@ TS 显式 falsy 判断（如 SC:71 `!binding.candidates`）移植为 `_js_falsy(
   带源码行号），活文件 ↔ 记录内嵌 `manual` 的精确交叉核对与四种负例自证见
   `test_reference_integrity.py`。
 - 验证入口：`python -m pytest -q python/tests/interaction/`——3.13 与 3.12 均
-  **298 passed、0 警告**（`--collect-only` 按文件：`test_reference.py` 231、
+  **299 passed、0 警告**（`--collect-only` 按文件：`test_reference.py` 231、
   `test_reference_integrity.py` 12、`test_surface.py` 18、`test_semantics.py` 28、
-  `test_typing.py` 9）；oracle `python -m pytest -q python/validation/oracle/`
+  `test_typing.py` 9、`test_raise_names.py` 1）；oracle `python -m pytest -q python/validation/oracle/`
   **238 passed、0 警告**；整树一次收集 3.13 与 3.12 均 **5572 passed、0 警告**
   （5274 + 298；3.12 venv 需 `build` + `hatchling>=1.27` 才能跑整树 wheel 测试）。
 
@@ -185,7 +186,7 @@ TS 显式 falsy 判断（如 SC:71 `!binding.candidates`）移植为 `_js_falsy(
 | M9 prefill 不走 unknown+单提案路径 | `[clarification-fields/prefill-from-single-proposal]`、`[clarification-fields/prefill-async-function-rejected]` 等 9 |
 | M10 invalidate 列表过滤反置 | `[interaction-submit/invalidate-listed-key-only]`、`[interaction-submit/two-rounds-monotonic-revision]` 等 4 |
 | M11 `read_response` 漏 revise 空 values 拒绝 | `[protocol-boundary/read-response-revise-empty-values]` |
-| M12 `_get` 改回 `.get`（缺失与 null 合并） | 9 条 null 负例全部失败（`make-prompt-*-null`、`build-choice-comparison-null-*`、`prefill-*-null-*`） |
+| M12 `_get` 改回 `.get`（缺失与 null 合并为 `None`） | 入口实测 **132 failed / 167 passed**（299 项，含 raise 名字守卫测试）；9 条 null 负例中**仅 3 条失败**（`clarification-fields/build-choice-comparison-null-invalid-mapping`、`prefill-projectprefill-null-failed`、`prefill-projected-null-failed`——缺失键并入 `None` 后 `_present`/`is_undefined` 判「有没有」的口径被破坏），6 条 `make-prompt-*-null`（`choice-comparison`/`description`/`number-min`/`prefill`/`required`/`string-minlength`）仍通过：注入的是**显式 null**，`.get` 下同为 `None`、走同一条拒绝路径，throw 期望不变 |
 | M13 `_value_matches` 去掉 `?? 0`/`?? MAX_BYTES`（null 界兜底） | `test_read_response_treats_null_bounds_as_nullish_defaults` |
 
 | M14 `#wait` 改回 r2b 写法（初值 `UNDEFINED` + `is_undefined` 判 returned） | `test_void_on_prompt_returning_none_proceeds`（void 回调被误判为有返回值 -> NOTIFICATION_FAILED） |
