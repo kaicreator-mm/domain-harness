@@ -566,55 +566,61 @@ def test_current_short_circuits_child_check(monkeypatch: Any) -> None:
     entries 不当前时不得求值 ``check_child()``（每次消耗 prepay 15 次配额之一；
     注入计数回调，变异「还原急切求值」必须让本测试失败）。"""
     import domain_harness.region._capabilities as caps
-    from dh_oracle.doubles import Context
+    from domain_harness.region._common import freeze
 
     calls = {"check": 0}
-    real_prepay = caps.prepay_region_proofs
 
     def counting_prepay(root: Any, proofs: Any, checks: int) -> Any:
-        plan = real_prepay(root, proofs, checks)
-        if plan is None:
-            return None
-        real_check = plan["check"]
-
-        def counting_check() -> bool:
+        # 合成流：prepay 完全打桩，计数 verify 恒 True（配额消耗次数是唯一观察点）。
+        def counting_verify() -> bool:
             calls["check"] += 1
-            return bool(real_check())
+            return True
 
-        return {"work": plan["work"], "check": counting_check}
+        return counting_verify
 
     captured: dict[str, Any] = {}
 
-    def fake_execute(root: Any, definition: Any, options: Any, binding: Any) -> dict:
+    async def fake_execute(root: Any, definition: Any, options: Any, binding: Any) -> dict:
         captured["binding"] = binding
         captured["definition"] = definition
+        # 真实节点在 envelope.run 内把 receiveProof 转发给 runRegion；
+        # 这里以同样的时序送达，使闭包里的 child_proof / check_child 就位。
+        await definition["run"](None, root)
         return {"status": "COMPLETE", "value": {}}
 
-    monkeypatch.setattr(caps, "prepay_region_proofs", counting_prepay)
-    monkeypatch.setattr(caps, "execute_bound_node", fake_execute)
+    def fake_guard(root: Any, factory: Any) -> dict:
+        return factory()
 
-    from .region_test_support import RegionEnv, completion
+    monkeypatch.setattr(caps, "prepay_region_proofs", counting_prepay)
+    monkeypatch.setattr(caps, "prepare_region_proofs",
+                        lambda root, proofs: {"work": 0, "check": lambda: True})
+    monkeypatch.setattr(caps, "execute_bound_node", fake_execute)
+    monkeypatch.setattr(caps, "guard_bound_factory", fake_guard)
+
     import domain_harness.region as region_module
     from domain_harness.region._capabilities import capability_data
 
-    ctx = Context({"log": {"name": "recording-log"}, "fx": {"name": "effect-counter"}})
-    env = RegionEnv(region_module, ctx)
-    env.api = region_module
-    integer = env.integer
+    minimal_definition = {
+        "id": "child-def", "goal": "child", "limits": {
+            "maxWork": 1000, "maxDescendantDepth": 0, "maxCandidateBytes": 64,
+            "maxJsonDepth": 4, "maxJsonItems": 8, "maxNodes": 2, "maxBindings": 2,
+            "maxEdits": 2, "maxProjectionBytes": 256},
+        "capabilities": [], "constraints": [], "knowledge": {"maxItems": 4}, "current": True,
+        "requiredKnowledge": [], "optionalKnowledge": [], "contextSlots": {}, "layout": [],
+        "replay": "never"}
+
+    def create(input_value: Any = None) -> dict:
+        return {"status": "COMPLETE", "value": minimal_definition}
 
     cap = region_module.bind_workflow_region({
-        "id": "child", "description": "child", "inputs": {"value": integer},
-        "outputs": {"value": integer},
+        "id": "child", "description": "child", "inputs": {}, "outputs": {},
         "input": lambda reader: {"status": "COMPLETE", "value": 0},
         "node": {"id": "child", "goal": "child", "requiredKnowledge": [],
                  "before": lambda *a: {"status": "COMPLETE", "value": None},
                  "after": lambda *a: {"status": "COMPLETE", "value": None},
                  "project": lambda *a: {"effect": "none", "detail": None}},
         "output": lambda v, w: {"status": "COMPLETE", "value": None},
-        "create": lambda input_value=None: {"status": "COMPLETE",
-                                            "value": env.region({"capabilities": []})}})
-    data = capability_data(cap)
-    assert data is not None
+        "create": create})
 
     class _FakeLeases:
         def __init__(self) -> None:
@@ -625,32 +631,35 @@ def test_current_short_circuits_child_check(monkeypatch: Any) -> None:
 
     fake_leases = _FakeLeases()
     invocation: dict[str, Any] = {
-        "root": None, "leases": fake_leases, "inputs": {}, "maxBindings": 2, "options": {},
-        "runRegion": lambda *args: args[4]({"replayable": True}) or {"status": "COMPLETE", "value": 1},
+        "root": object(), "leases": fake_leases, "inputs": {}, "maxBindings": 2,
+        "options": {},
+        "runRegion": lambda *args: args[4]({
+            "frame": {"epoch": 1, "context": {"scope": "shop", "revisions": {}}},
+            "knowledge": {"maxItems": 4, "current": lambda: True},
+            "current": lambda: True, "sources": [], "children": [], "replayable": True,
+        }) or {"status": "COMPLETE", "value": 1},
         "delegated": [cap],
     }
 
-    async def drive() -> None:
-        async def action(root: Any) -> Any:
-            invocation["root"] = root
-            await data.invoke(invocation)
-            # 经 envelope.run 把 receiveProof 送达（检查由计数 prepay 提供）。
-            await captured["definition"]["run"](None, root)
-            frame = {"epoch": 1, "context": {"scope": "shop", "revisions": {}}}
-            fake_leases.entries_ok = False
-            calls["check"] = 0
-            assert captured["binding"].current(frame) is False
-            assert calls["check"] == 0, "entries 不当前时不得消耗 check_child 配额"
-            fake_leases.entries_ok = True
-            calls["check"] = 0
-            assert captured["binding"].current(frame) is True
-            assert calls["check"] == 1
-            return {"status": "COMPLETE", "value": None}
+    async def drive() -> dict:
+        from domain_harness.region._capabilities import invoke_capability
 
-        s = env.session()
-        await s.run(action, completion(lambda _v: True))
+        return await invoke_capability(cap, [cap], invocation)
 
-    asyncio.run(drive())
+    outcome = asyncio.run(drive())
+    # invoke 在 envelope 返回后因 staged/obligation 缺失而 fail()——本测试只关心
+    # current 闭包的求值顺序，不关心 invoke 的最终结果。
+    assert outcome["status"] == "FAILED"
+
+    frame = {"epoch": 1, "context": {"scope": "shop", "revisions": {}}}
+    fake_leases.entries_ok = False
+    calls["check"] = 0
+    assert captured["binding"].current(frame) is False
+    assert calls["check"] == 0, "entries 不当前时不得消耗 check_child 配额"
+    fake_leases.entries_ok = True
+    calls["check"] = 0
+    assert captured["binding"].current(frame) is True
+    assert calls["check"] == 1
 
 
 # ---------------------------------------------------------------- RV-W03-6：requiredKnowledge 缺键
