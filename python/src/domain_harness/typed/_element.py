@@ -286,6 +286,25 @@ class TypedDecisionElement:
         """selected 阶段记录（:84）；宿主非 COMPLETE ⇒ 控制层拒绝（:85）。"""
         return root.record_decision(record)
 
+    @staticmethod
+    def _selected_status(admitted: Any) -> Any:
+        """读宿主 selected 记录的状态（TS :84-85 ``admitted.status !== 'COMPLETE'``）。
+
+        Node v22.23.3 实测（TS 基线 ``7775242a``）：缺 ``status`` 键读出 undefined、非对象
+        原始值（字符串/数字/布尔）读 undefined 属性同样得到 undefined —— 都判
+        ``CONTROL_REQUIRED``；``null``/``undefined`` 让属性读取抛 ``TypeError``
+        （``Cannot read properties of null/undefined (reading 'status')``）并向外传播
+        （直通宿主 decide 整体 throw；W02 形态宿主由 ``invoke_outcome`` 收敛为失败）。
+        只有违反六态合同的宿主可达，属合同数据路径——不放宽其它校验。
+        """
+        if not isinstance(admitted, dict):
+            if admitted is None:
+                raise TypeError("Cannot read properties of null (reading 'status')")
+            if is_undefined(admitted):
+                raise TypeError("Cannot read properties of undefined (reading 'status')")
+            return getattr(admitted, "status", None)
+        return admitted.get("status")
+
     def _record_verification(self, root: DecisionHost, record: dict[str, Any]) -> dict[str, Any]:
         """verification 阶段记录（:106-108）：只记录合同接纳，不声称领域验证通过。"""
         return root.record_decision(record)
@@ -365,7 +384,7 @@ class TypedDecisionElement:
         }
         admitted = self._record_selected(root, {**metadata, "selected": adapter.id,
                                                 "reason": "typed-inference-admitted", "phase": "selected"})
-        if admitted["status"] != "COMPLETE":
+        if self._selected_status(admitted) != "COMPLETE":
             return _stop("FAILED", TYPED_DECISION_CONTROL_REQUIRED)
         timer = _TimeoutSignal(adapter.limits.timeoutMs)
         signal = _CombinedSignal(root.signal, timer)
