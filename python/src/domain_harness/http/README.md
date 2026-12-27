@@ -110,4 +110,4 @@ HYG2-A4 轮按两步协议补 3 条：**A** `f61c69bf`（num/null/sequence 三�
 "$PY" -B -m pytest -q -p no:cacheprovider python
 ```
 
-测试树已随 PR #1985 的测试布局包化改造收敛，`python/` **整树一次收集**（exit 0、0 警告）：本模块入口 **192** 项（含 families 直方图交叉核对）、`python/validation/oracle/` **238** 项均已包含在内，无需分开运行（wheel 回归测试需要 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。整树项数随版本分支每次集成变化，以命令的实际输出为准，不在本 README 固定。HTTP 边界直接返回 `{status, body}` 或抛带稳定错误码的异常，从不包装成 Workflow 六态结果。
+测试树已随 PR #1985 的测试布局包化改造收敛，`python/` **整树一次收集**（exit 0、0 警告）：本模块入口 **193** 项（含 families 直方图交叉核对）、`python/validation/oracle/` **238** 项均已包含在内，无需分开运行（wheel 回归测试需要 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。整树项数随版本分支每次集成变化，以命令的实际输出为准，不在本 README 固定。HTTP 边界直接返回 `{status, body}` 或抛带稳定错误码的异常，从不包装成 Workflow 六态结果。

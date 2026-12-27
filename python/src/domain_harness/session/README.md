@@ -96,8 +96,16 @@ python -m pytest -q python/tests/session/
   `control.limits` / `l.maxActiveMs` / `l.maxSettlementMs` 缺键与 null 经 `js_prop` 抛 V8
   同文案 `TypeError` / `Invalid workflow clock limit`（runtime.ts:283-285，HYG2-A2）；
   `reserve_scope` 的 `region.knowledge` 缺键/为 null 同口径（runtime.ts:549-551，
-  HYG2-A3）。TS 声明为 void 的宿主回调不受此条影响（Controller 裁定：回调返回 `None` 即
-  void）。参照：`session-runtime/hyg2-*` 10 条 + 语义测试 `test_hyg2_null_shapes.py`。
+  HYG2-A3）。HYG2-A 轮并修正 `execution_flow()` 在无 control 时的崩溃：旧实现
+  `_composition.py` 对 `_control is None` 直接 `.get` 抛 `AttributeError`，现对齐 TS
+  `this.control?.executionFlow === undefined ? 'disabled'`（`_composition.py:1326-1334` ↔
+  native-workflow-composition.ts:832）。RootBudget 的 `control?.limits`（composition.ts:61-63）
+  两种形态经 Node 直测账本可区分：`{limits: null}` → managed 零预算 →
+  `reserve({calls:1,steps:1,work:1})` = `WORKFLOW_WORK_BUDGET`；`{}`（缺键）→ 非托管 →
+  `WORKFLOW_INVALID_LIMIT`（round-3 Validation (g) 补测）。账本 `model` 为数组时 JS `in`
+  按属性查找、元素永不命中（RV-HYG2-3）。TS 声明为 void 的宿主回调不受此条影响
+  （Controller 裁定：回调返回 `None` 即 void）。参照：`session-runtime/hyg2-*` 10 条 +
+  语义测试 `test_hyg2_null_shapes.py`。
 - 根 charge（`managed_root_charge`，runtime:159-165）：`work = 4 + 3*EVENT_SCAN_WORK +
   finalCalls + kScan(maxItems) + (8+reads)*fScan(maxItems) + floor(maxEvents/4)`；
   `EVENT_SCAN_WORK = 33024`。最小根（maxItems 0/maxEvents 100/无 observer/无 reads）work = 99111。
@@ -242,11 +250,11 @@ python -m pytest -q python/tests/session/
 
 ## 实测数字
 
-- `python -m pytest -q python/tests/session/` → **492 passed**（含 190 条参照重放），0 警告
-  （HYG2 基线 435 + 参照重放 10 + 语义测试 `test_hyg2_null_shapes.py` 47）。
+- `python -m pytest -q python/tests/session/` → **495 passed**（含 190 条参照重放），0 警告
+  （HYG2 基线 435 + 参照重放 10 + 语义测试 `test_hyg2_null_shapes.py` 50）。
 - `python -m pytest -q python/validation/oracle/` → **238 passed**。
 - 整树一次收集：`python -m pytest -q -p no:cacheprovider python`（exit 0、0 警告）。{NOTE}
-- Python 3.12 任务入口 → 492 passed、0 警告（3.12.13）。
+- Python 3.12 任务入口 → 495 passed、0 警告（3.12.13）。
 
 ### 变异自证小表
 
@@ -273,3 +281,7 @@ python -m pytest -q python/tests/session/
 | HYG2-A2 直构归属 | `js_prop(control, "limits")` 回退 `control["limits"]` | `test_hyg2_null_shapes.py::test_runtime_null_or_missing_limits_key_raises_v8_typeerror`、`::test_runtime_control_none_raises_v8_typeerror_reading_limits` | 2 failed（修复后全绿） |
 | HYG2-A3 region | `js_prop(js_prop(region, "knowledge"), "maxItems")` 回退 `region["knowledge"].get(...)` | `test_hyg2_null_shapes.py::test_reserve_scope_region_knowledge_nullish_raises_v8_typeerror`（2 个参数） | 2 failed（修复后全绿） |
 | HYG2-A4 headers（http） | ToString/sequence 回退为「仅 str record」 | `test_hyg2_null_shapes.py::test_serialize_headers_*`（7 例）+ 参照 `http/headers/{num,null}-value-*`、`sequence-form-pairs` | 10 failed（修复后全绿） |
+| HYG2 (g) RootBudget | `limits_arg` 回退旧实现 `UNDEFINED if _absent(control) or control.get("limits") is None else control["limits"]`（null→非托管） | `test_hyg2_null_shapes.py::test_root_budget_null_limits_is_managed_zero_budget`（reserve 得 `WORKFLOW_INVALID_LIMIT` ≠ 期望的 `WORKFLOW_WORK_BUDGET`） | 1 failed（修复后全绿） |
+| HYG2 (g) RootBudget 反向 | 缺键形态回退成 managed 零预算（缺键→None） | `test_hyg2_null_shapes.py::test_root_budget_empty_control_limits_key_missing_is_unmanaged`（`WORKFLOW_WORK_BUDGET` ≠ 期望的 `WORKFLOW_INVALID_LIMIT`） | 1 failed（修复后全绿） |
+| RV-HYG2-3 | list 分支回退元素相等（`"maxReservedTokens" not in model_value`） | `test_hyg2_null_shapes.py::test_ledger_model_array_element_is_not_a_property_admits`（2 个参数） | 2 failed（修复后全绿） |
+| RV-HYG2-4（http） | `_js_tostring` 的 undefined 分支删除（回退兜底失败） | `test_hyg2_null_shapes.py::test_serialize_headers_undefined_value_tostring` | 1 failed（修复后全绿） |
