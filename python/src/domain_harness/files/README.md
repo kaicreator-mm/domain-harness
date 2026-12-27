@@ -202,7 +202,7 @@ round 3 已将下述原披露的前两项**先写手工期望（含 TS 源码行
 
 4. **块序列项/显式键指示符的同行 tab 空白串 + 嵌套指示符/props（round 6 已消除，27 条参照）**
    - **round 5 报告的两处残余**：`'- \t- &x a'`（块序列项的 tab 空白串后跟嵌套 `-` 指示符 token，不是 props）与 `'? \t&x [1]\n: v'`（显式键指示符同理），改前均为 TS `FAILED`（`TAB_AS_INDENT` -> `standard-files.ts:100` INVALID）/ 本实现 `SUCCEEDED`。规则依据（npm `yaml@2.9.1`）：
-     - **块序列项形态**：`resolve-block-seq.js:17-23` 对每个 item 调 `resolveProps`（`indicator='seq-item-ind'`、`startOnNewline=true`、`parentIndent=bs.indent`）；`lexer.js:310-317` `parseBlockStart` 把 `-` 后 `[' \t']*` 经 `pushSpaces(true)`（`:701-713`）合并为单个 space token，含 `\t` 时 `resolve-props.js:33-41` 记录 tab（`:37-39` 豁免仅限 `indicator==='doc-start'`）；item 值为嵌套块集合时嵌套 `block-seq`/`block-map` token 成为该 item resolveProps 的 `next`（`parser.js` blockSequence `:731-736` 以 `this.indent!==seq.indent` 分流进 `startBlockValue`，pop 时成为 item value），`resolve-props.js:129-133` 尾查的 `next?.type==='block-seq'/'block-map'` 条件**无条件**报 `TAB_AS_INDENT`（不依赖 atNewline 与 tab.indent）。改前本实现只对「tab 空白串紧邻 props」的 in-loop 形态做了拒绝，嵌套 `-` 指示符（非 props）形态走不到同一报错点。
+     - **块序列项形态**：`resolve-block-seq.js:17-23` 对每个 item 调 `resolveProps`（`indicator='seq-item-ind'`、`startOnNewline=true`、`parentIndent=bs.indent`）；`lexer.js:310-317` `parseBlockStart` 把 `-` 后 `[' \t']*` 经 `pushSpaces(true)`（`:701-713`）合并为单个 space token，含 `\t` 时 `resolve-props.js:33-41` 记录 tab（`:37-39` 豁免仅限 `indicator==='doc-start'`）；item 值为嵌套块集合时嵌套 `block-seq`/`block-map` token 成为该 item resolveProps 的 `next`（`parser.js` blockSequence `:748-758`——case `'seq-item-ind'` 的 `this.indent!==seq.indent` 判定在 `:748-750`、`:757-758` 分流进 `startBlockValue`，pop 时成为 item value），`resolve-props.js:129-133` 尾查的 `next?.type==='block-seq'/'block-map'` 条件**无条件**报 `TAB_AS_INDENT`（不依赖 atNewline 与 tab.indent）。改前本实现只对「tab 空白串紧邻 props」的 in-loop 形态做了拒绝，嵌套 `-` 指示符（非 props）形态走不到同一报错点。
      - **显式键形态**：`resolve-block-map.js:21-28` 对 `item.start` 调 `resolveProps`（`indicator='explicit-key-ind'`、`startOnNewline=true`）；`explicit-key-ind` 与 `seq-item-ind` 同使 `atNewline` 恒为真（`resolve-props.js:99-100`）；`parser.js` blockMap 把 `?` 后同行的 newline/space 与 anchor/tag 压入 `item.start`（`:494-528`、`:558-566`；标量/流集合/alias 经 `startBlockValue`/pop 成为 `it.key`，不入 start），tab 记录后 start 内首个后随 token 为 props 即触发 `:26-31` in-loop `TAB_AS_INDENT`。改前本实现的 in-loop 拒绝仅限 `role == "seq-item"`，`map-key` role 走不到；且 `'? \t&x'`（空键）的 key 为 `process_empty_scalar` 隐式空标量，会被守卫的隐式空标量跳过漏掉。
    - **实现改动（`_yaml_load.py` `_validate_tab_indent`，只拒绝不放宽）**：(a) 新增 `map-key` role 的 in-loop 形态拒绝——显式键节点带 anchor/tag 且节点起点（PyYAML 事件 start_mark 即首个 props token 位置）同行紧前空白串含 tab 即报，置于隐式空标量跳过之前执行；(b) 新增 `seq-item` role 的嵌套块集合形态拒绝——item 值为非流 `seq`/`map` 且其起点同行紧前空白串含 tab 即报（对应 `:129-133` 的 `next?.type` 分支，PyYAML 嵌套块集合事件 start_mark 取首个 `-`/键 token 位置，与 TS 单个含 tab space token 相邻性一致）。`_prev_ws_has_tab` 以 `\n` 截断保证不跨行，与 TS newline token 清空 tab（`:30`）的语义一致；流集合 next（`'- \t[b]'`）、标量 next（`'- \ta'`、`'? \ta\n: v'`）、tab 在 props 之后（`'? &x\t[1]\n: v'`）、tab 后换行（`'? \t\n: v'`、`'- \t\n  - a'`）与注释清 tab（`'- \t# c\n- a'`）等 TS 成功形态均不受影响（对照侧 12 条参照锁定）。
    - **覆盖（两端逐条一致，27/27）**：失败侧 15 条（`'- \t- a'`、`'- \t- &x a'`、`'- \t- [1]'`、`'- \tb: c'`、`'- a\n- \t- b'`、`'- \t  - a'`、`'- \t- a\n- b'`、`'- - \t- a'`；`'? \t&x [1]\n: v'`、`'? \t&x\n: v'`、`'? \t!!seq [1]\n: v'`、`'? \t&x !!str 1\n: v'`、`'? \t&x y\n: v'`、`'a:\n  ? \t&x [1]\n  : v'`、`'? \t&x [a,\n b]\n: v'`），成功对照侧 12 条（`'- \ta'`、`'- \t"a"'`、`'- \t[b]'`、`'- \t'`、`'- \t# c\n- a'`、`'- \t\n  - a'`；`'? \ta\n: v'`、`'? \t"x"\n: v'`、`'? \t[1]\n: v'`、`'? &x\t[1]\n: v'`、`'? \t\n: v'`、`'? \t'`）。
@@ -254,23 +254,18 @@ round 3 已将下述原披露的前两项**先写手工期望（含 TS 源码行
 ### 9.1 运行依赖登记说明（重要）
 
 - 本包运行依赖第三方库 **`PyYAML==6.0.5`**（按 L2 §1 与 A02 `base/README.md` 已核对的版本，工位 `venv313` 实装即 `6.0.5`）。
-- 按任务书规定，`python/pyproject.toml` 不在 B02 写集内，**本任务未修改 `pyproject.toml`**（`project.dependencies` 仍为 `[]`）。**请 Controller 在集成（G01）时将运行依赖 `PyYAML==6.0.5` 登记进 `python/pyproject.toml` 的 `dependencies`**。未安装 PyYAML 的环境下 import `domain_harness.files` 会因 `import yaml` 失败（符合显式依赖预期，不静默降级）。
+- 运行依赖 `PyYAML==6.0.5` 已按 L2 §1 由 A02 补登记轮（PR #1994）登记进 `python/pyproject.toml`（`project.dependencies = ["PyYAML==6.0.5"]`）。未安装 PyYAML 的环境下 import `domain_harness.files` 会因 `import yaml` 失败（符合显式依赖预期，不静默降级）。
 - 开发/验证仅另用 `pytest`（venv 已装）。未引入任何其他新依赖，未引入 `mypy`/`pyright` 依赖（类型样例见下）。
 
 ### 9.2 验证入口与实测结果
 
-在工位根目录、使用 `PYTHONDONTWRITEBYTECODE=1` 运行（避免生成 `__pycache__`；`python/tests/conftest.py` 亦已设置 `sys.dont_write_bytecode = True`）：
+在工位根目录执行（`PY` 为带 pytest 的 Python 3.13 解释器；使用 `-B` 或 `PYTHONDONTWRITEBYTECODE=1` 避免生成 `__pycache__`，`python/tests/conftest.py` 亦已设置 `sys.dont_write_bytecode = True`）：
 
-1. B02 主验证入口：
-   `/d/xDev/_tmp/dh-py010-b02/venv313/Scripts/python.exe -B -m pytest -q -p no:cacheprovider python/tests/files/`
-   结果：**exit code 0，1976 passed（0 警告）**（其中参数化 TS 参照对照 1,855 条 + A01 `json-stringify` 校准 50 条 + 双录/manifest/manual/覆盖/负例自检、表面 8 项核对、合同/预算/安全测试、值域边界测试、类型样例与 AST 核对）。
-2. 回归套件（分别运行均全绿，退出码均为 0）：
-   - `/d/xDev/_tmp/dh-py010-b02/venv313/Scripts/python.exe -m pytest -q python/validation/oracle/` -> **237 passed（rc=0）**
-   - `/d/xDev/_tmp/dh-py010-b02/venv313/Scripts/python.exe -m pytest -q python/tests/base/` -> **645 passed（rc=0）**（含 wheel 离线构建、全新 venv 安装导入审计、卸载后不可导入测试；构建的 wheel 包含 `files/` 子包且无警告过滤器）。
-3. **合并回归命令的基线已知冲突（不在本任务写集内，未擅改）**：
-   派发消息给出的单进程合并命令 `python -m pytest -q python/validation/oracle/ python/tests/base/` 在当前工位与**未改动的基线 `27b9a29b`** 上均返回 **exit code 2**（收集阶段 3 个 `ImportError`：`test_modules.py`/`test_records.py`/`test_tamper.py` 执行 `from conftest import REFERENCE_DIR, compact_line, ...` 时拿到了 `python/tests/conftest.py` 而非 `python/validation/oracle/tests/conftest.py`）。
-   - 根因：非包目录的 `python/tests/conftest.py` 与 `python/validation/oracle/tests/conftest.py` 在 pytest 默认 `prepend` 导入模式下共用顶层模块名 `conftest`，`python/tests` 路径字母序先于 `python/validation` 被加载进 `sys.modules['conftest']`。
-   - 证据：将基线 `27b9a29bdaad29186c388a48b1fdd5a132da8a7b` 用 `git archive` 原样导出到仓库外临时目录后运行同一合并命令，同样 rc=2 与完全相同 3 个 `ImportError`（与 B02 改动无关）。Controller 当前正在推进测试目录包化改造以根治 `conftest` 冲突；B02 严格遵守写集限制未修改 `python/tests/conftest.py` 或 `python/validation/oracle/`。
+```bash
+"$PY" -B -m pytest -q -p no:cacheprovider python
+```
+
+测试树已随 PR #1985 的测试布局包化改造收敛，`python/` **整树一次收集**（exit 0、0 警告），当前 **4923** passed；其中 `python/validation/oracle/` **238** 项、`python/tests/base/` **673** 项（含 wheel 离线构建、全新 venv 安装导入审计、卸载后不可导入测试；构建的 wheel 包含 `files/` 子包且无警告过滤器）、B02 入口 `python/tests/files/` **1978** 项（参数化 TS 参照对照 1,855 条 + A01 `json-stringify` 校准 50 条 + 双录/manifest/manual/覆盖/负例自检、表面 8 项核对、合同/预算/安全测试、值域边界测试、类型样例与 AST 核对）均已包含在内，无需分开运行。
 
 ### 9.3 类型样例与检查器说明
 

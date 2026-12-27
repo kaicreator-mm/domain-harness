@@ -113,17 +113,12 @@ Python 测试文件（`python/tests/query/` 含 `__init__.py` 作为包，辅助
 - `query_typing_samples.py` + `test_typing_samples.py`：`typing.assert_type` 样例（39 处）与必填/可选键、Literal 域等 typing 负例形状断言。
 - `query_test_support.py`：测试辅助（声明式描述符在 Python 侧的对称构造与候选调用；相对导入，不依赖 Node）。
 
-验证命令（在工位根目录执行）：
+验证命令（在工位根目录执行，`PY` 为带 pytest 的 Python 3.13 解释器）：
 
 ```bash
-PY=/d/xDev/_tmp/dh-py010-b03/venv313/Scripts/python.exe
-"$PY" -B -m pytest -q python/tests/query/
-"$PY" -B -m pytest -q python/validation/oracle/
-"$PY" -B -m pytest -q python/tests/base/
-# 合并 python/tests 一次收集（finish_task premerge 方式）也通过：
-"$PY" -B -m pytest -q python/tests/
+"$PY" -B -m pytest -q -p no:cacheprovider python
 ```
 
-注意：`python/validation/oracle/tests/` 与 `python/tests/` 各自的 `conftest.py` 在单一 pytest 进程里会发生顶层模块名 `conftest` 冲突（A01 既有问题，Controller 的 `finish_task.sh` 因此固定分两次调用）；所以 oracle 与 base 回归分别运行，结果均为全绿。
+测试树已随 PR #1985 的测试布局包化改造收敛：`python/` **整树一次收集**（exit 0、0 警告），当前 **4923** passed，其中 `python/validation/oracle/` **238** 项与 `python/tests/base/` **673** 项均已包含在内，无需分开运行。
 
 参照敏感性的负向验证（在内存中临时 monkeypatch 候选，不修改源码文件，验证后立即恢复）：将 `_hypot2` 换成 `math.hypot` 会击中 5 条参照；用 Python 码点序替代 UTF-16 码元序排 `id` 击中 2 条；未截断时也输出 `truncationReason=None` 击中 13 条；`select` 用动态源长度循环击中 15 条；向量先查 `id` 再调 scope 击中 10 条；`topK` 截断误标为 `RESULT_LIMIT` 击中 32 条；图改为预先校验全部边击中 4 条；图在指定 `target` 时输出非目标中间路径击中 5 条。

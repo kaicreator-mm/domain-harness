@@ -1724,7 +1724,7 @@ def _validate_tab_indent(root: _Node, source: str) -> None:
             raise _Unsafe("TAB_AS_INDENT")
         # resolve-props.js:129-133 尾查的块序列项同行形态（'- \t- a'、'- \t- &x a'、'- \tb: c'）：
         # item 值为嵌套块集合时嵌套 block-seq/block-map token 成为该 item resolveProps 的 next
-        # （parser.js blockSequence :731-736 以 this.indent!==seq.indent 分流进 startBlockValue，
+        # （parser.js blockSequence :748-758 以 this.indent!==seq.indent 分流进 startBlockValue，
         # pop 时成为 item value），尾查 next?.type==='block-seq'/'block-map' 条件无条件成立，
         # 不依赖 atNewline 与 tab.indent。嵌套块集合节点（PyYAML 事件 start_mark 取首个 '-'/'?'/
         # 键 token 位置）之前的同行空白串即 pushSpaces(true) 合并的单个 space token（'-' 后

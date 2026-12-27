@@ -92,6 +92,8 @@ durable 打开成功后在该连接上完成 `initializeDurableConnection`（`cr
 6. **`durableSQLiteLength` 的数值来源**：Python 标准库 `sqlite3` 不暴露 `sqlite3_limit`，返回未修改过的默认 `SQLITE_LIMIT_LENGTH`（`1_000_000_000`）；durable `geometry` 的 `pageSize`/`pageCount` 在跨端记录中投影为正整数不变量（避免不同 SQLite 小版本页计数差异），具体值在 Python 单测中检查。文件级 pragma（`application_id`、`journal_mode`）在独立裸连接上核对；连接级 pragma（`synchronous`、`temp_store`）只由打开方自身连接复核（避免裸读连接自身默认值不同的干扰）。
 7. **终态故障注入方式**：TS 使用临时目录里的 `standard-sqlite.js` 单控制位点 instrumented 副本（正式 `dist` 与源码目录完全不动，进程退出清理临时目录）；Python 不往生产类加任何 hook/参数，测试在实例私有 `_conn` 上包一层委托真实 `sqlite3.Connection` 的控制代理注入 `BEGIN IMMEDIATE`/`COMMIT`/`ROLLBACK` 边界故障（与 TS 自己的 `CONTROLLED_FAULT_INJECTION` 同类，且 `COMMIT` 与 `ROLLBACK` 的真实物理效果经独立连接回读核对）。
 8. **`length` 在事务内行为**：TS `length()` 内部调用 `#assertIdle()`，而事务期间 `#busy == true`，因此事务内 `durableSQLiteLength` 抛 `REENTRANT`/`connection`（参照 `lengthInside` 已录制确认），与 `geometry()` 正好相反——实现忠实保留该行为。
+9. **冻结返回对象 vs 普通 `list`/`dict`**（RV-B05-r3-1）：TS 驱动对结果行与 durable `geometry()`/连接选项调用 `Object.freeze`（调用方改写会被静默忽略或在严格模式下抛错）；Python 端口返回的是普通可变 `list[dict]`/`dict`（每次调用新分配，与输入和后续调用不共享内部容器），只读语义靠文档约定与测试钉住（如 `test_scalar_null_bytes_bigint_and_fresh_rows` 断言「改写返回行不串改 DB 状态与后续结果」），不提供运行时冻结。
+10. **构造器对 `BaseException` 只清理不映射**（RV-B05-r3-3）：构造器路径只对 `Exception` 走 `providerError` 归类映射；`except BaseException` 分支（如 `KeyboardInterrupt`/`SystemExit`/取消）仅关闭已建连接、注销 durable 登记、复位 `_conn` 后**原样重抛**，不包装成 `SQLiteDatabaseError`——TS 参照会把一切异常都映射为错误对象，此处是宿主语言层面的有意差异，`Ctrl+C` 等控制流异常必须保持原类型透传。
 
 ## 6. 参照录制与验证
 
