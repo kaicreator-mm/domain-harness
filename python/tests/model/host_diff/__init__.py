@@ -1,6 +1,7 @@
 """Endpoint (host + path) differential toolkit (M01 WHATWG alignment, RV-M01-1).
 
-Thin, re-runnable tools that pin ``domain_harness.model._wire`` endpoint parsing to
+Thin, re-runnable tools that pin the WHATWG endpoint parsing (since HYG3b C1 the host
+halo lives in ``domain_harness.http._host``, re-imported by ``domain_harness.model._wire``) to
 Node v22.23.3 ``new URL(...)`` byte-for-byte — hostname (six batteries) and href path
 serialization (two exhaustive positions, fixed set, random pool):
 

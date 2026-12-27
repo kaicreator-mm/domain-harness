@@ -27,8 +27,8 @@ from pathlib import Path
 
 import pytest
 
-from domain_harness.model import _wire
-from domain_harness.model._uts46_table import (
+from domain_harness.http import _host
+from domain_harness.http._uts46_table import (
     _ADA_BIDI_CLASS_OVERRIDES,
     _ADA_BIDI_NONE_RANGES,
     _ADA_COMBINING_FIRST_RANGES,
@@ -39,6 +39,7 @@ from domain_harness.model._uts46_table import (
     _UTS46_DISALLOWED_RANGES,
     _UTS46_IGNORE_RANGES,
 )
+from domain_harness.model import _wire
 
 from .host_diff import pins_data
 
@@ -98,7 +99,7 @@ def test_ada_bidi_delta_counts() -> None:
 def test_table_payload_sha_matches_provenance_header() -> None:
     payload = "\n".join(f"{name} = {ranges!r}" for name, ranges in GENERATED_TABLES.items())
     computed = hashlib.sha256(payload.encode("utf-8")).hexdigest()
-    header = Path(_wire.__file__).with_name("_uts46_table.py").read_text(encoding="utf-8")
+    header = Path(_host.__file__).with_name("_uts46_table.py").read_text(encoding="utf-8")
     match = re.search(r"Canonical table payload SHA-256: ([0-9a-f]{64})", header)
     assert match is not None
     assert computed == match.group(1)
@@ -106,7 +107,7 @@ def test_table_payload_sha_matches_provenance_header() -> None:
 
 
 def test_probe_input_sha_in_provenance_header() -> None:
-    header = Path(_wire.__file__).with_name("_uts46_table.py").read_text(encoding="utf-8")
+    header = Path(_host.__file__).with_name("_uts46_table.py").read_text(encoding="utf-8")
     assert "85d505b2ca19f874461a54425a181a9572d54b8406d6a45c74d401c08adfc5c2" in header  # cp2-node.tsv
     assert "93161a702516046e1d855843e994551e5509d988a2fbc21b2032c11361ae8de7" in header  # cp-node.tsv
     assert "Node v22.23.3 (ICU 78.3)" in header

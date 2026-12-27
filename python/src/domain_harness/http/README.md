@@ -68,6 +68,23 @@ TS 声明为 void 的宿主回调不受此条影响（Controller 裁定）。参
 `http/headers/sequence-form-pairs` + 语义测试 `test_hyg2_null_shapes.py`。
 
 - **协议与端点**：`https:` 始终允许；`http:` 仅当 `limits.allowTrustedHttp is True` 时允许。按 WHATWG `new URL` 规则做输入预处理（剥离首尾 C0 控制字符与空格、去除所有制表/换行符、特殊 scheme 忽略 `/` 与 `\`、解析 `userinfo`/`port`/IPv6/IDNA/百分号编码路径与查询）。
+  - **主机与请求目标的单一事实源（HYG3b C2，CTRL-OBS-9 (2)，RV-B07-4）**：主机解析与
+    special-scheme 路径序列化改用与 M01 共享的 `http/_host.py`（Node v22.23.3 内置 ada
+    的逐行移植；TS `endpoint()` 即 `new URL(input)`，undici 用 `url.host` 发 Host 头）。
+    效果：IPv6 压缩显示（`[0:0:0:0:0:0:0:1]` → `[::1]`，zone id `%` 照 `new URL` 拒绝）、
+    IPv4 radix 归一（`127.000.000.001` / `0x7f.1` / `2130706433` → `127.0.0.1`；`09` 拒绝）、
+    IDNA 为 UTS46 非过渡 punycode（`ς.de` → `xn--3xa.de`、`straße.de` → `xn--strae-oqa.de`，
+    取代旧 IDNA 2003 nameprep；`xn--kha` 等 ACE 映射不稳定标签拒绝）；字面 `%`（`a%25b`）
+    与 WHATWG 禁止域名码点同 `new URL` 一致拒绝，而 `a"b`、`a_b`、`a..b` 照 WHATWG 接受
+    （旧实现的禁止字符表把 `"` 一并拒绝，已修正）。14,467 条差分语料（M01 host_diff 全部
+    主机用例 + range 边界码点 + 单码点抽样 + http 参照全部 url + userinfo/端口/空 query/
+    点段/反斜杠/TAB LF CR/IPv4 radix/IPv6 形态结构矩阵）上主机 / 端口 / 拒绝判定 / 请求
+    目标 **0 分歧**。
+  - **请求目标（request line）**：`url.pathname + url.search` 口径——空 query 标记 `…?` 的
+    WHATWG `.search` 为 `''`，undici 实发请求行不含 `?`（回环实测 `/p?` → 服务端收到
+    `/p`），Python 同样丢弃；ada trivial-path 捷径路径（如 `//.|/a/.`）undici 按原样发送
+    （回环实测），B07 现用共享 `_serialize_path` 同样原样保留（旧范围实现会改写尾点段，
+    差分抓到后已随 C2 对齐）。
   - `username` 或 `password` 非空字符串拒绝（因此 `http://user@`、`http://:pw@` 拒绝，而 WHATWG 下两者均为空串的 `http://:@host`、`http://@host` 通过）。
   - `hash` 非空拒绝（带非空 fragment 的 URL 拒绝；末尾裸 `#` 的 WHATWG `.hash` 为 `""`，通过且 fragment 从不发往服务端）。
   - 用户名/密码/fragment/协议/URL 解析任一失败均为 `HTTP_INVALID_REQUEST`，且在打开 socket 之前完成（不触网）。
@@ -110,4 +127,4 @@ HYG2-A4 轮按两步协议补 3 条：**A** `f61c69bf`（num/null/sequence 三�
 "$PY" -B -m pytest -q -p no:cacheprovider python
 ```
 
-测试树已随 PR #1985 的测试布局包化改造收敛，`python/` **整树一次收集**（exit 0、0 警告）：本模块入口 **193** 项（含 families 直方图交叉核对）、`python/validation/oracle/` **238** 项均已包含在内，无需分开运行（wheel 回归测试需要 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。整树项数随版本分支每次集成变化，以命令的实际输出为准，不在本 README 固定。HTTP 边界直接返回 `{status, body}` 或抛带稳定错误码的异常，从不包装成 Workflow 六态结果。
+测试树已随 PR #1985 的测试布局包化改造收敛，`python/` **整树一次收集**（exit 0、0 警告）：本模块入口 **229** 项（含 families 直方图交叉核对与 HYG3b C2 的 WHATWG 主机/请求目标钉住）、`python/validation/oracle/` **238** 项均已包含在内，无需分开运行（wheel 回归测试需要 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。整树项数随版本分支每次集成变化，以命令的实际输出为准，不在本 README 固定。HTTP 边界直接返回 `{status, body}` 或抛带稳定错误码的异常，从不包装成 Workflow 六态结果。
