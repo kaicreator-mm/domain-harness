@@ -12567,5 +12567,59 @@
     1
    ]
   ]
+ },
+ "external-transport/response/status-202": {
+  "note": "standard-workflow-http.ts:10-12 `if(response.status!==200)throw Error('WORKFLOW_HTTP_UNPROVEN')`: 202 is 2xx but not exactly 200, so it is rejected like 201/204 \u2014 the JSON body is never parsed. TS observation basis: standard-http.ts:50-52,59-62 (redirect:'manual', non-model body read returns {status, body}), then the WFH:11 check throws before WFH:12 parseJson.",
+  "kind": "return",
+  "value": {
+   "t": "obj",
+   "v": [
+    [
+     "constructed",
+     {
+      "t": "bool",
+      "v": true
+     }
+    ],
+    [
+     "result",
+     {
+      "t": "obj",
+      "v": [
+       [
+        "kind",
+        {
+         "t": "str",
+         "v": "throw"
+        }
+       ],
+       [
+        "value",
+        {
+         "t": "obj",
+         "v": [
+          [
+           "name",
+           {
+            "t": "str",
+            "v": "Error"
+           }
+          ],
+          [
+           "message",
+           {
+            "t": "str",
+            "v": "WORKFLOW_HTTP_UNPROVEN"
+           }
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "effects": []
  }
 }

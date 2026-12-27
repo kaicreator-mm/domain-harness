@@ -579,6 +579,7 @@ transport('response/status-200-string-body', { route: { kind: 'raw', body: '"hel
 transport('response/status-404', { route: { kind: 'raw', status: 404, body: 'nope' } });
 transport('response/status-500', { route: { kind: 'raw', status: 500, body: 'boom' } });
 transport('response/status-201', { route: { kind: 'raw', status: 201, body: 'created' } });
+transport('response/status-202', { route: { kind: 'raw', status: 202, body: 'accepted' } });
 transport('response/status-204', { route: { kind: 'raw', status: 204, body: '' } });
 transport('response/status-302-no-follow', { route: { kind: 'raw', status: 302, headers: { location: '/elsewhere' }, body: '' } });
 transport('response/invalid-json', { route: { kind: 'raw', body: 'not-json{' } });
