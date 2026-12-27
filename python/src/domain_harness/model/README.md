@@ -51,8 +51,9 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
   [output_config]`；`prefix = JSON.stringify({system, messages})` 在 assistant 检查点
   **不含**本条 wire。`str()` 长度/字节界先于 `debit`（超限 user 文本是
   `MODEL_INVALID_JSON` 而非 BYTE_LIMIT）；键名也计费（`JSON.stringify(k)+2`）。
-- **端点规范化**：`new URL(...).href` 口径（WHATWG 主机解析：IPv6 RFC 5952 压缩、
-  IPv4 前导零八进制/十六进制/短格式/n=1 整段、IDNA、主机百分号解码——详见已解释差异 8）。
+- **端点规范化**：`new URL(...).href` 口径（WHATWG 主机解析：special scheme 前置
+  （`\` 等同 `/`、去 TAB/LF/CR）、禁止域名码点、UTS46 映射 + 有效性/ContextJ/Bidi、
+  ACE 校验、IPv4/IPv6、fail-closed——详见已解释差异 8 与 `tests/model/host_diff/`）。
   含用户名/密码/fragment/query 拒绝；非 https 仅允许 `127.0.0.1`/`[::1]`/`localhost`。
 - **用量**：openai 读 `prompt_tokens`/`completion_tokens`/`total_tokens`；anthropic 读
   `input_tokens`/`output_tokens` 且仅当 `cache_creation_input_tokens` /
@@ -89,54 +90,69 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
 7. **托管层与动作层的失败 message 归属不同**（见失败通道）；`MODEL_OUTPUT_OVERRUN`
    会停止托管时钟（native-workflow-composition.ts:383-385），会话信封随之变为
    `UNKNOWN WORKFLOW_STOPPED`（W02 语义，本模块只是如实继承）。
-8. **端点主机解析的 WHATWG 对齐**（RV-M01-1）：`_wire.py _normalize_url` +
-   `_host_to_ascii` + `_parse_ipv6` + `_parse_ipv4` + `_percent_decode_host` +
-   `_idna_label_with_eszett` 实现了 WHATWG 主机解析的以下子集（以 Node v22.23.3
-   `new URL(...).href` 实测为准）：
-   - **IPv6**：RFC 5952 压缩（最长零段 >= 2 组压缩为 `::`）、小写十六进制、
-     IPv4 映射段以十六进制组输出（`[::ffff:127.0.0.1]` → `[::ffff:7f00:1]`，
-     **非点分**——Node 实测确认）、zone id（`%25eth0`）拒绝。
-   - **IPv4**：前导 `0` 八进制（`027.0.0.1` → `23.0.0.1`）、`0x` 十六进制
-     （`0x7f.1` → `127.0.0.1`）、十进制、末段可超 255（短格式 `127.1` → `127.0.0.1`）、
-     n=1 时整段即 32 位地址、超范围（`0x7fffffffffffffff`、`999.999.999.999`）拒绝。
-   - **IDNA（`ß` 有界修正）**：`_idna_label_with_eszett` 对 NFKC+小写后含 U+00DF 且
-     其余非 ASCII 字符均为 nameprep 恒等的标签，跳过 IDNA2003 的 `ß→ss` 折叠，
-     直接 punycode 编码（与 Node UTS46 非过渡模式一致）。已对齐：`straße` →
-     `xn--strae-oqa`、`ßß` → `xn--zcaa`、`βß` → `xn--zca95l`、`straße-1` →
-     `xn--strae-1-3va`。参照用例：`endpoint-idna-eszett-*` 系列。
-   - **IDNA 2003 vs UTS46 实测矩阵**（✓ 一致 / ✗ 不一致；TS = Node v22.23.3
-     `new URL().hostname`，Python = `_wire.py _host_to_ascii`，行号见上述函数名）：
-
-     | 输入 | Node | Python | 一致 | 原因 |
-     |---|---|---|---|---|
-     | `straße` | `xn--strae-oqa` | `xn--strae-oqa` | ✓ | ß 有界修正 |
-     | `ßß` | `xn--zcaa` | `xn--zcaa` | ✓ | ß 有界修正 |
-     | `βß` | `xn--zca95l` | `xn--zca95l` | ✓ | ß 有界修正（nameprep(β)=β 恒等） |
-     | `straße-1` | `xn--strae-1-3va` | `xn--strae-1-3va` | ✓ | ß 有界修正 |
-     | `STRASSE`（全大写 ASCII） | `strasse` | `strasse` | ✓ | ASCII 小写化 |
-     | U+1E9E（大写 ß） | `ss` | `xn--…`（经 NFKC→ß 走 punycode） | ✗ | UTS46 将 U+1E9E 映射为 ss 而非保留 ß；Python NFKC 先行产生 ß |
-     | `ς`（final sigma U+03C2） | `xn--3xa` | `xn--4xa` | ✗ | UTS46 将 ς 映射为 σ（U+03C3）再 punycode；Python nameprep 不做此映射 |
-     | `Σς`（Σ+ς） | `xn--3xab` | `xn--4xaa` | ✗ | 同上 |
-     | `ab\u00ADcd`（软连字符 U+00AD） | `abcd` | `abcd` | ✓ | 两者均移除软连字符 |
-     | `a\u200Dbc`（ZWJ） | 解析失败 | `abc` | ✗ | UTS46 对含 ZWJ 的域名报解析错误；Python 移除 ZWJ 继续处理 |
-     | `a\u200Cbc`（ZWNJ） | 解析失败 | `abc` | ✗ | 同 ZWJ |
-     | `\u0301abc`（组合尖音符在前） | 解析失败 | `xn--abc-jdc` | ✗ | UTS46 禁止组合字符开头；Python 允许 |
-     | `\uFF41\uFF42`（全角 ab） | `ab` | `ab` | ✓ | NFKC 兼容分解 |
-     | `\uFB00`（ff 连字） | `ff` | `ff` | ✓ | NFKC 兼容分解 |
-     | 🚀 | `xn--158h` | `xn--158h` | ✓ | 非映射符号直接 punycode |
-     | 64 ASCII 字符 | 保留 | UnicodeError→保留 | ✗ | Python idna 编码器限制 63 字符；ASCII 64 字符 Node 接受、Python nameprep 拒绝（有界修正不覆盖 ASCII-only 标签） |
-     | 64 ü | `xn--tdaaa…` | UnicodeError→保留 | ✗ | 同上（Python idna 63 字节限制） |
-     | `-abc` / `abc-` | 保留 | 保留 | ✓ | WHATWG 允许连字符首尾 |
-     | `123`（纯数字） | 保留（IP 解析） | IP 解析 | ✓ | ends_in_number 触发 IPv4 解析 |
-
-     以上 ✗ 行均为「IDNA 2003（`encodings.idna`）与 UTS46 非过渡模式」的规则差异，
-     触发条件明确（各 ✗ 行的原因列），无静默拒绝——Python 在这些情况下保留原样标签
-     或使用 IDNA2003 映射结果（均为可解析的有效域名，仅与 Node 的 href 不同）。
-     两端 file:line：TS `packages/domain-harness/src/model-wire.ts:44-46`（`new URL` 调用）；
-     Python `python/src/domain_harness/model/_wire.py` 的 `_host_to_ascii` 函数（IDNA 分支）。
+8. **端点主机解析按 WHATWG/Node v22.23.3 实测对齐**（RV-M01-1，r2b 重做）：
+   `_wire.py` 的 `_percent_decode_host` / `_domain_to_ascii` / `_uts46_label_valid` /
+   `_validate_ace_label` / `_host_to_ascii` / `_normalize_url` + 生成数据模块
+   `_uts46_table.py` 按 Node v22.23.3（ICU 78.3，内置 ada）`new URL(...).hostname`
+   的**实测行为**实现。**fail-closed**：任何一步失败（禁止域名码点、UTS46
+   disallowed、C*/Z* 类、组合标记开头、Bidi/ContextJ、ACE 校验、IPv4、空域）一律
+   返回 `None` → `MODEL_INVALID_ENDPOINT`；**不存在「保留原样」的兜底**，规范化后
+   的主机名只含 ASCII。TS 依据是 `model-wire.ts:44-46` 的 `new URL(p.endpoint).href`。
+   - **实现结构**（与 Node 自带 ada 的算法逐步对应）：纯 ASCII 整域走快路径——只
+     小写化 + `xn--` 校验，不做 UTS46/Bidi/Joiners（`a+`、`ab--cd`、`a"b` 因此被
+     接受，与 Node 一致）；非 ASCII 域先整域映射（逐码点 `NFC(NFKC(c).casefold())`
+     + 四个非过渡覆盖 `ß`/`ς`/`。`/`｡` + 生成表删除 ignored、拒绝 disallowed 残余
+     与 C*/Z*）→ 整域 NFC → 按点分标签（。．｡ 在映射阶段变成 `.`，引入新标签）；
+     `xn--` 标签做 ACE 校验（严格 punycode 解码 → 映射稳定性 → NFC 稳定性 →
+     非空 → 解码结果过同一套有效性检查；`xn--`、`xn--a` 拒绝，`xn--a-` 接受）；
+     其余非 ASCII 标签过有效性检查（组合标记开头 = ada combining 表；ContextJ =
+     Joining_Type/virama 表；Bidi = ada 版 RFC 5893）再 punycode 编码；**无 DNS
+     长度限制**（63/64/100 个 `ü` 都给出 punycode）；「以数字结尾」判定在
+     domain-to-ASCII **之后**（`²`→`2`→`0.0.0.2`；阿拉伯-印度数字不被映射 →
+     punycode，不是 IPv4）；IPv4 number 解析按现行 WHATWG 文本（`0x`→`0.0.0.0`、
+     `09` 拒绝、前导 `0` 八进制、末段短格式 `127.1`→`127.0.0.1`）；IPv6 保留
+     RFC 5952 压缩与「IPv4 映射段以十六进制组输出」的实测口径。
+   - **例外表出处与验收**：`_uts46_table.py`（含 `pins_data.py`、抽样钉
+     `test_host_diff.py`）由 `tests/model/host_diff/generate_tables.py` 生成——
+     生成器 fail-closed 校验 Node 探针输入的 SHA-256（探针可复跑：本轮重录的
+     cp / cp2 / 语料输出与 Controller 提供的参考录制逐字节一致）；按两基探针
+     （`a<cp>`、`ا<cp>`）对每个码点分类，并验证映射近似与 Node 在全部
+     1,112,024 个可解码码点上**逐码点全等**（mapping-diffs=0）。Bidi / Joining /
+     virama / 组合标记表逐字节取自 Node v22.23.3 自带 ada 的常量表
+     （nodejs/node `deps/ada/ada.cpp`）；`_ADA_BIDI_NONE_RANGES`（141 段、11,139
+     个码点）是 ada 的 Bidi 方向表（Unicode 13.0 快照）中缺席的已赋值码点——ada
+     对它们返回 NONE，RTL/LTR 允许集都不含 NONE，含它的 RTL 标签在该处被拒；
+     `_ADA_BIDI_CLASS_OVERRIDES` 钉住七个 ada 与 Python unicodedata 15.x 类别不同
+     的码点（U+1171E / U+1734 = NSM、U+1D6C1/U+1D6FB/U+1D735/U+1D76F/U+1D7A9 = L）。
+   - **验收数字**（穷举差分，Python 3.13.12 与 3.12.13 双跑，**分歧全为 0**）：
+     单码点（`<cp>`）1,112,024；双基（`a<cp>`、`ا<cp>`）1,112,024；语料 119；
+     Bidi 类代表组合（23 类，长度 1–3 全组合）14,400；随机多字符 25,000；
+     ContextJ 上下文 890。复跑命令见 `tests/model/host_diff/README.md`。
+   - **残余清单：空**。穷举差分未发现任何行为分歧——不存在「已解释但未对齐」的
+     条目。两点维护性说明（非分歧）：(a) ada 的 Bidi 表停在 Unicode 13.0，未来
+     Python 的 unicodedata 再新增已赋值码点时需重跑 `generate_tables.py` 把新的
+     「ada 缺席」码点补进 `_ADA_BIDI_NONE_RANGES`（生成器对参考哈希 fail-closed，
+     换 Node 构建须有意识地更新出处常量）；(b) Node 的 URL 解析把 special scheme
+     冒号后的连续 `//`/`\\` 折叠进 authority（`https:///x` → 主机 `x`）、
+     `https:x` 同样把 `x` 当主机——`_normalize_url` 前置步骤已复现。
+   - **Node 特有怪癖（按实测保真，非分歧）**：Bidi LTR 分支的循环**不含**最后一个
+     非 NSM 字符，其行内「结尾必须 L/EN」检查是死代码 → R/AL/AN 只允许出现在
+     标签末尾（`aا` 接受、`aاa` 拒绝）；首字符非 L 的含 R/AL/AN 标签一律按 RTL
+     规则评估（`١`、`١ا` 因此被接受）；RTL 的 EN/AN 互斥按先后出现双向检查
+     （`١2`、`ا١2` 拒绝，`a2١` 因首字符 L 走 LTR 分支而接受）；ContextJ 在首个
+     joiner 处短路返回整标签结论（`virama+ZWJ` 之后哪怕还有非法 joiner 也接受，
+     `क्‍ष` → `xn--11b2ezcw70k`）；ZWJ 仅在 virama 前缀下接受，ZWNJ 需要前接
+     Joining_Type L/D 且后接 R/D（`beh+ZWNJ+teh` 接受、`alef+ZWNJ+*` 拒绝）。
+     两端 file:line：TS `packages/domain-harness/src/model-wire.ts:44-46`；
+     Python `python/src/domain_harness/model/_wire.py` 的 `_domain_to_ascii` /
+     `_uts46_label_valid` / `_normalize_url`（行内注释逐条标注对应 ada 语义）。
    - **与 B07 `http/_url.py` 的并行实现**：`_wire.py` 的主机解析与 B07 的
      `_url.py` 是两处独立实现（B07 IPv6 不做 RFC 5952 压缩、IPv4 不做 WHATWG 归一、
      IDNA 用标准库 IDNA 2003）。差异已另行登记，后续卫生轮可评估合并。
+   - **改正上版登记的两处错误**：「64 ASCII 字符」实测两端一致保留（原表写 ✗——
+     Node 与本实现都原样保留 64 字符纯 ASCII 标签）；`ς` 一行的原因写反——
+     `xn--3xa` 解码是 ς（Node **保留** ς），把 ς 折成 σ 的是上一版 Python 用的
+     nameprep/casefold（本版以覆盖表保留 ς）。
 9. **提案寿命绑定 turn（RV-M01-5）**：TS 的提案表以 json 值对象为 WeakMap 键；
    Python 的 JSON 值是 dict/list（不可弱引用），提案寿命只能绑定在承载它的 turn 上
    （`_wire.py` `register_model_json` 的 `finalize(turn, …)`）。可观测条件：调用方保留
@@ -146,8 +162,9 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
 ## 参照与手工期望交叉核对
 
 - 参照录制：`python/tests/model/ts/record.mjs`（薄 CLI；`--sdk` 必填或环境变量
-  `DH_TS_SDK`，无本机默认路径）+ `ts/scenarios.mjs`（**257 条，8 族**；含 ECMAScript
-  trim / UTF-16 计量边界 5 条、WHATWG 端点主机解析 24 条、eszett IDNA 4 条）+
+  `DH_TS_SDK`，无本机默认路径）+ `ts/scenarios.mjs`（**284 条，9 族**；含 ECMAScript
+  trim / UTF-16 计量边界 5 条、WHATWG 端点主机解析 24 条、eszett IDNA 4 条、
+  model-endpoint-host 27 条）+
   `ts/doubles.json`（A01 内置 7 个 + 族级 `fake-uuid`）。
   `ts/uuid-source.mjs` 在进程内任何 `node:crypto` 的 ESM 导入之前打补丁（Node 对内置
   具名导出在首次 ESM 导入时快照），把 runId/scopeId/requestId 的 `randomUUID` 源替换为
@@ -187,6 +204,17 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
   族直方图：`model-profile` 73、`model-wire-openai` 72、`model-wire-anthropic` 31、
   `model-capabilities` 12、`model-limits` 13、`model-usage` 17、`model-plan` 6、
   `model-run` 33。
+- **端点主机解析扩展（r2b）**（两步协议）：fix `38f0384d` + `bc50fabb`（差分工具
+  `tests/model/host_diff/` 与按 Node 实测重做的 `_wire.py` + 生成表
+  `_uts46_table.py`）→ A⁗ `623ef755`（场景 +27 条 `model-endpoint-host` 用例 +
+  初版手工期望，先于录制，`reference/` 不动）→ B⁗ `3ead316c`（两个独立
+  Node `v22.23.3` 进程各录一次，284 条，a/b 逐字节相同，sha256
+  `a87a619e62e94e2a65cb6c1979abe38bdca356fa93ccb3fc3f3ab170f2672f93`，
+  `manual_mismatch` 空——27 条初版期望与录制全部一致，无 CORRECTION）。
+  原 257 条按 id 逐条逐字节相同、相对顺序不变。族直方图：`model-profile` 73、
+  `model-wire-openai` 72、`model-wire-anthropic` 31、`model-capabilities` 12、
+  `model-limits` 13、`model-usage` 17、`model-plan` 6、`model-run` 33、
+  `model-endpoint-host` 27。
 - 测试交叉核对：`tests/model/test_reference_integrity.py::test_live_manual_file_equals_embedded_manual_exactly`
   做「活文件 ↔ 记录内嵌 manual」逐条精确比对（含 note、键集合不多不少、条数 =
   `manual_total`、重算不符清单 = `manual_mismatch`），并以改 value、改 note、删顶层键、
@@ -222,17 +250,37 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
 | capture_profile 环回检查改回原始 host | `test_semantics.py::test_capture_profile_normalizes_endpoint_like_whatwg` |
 | 非 BMP 长度改回码点数 | `test_semantics.py::test_wire_text_length_measured_in_utf16_units_and_bytes` |
 
+第三轮（主机解析重做，10 个，全部 DETECTED；逐条「应用 → 跑整个 tests/model 套件
+→ 还原 → 确认恢复全绿」，每行给代表测试与该次失败数）：
+
+| 变异 | 被抓住的测试（代表） | 失败数 |
+|---|---|---|
+| 去掉禁止码点检查 | `test_host_diff.py::test_node_measured_key_cases[a%25b]`（另有 range-edge pins 与参照 `host-percent-encoded-percent-rejected`） | 12 |
+| 恢复「失败 → 保留原样」兜底 | `test_host_diff.py::test_node_measured_range_edge_pins[*]` + `test_ts_reference_replay[model-endpoint-host/host-georgian-capital-rejected]` 等 | 27 |
+| 去掉 ACE 校验 | `test_host_diff.py::test_node_measured_key_cases[xn--a]` + `test_ts_reference_replay[model-endpoint-host/host-ace-bare-rejected]` | 5 |
+| 去掉组合标记开头检查 | `test_host_diff.py::test_node_measured_key_cases[\u0301abc]`（另有 range-edge pins） | 9 |
+| 把所有组合标记都拒绝（上一版 attempt1 的错误） | `test_host_diff.py::test_node_measured_key_cases[e\u0301]` + `test_ts_reference_replay[model-endpoint-host/host-nfd-eacute]` | 14 |
+| 恢复 63 字节限制 | `test_ts_reference_replay[model-endpoint-host/host-u-63-label]`、`…host-u-64-label` | 5 |
+| IPv4 数字解析把 `09` 当十进制 | `test_host_diff.py::test_node_measured_key_cases[09]` + 参照 `host-octal-invalid-digit-rejected` | 3 |
+| 去掉 Bidi 规则 | `test_host_diff.py::test_node_measured_key_cases[a\u0627a]`（另有 range-edge pins 与多个 Bidi 关键用例） | 10 |
+| 把 `ς` 折成 `σ` | `test_ts_reference_replay[model-endpoint-host/host-final-sigma]`、`…host-sigma-final-sigma` | 4 |
+| 去掉映射后的二次 NFC | `test_ts_reference_replay[model-endpoint-host/host-nfd-eacute]`（NFD 分解不再组合 → punycode 不同） | 4 |
+
 ## 验证入口与实测数字
 
-- `python -B -m pytest -q -p no:cacheprovider python/tests/model/`：**325 passed，0 警告**
-  （Python 3.13.12 与 3.12.13 同数。逐文件条数：test_reference 263、
+- `python -B -m pytest -q -p no:cacheprovider python/tests/model/`：**779 passed，0 警告**
+  （Python 3.13.12 与 3.12.13 同数。逐文件条数：test_reference 290、
   test_reference_integrity 10、test_r2_fixes 12、test_semantics 29、
-  test_surface 7、test_typing 4）。
-- 整树一次收集：**6145 passed**（合并版本分支 `828aed975a1d4adb1d8b38dbe133279252aaaf9f`
-  后的基线 + 本模块；Python 3.13.12 与 3.12.13 各一次，均 0 警告）。
+  test_surface 7、test_typing 4、test_host_diff 427）。
+- 整树一次收集：**6907 passed**（版本分支 `version/python-v0.1.0@1f96e237dd97611e2fc8eb95d1a8e4765de00663`
+  合并后的树 + 本模块；Python 3.13.12 与 3.12.13 各一次，均 0 警告）。
 - oracle：`python -B -m pytest -q -p no:cacheprovider python/validation/oracle/`
   **238 passed**。
-- 参照重放：257 条逐条 `diff_observation == []`；双录 a/b 逐字节相同
-  （sha256 `a6c44582d2dbe76f387ce1be50a64e52a32256733ac0638a0145f07b44c4c130`）；
-  `python -m dh_oracle.manifest`：`equal: true`、`manual_total: 257`、
+- 穷举差分（`tests/model/host_diff/`，合并后的树上复跑）：单码点 1,112,024、
+  双基 1,112,024、语料 119、Bidi 代表组合 14,400、随机多字符 25,000、
+  ContextJ 上下文 890——分歧全为 0（3.13 与 3.12 双跑）。
+- 参照重放：284 条逐条 `diff_observation == []`；双录 a/b 逐字节相同
+  （sha256 `a87a619e62e94e2a65cb6c1979abe38bdca356fa93ccb3fc3f3ab170f2672f93`）；
+  `python -m dh_oracle.manifest --reference python/tests/model/reference --whitelist
+  python/tests/model/ts/doubles.json`：`equal: true`、`manual_total: 284`、
   `manual_mismatch: []`。
