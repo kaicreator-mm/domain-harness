@@ -9,8 +9,8 @@ from dh_oracle.tagged import canonical_json, loads_strict
 
 from .conftest import MANUAL_PATH, REFERENCE_DIR, WHITELIST_PATH
 
-EXPECTED_CASES = 284
-MANUAL_CASES = 284
+EXPECTED_CASES = 304
+MANUAL_CASES = 304
 
 
 def _whitelist() -> dict[str, set[str]]:
@@ -50,6 +50,7 @@ def test_reference_strict_load_families_and_unique_cases() -> None:
     assert {r.scenario for r in loaded} == {
         "model-profile", "model-wire-openai", "model-wire-anthropic", "model-capabilities",
         "model-limits", "model-usage", "model-plan", "model-run", "model-endpoint-host",
+        "model-endpoint-path",
     }
 
 
