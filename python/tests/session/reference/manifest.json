@@ -1,0 +1,412 @@
+{
+  "protocol": "dh-oracle/manifest/v1",
+  "ts_sha": "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5",
+  "inventory_sha256": "1b6e9ce96de1d89440961cc19b126bd4e06c931bb164222518b46d9b669369ff",
+  "records": {
+    "a": {
+      "file": "ts-record-a.jsonl",
+      "sha256": "08e4525604d6b696c72b99e63db1ae472ea8f5aa2588cde7bbfdde621815abad",
+      "cases": 160
+    },
+    "b": {
+      "file": "ts-record-b.jsonl",
+      "sha256": "08e4525604d6b696c72b99e63db1ae472ea8f5aa2588cde7bbfdde621815abad",
+      "cases": 160
+    }
+  },
+  "families": {
+    "session-route": 19,
+    "session-recognition": 22,
+    "session-context": 40,
+    "session-resource": 14,
+    "session-node": 28,
+    "session-runtime": 37
+  },
+  "env": {
+    "a": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "b": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    }
+  },
+  "equal": true,
+  "manual_total": 160,
+  "manual_mismatch": [
+    {
+      "case": "session-route/handler-throws",
+      "diffs": [
+        "missing /expected/value/v/fields/name: expected='{\"t\":\"str\",\"v\":\"Error\"}' actual=None"
+      ]
+    },
+    {
+      "case": "session-route/missing-key-unknown",
+      "diffs": [
+        "missing /expected/value/v/fields/name: expected='{\"t\":\"str\",\"v\":\"TypeError\"}' actual=None"
+      ]
+    },
+    {
+      "case": "session-route/missing-key-failed",
+      "diffs": [
+        "missing /expected/value/v/fields/name: expected='{\"t\":\"str\",\"v\":\"TypeError\"}' actual=None"
+      ]
+    },
+    {
+      "case": "session-route/invoke-wraps-outcome-object",
+      "diffs": [
+        "tag /expected/value/v/result/v/value/t: expected='obj' actual='null'"
+      ]
+    },
+    {
+      "case": "session-route/invoke-outcome-preserves-reject",
+      "diffs": [
+        "unequal /expected/value/v/steps/v/items/0/v/code/v: expected=\"'NOT_AUTHORIZED'\" actual=\"'BUSINESS_REJECT'\"",
+        "unequal /expected/value/v/steps/v/items/0/v/message/v: expected=\"'Denied'\" actual=\"'Expected business outcome'\""
+      ]
+    },
+    {
+      "case": "session-context/depth-min-ancestor-chain",
+      "diffs": [
+        "unequal /expected/value/v/steps/v/n: expected=7 actual=11",
+        "missing /expected/value/v/steps/v/items/4/v/calls: expected='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}' actual=None",
+        "missing /expected/value/v/steps/v/items/4/v/maxDescendantDepth: expected='{\"t\":\"num\",\"v\":\"4008000000000000\"}' actual=None",
+        "unequal /expected/value/v/steps/v/items/4/v/op/v: expected=\"'remaining'\" actual=\"'child'\"",
+        "extra /expected/value/v/steps/v/items/4/v/status: expected=None actual='{\"t\":\"str\",\"v\":\"COMPLETE\"}'",
+        "missing /expected/value/v/steps/v/items/4/v/steps: expected='{\"t\":\"num\",\"v\":\"4010000000000000\"}' actual=None",
+        "extra /expected/value/v/steps/v/items/4/v/value: expected=None actual='{\"t\":\"str\",\"v\":\"ancestor\"}'",
+        "missing /expected/value/v/steps/v/items/5/v/calls: expected='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}' actual=None",
+        "missing /expected/value/v/steps/v/items/5/v/maxDescendantDepth: expected='{\"t\":\"num\",\"v\":\"3ff0000000000000\"}' actual=None",
+        "unequal /expected/value/v/steps/v/items/5/v/op/v: expected=\"'remaining'\" actual=\"'child'\"",
+        "extra /expected/value/v/steps/v/items/5/v/status: expected=None actual='{\"t\":\"str\",\"v\":\"COMPLETE\"}'",
+        "missing /expected/value/v/steps/v/items/5/v/steps: expected='{\"t\":\"num\",\"v\":\"4008000000000000\"}' actual=None",
+        "extra /expected/value/v/steps/v/items/5/v/value: expected=None actual='{\"t\":\"str\",\"v\":\"outer\"}'",
+        "unequal /expected/value/v/steps/v/items/6/v/maxDescendantDepth/v: expected=\"'4010000000000000'\" actual=\"'4008000000000000'\"",
+        "unequal /expected/value/v/steps/v/items/6/v/steps/v: expected=\"'4008000000000000'\" actual=\"'4010000000000000'\"",
+        "extra /expected/value/v/steps/v/items/7: expected=None actual='{\"t\":\"obj\",\"v\":[[\"op\",{\"t\":\"str\",\"v\":\"remaining\"}],[\"calls\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"steps\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"maxDescendantDep\u2026'",
+        "extra /expected/value/v/steps/v/items/8: expected=None actual='{\"t\":\"obj\",\"v\":[[\"op\",{\"t\":\"str\",\"v\":\"child\"}],[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"str\",\"v\":\"local\"}]]}'",
+        "extra /expected/value/v/steps/v/items/9: expected=None actual='{\"t\":\"obj\",\"v\":[[\"op\",{\"t\":\"str\",\"v\":\"child\"}],[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"str\",\"v\":\"wide\"}]]}'",
+        "extra /expected/value/v/steps/v/items/10: expected=None actual='{\"t\":\"obj\",\"v\":[[\"op\",{\"t\":\"str\",\"v\":\"remaining\"}],[\"calls\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"steps\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"maxDescendantDep\u2026'"
+      ]
+    },
+    {
+      "case": "session-context/limits-shrink-after-construct-ignored",
+      "diffs": [
+        "unequal /expected/value/v/steps/v/n: expected=1 actual=2",
+        "unequal /expected/value/v/steps/v/items/0/v/op/v: expected=\"'child'\" actual=\"'invoke'\"",
+        "tag /expected/value/v/steps/v/items/0/v/value/t: expected='str' actual='num'",
+        "extra /expected/value/v/steps/v/items/1: expected=None actual='{\"t\":\"obj\",\"v\":[[\"op\",{\"t\":\"str\",\"v\":\"child\"}],[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"str\",\"v\":\"child\"}]]}'"
+      ]
+    },
+    {
+      "case": "session-context/retained-child-closed-all-methods-denied",
+      "diffs": [
+        "extra /expected/value/v/post/v/items/5/v/code: expected=None actual='{\"t\":\"str\",\"v\":\"WORKFLOW_SCOPE_CLOSED\"}'",
+        "extra /expected/value/v/post/v/items/5/v/message: expected=None actual='{\"t\":\"str\",\"v\":\"Workflow could not complete\"}'",
+        "unequal /expected/value/v/post/v/items/5/v/status/v: expected=\"'COMPLETE'\" actual=\"'FAILED'\"",
+        "missing /expected/value/v/post/v/items/5/v/value: expected='{\"t\":\"num\",\"v\":\"4014000000000000\"}' actual=None"
+      ]
+    },
+    {
+      "case": "session-resource/parent-child-compete-last-local-budget",
+      "diffs": [
+        "extra /expected/value/v/steps/v/items/1/v/code: expected=None actual='{\"t\":\"str\",\"v\":\"WORKFLOW_LOCAL_WORK_BUDGET\"}'",
+        "extra /expected/value/v/steps/v/items/1/v/message: expected=None actual='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}'",
+        "unequal /expected/value/v/steps/v/items/1/v/op/v: expected=\"'borrow-workflow-scope'\" actual=\"'node'\"",
+        "unequal /expected/value/v/steps/v/items/1/v/status/v: expected=\"'COMPLETE'\" actual=\"'FAILED'\"",
+        "missing /expected/value/v/steps/v/items/1/v/value: expected='{\"t\":\"num\",\"v\":\"0000000000000000\"}' actual=None",
+        "missing /expected/value/v/steps/v/items/2/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_LOCAL_WORK_BUDGET\"}' actual=None",
+        "missing /expected/value/v/steps/v/items/2/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/steps/v/items/2/v/op/v: expected=\"'node'\" actual=\"'borrow-workflow-scope'\"",
+        "unequal /expected/value/v/steps/v/items/2/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/steps/v/items/2/v/value: expected=None actual='{\"t\":\"num\",\"v\":\"0000000000000000\"}'",
+        "unequal /expected/value/v/steps/v/items/3/v/op/v: expected=\"'borrow-workflow-scope'\" actual=\"'node'\"",
+        "unequal /expected/value/v/steps/v/items/3/v/value/v: expected=\"'0000000000000000'\" actual=\"'4008000000000000'\"",
+        "unequal /expected/value/v/steps/v/items/4/v/op/v: expected=\"'node'\" actual=\"'borrow-workflow-scope'\"",
+        "unequal /expected/value/v/steps/v/items/6/v/steps/v: expected=\"'4008000000000000'\" actual=\"'4000000000000000'\"",
+        "unequal /expected/value/v/views/v/items/0/v/remaining/v/events/v: expected=\"'4056800000000000'\" actual=\"'4055c00000000000'\"",
+        "unequal /expected/value/v/views/v/items/0/v/remaining/v/steps/v: expected=\"'4010000000000000'\" actual=\"'4008000000000000'\"",
+        "unequal /expected/value/v/views/v/items/0/v/remaining/v/work/v: expected=\"'413979f500000000'\" actual=\"'4137f6ed00000000'\"",
+        "unequal /expected/value/v/views/v/items/1/v/remaining/v/events/v: expected=\"'4056800000000000'\" actual=\"'4055c00000000000'\"",
+        "unequal /expected/value/v/views/v/items/1/v/remaining/v/steps/v: expected=\"'4010000000000000'\" actual=\"'4008000000000000'\"",
+        "unequal /expected/value/v/views/v/items/1/v/remaining/v/work/v: expected=\"'413979f500000000'\" actual=\"'4137f6ed00000000'\""
+      ]
+    },
+    {
+      "case": "session-resource/already-run-twice",
+      "diffs": [
+        "unequal /expected/value/v/post/v/items/0/v/message/v: expected=\"'Managed workflow did not complete'\" actual=\"'Workflow could not complete'\"",
+        "unequal /expected/value/v/post/v/items/1/v/message/v: expected=\"'Managed workflow did not complete'\" actual=\"'Workflow could not complete'\""
+      ]
+    },
+    {
+      "case": "session-node/success-minimal-projection",
+      "diffs": [
+        "unequal /expected/value/v/dispositions/v/items/0/v/reason/v: expected=\"'WORKFLOW_NODE_OBSERVATION'\" actual=\"'WORKFLOW_NODE_CANDIDATE'\"",
+        "unequal /expected/value/v/flow/v/records/v/n: expected=7 actual=0",
+        "missing /expected/value/v/flow/v/records/v/items/0: expected='{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"scope\"}],[\"phase\",{\"t\":\"str\",\"v\":\"open\"}],[\"seq\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"factRevision\",{\"t\":\"num\",\"v\":\"00\u2026' actual=None",
+        "missing /expected/value/v/flow/v/records/v/items/1: expected='{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"node\"}],[\"phase\",{\"t\":\"str\",\"v\":\"enter\"}],[\"seq\",{\"t\":\"num\",\"v\":\"4000000000000000\"}],[\"factRevision\",{\"t\":\"num\",\"v\":\"00\u2026' actual=None",
+        "missing /expected/value/v/flow/v/records/v/items/2: expected='{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"node\"}],[\"phase\",{\"t\":\"str\",\"v\":\"actual\"}],[\"seq\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"factRevision\",{\"t\":\"num\",\"v\":\"0\u2026' actual=None",
+        "missing /expected/value/v/flow/v/records/v/items/3: expected='{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"node\"}],[\"phase\",{\"t\":\"str\",\"v\":\"candidate\"}],[\"seq\",{\"t\":\"num\",\"v\":\"4010000000000000\"}],[\"factRevision\",{\"t\":\"num\",\"v\"\u2026' actual=None",
+        "missing /expected/value/v/flow/v/records/v/items/4: expected='{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"node\"}],[\"phase\",{\"t\":\"str\",\"v\":\"disposition\"}],[\"seq\",{\"t\":\"num\",\"v\":\"4014000000000000\"}],[\"factRevision\",{\"t\":\"num\",\"\u2026' actual=None",
+        "missing /expected/value/v/flow/v/records/v/items/5: expected='{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"scope\"}],[\"phase\",{\"t\":\"str\",\"v\":\"candidate\"}],[\"seq\",{\"t\":\"num\",\"v\":\"4018000000000000\"}],[\"factRevision\",{\"t\":\"num\",\"v\u2026' actual=None",
+        "missing /expected/value/v/flow/v/records/v/items/6: expected='{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"scope\"}],[\"phase\",{\"t\":\"str\",\"v\":\"closed\"}],[\"seq\",{\"t\":\"num\",\"v\":\"401c000000000000\"}],[\"factRevision\",{\"t\":\"num\",\"v\":\"\u2026' actual=None",
+        "unequal /expected/value/v/flow/v/status/v: expected=\"'complete'\" actual=\"'disabled'\"",
+        "unequal /expected/value/v/steps/v/items/0/v/value/v: expected=\"'4000000000000000'\" actual=\"'3ff0000000000000'\""
+      ]
+    },
+    {
+      "case": "session-node/before-reject-preserves-outcome",
+      "diffs": [
+        "tag /expected/value/v/dispositions/v/items/1/v/outcomeCode/t: expected='str' actual='null'",
+        "unequal /expected/value/v/dispositions/v/items/1/v/outcomeStatus/v: expected=\"'REJECT'\" actual=\"'COMPLETE'\"",
+        "unequal /expected/value/v/dispositions/v/items/1/v/reason/v: expected=\"'WORKFLOW_NOT_ACCEPTED'\" actual=\"'WORKFLOW_ACCEPTED'\"",
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"PRE_DENIED\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Before refused\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'REJECT'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/run-throws-exception-actual",
+      "diffs": [
+        "tag /expected/value/v/dispositions/v/items/1/v/outcomeCode/t: expected='str' actual='null'",
+        "unequal /expected/value/v/dispositions/v/items/1/v/outcomeStatus/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "unequal /expected/value/v/dispositions/v/items/1/v/reason/v: expected=\"'WORKFLOW_NOT_ACCEPTED'\" actual=\"'WORKFLOW_ACCEPTED'\"",
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_EXECUTION_FAILED\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/run-returns-reject-preserved",
+      "diffs": [
+        "tag /expected/value/v/dispositions/v/items/1/v/outcomeCode/t: expected='str' actual='null'",
+        "unequal /expected/value/v/dispositions/v/items/1/v/outcomeStatus/v: expected=\"'REJECT'\" actual=\"'COMPLETE'\"",
+        "unequal /expected/value/v/dispositions/v/items/1/v/reason/v: expected=\"'WORKFLOW_NOT_ACCEPTED'\" actual=\"'WORKFLOW_ACCEPTED'\"",
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"BUSINESS_REJECT\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Expected business outcome\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'REJECT'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/after-throws-post-failed",
+      "diffs": [
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_POST_FAILED\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/cleanup-throws-cleanup-failed",
+      "diffs": [
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_CLEANUP_FAILED\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/project-throw-invalid-projection",
+      "diffs": [
+        "tag /expected/value/v/dispositions/v/items/1/v/outcomeCode/t: expected='str' actual='null'",
+        "unequal /expected/value/v/dispositions/v/items/1/v/outcomeStatus/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "unequal /expected/value/v/dispositions/v/items/1/v/reason/v: expected=\"'WORKFLOW_NOT_ACCEPTED'\" actual=\"'WORKFLOW_ACCEPTED'\"",
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_PROJECT_INVALID\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/project-effect-unknown-rejected",
+      "diffs": [
+        "tag /expected/value/v/dispositions/v/items/1/v/outcomeCode/t: expected='str' actual='null'",
+        "unequal /expected/value/v/dispositions/v/items/1/v/outcomeStatus/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "unequal /expected/value/v/dispositions/v/items/1/v/reason/v: expected=\"'WORKFLOW_NOT_ACCEPTED'\" actual=\"'WORKFLOW_ACCEPTED'\"",
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_EFFECT_UNKNOWN\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/project-async-guard-rejected",
+      "diffs": [
+        "tag /expected/value/v/dispositions/v/items/1/v/outcomeCode/t: expected='str' actual='null'",
+        "unequal /expected/value/v/dispositions/v/items/1/v/outcomeStatus/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "unequal /expected/value/v/dispositions/v/items/1/v/reason/v: expected=\"'WORKFLOW_NOT_ACCEPTED'\" actual=\"'WORKFLOW_ACCEPTED'\"",
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_PROJECT_INVALID\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/project-invalid-effect-rejected",
+      "diffs": [
+        "tag /expected/value/v/dispositions/v/items/1/v/outcomeCode/t: expected='str' actual='null'",
+        "unequal /expected/value/v/dispositions/v/items/1/v/outcomeStatus/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "unequal /expected/value/v/dispositions/v/items/1/v/reason/v: expected=\"'WORKFLOW_NOT_ACCEPTED'\" actual=\"'WORKFLOW_ACCEPTED'\"",
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_PROJECT_INVALID\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/project-oversize-detail-rejected",
+      "diffs": [
+        "tag /expected/value/v/dispositions/v/items/1/v/outcomeCode/t: expected='str' actual='null'",
+        "unequal /expected/value/v/dispositions/v/items/1/v/outcomeStatus/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "unequal /expected/value/v/dispositions/v/items/1/v/reason/v: expected=\"'WORKFLOW_NOT_ACCEPTED'\" actual=\"'WORKFLOW_ACCEPTED'\"",
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_PROJECT_INVALID\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/context-oversize-rejected-before-callbacks",
+      "diffs": [
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_NODE_INVALID\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/knowledge-non-complete-preserved",
+      "diffs": [
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"KNOWLEDGE_REJECT\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Knowledge refused\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'REJECT'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/knowledge-unresolved-requirement",
+      "diffs": [
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_KNOWLEDGE\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'",
+        "unequal /expected/value/v/steps/v/items/0/v/code/v: expected=\"'WORKFLOW_KNOWLEDGE'\" actual=\"'WORKFLOW_NODE_INVALID'\""
+      ]
+    },
+    {
+      "case": "session-node/required-knowledge-without-knowledge-fn",
+      "diffs": [
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_NODE_INVALID\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/id-empty-invalid",
+      "diffs": [
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_NODE_INVALID\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/goal-oversize-invalid",
+      "diffs": [
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_NODE_INVALID\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/run-stale-after-fact-bump",
+      "diffs": [
+        "unequal /expected/value/v/dispositions/v/items/1/v/factRevision/v: expected=\"'0000000000000000'\" actual=\"'3ff0000000000000'\""
+      ]
+    },
+    {
+      "case": "session-node/after-terminal-read-denied",
+      "diffs": [
+        "tag /expected/value/v/dispositions/v/items/1/v/outcomeCode/t: expected='str' actual='null'",
+        "unequal /expected/value/v/dispositions/v/items/1/v/outcomeStatus/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "unequal /expected/value/v/dispositions/v/items/1/v/reason/v: expected=\"'WORKFLOW_NOT_ACCEPTED'\" actual=\"'WORKFLOW_ACCEPTED'\"",
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_TERMINAL_READ_DENIED\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'"
+      ]
+    },
+    {
+      "case": "session-node/model-decision-ok-and-invalid-action",
+      "diffs": [
+        "unequal /expected/value/v/flow/v/records/v/n: expected=4 actual=0",
+        "missing /expected/value/v/flow/v/records/v/items/0: expected='{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"scope\"}],[\"phase\",{\"t\":\"str\",\"v\":\"open\"}],[\"seq\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}],[\"factRevision\",{\"t\":\"num\",\"v\":\"00\u2026' actual=None",
+        "missing /expected/value/v/flow/v/records/v/items/1: expected='{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"model\"}],[\"phase\",{\"t\":\"str\",\"v\":\"not-needed\"}],[\"seq\",{\"t\":\"num\",\"v\":\"4000000000000000\"}],[\"factRevision\",{\"t\":\"num\",\"\u2026' actual=None",
+        "missing /expected/value/v/flow/v/records/v/items/2: expected='{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"scope\"}],[\"phase\",{\"t\":\"str\",\"v\":\"candidate\"}],[\"seq\",{\"t\":\"num\",\"v\":\"4008000000000000\"}],[\"factRevision\",{\"t\":\"num\",\"v\u2026' actual=None",
+        "missing /expected/value/v/flow/v/records/v/items/3: expected='{\"t\":\"obj\",\"v\":[[\"kind\",{\"t\":\"str\",\"v\":\"scope\"}],[\"phase\",{\"t\":\"str\",\"v\":\"closed\"}],[\"seq\",{\"t\":\"num\",\"v\":\"4010000000000000\"}],[\"factRevision\",{\"t\":\"num\",\"v\":\"\u2026' actual=None",
+        "unequal /expected/value/v/flow/v/status/v: expected=\"'complete'\" actual=\"'disabled'\""
+      ]
+    },
+    {
+      "case": "session-node/record-decision-captures-seq",
+      "diffs": [
+        "tag /expected/value/v/flow/v/records/v/items/2/v/metadata/v/candidateSeq/t: expected='num' actual='null'"
+      ]
+    },
+    {
+      "case": "session-node/concurrent-nodes-distinct-progress",
+      "diffs": [
+        "unequal /expected/value/v/steps/v/items/0/v/results/v/items/0/v/value/v: expected=\"'4000000000000000'\" actual=\"'3ff0000000000000'\"",
+        "unequal /expected/value/v/steps/v/items/0/v/results/v/items/1/v/value/v: expected=\"'4010000000000000'\" actual=\"'4000000000000000'\"",
+        "unequal /expected/value/v/views/v/items/0/v/remaining/v/events/v: expected=\"'4056000000000000'\" actual=\"'4056400000000000'\""
+      ]
+    },
+    {
+      "case": "session-runtime/evidence-optional-emit-throws",
+      "diffs": [
+        "missing /expected/value/v/result/v/code: expected='{\"t\":\"str\",\"v\":\"WORKFLOW_ROOT_ADMISSION\"}' actual=None",
+        "missing /expected/value/v/result/v/message: expected='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}' actual=None",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'FAILED'\" actual=\"'COMPLETE'\"",
+        "extra /expected/value/v/result/v/value: expected=None actual='{\"t\":\"null\",\"v\":null}'",
+        "unequal /expected/value/v/steps/v/n: expected=0 actual=1",
+        "extra /expected/value/v/steps/v/items/0: expected=None actual='{\"t\":\"obj\",\"v\":[[\"op\",{\"t\":\"str\",\"v\":\"invoke\"}],[\"status\",{\"t\":\"str\",\"v\":\"COMPLETE\"}],[\"value\",{\"t\":\"num\",\"v\":\"3ff0000000000000\"}]]}'"
+      ]
+    },
+    {
+      "case": "session-runtime/execution-flow-complete-root",
+      "diffs": [
+        "tag /expected/value/v/flow/v/records/v/items/1/v/metadata/v/candidateSeq/t: expected='num' actual='null'"
+      ]
+    },
+    {
+      "case": "session-runtime/execution-flow-overflow-incomplete",
+      "diffs": [
+        "tag /expected/value/v/flow/v/records/v/items/1/v/metadata/v/candidateSeq/t: expected='num' actual='null'"
+      ]
+    },
+    {
+      "case": "session-runtime/invoke-currentness-lost-midflow",
+      "diffs": [
+        "extra /expected/value/v/result/v/code: expected=None actual='{\"t\":\"str\",\"v\":\"WORKFLOW_CURRENTNESS\"}'",
+        "extra /expected/value/v/result/v/message: expected=None actual='{\"t\":\"str\",\"v\":\"Managed workflow did not complete\"}'",
+        "unequal /expected/value/v/result/v/status/v: expected=\"'COMPLETE'\" actual=\"'FAILED'\"",
+        "missing /expected/value/v/result/v/value: expected='{\"t\":\"null\",\"v\":null}' actual=None"
+      ]
+    },
+    {
+      "case": "session-runtime/completion-observe-terminal-read-ok",
+      "diffs": [
+        "tag /expected/value/v/result/v/value/t: expected='str' actual='null'"
+      ]
+    }
+  ]
+}
