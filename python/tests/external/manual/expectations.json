@@ -78,7 +78,7 @@
   "effects": []
  },
  "external-endpoint/ctor/identity-absent": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:32-33,50-51 absent identity is undefined; undefined.contract -> TypeError (V8 message).",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:32-33,50-51 absent identity is undefined; undefined.contract -> TypeError (V8 message). CORRECTION: originally derived the V8 message as reading from null; validIdentity(undefined) actually reads .contract of undefined, so the message says 'undefined' (source basis unchanged: standard-external-workflow.ts:32-33,50-51).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -106,7 +106,7 @@
         "message",
         {
          "t": "str",
-         "v": "Cannot read properties of null (reading 'contract')"
+         "v": "Cannot read properties of undefined (reading 'contract')"
         }
        ]
       ]
@@ -780,7 +780,7 @@
   "effects": []
  },
  "external-endpoint/deny/authorize-false": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:57 !authorize(q): false is falsy -> WORKFLOW_REQUEST_DENIED after authorize was consulted once.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:57 !authorize(q): false is falsy -> WORKFLOW_REQUEST_DENIED after authorize was consulted once. CORRECTION: originally recorded empty effects; the authorize() call happens before the falsy check (short-circuit evaluation evaluates authorize(q) first), so the effect counter shows authorize=1 (standard-external-workflow.ts:57).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -816,10 +816,15 @@
     ]
    ]
   },
-  "effects": []
+  "effects": [
+   [
+    "authorize",
+    1
+   ]
+  ]
  },
  "external-endpoint/deny/authorize-zero": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:57 !authorize(q): 0 is falsy -> WORKFLOW_REQUEST_DENIED. TS accepts any falsy return, not just false (asymmetry with invoke's strict current()).",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:57 !authorize(q): 0 is falsy -> WORKFLOW_REQUEST_DENIED. TS accepts any falsy return, not just false (asymmetry with invoke's strict current()). CORRECTION: originally recorded empty effects; the authorize() call happens before the falsy check (short-circuit evaluation evaluates authorize(q) first), so the effect counter shows authorize=1 (standard-external-workflow.ts:57).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -855,7 +860,12 @@
     ]
    ]
   },
-  "effects": []
+  "effects": [
+   [
+    "authorize",
+    1
+   ]
+  ]
  },
  "external-endpoint/allow/correlation-exact-1024": {
   "note": "packages/domain-harness/src/standard-external-workflow.ts:32,57-64 id() upper bound is inclusive (<=1024); request accepted, reply echoes the 1024-char correlation, child ids are fresh UUIDs (pinned as <uuid4>).",
@@ -2931,7 +2941,7 @@
   ]
  },
  "external-endpoint/child/limits-maxcalls-negative": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:59-63 native-workflow-composition.ts run() validates limits before creating the root; maxCalls=-1 -> failure(WORKFLOW_INVALID_LIMIT) with childRun still '' -> WORKFLOW_CHILD_OUTCOME.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:59-63 native-workflow-composition.ts run() validates limits before creating the root; maxCalls=-1 -> failure(WORKFLOW_INVALID_LIMIT) with childRun still '' -> WORKFLOW_CHILD_OUTCOME. CORRECTION: originally derived handle=1; the session refuses before creating the root, so the business handle is never invoked and only authorize=1 is counted (standard-external-workflow.ts:57,59-63; native-workflow-composition.ts run() limit/budget checks precede root creation).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -2970,16 +2980,12 @@
   "effects": [
    [
     "authorize",
-    1
-   ],
-   [
-    "handle",
     1
    ]
   ]
  },
  "external-endpoint/child/limits-maxsteps-zero": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:59-63 native-workflow-composition.ts run() reserves (0 calls, 1 step) before the root; maxSteps=0 -> refusal -> childRun '' -> WORKFLOW_CHILD_OUTCOME.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:59-63 native-workflow-composition.ts run() reserves (0 calls, 1 step) before the root; maxSteps=0 -> refusal -> childRun '' -> WORKFLOW_CHILD_OUTCOME. CORRECTION: originally derived handle=1; the session refuses before creating the root, so the business handle is never invoked and only authorize=1 is counted (standard-external-workflow.ts:57,59-63; native-workflow-composition.ts run() limit/budget checks precede root creation).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -3018,16 +3024,12 @@
   "effects": [
    [
     "authorize",
-    1
-   ],
-   [
-    "handle",
     1
    ]
   ]
  },
  "external-endpoint/child/limits-maxdepth-string": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:59-63 native-workflow-composition.ts run(): maxDepth='four' fails the safe-integer limit check -> childRun '' -> WORKFLOW_CHILD_OUTCOME.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:59-63 native-workflow-composition.ts run(): maxDepth='four' fails the safe-integer limit check -> childRun '' -> WORKFLOW_CHILD_OUTCOME. CORRECTION: originally derived handle=1; the session refuses before creating the root, so the business handle is never invoked and only authorize=1 is counted (standard-external-workflow.ts:57,59-63; native-workflow-composition.ts run() limit/budget checks precede root creation).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -3066,10 +3068,6 @@
   "effects": [
    [
     "authorize",
-    1
-   ],
-   [
-    "handle",
     1
    ]
   ]
@@ -7353,7 +7351,7 @@
   ]
  },
  "external-run/reply/contract-mismatch": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -7417,7 +7415,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -7426,7 +7424,7 @@
   ]
  },
  "external-run/reply/revision-mismatch": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -7490,7 +7488,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -7499,7 +7497,7 @@
   ]
  },
  "external-run/reply/packagepin-mismatch": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -7563,7 +7561,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -7572,7 +7570,7 @@
   ]
  },
  "external-run/reply/correlation-mismatch": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -7636,7 +7634,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -7645,7 +7643,7 @@
   ]
  },
  "external-run/reply/parentrun-mismatch": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -7709,7 +7707,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -7718,7 +7716,7 @@
   ]
  },
  "external-run/reply/parentscope-mismatch": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -7782,7 +7780,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -7791,7 +7789,7 @@
   ]
  },
  "external-run/reply/childrun-empty": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -7855,7 +7853,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -7864,7 +7862,7 @@
   ]
  },
  "external-run/reply/childrun-too-long": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -7928,7 +7926,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -7937,7 +7935,7 @@
   ]
  },
  "external-run/reply/childrun-number": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -8001,7 +7999,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -8010,7 +8008,7 @@
   ]
  },
  "external-run/reply/childscope-empty": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -8074,7 +8072,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -8083,7 +8081,7 @@
   ]
  },
  "external-run/reply/childrun-equals-parentrun": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -8147,7 +8145,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -8156,7 +8154,7 @@
   ]
  },
  "external-run/reply/childscope-equals-parentscope": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -8220,7 +8218,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -8321,7 +8319,7 @@
   ]
  },
  "external-run/reply/outcome-missing": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -8385,7 +8383,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -8394,7 +8392,7 @@
   ]
  },
  "external-run/reply/outcome-bogus-status": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -8458,7 +8456,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -8467,7 +8465,7 @@
   ]
  },
  "external-run/reply/outcome-reject-no-reason": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -8531,7 +8529,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -8540,7 +8538,7 @@
   ]
  },
  "external-run/reply/outcome-reject-empty-code": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -8604,7 +8602,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -8613,7 +8611,7 @@
   ]
  },
  "external-run/reply/outcome-complete-no-value": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -8677,7 +8675,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -8759,7 +8757,7 @@
   ]
  },
  "external-run/reply/not-object-string": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -8823,7 +8821,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -8832,7 +8830,7 @@
   ]
  },
  "external-run/reply/not-object-array": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -8896,7 +8894,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -8905,7 +8903,7 @@
   ]
  },
  "external-run/reply/not-object-null": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -8969,7 +8967,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -8978,7 +8976,7 @@
   ]
  },
  "external-run/reply/not-object-number": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 reply validation (identity match, correlation/parentRun/parentScope equality, childRun/childScope 1..1024 strings, childRun!=parentRun, childScope!=parentScope, validOutcome) -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN; current() ran twice, transport once, verify never. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -9042,7 +9040,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -10999,7 +10997,7 @@
   ]
  },
  "external-run/http/malformed-reply": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 childRun '' fails id() -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN after exactly one HTTP request.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:84 childRun '' fails id() -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN after exactly one HTTP request. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -11063,7 +11061,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -11684,7 +11682,7 @@
   ]
  },
  "external-boundary/input/nested-depth-32-ok": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:36,82,88 packages/domain-harness/src/model-json.ts:74 the depth limit is >32; 31 wrappers put the innermost value at depth 32, which is accepted and echoed.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:36,82,88 packages/domain-harness/src/model-json.ts:74 the depth limit is >32; 31 wrappers put the innermost value at depth 32, which is accepted and echoed. CORRECTION: originally derived with input nested 31 wrappers expecting COMPLETE; that input is legal for json(input) (innermost value at depth 32) but the $input echo re-nests it inside the reply, putting the innermost value at reply-snapshot depth 34 > 32, so MODEL_STRUCTURE_LIMIT surfaces as UNKNOWN/WORKFLOW_TRANSPORT_UNPROVEN. Depth 29 wrappers place the echoed innermost value at reply depth 32, which is accepted; see the sibling case input/nested-legal-input-fails-echo-reply for the failing boundary.",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -11873,26 +11871,10 @@
                                                                                                     "t": "obj",
                                                                                                     "v": [
                                                                                                      [
-                                                                                                      "n",
+                                                                                                      "end",
                                                                                                       {
-                                                                                                       "t": "obj",
-                                                                                                       "v": [
-                                                                                                        [
-                                                                                                         "n",
-                                                                                                         {
-                                                                                                          "t": "obj",
-                                                                                                          "v": [
-                                                                                                           [
-                                                                                                            "end",
-                                                                                                            {
-                                                                                                             "t": "num",
-                                                                                                             "v": "3ff0000000000000"
-                                                                                                            }
-                                                                                                           ]
-                                                                                                          ]
-                                                                                                         }
-                                                                                                        ]
-                                                                                                       ]
+                                                                                                       "t": "num",
+                                                                                                       "v": "3ff0000000000000"
                                                                                                       }
                                                                                                      ]
                                                                                                     ]
@@ -12247,7 +12229,7 @@
   ]
  },
  "external-boundary/reply/childrun-1025": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:32,84 id(childRun) rejects 1025 chars -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:32,84 id(childRun) rejects 1025 chars -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -12311,7 +12293,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
@@ -12393,7 +12375,7 @@
   ]
  },
  "external-boundary/outcome/reason-code-1025": {
-  "note": "packages/domain-harness/src/standard-external-workflow.ts:41,84 a 1025-char reason code is invalid -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN.",
+  "note": "packages/domain-harness/src/standard-external-workflow.ts:41,84 a 1025-char reason code is invalid -> UNKNOWN/WORKFLOW_REPLY_UNPROVEN. CORRECTION: originally derived current=2; the reply validation at standard-external-workflow.ts:84 rejects before the freshness re-check at :85, so current() runs exactly once (transport once, verify never).",
   "kind": "return",
   "value": {
    "t": "obj",
@@ -12457,7 +12439,7 @@
   "effects": [
    [
     "current",
-    2
+    1
    ],
    [
     "transport",
