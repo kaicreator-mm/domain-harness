@@ -215,16 +215,35 @@ class TypedDecisionElement:
         return utf16_length(value) <= _MAX_ID_LENGTH
 
     def __init__(self, adapter: Any) -> None:
-        limits = adapter.limits
+        limits = getattr(adapter, "limits", UNDEFINED)
         semantics = _declared_semantics(adapter)
-        # TS `adapter.scoreSemantics !== undefined && !id(adapter.scoreSemantics)`（:58）：
-        # 只有缺失豁免；显式 null（None）是已声明但非法 → 构造即抛（HYG2，Node 实测 T1）。
-        if not self._is_id(adapter.id) or not self._is_id(adapter.revision) \
+
+        def limit_value(name: str) -> Any:
+            # TS `![limits.requestBytes, limits.responseBytes, limits.timeoutMs].every(positive)`
+            # （:57）：id / revision / infer 的判定先短路，只有它们合法才触达 limits 的属性
+            # 读取；limits 缺失（undefined）/ null 时属性读取抛裸 TypeError（V8 同文案，
+            # Node 实测：`new TypedDecisionElement({id,revision,infer})` →
+            # TypeError: Cannot read properties of undefined (reading 'requestBytes')；
+            # limits: null → 同文案 null 版）。RV3-M02-OBS-1：旧实现此处抛原生 AttributeError。
+            if is_undefined(limits) or limits is None:
+                raise TypeError(
+                    "Cannot read properties of "
+                    + ("undefined" if is_undefined(limits) else "null")
+                    + " (reading '" + name + "')"
+                )
+            return limits.get(name)
+
+        # TS `!id(adapter.id)||!id(adapter.revision)||typeof adapter.infer!=='function'||…`
+        # （:57-58）逐项短路：缺 id / revision / infer 属性读出 undefined → 同一合同错误
+        # TYPED_DECISION_ADAPTER_INVALID（Node 实测 `{}` 亦然——属性读取先于 limits 解构的
+        # 属性访问）。属性存在且为 None 仍是 None（JSON null 是显式值，`_is_id(None)` 假）。
+        if not self._is_id(getattr(adapter, "id", UNDEFINED)) \
+                or not self._is_id(getattr(adapter, "revision", UNDEFINED)) \
                 or not callable(getattr(adapter, "infer", None)) \
-                or not _is_positive(limits.get("requestBytes")) \
-                or not _is_positive(limits.get("responseBytes")) \
-                or not _is_positive(limits.get("timeoutMs")) \
-                or limits.get("timeoutMs") > _MAX_TIMEOUT_MS \
+                or not _is_positive(limit_value("requestBytes")) \
+                or not _is_positive(limit_value("responseBytes")) \
+                or not _is_positive(limit_value("timeoutMs")) \
+                or limit_value("timeoutMs") > _MAX_TIMEOUT_MS \
                 or (not is_undefined(semantics) and not self._is_id(semantics)):
             raise TypedDecisionAdapterInvalidError()
         # 冻结副本（:60-61）：infer 以绑定方法保存；scoreSemantics 未声明则不携带（UNDEFINED）。

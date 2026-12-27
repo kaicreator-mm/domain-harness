@@ -51,3 +51,57 @@ def test_constructor_rejects_null_semantics_accepts_undefined_and_missing() -> N
 
     element = TypedDecisionElement(_Adapter())
     assert element._adapter.scoreSemantics is UNDEFINED
+
+
+def test_constructor_malformed_adapter_attribute_reads_match_ts() -> None:
+    """RV3-M02-OBS-1：构造期畸形适配器的属性读取按 TS 逐形态对齐（Node v22.23.3 实测）。
+
+    TS `!id(adapter.id)||!id(adapter.revision)||typeof adapter.infer!=='function'`（:57-58）
+    先短路：缺 `id` / `revision` / `infer` 属性读出 undefined → 同一合同错误
+    `TYPED_DECISION_ADAPTER_INVALID`（`new TypedDecisionElement({})` 亦然）；id/revision/
+    infer 合法而 `limits` 缺失 / null 时 `limits.requestBytes` 抛裸 TypeError（V8 同文案
+    `Cannot read properties of undefined/null (reading 'requestBytes')`）；`limits` 缺键
+    → `positive(undefined)` 假 → 同一合同错误。属性存在且为 None 仍是 None（`_is_id(None)`
+    假 → 合同错误）。旧 Python 实现在缺属性处抛原生 `AttributeError`。
+    """
+    infer = lambda projection, signal: {"kind": "abstain"}  # noqa: E731
+    limits = {"requestBytes": 16, "responseBytes": 16, "timeoutMs": 1000}
+
+    # 缺 id / revision / infer 属性（以及空对象）→ 合同错误，不是原生 AttributeError
+    for name, adapter in (
+        ("empty-object", type("A", (), {})()),
+        ("missing-id", type("A", (), {"revision": "r7", "limits": limits, "infer": infer})()),
+        ("missing-revision", type("A", (), {"id": "adapter-1", "limits": limits, "infer": infer})()),
+        ("missing-infer", type("A", (), {"id": "adapter-1", "revision": "r7", "limits": limits})()),
+    ):
+        with pytest.raises(Exception) as excinfo:
+            TypedDecisionElement(adapter)
+        assert type(excinfo.value).__name__ == "TypedDecisionAdapterInvalidError", name
+
+    # 属性存在且为 None（JSON null）→ 同一合同错误（`id(null)` 假）
+    for name in ("id", "revision"):
+        adapter = _Adapter()
+        setattr(adapter, name, None)
+        with pytest.raises(Exception) as excinfo:
+            TypedDecisionElement(adapter)
+        assert type(excinfo.value).__name__ == "TypedDecisionAdapterInvalidError", name
+
+    # id/revision/infer 合法而 limits 缺失 / null → 裸 TypeError（V8 同文案）
+    missing = type("A", (), {"id": "adapter-1", "revision": "r7", "infer": infer})()
+    with pytest.raises(TypeError) as excinfo:
+        TypedDecisionElement(missing)
+    assert str(excinfo.value) == "Cannot read properties of undefined (reading 'requestBytes')"
+
+    nulled = type("A", (), {"id": "adapter-1", "revision": "r7", "limits": None, "infer": infer})()
+    with pytest.raises(TypeError) as excinfo:
+        TypedDecisionElement(nulled)
+    assert str(excinfo.value) == "Cannot read properties of null (reading 'requestBytes')"
+
+    # limits 缺键 → 合同错误（positive(undefined) 假）
+    partial = type("A", (), {"id": "adapter-1", "revision": "r7", "limits": {"requestBytes": 16}, "infer": infer})()
+    with pytest.raises(Exception) as excinfo:
+        TypedDecisionElement(partial)
+    assert type(excinfo.value).__name__ == "TypedDecisionAdapterInvalidError"
+
+    # 合法构造不受影响
+    assert TypedDecisionElement(_Adapter())._adapter.limits.timeoutMs == 1000
