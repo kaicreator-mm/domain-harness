@@ -32,6 +32,8 @@ const TOOL_SPEC = {
   name: 'quote', description: 'actual current quote',
   inputSchema: { type: 'object', properties: { offer: { type: 'string' } }, required: ['offer'], additionalProperties: false },
 };
+const MINIMAL_SCHEMA = { type: 'object', properties: {}, required: [], additionalProperties: false };
+const EMOJI = String.fromCodePoint(0x1F680);
 const STRICT_SCHEMA = { type: 'object', properties: { lead: { type: 'integer' } }, required: ['lead'], additionalProperties: false };
 const RUN_DOUBLES = {
   ids: { name: 'fake-uuid', prefix: 'm' },
@@ -644,6 +646,22 @@ prepareCase(openaiFamily, 'user-text-non-string', {
   profile: { protocol: 'openai-chat', endpoint: 'http://127.0.0.1:9/v1/chat/completions', tokenField: 'max_completion_tokens' },
   request: { input: [{ role: 'user', text: 5 }] },
 });
+prepareCase(openaiFamily, 'tool-name-bom-only', {
+  profile: { protocol: 'openai-chat', endpoint: 'http://127.0.0.1:9/v1/chat/completions', tokenField: 'max_completion_tokens' },
+  request: { tools: [{ name: '﻿', description: 'd', inputSchema: MINIMAL_SCHEMA }] },
+});
+prepareCase(openaiFamily, 'tool-name-nel-only', {
+  profile: { protocol: 'openai-chat', endpoint: 'http://127.0.0.1:9/v1/chat/completions', tokenField: 'max_completion_tokens' },
+  request: { tools: [{ name: '', description: 'd', inputSchema: MINIMAL_SCHEMA }] },
+});
+prepareCase(openaiFamily, 'tool-name-fileseparator-only', {
+  profile: { protocol: 'openai-chat', endpoint: 'http://127.0.0.1:9/v1/chat/completions', tokenField: 'max_completion_tokens' },
+  request: { tools: [{ name: '', description: 'd', inputSchema: MINIMAL_SCHEMA }] },
+});
+prepareCase(openaiFamily, 'tool-name-emoji-utf16-bytes-over-limit', {
+  profile: { protocol: 'openai-chat', endpoint: 'http://127.0.0.1:9/v1/chat/completions', tokenField: 'max_completion_tokens' },
+  request: { tools: [{ name: EMOJI.repeat(17), description: 'd', inputSchema: MINIMAL_SCHEMA }] },
+});
 prepareCase(openaiFamily, 'tool-name-blank', {
   profile: { protocol: 'openai-chat', endpoint: 'http://127.0.0.1:9/v1/chat/completions', tokenField: 'max_completion_tokens' },
   request: { tools: [{ name: ' ', description: 'd', inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false } }] },
@@ -756,6 +774,11 @@ decodeCase(openaiFamily, 'call-id-reused-from-request', {
     inject: { 1: { wire: { role: 'assistant', content: null, tool_calls: [{ id: 'call-A', type: 'function', function: { name: 'quote', arguments: '{"offer":"A"}' } }] } } },
   },
   data: { choices: [{ message: { role: 'assistant', content: null, tool_calls: [{ id: 'call-A', type: 'function', function: { name: 'quote', arguments: '{"offer":"B"}' } }] }, finish_reason: 'tool_calls' }] },
+});
+decodeCase(openaiFamily, 'call-id-bom-only', {
+  profile: { protocol: 'openai-chat', endpoint: 'http://127.0.0.1:9/v1/chat/completions', tokenField: 'max_completion_tokens' },
+  prepared: { request: { tools: [TOOL_SPEC] } },
+  data: { choices: [{ message: { role: 'assistant', content: null, tool_calls: [{ id: '﻿', type: 'function', function: { name: 'quote', arguments: '{"offer":"A"}' } }] }, finish_reason: 'tool_calls' }] },
 });
 decodeCase(openaiFamily, 'call-blank-id', {
   profile: { protocol: 'openai-chat', endpoint: 'http://127.0.0.1:9/v1/chat/completions', tokenField: 'max_completion_tokens' },
