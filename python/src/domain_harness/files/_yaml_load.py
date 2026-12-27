@@ -252,6 +252,18 @@ def _unfold_lines(source: str) -> str:
 _TAG_CHARS = frozenset("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-#;/?:@&=+$_.!~*'()")
 _HEX_DIGITS = frozenset("0123456789ABCDEFabcdef")
 
+# ECMAScript WhiteSpace（TAB/VT/FF/SP/NBSP/ZWNBSP + Zs 类）与 LineTerminator（LF/CR/LS/PS）全集
+# （ES2024 §27.1.24；含 U+FEFF、不含 U+0085——与 Python ``str.strip()`` 缺省集合不同，须显式给出）。
+_ECMA_TRIM_CHARS = (
+    "\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
+    "\u2028\u2029\u202f\u205f\u3000\ufeff"
+)
+
+
+def _ecma_trim(value: str) -> str:
+    """``yaml/dist/doc/directives.js:63`` 的 ``line.trim()``：集合必须显式给出。"""
+    return value.strip(_ECMA_TRIM_CHARS)
+
 
 class _CoreScanner(yaml.scanner.Scanner):
     """PyYAML Scanner 子类：覆盖 plain 标量边界/展开、块标量、注释空白分隔与 core 1.2 指示符/制表符规则。"""
@@ -319,6 +331,51 @@ class _CoreScanner(yaml.scanner.Scanner):
                     self.allow_simple_key = True
             else:
                 break
+
+    def scan_directive(self):
+        """指令 token 按整行切片（JS ``lexer.js:253-271``）：source 从 ``%`` 到 dirEnd。
+
+        JS lexer 的指令行以 ``\\n`` 分行（紧邻 ``\\n`` 的 ``\\r`` 从行尾去掉，孤 ``\\r`` 在行内）；
+        '# ' 须前邻 ' '/'\\t' 才截断（``lexer.js:257-263``）、行尾 ' '/'\\t' 不进 token
+        （``:265-270``）；其余字符（U+FEFF、Zs、U+0085、U+2028/U+2029）原样留在 source，
+        名字/值的裁决交给 ``process_directives`` 的 ECMAScript trim + ``[ \\t]+`` split
+        （``directives.js:63``）。PyYAML 原生 ``scan_directive`` 的名字/值子扫描边界
+        （post-name 只认 ``'\\0 \\r\\n\\x85\\u2028\\u2029'``、post-prefix 只认 ``'\\0 \\r\\n…'``）
+        会提前拒绝 ``%YAML\\t1.2``、``%TAG …:\\u00A0`` 等 TS 可解析的形态（#1986 CTRL-OBS-7
+        探针实测），故整体替换；DirectiveToken.name 置空、value 携带整段 source。
+        """
+        start_mark = self.get_mark()
+        # 行 = 到第一个 '\n'（或 EOF）为止；'\0' 只在 EOF 由 Reader 追加（流内 '\0' 已被
+        # check_printable 拒绝），故 piece 以 '\0' 结尾即 EOF。
+        look = 256
+        piece = self.prefix(look)
+        while piece.find("\n") == -1 and not piece.endswith("\0"):
+            look *= 2
+            piece = self.prefix(look)
+        nl = piece.find("\n")
+        if nl != -1:
+            # JS getLine（lexer.js:208-209）：仅当 '\r' 紧邻 '\n' 时从行尾去掉。
+            line = piece[:nl - 1] if nl > 0 and piece[nl - 1] == "\r" else piece[:nl]
+        else:
+            line = piece[:-1] if piece.endswith("\0") else piece
+        dir_end = len(line)
+        cs = line.find("#")
+        while cs != -1:
+            if cs > 0 and line[cs - 1] in " \t":
+                dir_end = cs - 1
+                break
+            cs = line.find("#", cs + 1)
+        while dir_end > 0 and line[dir_end - 1] in " \t":
+            dir_end -= 1
+        self.forward(dir_end)
+        end_mark = self.get_mark()
+        source = line[:dir_end]
+        # token 之外的行尾残余（被 dirEnd 裁掉的 ' '/'\t'、'# ' 注释）与换行不产出 token
+        # （JS lexer.js:267-272 pushSpaces(true) / pushCount(comment) / pushNewline）。
+        self.forward(len(line) - dir_end)
+        if nl != -1:
+            self.scan_line_break()
+        return DirectiveToken("", source, start_mark, end_mark)
 
     def _line_has_block_mapping_colon(self, start_off: int) -> bool:
         line_chars: list[str] = []
@@ -582,8 +639,10 @@ class _CoreParser(yaml.parser.Parser):
         yaml_version = None
         while self.check_token(DirectiveToken):
             token = self.get_token()
-            raw = self.buffer[token.start_mark.index : token.end_mark.index]
-            line = raw.strip()
+            # ``directives.js:63``：``line.trim().split(/[ \t]+/)`` —— trim 用 ECMAScript
+            # 空白集合（含 U+FEFF、不含 U+0085），不是 Python ``str.strip()`` 缺省集合；
+            # token.value 由 ``_CoreScanner.scan_directive`` 按 JS lexer 的整行切片给出。
+            line = _ecma_trim(token.value)
             parts = re.split(r"[ \t]+", line)
             name = parts[0]
             rest = parts[1:]
