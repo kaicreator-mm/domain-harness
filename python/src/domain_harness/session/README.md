@@ -20,20 +20,21 @@
 python -m pytest -q python/tests/session/
 ```
 
-实测（3.13.12，Windows）：`python/tests/session/` 478 passed、0 警告、约 5s；
-`python/validation/oracle/` 238 passed；整树一次收集 5893 passed、0 警告（HYG2 基线
-d533e031 的 5830 + 本轮净增 63）。
+实测（3.13.12，Windows，HYG2-A 轮 + version/python-v0.1.0@1f96e237 合并后）：
+`python/tests/session/` 492 passed、0 警告、约 5s；`python/validation/oracle/` 238 passed；
+整树一次收集 6215 passed、0 警告。
 
 ## TS 参照与手工期望交叉核对
 
-- 参照：`python/tests/session/reference/ts-record-a|b.jsonl`（188 条 = 首轮 160 + 第二轮 16 +
-  RV2-W02-6 轮 4 + HYG2 轮 8，a/b 逐字节相同，sha256
-  `8eae316d313d5f371cee56dda5fb4710cbb18c54aa58a0224231fa7387897b33`；族直方图 route 19 /
-  recognition 22 / context 40 / resource 14 / node 36 / runtime 45 / model 12）。HYG2 轮按
+- 参照：`python/tests/session/reference/ts-record-a|b.jsonl`（190 条 = 首轮 160 + 第二轮 16 +
+  RV2-W02-6 轮 4 + HYG2 轮 8 + HYG2-A1 轮 2，a/b 逐字节相同，sha256
+  `8191aec1abb5b0c1a9deb1cb42c8b5f4de820e9436e3ecba6f51b085b4fc56e7`；族直方图 route 19 /
+  recognition 22 / context 40 / resource 14 / node 36 / runtime 47 / model 12）。HYG2 轮按
   两步协议：A `ffd7c471`（8 条 control null 形态用例 + 初版手工期望，先于录制、不动
   `reference/`）→ B `dd6e879e`（两个独立 Node v22.23.3 进程各录一次，`manual_mismatch`
-  即为空）；前 180 条与上一轮记录按 id 逐字节相同、相对顺序不变（比对脚本核实），新 8 条
-  以整块追加在 session-runtime 族尾。
+  即为空）；HYG2-A1 轮同法：A `67bf434a`（2 条 maxWallMs 用例 + 初版期望）→ B `6d32f20b`
+  （重录 190 条，`manual_mismatch` 为空）。每一轮的前置记录都按 id 逐字节相同、相对顺序
+  不变（比对脚本核实），新条目整块追加在 session-runtime 族尾。
   第二轮（R2 协议，按协议顺序重排后的正式历史）：A′ `d2a0cff7`（16 条新用例含 model 限额
   修复 + 初版手工期望，先于任何录制）→ B″ `1efe4f49`（首录 a/b，`manual_mismatch` 如实列出
   **3 条**：2 条 id/receipt 的 result 槽位笔误 + overrun 的 fx 计数）→ C′ `60e91751`（只改
@@ -89,9 +90,14 @@ d533e031 的 5830 + 本轮净增 63）。
   把 null 归一为 `{}`（键仍在）→ `valid_managed_control` 拒绝 → composition 捕获为
   `WORKFLOW_INVALID_LIMIT`；账本 truthy 原始值 `model` 的 `'maxReservedTokens' in model`
   在同位抛 V8 同文案 `TypeError`；`charge.reservedTokens: null` 是「已提供的保留额」→
-  `WORKFLOW_INVALID_LIMIT`。TS 声明为 void 的宿主回调不受此条影响（Controller 裁定：
-  回调返回 `None` 即 void）。参照：`session-runtime/hyg2-*` 8 条 + 语义测试
-  `test_hyg2_null_shapes.py`。
+  `WORKFLOW_INVALID_LIMIT`；`limits.maxWallMs: null` 是已提供的非法限额 → 时钟构造抛
+  `Invalid workflow clock limit`（resource-control.ts:293-294 只豁免 undefined，时钟参数
+  缺席哨兵为 `UNDEFINED`），不得静默当作无 wall（HYG2-A1）。直构 `ManagedRuntime` 的
+  `control.limits` / `l.maxActiveMs` / `l.maxSettlementMs` 缺键与 null 经 `js_prop` 抛 V8
+  同文案 `TypeError` / `Invalid workflow clock limit`（runtime.ts:283-285，HYG2-A2）；
+  `reserve_scope` 的 `region.knowledge` 缺键/为 null 同口径（runtime.ts:549-551，
+  HYG2-A3）。TS 声明为 void 的宿主回调不受此条影响（Controller 裁定：回调返回 `None` 即
+  void）。参照：`session-runtime/hyg2-*` 10 条 + 语义测试 `test_hyg2_null_shapes.py`。
 - 根 charge（`managed_root_charge`，runtime:159-165）：`work = 4 + 3*EVENT_SCAN_WORK +
   finalCalls + kScan(maxItems) + (8+reads)*fScan(maxItems) + floor(maxEvents/4)`；
   `EVENT_SCAN_WORK = 33024`。最小根（maxItems 0/maxEvents 100/无 observer/无 reads）work = 99111。
@@ -236,14 +242,14 @@ d533e031 的 5830 + 本轮净增 63）。
 
 ## 实测数字
 
-- `python -m pytest -q python/tests/session/` → **478 passed**（含 188 条参照重放），0 警告
-  （HYG2 基线 435 + 参照重放 8 + 语义测试 `test_hyg2_null_shapes.py` 35）。
+- `python -m pytest -q python/tests/session/` → **492 passed**（含 190 条参照重放），0 警告
+  （HYG2 基线 435 + 参照重放 10 + 语义测试 `test_hyg2_null_shapes.py` 47）。
 - `python -m pytest -q python/validation/oracle/` → **238 passed**。
-- 整树一次收集 → **5893 passed**、0 警告（HYG2 基线 d533e031 的 5830 + 本轮净增 63：
-  session 参照 8 + 语义 35、lifecycle 参照 2 + 语义 8、typed 参照 1 + 语义 3、http 参照 2 +
-  语义 4）。
-- Python 3.12 任务入口 → 478 passed、0 警告（3.12.13；lifecycle 99、typed 238、http 181
-  同绿）。
+- 整树一次收集（HYG2-A 轮 + I02 合并树）→ **6215 passed**、0 警告（3.13 与 3.12 同数）；
+  相对 HYG2 基线 d533e031 的 5830：本模块 +57（参照 10 + 语义 47）、lifecycle +11、
+  typed +4、http +10、interaction（I02 并入）+303。
+- Python 3.12 任务入口 → 492 passed、0 警告（3.12.13；lifecycle 99、typed 238、http 191、
+  interaction 298 同绿；oracle 238）。
 
 ### 变异自证小表
 
@@ -266,3 +272,7 @@ d533e031 的 5830 + 本轮净增 63）。
 | HYG2 headers | null 回退视同无头（http） | `test_hyg2_null_shapes.py::test_serialize_headers_null_is_a_provided_init_that_fails`、参照 `http/headers/null-headers-transport-failed` | 2 failed（修复后全绿） |
 | HYG2 reservedTokens | null 回退豁免 | `test_hyg2_null_shapes.py::test_charge_reserved_tokens_null_is_provided_and_denied` | 1 failed（修复后全绿） |
 | HYG2 model 原始值 | 账本 `in` TypeError 分支删除 | `test_hyg2_null_shapes.py::test_ledger_model_truthy_primitive_in_operator_raises_v8_typeerror`（4 个参数） | 4 failed（修复后全绿） |
+| HYG2-A1 maxWallMs | 时钟豁免回退 `is not None` + 构造读回退 `.get` | `test_hyg2_null_shapes.py::test_clock_null_max_wall_ms_is_rejected_not_fail_open`（等 5 例）+ 参照 `hyg2-wallms-null-run-invalid-limit` | 6 failed（修复后全绿） |
+| HYG2-A2 直构归属 | `js_prop(control, "limits")` 回退 `control["limits"]` | `test_hyg2_null_shapes.py::test_runtime_null_or_missing_limits_key_raises_v8_typeerror`、`::test_runtime_control_none_raises_v8_typeerror_reading_limits` | 2 failed（修复后全绿） |
+| HYG2-A3 region | `js_prop(js_prop(region, "knowledge"), "maxItems")` 回退 `region["knowledge"].get(...)` | `test_hyg2_null_shapes.py::test_reserve_scope_region_knowledge_nullish_raises_v8_typeerror`（2 个参数） | 2 failed（修复后全绿） |
+| HYG2-A4 headers（http） | ToString/sequence 回退为「仅 str record」 | `test_hyg2_null_shapes.py::test_serialize_headers_*`（7 例）+ 参照 `http/headers/{num,null}-value-*`、`sequence-form-pairs` | 10 failed（修复后全绿） |
