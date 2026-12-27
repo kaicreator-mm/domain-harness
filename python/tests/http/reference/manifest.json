@@ -4,12 +4,12 @@
   "records": {
     "a": {
       "file": "ts-record-a.jsonl",
-      "sha256": "062056649ecf27e785cc1d06b4f3dbc071e907c01ce9625de2e4972a97e92a42",
+      "sha256": "af4704edd8a90c5da06bd0ec7503a70d7c3f41af1d8ffb4ac3dc8088343bc6a8",
       "cases": 147
     },
     "b": {
       "file": "ts-record-b.jsonl",
-      "sha256": "062056649ecf27e785cc1d06b4f3dbc071e907c01ce9625de2e4972a97e92a42",
+      "sha256": "af4704edd8a90c5da06bd0ec7503a70d7c3f41af1d8ffb4ac3dc8088343bc6a8",
       "cases": 147
     }
   },
@@ -30,12 +30,5 @@
   },
   "equal": true,
   "manual_total": 147,
-  "manual_mismatch": [
-    {
-      "case": "http/headers/undefined-headers-no-headers",
-      "diffs": [
-        "unequal /expected/value/v/body/v: expected='\\'[\"accept\",\"accept-encoding\",\"accept-language\",\"connection\",\"host\",\"sec-fetch-mode\",\"user-agent\"]\\'' actual=\"''\""
-      ]
-    }
-  ]
+  "manual_mismatch": []
 }
