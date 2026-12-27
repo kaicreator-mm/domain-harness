@@ -179,19 +179,20 @@ def valid_managed_control(control: Any) -> bool:
     knowledge = control["knowledge"]
     execution_flow = control.get("executionFlow")
     evidence = control.get("evidence")
-    observe = control.get("observe")
+    # TS `=== undefined` 只豁免缺失；显式 null（None）必须拒绝（RV2-W02-3，runtime.ts:115/:119）。
+    observe = control.get("observe", UNDEFINED)
     return bool(
         valid_limit_31(limits.get("maxNoProgress"))
         and valid_limit_31(knowledge.get("maxItems"), 4096)
         and callable(control.get("current"))
         and callable(knowledge.get("current"))
         and callable(knowledge.get("equal"))
-        and (knowledge.get("rank") is None or callable(knowledge.get("rank")))
+        and (is_undefined(knowledge.get("rank", UNDEFINED)) or callable(knowledge.get("rank")))
         and (
             execution_flow is None
             or (valid_limit_31(execution_flow.get("maxRecords"), limits.get("maxEvents")) and execution_flow.get("maxRecords") > 0)
         )
-        and (observe is None or callable(observe))
+        and (is_undefined(observe) or callable(observe))
         and (evidence is None or (callable(evidence.get("emit")) and isinstance(evidence.get("required"), bool)))
     )
 
@@ -205,7 +206,7 @@ def valid_managed_completion(policy: Any, max_items: int) -> bool:
         required = policy["requiredKnowledge"]
         terminal_reads = policy["terminalReads"]
         validate = policy["validate"]
-        observe = policy.get("observe")
+        observe = policy.get("observe", UNDEFINED)
     except (KeyError, TypeError):
         return False
     return bool(
@@ -214,7 +215,9 @@ def valid_managed_completion(policy: Any, max_items: int) -> bool:
         and len(required) <= max_items
         and valid_limit_31(terminal_reads)
         and (len(required) == 0 or callable(observe))
-        and (observe is None or callable(observe))
+        # TS `policy.observe === undefined || typeof policy.observe === 'function'`（runtime.ts:127）：
+        # 显式 null 不豁免（RV2-W02-3）。
+        and (is_undefined(observe) or callable(observe))
         and callable(validate)
         and not inspect.iscoroutinefunction(validate)
     )
@@ -875,12 +878,15 @@ class ManagedRuntime:
         actor_calls = 1 if has_actor else 0
         owner = object()
         reads = completion.get("terminalReads", 0) if has_completion else 0
-        final_calls = 0 if not has_completion else 1 + int(completion.get("observe") is not None) + reads
+        # TS `Number(completion.observe !== undefined)`（runtime.ts:556/:558）：显式 null 也算已提供
+        # 的观察者，只有缺失豁免（RV2-W02-3）。
+        has_observer = has_completion and not is_undefined(completion.get("observe", UNDEFINED))
+        final_calls = 0 if not has_completion else 1 + int(has_observer) + reads
         is_root = parent is None and is_undefined(parent_id) and has_completion and not has_actor and not has_region
         if is_root:
             charge = managed_root_charge(
                 self.control["knowledge"]["maxItems"], self._limits["maxEvents"], reads,
-                completion.get("observe") is not None,
+                has_observer,
             )
         elif declared_child and has_region:
             charge = managed_child_entry_charge(
@@ -1345,7 +1351,8 @@ class ManagedRuntime:
             return {"result": unknown_outcome("WORKFLOW_STOPPED")}
         if local and (
             not any(seen is scope for seen in self._durable_children)
-            or policy.get("observe") is not None
+            # TS `policy.observe !== undefined`（runtime.ts:799）：显式 null 也算已提供（RV2-W02-3）。
+            or not is_undefined(policy.get("observe", UNDEFINED))
             or policy["terminalReads"] != 0
             or len(requirements) != 0
         ):
@@ -1362,7 +1369,9 @@ class ManagedRuntime:
             return self.check(frame, resolution)
 
         raw: list = []
-        if policy.get("observe") is not None:
+        # TS `if (policy.observe !== undefined)`（runtime.ts:806）：显式 null 进入观察分支后调用
+        # `policy.observe(...)` 抛错，被 catch 归为 WORKFLOW_COMPLETION_OBSERVATION（RV2-W02-3）。
+        if not is_undefined(policy.get("observe", UNDEFINED)):
             terminal = self.terminal(scope, frame)
             try:
                 observed = policy["observe"](value["value"], terminal["context"])
@@ -1673,23 +1682,27 @@ class ManagedRuntime:
             optional = {
                 k: decision_input[k]
                 for k in (
-                    "domain", "package", "strategy", "feedback", "domainVersion", "packageVersion", "strategyVersion",
-                    "workflowRef", "factsRef", "resultRef", "guardRef", "validityRef", "occurrenceRef", "requestRef",
-                    "decisionRef", "outcomeStatus", "hostCostRef",
+                    "domain", "package", "strategy", "verification", "feedback", "domainVersion", "packageVersion",
+                    "strategyVersion", "workflowRef", "factsRef", "resultRef", "guardRef", "validityRef",
+                    "occurrenceRef", "requestRef", "decisionRef", "outcomeStatus", "hostCostRef",
                 )
-                if decision_input.get(k) is not None
+                # TS `.filter(x => x !== undefined)`（runtime.ts:355）：显式 null 保留并随后因
+                # 非字符串被丢弃；缺失（undefined）被过滤（RV2-W02-3）。
+                # TS metadata 的键序把 verification 放在 strategy 与 feedback 之间
+                # （runtime.ts:362 的展开顺序，RV2-W02-5）。
+                if not is_undefined(decision_input.get(k, UNDEFINED))
             }
-            verification = decision_input.get("verification")
-            phase_in = decision_input.get("phase")
-            plan_revision = decision_input.get("planRevision")
+            verification = decision_input.get("verification", UNDEFINED)
+            phase_in = decision_input.get("phase", UNDEFINED)
+            plan_revision = decision_input.get("planRevision", UNDEFINED)
             texts = [rule, version, applicability, selected, reason, *optional.values()]
             if not all(bounded_text(t) for t in texts):
                 self._flow_dropped = True
                 return _ok(None)
-            if verification is not None and verification not in ("authority-readback", "app-assertion", "model-assessment", "unknown"):
+            if not is_undefined(verification) and verification not in ("authority-readback", "app-assertion", "model-assessment", "unknown"):
                 self._flow_dropped = True
                 return _ok(None)
-            if phase_in is not None and phase_in not in ("selected", "tool-proposed", "tool-actual", "verification", "feedback"):
+            if not is_undefined(phase_in) and phase_in not in ("selected", "tool-proposed", "tool-actual", "verification", "feedback"):
                 self._flow_dropped = True
                 return _ok(None)
             fact_revision = None
@@ -1702,7 +1715,9 @@ class ManagedRuntime:
             elif self._last is not None:
                 fact_revision = self._last["epoch"]
             if fact_revision is None or (
-                plan_revision is not None and not (is_safe_integer(plan_revision) and plan_revision >= 0)
+                # TS `planRevision !== undefined && (!isSafeInteger || < 0)`（runtime.ts:359）：
+                # 显式 null 也判非法丢弃（RV2-W02-3）。
+                not is_undefined(plan_revision) and not (is_safe_integer(plan_revision) and plan_revision >= 0)
             ):
                 self._flow_dropped = True
                 return _ok(None)
@@ -1717,12 +1732,12 @@ class ManagedRuntime:
                 "seq": seq,
                 "factRevision": fact_revision,
                 "kind": "decision",
-                "phase": phase_in if phase_in is not None else "selected",
+                "phase": phase_in if (phase_in is not None and not is_undefined(phase_in)) else "selected",
                 "metadata": metadata,
             }
             if scope.parent_id is not None:
                 record["parentScopeId"] = scope.parent_id
-            if plan_revision is not None:
+            if not is_undefined(plan_revision):
                 record["planRevision"] = plan_revision
             if self._flow is None:
                 self._flow = []

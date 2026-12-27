@@ -1048,7 +1048,9 @@ class NativeWorkflowContext:
         has_child_completion = not _absent(child_completion)
         if has_child_completion and (
             managed is None or is_undefined(region) or is_undefined(occurrence_id)
-            or child_completion.get("observe") is not None
+            # TS `childCompletion.observe !== undefined`（composition.ts:657）：显式 null 也算已提供
+            # 的观察者，只有缺失豁免（RV2-W02-3）。
+            or not is_undefined(child_completion.get("observe", UNDEFINED))
             or child_completion["terminalReads"] != 0
             or len(child_completion["requiredKnowledge"]) != 0
         ):

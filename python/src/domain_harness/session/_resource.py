@@ -199,14 +199,23 @@ class WorkflowResourceLedger:
         self._steps = steps
         managed = not is_undefined(limits)
         self._managed = managed
-        # TS 使用 limits?.maxWork ?? 0：未给 limits 时各维度归零（账本仍为非 managed）。
-        self._work = limits.get("maxWork", 0) if managed else 0
-        self._events = limits.get("maxEvents", 0) if managed else 0
-        self._active_scopes = limits.get("maxActiveScopes", 0) if managed else 0
-        model = None if is_undefined(limits) else limits.get("model")
-        self._model_calls = 0 if model is None else model.get("maxCalls", 0)
-        self._model_retries = 0 if model is None else model.get("maxRetries", 0)
-        self._output_limit = None if model is None else model.get("maxOutputTokens")
+        # TS `limits?.x ?? 0`（resource-control.ts:154-157）：缺失（undefined）与显式 null 都归 0
+        # （RV2-W02-3）；limits 本身为 null 时 managed 仍为真、各维度归零。
+        limit_map = limits if managed and isinstance(limits, dict) else None
+
+        def _opt_zero(value: Any) -> Any:
+            return 0 if value is None or is_undefined(value) else value
+
+        self._work = _opt_zero(limit_map.get("maxWork")) if limit_map is not None else 0
+        self._events = _opt_zero(limit_map.get("maxEvents")) if limit_map is not None else 0
+        self._active_scopes = _opt_zero(limit_map.get("maxActiveScopes")) if limit_map is not None else 0
+        model = limit_map.get("model") if limit_map is not None else None
+        # TS `limits?.model?.x`：model 为 null/非对象与缺失同样走 `?? 0`；maxOutputTokens 无 `??`，
+        # 缺失保持 undefined、显式 null 原样保留并令账本非法（resource-control.ts:157/:164）。
+        model_map = model if isinstance(model, dict) else None
+        self._model_calls = _opt_zero(model_map.get("maxCalls")) if model_map is not None else 0
+        self._model_retries = _opt_zero(model_map.get("maxRetries")) if model_map is not None else 0
+        self._output_limit = UNDEFINED if model_map is None else model_map.get("maxOutputTokens", UNDEFINED)
         self._valid = bool(
             valid(calls, MAX_LIMIT if managed else 2**53 - 1)
             and valid(steps, MAX_LIMIT if managed else 2**53 - 1)
@@ -215,8 +224,12 @@ class WorkflowResourceLedger:
             and valid(self._active_scopes, 4096)
             and valid(self._model_calls, MAX_LIMIT)
             and valid(self._model_retries, MAX_LIMIT)
-            and (self._output_limit is None or valid(self._output_limit, MAX_LIMIT))
-            and not (model is not None and "maxReservedTokens" in model and model["maxReservedTokens"] is not None)
+            and (is_undefined(self._output_limit) or valid(self._output_limit, MAX_LIMIT))
+            and not (
+                model_map is not None
+                and "maxReservedTokens" in model_map
+                and not is_undefined(model_map["maxReservedTokens"])
+            )
         )
         self._locals: "WeakKeyDictionary[LocalWorkQuota, _LocalBalance]" = WeakKeyDictionary()
 
@@ -311,7 +324,8 @@ class WorkflowResourceLedger:
             return _denied("WORKFLOW_MODEL_CALL_BUDGET")
         if model_retries > self._model_retries:
             return _denied("WORKFLOW_MODEL_RETRY_BUDGET")
-        if model_calls > 0 and (self._output_limit is None or output_tokens > self._output_limit):
+        # TS `this.#outputLimit === undefined || outputTokens > this.#outputLimit`（resource-control.ts:238）。
+        if model_calls > 0 and (is_undefined(self._output_limit) or output_tokens > self._output_limit):
             return _denied("WORKFLOW_MODEL_TOKEN_BUDGET")
         if any(work > balance.remaining for balance in balances):
             return _denied("WORKFLOW_LOCAL_WORK_BUDGET")

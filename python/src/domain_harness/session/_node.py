@@ -169,8 +169,8 @@ def admit_node(
     node_goal = definition.get("goal") if isinstance(definition, dict) else None
     required = definition.get("requiredKnowledge") if isinstance(definition, dict) else None
     terminal_reads = definition.get("terminalReads") if isinstance(definition, dict) else None
-    replay = definition.get("replay") if isinstance(definition, dict) else None
-    plan_revision = options.get("planRevision") if isinstance(options, dict) else None
+    replay = definition.get("replay", UNDEFINED) if isinstance(definition, dict) else None
+    plan_revision = options.get("planRevision", UNDEFINED) if isinstance(options, dict) else None
     if (
         not isinstance(definition, dict)
         or not isinstance(options, dict)
@@ -183,17 +183,21 @@ def admit_node(
         or len(required) > node_knowledge.get("maxItems", 0)
         or (len(required) > 0 and not callable(definition.get("knowledge")))
         or not valid_limit(terminal_reads if terminal_reads is not None else 0)
-        or (plan_revision is not None and binding is None)
+        # TS `options.planRevision !== undefined`（node.ts:95）：显式 null 也视为已提供并拒绝；
+        # 缺失（undefined）放行。UNDEFINED 哨兵即 JS undefined，None 即 JS null（RV2-W02-3）。
+        or (not is_undefined(plan_revision) and binding is None)
         or not callable(options.get("current"))
         or not callable(node_knowledge.get("current"))
         or not callable(node_knowledge.get("equal"))
         or any(not callable(definition.get(name)) for name in ("before", "run", "after", "project"))
         or any(
-            definition.get(name) is not None and not callable(definition.get(name))
+            # TS `x !== undefined && typeof x !== 'function'`（node.ts:99）：显式 null 必须拒绝，
+            # 只有缺失/undefined 豁免（RV2-W02-3）。
+            not is_undefined(definition.get(name, UNDEFINED)) and not callable(definition.get(name))
             for name in ("knowledge", "cleanup", "context")
         )
-        or (node_knowledge.get("rank") is not None and not callable(node_knowledge.get("rank")))
-        or (replay is not None and replay not in ("pure-read-only", "never"))
+        or (not is_undefined(node_knowledge.get("rank", UNDEFINED)) and not callable(node_knowledge.get("rank")))
+        or (not is_undefined(replay) and replay not in ("pure-read-only", "never"))
     ):
         return {"code": "WORKFLOW_NODE_INVALID"}
     node = dict(definition)
@@ -202,9 +206,10 @@ def admit_node(
     bound_options["knowledge"] = local_knowledge
     owner = object()
     reads = terminal_reads if terminal_reads is not None else 0
-    has_knowledge = definition.get("knowledge") is not None
-    has_cleanup = definition.get("cleanup") is not None
-    has_context = definition.get("context") is not None
+    # TS `node.knowledge !== undefined`（node.ts:108）；null 已在上方准入被拒，此处仅剩缺失/回调。
+    has_knowledge = not is_undefined(definition.get("knowledge", UNDEFINED))
+    has_cleanup = not is_undefined(definition.get("cleanup", UNDEFINED))
+    has_context = not is_undefined(definition.get("context", UNDEFINED))
     has_binding = binding is not None
     binding_child = bool(binding.child) if has_binding else False
     n = 4 + int(has_knowledge) + int(has_cleanup) + reads + int(has_context) + (2 + int(binding_child) if has_binding else 0)
@@ -355,7 +360,7 @@ async def execute_node(
         }
         if binding is not None and binding.occurrence is not None:
             rec["planRevision"] = binding.occurrence["planRevision"]
-        if projection.get("receiptId") is not None:
+        if not is_undefined(projection.get("receiptId", UNDEFINED)):
             rec["receiptId"] = projection["receiptId"]
         rec["detail"] = None if phase == "disposition" else projection.get("detail")
         rec["sources"] = [] if phase == "disposition" else list(sources)
@@ -583,7 +588,9 @@ async def execute_node(
                         not isinstance(value, dict)
                         or value.get("effect") not in ("none", "committed", "unknown", "not-applicable")
                         or (
-                            value.get("receiptId") is not None
+                            # TS `value.receiptId !== undefined && (!boundedText || bytes>128)`
+                            # （node.ts:271）：显式 null 必须拒绝，只有缺失豁免（RV2-W02-3）。
+                            not is_undefined(value.get("receiptId", UNDEFINED))
                             and (not bounded_text(value["receiptId"]) or utf8_byte_length(value["receiptId"]) > 128)
                         )
                     ):
@@ -592,7 +599,8 @@ async def execute_node(
 
                 p = runtime.guarded(run_project, validate_project)
                 projection = {"effect": p["effect"]}
-                if p.get("receiptId") is not None:
+                # TS `...(p.receiptId === undefined ? {} : { receiptId: p.receiptId })`（node.ts:274）。
+                if not is_undefined(p.get("receiptId", UNDEFINED)):
                     projection["receiptId"] = p["receiptId"]
                 projection["detail"] = None
                 try:
