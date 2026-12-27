@@ -59,14 +59,28 @@ MAX_SAFE_INTEGER = 2**53 - 1
 _TOOL_NAME_PATTERN = re.compile(r"[a-zA-Z0-9_-]+")
 _LOOPBACK_HOSTS = ("127.0.0.1", "[::1]", "localhost")
 _HTTP_DEFAULT_PORTS = {("http", 80), ("https", 443)}
+# ECMAScript WhiteSpace + LineTerminator（ECMA-262）：与 Python str.strip() 默认集合不同——
+# JS 不去 U+0085（NEL）与 U+001C-U+001F，但去 U+FEFF。各模块私有，不跨模块导入。
+JS_TRIM_CHARS = (
+    chr(0x0009) + chr(0x000A) + chr(0x000B) + chr(0x000C) + chr(0x000D) + chr(0x0020) + chr(0x00A0) + chr(0x1680)
+    + chr(0x2000) + chr(0x2001) + chr(0x2002) + chr(0x2003) + chr(0x2004) + chr(0x2005) + chr(0x2006)
+    + chr(0x2007) + chr(0x2008) + chr(0x2009) + chr(0x200A) + chr(0x2028) + chr(0x2029) + chr(0x202F)
+    + chr(0x205F) + chr(0x3000) + chr(0xFEFF)
+)
 
 unavailable: dict[str, Any] = {"input": None, "output": None, "total": None, "kind": "unavailable"}
 
 
 def _text(v: object, max: int = 1024) -> str:
-    """``model-wire.ts:38``：``str`` 通过后再要求非空白，否则 ``MODEL_INVALID_REQUEST``。"""
+    """``model-wire.ts:38``：``str`` 通过后再要求非空白，否则 ``MODEL_INVALID_REQUEST``。
+
+    TS ``s.trim()`` 的空白集合是 ECMAScript 定义（见 ``JS_TRIM_CHARS``），不能用
+    ``str.strip()`` 默认集合替代：U+FEFF 在 JS 里是空白（BOM-only 文本判空），而
+    U+0085 与 U+001C-U+001F 在 JS 里**不是**空白（NEL-only 文本非空）。
+    长度上限由 ``str_value`` 按 UTF-16 码元计量（``base.utf16_length``）。
+    """
     s = str_value(v, max)
-    if not s.strip():
+    if not s.strip(JS_TRIM_CHARS):
         invalid("MODEL_INVALID_REQUEST")
     return s
 
