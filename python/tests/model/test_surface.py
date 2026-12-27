@@ -209,7 +209,7 @@ def test_module_inventory_docstring_lists_internal_seams() -> None:
     for name in seams:
         attribute = getattr(module, name)
         if name == "unavailable":
-            assert isinstance(attribute, dict)
+            assert hasattr(attribute, "__getitem__") and not isinstance(attribute, dict)
         else:
             assert callable(attribute), name
 
