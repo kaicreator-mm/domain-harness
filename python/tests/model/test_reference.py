@@ -13,7 +13,7 @@ from dh_oracle.observe import observe
 from . import _driver
 from .conftest import ModelContext, REFERENCE_DIR, TS_SHA, WHITELIST_PATH
 
-EXPECTED_CASES = 251
+EXPECTED_CASES = 253
 
 _WHITELIST = records.load_doubles_whitelist(WHITELIST_PATH)
 RECORDS_A = records.load_records(REFERENCE_DIR / "ts-record-a.jsonl", whitelist=_WHITELIST)
@@ -39,7 +39,7 @@ def test_reference_counts_sha_scenarios_and_unique_cases() -> None:
     assert all(r.ts_sha == TS_SHA for r in RECORDS_A)
     counts = Counter(r.scenario for r in RECORDS_A)
     assert counts == {
-        "model-profile": 67,
+        "model-profile": 69,
         "model-wire-openai": 72,
         "model-wire-anthropic": 31,
         "model-capabilities": 12,
