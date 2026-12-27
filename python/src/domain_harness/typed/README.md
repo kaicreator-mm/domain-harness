@@ -131,8 +131,8 @@ undefined」为唯一豁免。Python 取值口径：`_declared_semantics` 缺失
   逐字节相同、相对顺序不变；`families.request` 18→19）。该用例与 `context-undefined` 的
   六态/计数/记录序列完全相同（Node 实测一致）：缺键走 `:74`（快照放行、`r.context` 读出
   undefined），值为 undefined 走快照层 `model-json.ts:81`，期望照实相同、`note` 注明路径依据。
-- HYG2 轮按两步协议补 1 条：**A** = `165b1179`（`adapter-score-semantics-null-invalid` 场景
-  + 初版期望，现有条目零改动、`reference/` 不动）→ **B** = `e0be3057`（首录 94 条，首录零
+- HYG2 轮按两步协议补 1 条：**A** = `b6ac98a4`（`adapter-score-semantics-null-invalid` 场景
+  + 初版期望，现有条目零改动、`reference/` 不动）→ **B** = `b4cd1237`（首录 94 条，首录零
   不符；a/b SHA-256 `986251bbcf7619b4cd7639e5eb7bd8c85220ea1fdc56cf369d94a751c3a8d6d6`；
   原有 93 条按 id 逐条逐字节相同、相对顺序不变；`families.id` 16→17；`manifest.json`
   `equal:true`、`manual_total:94`、`manual_mismatch:[]`）。

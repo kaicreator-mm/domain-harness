@@ -31,8 +31,8 @@ python -m pytest -q python/tests/session/
   `8191aec1abb5b0c1a9deb1cb42c8b5f4de820e9436e3ecba6f51b085b4fc56e7`；族直方图 route 19 /
   recognition 22 / context 40 / resource 14 / node 36 / runtime 47 / model 12）。HYG2 轮按
   两步协议：A `ffd7c471`（8 条 control null 形态用例 + 初版手工期望，先于录制、不动
-  `reference/`）→ B `dd6e879e`（两个独立 Node v22.23.3 进程各录一次，`manual_mismatch`
-  即为空）；HYG2-A1 轮同法：A `67bf434a`（2 条 maxWallMs 用例 + 初版期望）→ B `6d32f20b`
+  `reference/`）→ B `079e78ea`（两个独立 Node v22.23.3 进程各录一次，`manual_mismatch`
+  即为空）；HYG2-A1 轮同法：A `fdd87168`（2 条 maxWallMs 用例 + 初版期望）→ B `41c6110c`
   （重录 190 条，`manual_mismatch` 为空）。每一轮的前置记录都按 id 逐字节相同、相对顺序
   不变（比对脚本核实），新条目整块追加在 session-runtime 族尾。
   第二轮（R2 协议，按协议顺序重排后的正式历史）：A′ `d2a0cff7`（16 条新用例含 model 限额

@@ -69,18 +69,18 @@
   4. `0925c3c3`：按 `README.md` §7 / `PROTOCOL.md` §7.3 协议，在单独提交中修正该条手工期望并在 `note` 末尾追加 `CORRECTION:`（说明初稿漏算第二次 `ctx.enter` 仍会在 `kernel-lifecycle.ts:172` 执行 `start`），重录仅更新内嵌 `manual` 与 `digest`。已用脚本逐条比较重录前后全部 36 条 `expected`：**`expected` 与 `552aaa54` 完全一致（True）**。最终 `manifest` 经 `dh_oracle.manifest.verify_manifest` 校验通过：`equal=True`、`manual_total=33`、`manual_mismatch=0`。
   5. `3a14df58`：提交 `python/src/domain_harness/lifecycle/` 实现（先于测试里程碑提交）。
   6. `2f48805a`：提交全部 pytest 测试与类型样例（随后文档提交在分支末端）。
-  7. HYG2 轮（两步协议）：A `75646549`（2 条 null 形态用例 `lifecycle/init-null-start-rejects-typeerror`、`lifecycle/logger-null-silent` + 初版手工期望 + `scenario_scripts.py` 镜像，先于录制、不动 `reference/`）→ B `6f992dcf`（两个独立 Node v22.23.3 进程各录一次）。38 条记录（a/b sha256 `daec2293dcda2d4f7f6f8d24937af7845e8ccd3e52cdbe0acb72f393600c1eb1` 逐字节一致），原 36 条按 id 逐字节相同、相对顺序不变（比对脚本核实），新 2 条整块追加在族尾；`dh_oracle.manifest`：`equal=True`、`manual_total=35`、`manual_mismatch=0`（两条初版手工期望即中）。
+  7. HYG2 轮（两步协议）：A `75646549`（2 条 null 形态用例 `lifecycle/init-null-start-rejects-typeerror`、`lifecycle/logger-null-silent` + 初版手工期望 + `scenario_scripts.py` 镜像，先于录制、不动 `reference/`）→ B `e2a5cfe8`（两个独立 Node v22.23.3 进程各录一次）。38 条记录（a/b sha256 `daec2293dcda2d4f7f6f8d24937af7845e8ccd3e52cdbe0acb72f393600c1eb1` 逐字节一致），原 36 条按 id 逐字节相同、相对顺序不变（比对脚本核实），新 2 条整块追加在族尾；`dh_oracle.manifest`：`equal=True`、`manual_total=35`、`manual_mismatch=0`（两条初版手工期望即中）。
 - 38 条记录中 `kind == 'return'` 25 条、`kind == 'throw'` 13 条（含二次 `start` 的普通 `Error`、透传业务 `Error`/`TypeError` 富字段、Init 根因、HYG2 的 `core.Init is not a constructor` 与 logger-null 的 init 失败等）；35 条带 `manual` 的记录全部与 TS 观察及 Python 候选观察一致（`diff_manual` 与 `diff_observation` 均 0 diff）。
 - 测试驱动方式：不依赖 `testkit.py`（本模块自带 `helpers.py`，沿用裸名/相对导入约定），也不从 `conftest` 导入任何名字；路径常量与 `decode → Context(record.doubles) → observe → diff_observation` 四步驱动写在 `python/tests/lifecycle/helpers.py`，辅助导入全部用包内相对导入。
 
 ## 6. 测试覆盖与变异自检
 
-验证入口 `python -m pytest -q python/tests/lifecycle/` 共 **99** 项测试（默认运行零警告；HYG2 基线 88 + 参照重放 2 + 语义测试 9）：
+验证入口 `python -m pytest -q python/tests/lifecycle/` 共 **99** 项测试（默认运行零警告；`--collect-only -q` 实测基线 89 + 参照重放 2 + 语义测试 8）：
 
 | 测试文件 | 用例数 | 覆盖重点 |
 |---|---:|---|
-| `test_reference.py` | 45 | 38 条 TS 参照逐字段驱动（每条同时断言 `diff_observation == []`、`diff_manual == []` 与 `recwarn` 为空、无 `asyncio` 错误日志），外加 7 项账本/manifest/双录一致/白名单/域不变量/8 类篡改定位测试 |
-| `test_hyg2_null_shapes.py` | 9 | HYG2 字段级「键缺失 ≠ null」：非构造器 Init（null/原始值）V8 同文案 TypeError、缺 Init 跳过对照组、null 记录器保留性白盒断言与缺省 console 对照、null logger 端到端静默 + 原始错误重抛 |
+| `test_reference.py` | 46 | 38 条 TS 参照逐字段驱动（每条同时断言 `diff_observation == []`、`diff_manual == []` 与 `recwarn` 为空、无 `asyncio` 错误日志），外加 8 项账本/manifest/双录一致/白名单/域不变量/8 类篡改定位/**families 直方图交叉核对**测试 |
+| `test_hyg2_null_shapes.py` | 8 | HYG2 字段级「键缺失 ≠ null」：非构造器 Init（null/原始值）V8 同文案 TypeError、缺 Init 跳过对照组、null 记录器保留性白盒断言与缺省 console 对照、null logger 端到端静默 + 原始错误重抛 |
 | `test_lifecycle.py` | 19 | 手工期望行为测试（L3 三包并发关闭、同步阶段屏障与同一 close 对象、二次启动三阶段拒绝、构造失败 vs `start` 失败、Exit 日志精确键集合与无凭据、`__eq__` 相同但不同实例均释放而同一实例只释放一次、可选/非可调用 Exit、迟到/退出中 `enter` 拒绝、未 `await` 子 `enter` 由 `pending` 屏障抽干、多并发业务错误与 `0`/`False`/`""` 透传、六态与独立通道原对象返回、`run` 清理后才传播、异步上下文释放与异常传播、四种 logger 故障不掩盖不阻塞且零未检索异常、dataclass/`init_factory` 包形态与顺序、ID 边界与回退、多业务一失败时关闭等待其余业务、context 浅拷贝与伪造 `enter` 覆盖） |
 | `test_cancellation.py` | 8 | README §3.5 取消隔离承诺（`start`/`aclose`/`execute`/`run` 四个 flight 各一条：等待者被 `Task.cancel()` 只取消自己的代理，共享 Task 未取消、阶段走到 `running`/`stopped`、Exit 顺序不变、同步阶段前缀保持；`asyncio.wait_for(k.start(...))` 超时后内核仍可 `execute`/`aclose`；多等待者一个取消其余拿到同一结果对象/同一异常原对象且日志只记一次；完全放弃返回的 awaitable 六种形态零未检索异常报告，敏感性自证见下） |
 | `test_surface.py` | 12 | API.tsv 8 行 `api_members` 与 `inventory.json` 成员/可选性/源码行号核对、`get_type_hints` 与 `__annotations__` 类型成员、`Literal`/`NotRequired`/`__required_keys__`/`__optional_keys__`、awaitable 实际调用、`async with`、隔离子进程（`-I -B` + `PYTHONDONTWRITEBYTECODE=1`）导入审计无网络/子进程/写文件副作用及独立运行 |
