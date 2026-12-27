@@ -107,24 +107,207 @@ def count(v: object, max: int = 2147483647) -> Any:
 
 # ---------------------------------------------------------------- WHATWG URL href 口径
 
-def _remove_dot_segments(path: str) -> str:
-    """RFC 3986 5.2.4 去点段（WHATWG special URL 路径规范化在同一子集上一致）。"""
-    segments = path.split("/")
+# WHATWG basic URL parser 第一步（URL Standard §"basic URL parser"）：去除整串首尾的
+# C0 控制字符与空格（U+0000–U+0020，两端）。CPython 的 urlsplit 只 lstrip 尾部不剥
+# （源码注释 "Only lstrip url as some applications rely on preserving trailing space"），
+# 必须显式处理（先于 TAB/LF/CR 的整串删除；那三个本就在此集合内）。
+_C0_SPACE_ENDS = re.compile(r"^[\x00-\x20]+|[\x00-\x20]+$")
+
+
+def _strip_c0_space_ends(text: str) -> str:
+    return _C0_SPACE_ENDS.sub("", text)
+
+
+def _percent_encode_query(value: str, special: bool) -> str:
+    """URL Standard §"percent-encode by serialization point" 的 query percent-encode set：
+    C0 集合（U+0000–U+001F 与 > U+007E）+ U+0020 + ``" # < >``，special scheme 额外编码
+    ``'``；已有 ``%`` 序列原样保留；孤立代理码点以 U+FFFD 编码。
+    """
+    extra = "'#" if special else "#"
     out: list[str] = []
-    for segment in segments:
-        if segment == ".":
-            continue
-        if segment == "..":
-            if out:
-                out.pop()
-            continue
-        out.append(segment)
-    result = "/".join(out)
-    if path.endswith(("/.", "/..")) and not result.endswith("/"):
-        result += "/"
-    if not result.startswith("/"):
-        result = "/" + result
-    return result
+    for ch in value:
+        cp = ord(ch)
+        if cp <= 0x20 or cp >= 0x7F or ch in '"<>' or ch in extra:
+            out.extend(f"%{b:02X}" for b in _utf8_percent_bytes(ch))
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def _percent_encode_fragment(value: str) -> str:
+    """URL Standard §"percent-encode by serialization point" 的 fragment percent-encode
+    set：C0 集合 + U+0020 + ``" < > ` ``；已有 ``%`` 序列原样保留；孤立代理码点以
+    U+FFFD 编码。
+    """
+    out: list[str] = []
+    for ch in value:
+        cp = ord(ch)
+        if cp <= 0x20 or cp >= 0x7F or ch in '"<>`':
+            out.extend(f"%{b:02X}" for b in _utf8_percent_bytes(ch))
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def _is_single_dot(buffer: str) -> bool:
+    """URL Standard §"path state"：单点段 = ``.`` 或 ``%2e``（大小写不敏感）。"""
+    return buffer.lower() in (".", "%2e")
+
+
+def _is_double_dot(buffer: str) -> bool:
+    """URL Standard §"path state"：双点段 = ``..`` / ``.%2e`` / ``%2e.`` / ``%2e%2e``
+    （大小写不敏感）。``%2e%2e%2e``、``%252e``、``%2e%2F`` 不在集合内（Node 实测一致）。
+    """
+    return buffer.lower() in ("..", ".%2e", "%2e.", "%2e%2e")
+
+
+def _shorten_path(segments: list[str]) -> None:
+    """URL Standard §"shorten a url's path"（Node v22.23.3 实测口径）：弹掉最后一段；
+    空段列表不动（``/..//v1/…`` → ``//v1/…``、``//../v1/…`` → ``/v1/…`` 均由此得到）。
+    """
+    if segments:
+        segments.pop()
+
+
+def _utf8_percent_bytes(s: str) -> bytes:
+    """UTF-8 字节（WHATWG 序列化语义）：孤立代理码点替换为 U+FFFD 再编码（Python 的
+    ``errors="replace"`` 会给出 ``?``，与 Node 的 ``%EF%BF%BD`` 不同，须显式处理）。"""
+    try:
+        return s.encode("utf-8")
+    except UnicodeEncodeError:
+        out = bytearray()
+        for ch in s:
+            try:
+                out += ch.encode("utf-8")
+            except UnicodeEncodeError:
+                out += "�".encode("utf-8")
+        return out
+
+
+def _percent_encode_path_segment(segment: str) -> str:
+    """URL Standard §"percent-encode by serialization point" 的 path percent-encode set
+    （Node v22.23.3 实测）：编码 U+0000–U+0020、U+007F 及以上（非 ASCII 按 UTF-8、
+    大写十六进制）与 ``"`` ``<`` ``>`` `` ` `` ``{`` ``}``；``^ | ' [ ]`` 与已有 ``%``
+    序列（合法或非法）原样保留；孤立代理码点按 WHATWG 以 U+FFFD 编码。
+    """
+    out: list[str] = []
+    for ch in segment:
+        cp = ord(ch)
+        if cp <= 0x20 or cp >= 0x7F or ch in '"<>`{}':
+            out.extend(f"%{b:02X}" for b in _utf8_percent_bytes(ch))
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+# path_signature 位（ada `path_signature_table`，Node v22.23.3 vendored，逐字节一致）：
+# 1 = 需要按 path percent-encode set 编码；2 = 反斜杠；4 = '.'；8 = '%'。
+_PATH_SIG_ENCODE = 1
+_PATH_SIG_BACKSLASH = 2
+_PATH_SIG_DOT = 4
+_PATH_SIG_PERCENT = 8
+_PATH_SIG_NEEDS_ENCODE_EXTRA = frozenset('"#<>?`{}')
+
+
+def _path_signature(content: str) -> int:
+    """ada `path_signature`：路径内容中出现过的特征位（非 ASCII 按 UTF-8 字节 ≥ 0x80，
+    等价于 > U+007E → 需要编码）。"""
+    acc = 0
+    for ch in content:
+        cp = ord(ch)
+        if cp <= 0x20 or cp > 0x7E or chr(cp) in _PATH_SIG_NEEDS_ENCODE_EXTRA:
+            acc |= _PATH_SIG_ENCODE
+        elif cp == 0x25:
+            acc |= _PATH_SIG_PERCENT
+        elif cp == 0x2E:
+            acc |= _PATH_SIG_DOT
+        elif cp == 0x5C:
+            acc |= _PATH_SIG_BACKSLASH
+    return acc
+
+
+def _serialize_path_fast(content: str) -> str:
+    """ada `parse_prepared_path` fast 分支（路径只含 '.'、无 % / 反斜杠 / 待编码字符）：
+    字面 ``.`` / ``..`` 段处理。注意两处 Node 实测怪癖都按源码保真：EOF 双点段且
+    path 以 ``/`` 结尾时直接返回（不再缩短）；EOF 双点段且 path 为空时返回 ``/``。
+    """
+    path = ""
+    prev = 0
+    while True:
+        loc = content.find("/", prev)
+        if loc == -1:
+            view = content[prev:]
+            if view == "..":
+                if path == "":
+                    return "/"
+                if path.endswith("/"):
+                    return path
+                return path[: path.rfind("/") + 1]
+            path += "/"
+            if view != ".":
+                path += view
+            return path
+        view = content[prev:loc]
+        prev = loc + 1
+        if view == "..":
+            slash = path.rfind("/")
+            if slash != -1:
+                path = path[:slash]
+        elif view != ".":
+            path += "/"
+            path += view
+
+
+def _serialize_path_slow(content: str) -> str:
+    """ada `parse_prepared_path` slow 分支（路径含 % 或待编码字符）：逐段先按
+    path percent-encode set 序列化，再在**编码后的段**上做点段判定（``%2e`` 写法
+    参与；编码不会把别的字符变成 ``%2e``）。EOF 双点段 = 缩短后补 ``/``；EOF 单点段
+    = 补 ``/``。
+    """
+    path = ""
+    rest = content
+    while True:
+        loc = rest.find("/")
+        if loc == -1:
+            view, final = rest, True
+        else:
+            view, rest, final = rest[:loc], rest[loc + 1:], False
+        buf = _percent_encode_path_segment(view)
+        if _is_double_dot(buf):
+            slash = path.rfind("/")
+            if slash != -1:
+                path = path[:slash]
+            if final:  # special scheme：shorten 结果为真或 special 恒为真 → 补 '/'
+                path += "/"
+        elif _is_single_dot(buf) and final:
+            path += "/"
+        elif not _is_single_dot(buf):
+            path += "/"
+            path += buf
+        if final:
+            return path
+
+
+def _serialize_path(path: str) -> str:
+    """special scheme 的 path 序列化 = Node v22.23.3 内置 ada `parse_prepared_path` 的
+    等价实现（按其源码逐行移植，含 **trivial path 捷径** 这个 Node 特有怪癖：路径含
+    '.' 但首个 ``/.`` 后面既不是串尾也不是 ``.``/``/`` 时，整条路径**原样保留**、完全
+    不做点段处理——``//.|/a/.`` → ``//.|/a/.``、``/0/.a2[/v1/..`` → 原样，与 Node
+    实测一致）。入参是 authority 终结 ``/`` 之后的路径内容。
+    """
+    acc = _path_signature(path)
+    if acc == 0:
+        return "/" + path
+    if acc == _PATH_SIG_DOT and not path.startswith("."):
+        slashdot = path.find("/.")
+        if slashdot == -1:
+            return "/" + path
+        nxt = slashdot + 2
+        if not (nxt == len(path) or path[nxt] == "." or path[nxt] == "/"):
+            return "/" + path
+    if acc & (_PATH_SIG_ENCODE | _PATH_SIG_BACKSLASH | _PATH_SIG_PERCENT) == 0:
+        return _serialize_path_fast(path)
+    return _serialize_path_slow(path)
 
 
 # WHATWG「禁止的域名码点」（URL spec §forbidden domain code point）：C0 控制字符 + 空格、
@@ -620,23 +803,36 @@ _SCHEME_PREFIX = re.compile(r"[A-Za-z][A-Za-z0-9+\-.]*:")
 def _normalize_url(text: str) -> dict[str, Any] | None:
     """复现 ``new URL(input)`` 的全部规范化；解析失败返回 ``None``。
 
-    special scheme（http / https 等）下 ``\\`` 等同 ``/``（WHATWG URL 解析步骤 2），
-    并去除 TAB / LF / CR（Python 的 ``urlsplit`` 同样去除，这里显式前置保证 scheme
-    识别在去除之后进行）；scheme 之后紧随的 ``/`` ``\\`` 连串按 WHATWG
-    special-authority-ignore-slashes 折叠为 ``//``（``https:///x`` → 主机 ``x``，
-    Node 实测一致；无 ``//`` 的 ``https:x`` Node 同样把 ``x`` 当主机）。主机名取自
-    原始 ``netloc``（大小写保留）—— ``urlsplit`` 的 ``hostname`` 属性会先做 Unicode
-    小写化，会把 ``ς`` 错误折叠成 ``σ``（Node 的 UTS46 非过渡映射保留 ``ς``），因此
-    不能使用。
+    步骤：整串首尾 C0/空格剥离（WHATWG basic URL parser 第一步；urlsplit 只 lstrip）→
+    删除 TAB / LF / CR → special scheme（http / https 等）下 ``\\`` 等同 ``/`` →
+    scheme 之后的 ``/`` ``\\`` 连串按 special-authority-ignore-slashes 折叠为 ``//``
+    （``https:///x`` → 主机 ``x``；无 ``//`` 的 ``https:x`` Node 同样把 ``x`` 当主机）。
+    主机名取自原始 ``netloc``（大小写保留）—— ``urlsplit`` 的 ``hostname`` 属性会先
+    做 Unicode 小写化，会把 ``ς`` 错误折叠成 ``σ``（Node 的 UTS46 非过渡映射保留
+    ``ς``），因此不能使用。path 按 ``_serialize_path`` 处理（点段 + percent-encode）；
+    query / fragment 按出现与否原样保留空标记（``…completions?`` 的 href 带 ``?``，
+    Node 实测一致——``u.search === ''`` 在 captureProfile 的门里为假值可通过）。
     """
     try:
-        stripped = text.replace("\t", "").replace("\n", "").replace("\r", "")
+        stripped = _strip_c0_space_ends(text)
+        stripped = stripped.replace("\t", "").replace("\n", "").replace("\r", "")
         scheme_match = _SCHEME_PREFIX.match(stripped)
         scheme = scheme_match.group(0)[:-1].lower() if scheme_match else ""
-        if scheme in _SPECIAL_SCHEMES:
+        is_special = scheme in _SPECIAL_SCHEMES
+        if scheme_match and is_special:
             stripped = stripped.replace("\\", "/")
             rest = stripped[scheme_match.end():].lstrip("/")
             stripped = stripped[:scheme_match.end()] + "//" + rest
+        if scheme_match:
+            # query / fragment 的「空标记是否存在」要从原串判断（urlsplit 的空 query 与
+            # 无 query 都是 ''，但 href 必须区分：Node 对 '…?' 保留 '?'）。
+            after_scheme = stripped[scheme_match.end() + (2 if is_special else 0):]
+            question = after_scheme.find("?")
+            hash_pos = after_scheme.find("#")
+            has_query = question != -1 and (hash_pos == -1 or question < hash_pos)
+            has_fragment = hash_pos != -1
+        else:
+            has_query = has_fragment = False
         parts = urlsplit(stripped)
         scheme = parts.scheme.lower()
         if scheme == "" or not parts.netloc:
@@ -660,13 +856,19 @@ def _normalize_url(text: str) -> dict[str, Any] | None:
                 return None
             host_display = host
         netloc = host_display if port is None or (scheme, port) in _HTTP_DEFAULT_PORTS else f"{host_display}:{port}"
-        path = _remove_dot_segments(parts.path) if parts.path else "/"
+        if is_special:
+            # ada `parse_prepared_path` 的入参是 authority 终结 '/' 之后的路径内容。
+            path = _serialize_path(parts.path[1:] if parts.path.startswith("/") else parts.path)
+        else:
+            # 非 special scheme（captureProfile 一律拒绝， href 不可达）：opaque path 不做
+            # 点段处理，按 WHATWG 原样保留。
+            path = parts.path
         href = f"{scheme}://{netloc}{path}"
-        if parts.query:
-            href += f"?{parts.query}"
-        if parts.fragment:
-            href += f"#{parts.fragment}"
-        return {"scheme": scheme, "host_display": host_display, "port": port, "href": href}
+        if has_query:
+            href += "?" + _percent_encode_query(parts.query, is_special)
+        if has_fragment:
+            href += "#" + _percent_encode_fragment(parts.fragment)
+        return {"scheme": scheme, "host_display": host_display, "port": port, "path": path, "href": href}
     except ValueError:
         return None
 
@@ -709,9 +911,11 @@ def capture_profile(p: Any) -> MappingProxyType:
     else:
         invalid("MODEL_INVALID_ENDPOINT")
     protocol = p.get("protocol")
+    # TS:48 `u.pathname.endsWith(...)` 在规范化后的 pathname 上判断（不是原始串）：
+    # 尾随空格/C0 已剥离、点段已折叠，且不包含空 query/fragment 的 ``?``/``#`` 标记。
     if protocol == "openai-chat":
         # TS:48 path 后缀 + tokenField 二选一 + 禁 anthropicVersion
-        if not href.endswith("/chat/completions"):
+        if not normalized["path"].endswith("/chat/completions"):
             invalid("MODEL_INVALID_PROFILE")
         token_field = p.get("tokenField", UNDEFINED)
         if is_undefined(token_field) or token_field not in ("max_tokens", "max_completion_tokens"):
@@ -720,7 +924,7 @@ def capture_profile(p: Any) -> MappingProxyType:
             invalid("MODEL_INVALID_PROFILE")
     elif protocol == "anthropic-messages":
         # TS:50 path 后缀 + 日期形 anthropicVersion 必填 + 禁 tokenField
-        if not href.endswith("/messages"):
+        if not normalized["path"].endswith("/messages"):
             invalid("MODEL_INVALID_PROFILE")
         version = p.get("anthropicVersion")
         if is_undefined(version) or not isinstance(version, str) or re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", version) is None:

@@ -42,6 +42,8 @@ from domain_harness.model._uts46_table import (
 
 from .host_diff import pins_data
 
+PATH_PINS = getattr(pins_data, "PATH_PINS", [])
+
 HERE = Path(__file__).resolve().parent
 
 GENERATED_TABLES = {
@@ -114,7 +116,17 @@ def test_probe_input_sha_in_provenance_header() -> None:
 def test_pins_data_self_hash_matches_header() -> None:
     computed = hashlib.sha256(repr(pins_data.PINS).encode("utf-8")).hexdigest()
     header = (HERE / "host_diff" / "pins_data.py").read_text(encoding="utf-8")
-    match = re.search(r"rows sha256 ([0-9a-f]{64})", header)
+    match = re.search(r"\nPATH_PINS rows sha256", header) is not None
+    first = re.search(r"(?<!PATH_PINS )rows sha256 ([0-9a-f]{64})", header)
+    assert first is not None
+    assert computed == first.group(1)
+    assert match  # the path pins section exists with its own hash line
+
+
+def test_path_pins_self_hash_matches_header() -> None:
+    computed = hashlib.sha256(repr(pins_data.PATH_PINS).encode("utf-8")).hexdigest()
+    header = (HERE / "host_diff" / "pins_data.py").read_text(encoding="utf-8")
+    match = re.search(r"PATH_PINS rows sha256 ([0-9a-f]{64})", header)
     assert match is not None
     assert computed == match.group(1)
 
@@ -127,6 +139,25 @@ def test_node_measured_range_edge_pins(table_name: str, cp: int, a_cell: str, si
     assert _probe_cell("a" + ch) == a_cell
     if single_cell != "<unprobed>":
         assert _probe_cell(ch) == single_cell
+
+
+# ---------------------------------------------------------------- path pins (Node measured)
+
+def _href(url: str) -> str | None:
+    normalized = _wire._normalize_url(url)
+    return None if normalized is None else normalized["href"]
+
+
+@pytest.mark.parametrize("cp,middle,end", pins_data.PATH_PINS, ids=lambda v: str(v))
+def test_node_measured_path_pins(cp: int, middle: str, end: str) -> None:
+    ch = chr(cp)
+    for url, expected in (
+        ("https://a.example/v1/" + ch + "/chat/completions", middle),
+        ("https://api.example.com/v1/chat/completions" + ch, end),
+    ):
+        got = _href(url)
+        got_cell = "!" if got is None else got
+        assert got_cell == expected, url
 
 
 # ---------------------------------------------------------------- key cases (Node measured)
@@ -276,6 +307,58 @@ URL_CASES = [
     ("https://.a/x", "https://.a/x"),
     ("https://a./x", "https://a./x"),
     ("https://ex..ample.com/v1/../v1/x", "https://ex..ample.com/v1/x"),
+    # (T) whole-URL leading/trailing C0+space strip (trailing is NOT stripped by urlsplit)
+    ("https://api.example.com/v1/chat/completions ", "https://api.example.com/v1/chat/completions"),
+    ("https://api.example.com/v1/chat/completions\u0000", "https://api.example.com/v1/chat/completions"),
+    ("https://api.example.com/v1/chat/completions\u000b", "https://api.example.com/v1/chat/completions"),
+    (" \u001fhttps://api.example.com/v1/chat/completions\u001f ", "https://api.example.com/v1/chat/completions"),
+    ("\u007fhttps://api.example.com/v1/chat/completions", None),  # 0x7F is not stripped -> no scheme
+    ("https://api.example.com/v1/chat/completions\u00a0", "https://api.example.com/v1/chat/completions%C2%A0"),
+    # (P) path percent-encode set (uppercase hex, UTF-8, " < > ` { }; ^ | ' [ ] and % stay raw)
+    ("https://api.example.com/v1 beta/chat/completions", "https://api.example.com/v1%20beta/chat/completions"),
+    ("https://api.example.com/v1/\u00e9/chat/completions", "https://api.example.com/v1/%C3%A9/chat/completions"),
+    ("https://api.example.com/v1/a{b}/chat/completions", "https://api.example.com/v1/a%7Bb%7D/chat/completions"),
+    ("https://api.example.com/v1/a\u0001b/chat/completions", "https://api.example.com/v1/a%01b/chat/completions"),
+    ("https://api.example.com/v1/a\u007fb/chat/completions", "https://api.example.com/v1/a%7Fb/chat/completions"),
+    ("https://api.example.com/v1/chat/completions/\U0001F600", "https://api.example.com/v1/chat/completions/%F0%9F%98%80"),
+    ("https://api.example.com/v1/chat/completions/\U0001F600", "https://api.example.com/v1/chat/completions/%F0%9F%98%80"),
+    ("https://api.example.com/v1/a^b/chat/completions", "https://api.example.com/v1/a^b/chat/completions"),
+    ("https://api.example.com/v1/a|b/chat/completions", "https://api.example.com/v1/a|b/chat/completions"),
+    ("https://api.example.com/v1/a'b/chat/completions", "https://api.example.com/v1/a'b/chat/completions"),
+    ("https://api.example.com/v1/a[b]/chat/completions", "https://api.example.com/v1/a[b]/chat/completions"),
+    ("https://api.example.com/v1/a%2fb/chat/completions", "https://api.example.com/v1/a%2fb/chat/completions"),
+    ("https://api.example.com/v1/a%zz/chat/completions", "https://api.example.com/v1/a%zz/chat/completions"),
+    ("https://api.example.com/v1/chat/completions/\u000b", "https://api.example.com/v1/chat/completions/"),
+    # lone surrogates encode as U+FFFD, not '?'; a real non-BMP scalar encodes as its own UTF-8
+    ("https://api.example.com/v1/chat/completions\ud800", "https://api.example.com/v1/chat/completions%EF%BF%BD"),
+    ("https://api.example.com/v1/\U0010FFFD/chat/completions", "https://api.example.com/v1/%F4%8F%BF%BD/chat/completions"),
+    # (D) dot segments incl. %-encoded writings; ada trivial-path shortcut
+    ("https://api.example.com/v1/%2e%2e/chat/completions", "https://api.example.com/chat/completions"),
+    ("https://api.example.com/v1/%2E%2E/chat/completions", "https://api.example.com/chat/completions"),
+    ("https://api.example.com/v1/.%2e/chat/completions", "https://api.example.com/chat/completions"),
+    ("https://api.example.com/v1/%2e./chat/completions", "https://api.example.com/chat/completions"),
+    ("https://api.example.com/v1/%2e/chat/completions", "https://api.example.com/v1/chat/completions"),
+    ("https://api.example.com/v1/a/%2e%2E/b/../chat/completions", "https://api.example.com/v1/chat/completions"),
+    ("https://api.example.com/%2e%2e%2e/chat/completions", "https://api.example.com/%2e%2e%2e/chat/completions"),
+    ("https://api.example.com/v1/%252e/chat/completions", "https://api.example.com/v1/%252e/chat/completions"),
+    ("https://api.example.com/v1/a%2f..%2fb/chat/completions", "https://api.example.com/v1/a%2f..%2fb/chat/completions"),
+    ("https://api.example.com/..//v1/chat/completions", "https://api.example.com//v1/chat/completions"),
+    ("https://api.example.com/v1/..//chat/completions", "https://api.example.com//chat/completions"),
+    ("https://api.example.com//../v1/chat/completions", "https://api.example.com/v1/chat/completions"),
+    ("https://api.example.com/v1/a/.", "https://api.example.com/v1/a/"),
+    ("https://api.example.com/v1/a/..", "https://api.example.com/v1/"),
+    ("https://api.example.com/v1/a/.%2e", "https://api.example.com/v1/"),
+    ("https://api.example.com/..%2Fv1/chat/completions", "https://api.example.com/..%2Fv1/chat/completions"),
+    # ada trivial-path shortcut: first "/." not followed by end/'.'/ '/' keeps the path verbatim
+    ("https://api.example.com//.|/a/.", "https://api.example.com//.|/a/."),
+    ("https://api.example.com/0/.a2[/v1/..", "https://api.example.com/0/.a2[/v1/.."),
+    ("https://api.example.com/]/.0/chat/completions/..", "https://api.example.com/]/.0/chat/completions/.."),
+    ("https://api.example.com/00/.'/a/.", "https://api.example.com/00/.'/a/."),
+    # empty query / fragment markers survive into the href (u.search === '' passes the gate)
+    ("https://api.example.com/v1/chat/completions?", "https://api.example.com/v1/chat/completions?"),
+    ("https://api.example.com/v1/chat/completions#", "https://api.example.com/v1/chat/completions#"),
+    ("https://api.example.com/v1/chat/completions?x", "https://api.example.com/v1/chat/completions?x"),
+    ("https://api.example.com/v1/chat/completions#x", "https://api.example.com/v1/chat/completions#x"),
 ]
 
 
