@@ -677,6 +677,76 @@ def test_negative_zero_and_key_order_survive_response_data() -> None:
     assert str(values["n"]) == "-0.0", "-0 的符号位必须保留（线码 8000000000000000）"
 
 
+
+# ---------------------------------------------------------------- trim / UTF-16 口径（勘误对齐；README 引用）
+
+def test_str_uses_ecmascript_trim_character_set() -> None:
+    """TS ``str()``/``source.trim()`` 用 ECMAScript 空白集合：改回 ``str.strip()`` 本测试即失败。
+
+    四类边界：U+FEFF-only（JS 判空）、U+0085-only 与 U+001C–001F-only（JS 不去 -> 非空）、
+    以及普通空白（两侧一致）。同时也钉住预填 ``source`` 的同口径（standard-clarification.ts:90）。
+    """
+    import domain_harness.interaction as interaction
+
+    prompt_with_title = interaction.make_prompt(
+        {"decisionKey": "goal", "title": "", "actions": ["submit"], "fields": []},
+        "intent-1", 1,
+    )
+    assert prompt_with_title["title"] == "", "U+0085-only 不得被 trim 判空"
+    prompt_sep = interaction.make_prompt(
+        {"decisionKey": "goal", "title": "", "actions": ["submit"], "fields": []},
+        "intent-1", 1,
+    )
+    assert prompt_sep["title"] == "", "U+001C-only 不得被 trim 判空"
+    with pytest.raises(interaction._protocol.InteractionError) as bom_exc:
+        interaction.make_prompt(
+            {"decisionKey": "goal", "title": "﻿", "actions": ["submit"], "fields": []},
+            "intent-1", 1,
+        )
+    assert str(bom_exc.value) == "INTERACTION_INVALID_DATA", "U+FEFF-only 必须判空"
+
+    # 预填 source 同口径：U+FEFF-only -> PREFILL_FAILED；U+0085-only -> 通过。
+    evidence = {"complete": True, "items": [{"key": "x", "status": "unknown", "reason": "NO_ACCEPTED_ORIGIN",
+                                             "evidence": [], "proposals": [{"origin": "recommendation", "state": "known", "value": "v"}]}]}
+    selection = {"complete": True, "rows": [{"key": "choose", "disposition": "eligible", "reason": "NEEDS_DECISION", "blockedBy": []}], "status": "next", "key": "choose"}
+    template = {"decisionKey": "choose", "title": "Choose", "actions": ["submit"]}
+    failed = interaction.build_clarification(evidence, selection, template, [
+        {"field": {"kind": "string", "id": "x", "label": "x", "required": True}, "evidenceKey": "x",
+         "applicable": "yes", "confirmation": "user", "projectPrefill": lambda _obs: {"value": "v", "source": "﻿"}}])
+    assert failed == {"status": "failed", "reason": "PREFILL_FAILED"}
+    passed = interaction.build_clarification(evidence, selection, template, [
+        {"field": {"kind": "string", "id": "x", "label": "x", "required": True}, "evidenceKey": "x",
+         "applicable": "yes", "confirmation": "user", "projectPrefill": lambda _obs: {"value": "v", "source": ""}}])
+    assert passed["status"] == "prompt"
+    assert passed["prompt"]["fields"][0]["prefill"]["source"] == "recommendation:"
+
+
+def test_value_matches_counts_utf16_units_not_code_points() -> None:
+    """字段长度界按 UTF-16 码元数计量（IP:142-143）：改回 ``len()`` 本测试即失败。
+
+    ``😀`` 是 1 个码点、2 个码元：minLength 2 应通过（len() 会误判 1 < 2）；
+    maxLength 4 时 1 码点 + 3 个 ASCII = 5 码元应拒绝（len() 会误判 4 <= 4）。
+    """
+    from domain_harness.base._utf import utf16_length
+
+    prompt = interaction.make_prompt(
+        {"decisionKey": "fields", "title": "F", "actions": ["submit"],
+         "fields": [{"id": "emoji", "kind": "string", "label": "E", "required": True, "minLength": 2, "maxLength": 4}]},
+        "intent-1", 2,
+    )
+    within = interaction.read_response(
+        {"intentId": "intent-1", "revision": 2, "decisionKey": "fields", "action": "submit",
+         "values": {"emoji": "😀"}},
+        prompt,
+    )
+    assert utf16_length(within["values"]["emoji"]) == 2, "1 码点 = 2 码元"
+    with pytest.raises(interaction._protocol.InteractionError):
+        interaction.read_response(
+            {"intentId": "intent-1", "revision": 2, "decisionKey": "fields", "action": "submit",
+             "values": {"emoji": "a😀bc"}},
+            prompt,
+        )
+
 # ---------------------------------------------------------------- 变异自证清单（汇报用；≥ 8）
 
 MUTATION_PROOFS = [
