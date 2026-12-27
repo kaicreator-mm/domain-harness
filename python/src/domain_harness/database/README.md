@@ -100,9 +100,9 @@ durable 打开成功后在该连接上完成 `initializeDurableConnection`（`cr
 参照文件位于 `python/tests/database/reference/`（`.gitattributes` 中 `reference/*.jsonl -text`，保持 LF 精确字节）：
 
 ```bash
-# Node 22.23.3；--sdk 指向固定 TS 构建（只读，不会向该目录写任何文件）
-node python/tests/database/ts/record.mjs --out python/tests/database/reference --label a --sdk /d/xDev/_tmp/dh-py010-tsref/src
-node python/tests/database/ts/record.mjs --out python/tests/database/reference --label b --sdk /d/xDev/_tmp/dh-py010-tsref/src
+# Node 22.23.3；--sdk 指向固定 TS 构建（只读，不会向该目录写任何文件）；--sdk 必填或取环境变量 DH_TS_SDK
+node python/tests/database/ts/record.mjs --out python/tests/database/reference --label a --sdk <固定 TS 构建目录>
+node python/tests/database/ts/record.mjs --out python/tests/database/reference --label b --sdk <固定 TS 构建目录>
 cmp python/tests/database/reference/ts-record-a.jsonl python/tests/database/reference/ts-record-b.jsonl
 ```
 

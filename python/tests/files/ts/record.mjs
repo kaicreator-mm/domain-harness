@@ -1,8 +1,8 @@
 // Thin CLI recorder for B02 structured-files TS reference (PROTOCOL.md §4, §7).
 //
 // Usage (Node 22):
-//   node python/tests/files/ts/record.mjs --sdk /d/xDev/_tmp/dh-py010-tsref/src --out python/tests/files/reference --label a
-//   node python/tests/files/ts/record.mjs --sdk /d/xDev/_tmp/dh-py010-tsref/src --out python/tests/files/reference --label b
+//   node python/tests/files/ts/record.mjs --sdk <dir> --out python/tests/files/reference --label a
+//   node python/tests/files/ts/record.mjs --sdk <dir> --out python/tests/files/reference --label b
 //
 // Delegates observe/buildRecord/toLine to python/validation/oracle/ts/record.mjs (read-only import).
 // Does not touch python/validation/oracle/reference/. Only writes --out.
