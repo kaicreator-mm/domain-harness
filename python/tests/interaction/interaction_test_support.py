@@ -1024,7 +1024,7 @@ def run_clarification_case(api: dict, case: str, args: list) -> Any:
     if case.startswith("clarification-fields/prefill-") or case.startswith("clarification-fields/limit-") \
             or case.startswith("clarification-fields/invalid-sparse") or case.startswith("clarification-fields/invalid-prompt-oversize") \
             or case.startswith("clarification-fields/resolved-choice-") or case.startswith("clarification-fields/resolved-user-") \
-            or case.startswith("clarification-fields/resolved-accepted-"):
+            or case.startswith("clarification-fields/resolved-accepted-") or case.startswith("clarification-fields/build-choice-comparison-null"):
         evidence, selection, template, fields = _clarification_fixture(case)
         return project_preparation(api["buildClarification"](evidence, selection, template, fields))
     return project_preparation(api["buildClarification"](args[0], args[1], args[2], args[3]))

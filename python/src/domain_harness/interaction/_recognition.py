@@ -8,9 +8,6 @@ from typing import Any
 from domain_harness.interaction._element import InteractionElement
 from domain_harness.session import WorkflowLimits
 
-__all_recognition_types: list[str] = []
-
-
 async def run_interactive_recognition_handling(
     interaction: InteractionElement,
     limits: WorkflowLimits,

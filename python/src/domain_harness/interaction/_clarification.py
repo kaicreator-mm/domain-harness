@@ -23,6 +23,8 @@ from domain_harness.decision._protocol import (
 from domain_harness.interaction._protocol import (
     InteractionError,
     JS_TRIM_CHARS,
+    _get,
+    _js_falsy,
     _JS_TRIM_SET,
     MAX_SAFE_INTEGER,
     PREVIEW_INTENT_ID,
@@ -150,8 +152,8 @@ def _current_choice(field: Any, value: Any) -> bool:
 
 
 def _present(value: Any) -> bool:
-    """TS ``!== undefined``：键存在且值非 undefined（缺失与 undefined 等价）。"""
-    return value is not None and not is_undefined(value)
+    """TS ``!== undefined``：判断「有没有」只用 undefined（JSON ``null`` 是显式提供的值）。"""
+    return not is_undefined(value)
 
 
 def _find_known(observations: Any, origin: Any = None) -> Any:
@@ -208,7 +210,7 @@ def build_clarification(evidence: Any, selection: Any, template: Any, fields: An
         item = items.get(key)
         if (
             not isinstance(key, str)
-            or item is None
+            or _js_falsy(item)
             or field["id"] in ids
             or key in keys
             or "prefill" in field
@@ -226,8 +228,8 @@ def build_clarification(evidence: Any, selection: Any, template: Any, fields: An
         if item["status"] == "not-applicable":
             return _frozen({"status": "unresolved", "reason": "EVIDENCE_NOT_APPLICABLE"})
         if _is_choice(field):
-            candidates = binding.get("candidates")
-            if not _present(candidates) or len(field["options"]) != 0 or _present(field.get("comparison")):
+            candidates = _get(binding, "candidates")
+            if _js_falsy(candidates) or len(field["options"]) != 0 or _present(_get(field, "comparison")):
                 return _failure("INVALID_MAPPING")
             current = candidates["current"]
             result = candidates["result"]
@@ -241,7 +243,7 @@ def build_clarification(evidence: Any, selection: Any, template: Any, fields: An
                 "comparison": result["comparison"],
                 "completeness": "complete" if result["complete"] else "incomplete",
             }
-        elif _present(binding.get("candidates")):
+        elif _present(_get(binding, "candidates")):
             return _failure("INVALID_MAPPING")
         resolved = item["status"] == "resolved" and (
             binding["confirmation"] == "accepted"
@@ -260,8 +262,8 @@ def build_clarification(evidence: Any, selection: Any, template: Any, fields: An
             and len(item["proposals"]) == 1
         ):
             observation = item["proposals"][0]
-        if observation is not None and observation.get("state") == "known" and _present(binding.get("projectPrefill")):
-            project_prefill = binding["projectPrefill"]
+        if observation is not None and observation.get("state") == "known" and _present(_get(binding, "projectPrefill")):
+            project_prefill = _get(binding, "projectPrefill")
             if inspect.iscoroutinefunction(project_prefill):
                 return _failure("PREFILL_FAILED")
             try:
@@ -269,7 +271,7 @@ def build_clarification(evidence: Any, selection: Any, template: Any, fields: An
                 if inspect.isawaitable(projected):
                     _observe_rejection_only(projected)
                     return _failure("PREFILL_FAILED")
-                if projected is not None and not is_undefined(projected):
+                if not is_undefined(projected):
                     source = projected.get("source")
                     # TS ``!projected.source.trim()``（standard-clarification.ts:90）：ECMAScript 空白集合。
                     if not isinstance(source, str) or len(source.strip(_JS_TRIM_SET)) == 0:

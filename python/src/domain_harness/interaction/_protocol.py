@@ -9,6 +9,7 @@ from types import MappingProxyType
 from typing import Any, Literal, NotRequired, TypedDict, TypeAlias
 
 from domain_harness.base._numbers import is_finite, is_safe_integer, is_js_number, js_number_to_string
+from domain_harness.base import UNDEFINED
 from domain_harness.base._sentinel import is_hole, is_undefined
 from domain_harness.base._utf import json_quote, utf16_length, utf8_byte_length
 from domain_harness.decision import opaque_id
@@ -117,6 +118,44 @@ def _keys(value: Any, allowed: tuple[str, ...]) -> Any:
         if key not in allowed:
             return _invalid()
     return value
+
+
+def _get(obj: Any, key: str) -> Any:
+    """外部 JSON 对象的可选字段取值：键缺失 -> ``UNDEFINED``；显式 ``null`` 原样返回。
+
+    TS ``obj.key`` 的可选字段读取（``!== undefined`` 判「有没有」）的 Python 等价：
+    判断「有没有」只用 ``not is_undefined(v)``，JSON ``null`` 是显式提供的值，
+    必须走进校验并被拒（或抛进对应的 ``catch``）。
+    """
+    if isinstance(obj, MappingProxyType):
+        obj = dict(obj)
+    if isinstance(obj, dict) and key in obj:
+        return obj[key]
+    return UNDEFINED
+
+
+def _nullish(value: Any, default: Any) -> Any:
+    """TS ``value ?? default``：undefined 与 null 都取默认（``interaction-protocol.ts:143``）。"""
+    if is_undefined(value) or value is None:
+        return default
+    return value
+
+
+def _js_falsy(value: Any) -> bool:
+    """TS ``!value``：undefined、null、false、0、NaN、空串为 falsy（空数组/空对象为 truthy）。
+
+    仅用于承接 TS 源码里显式的 falsy 判断（如 ``standard-clarification.ts:71`` 的
+    ``!binding.candidates``）；可选字段的存在性判断用 ``_get`` + ``is_undefined``。
+    """
+    if is_undefined(value) or value is None:
+        return True
+    if value is False:
+        return True
+    if is_js_number(value) and value == 0:
+        return True
+    if isinstance(value, str) and value == "":
+        return True
+    return False
 
 
 def _str(value: Any) -> bool:
@@ -256,17 +295,19 @@ def _value_matches(field: Any, value: Any) -> bool:
             return False
         if kind == "file" and not _str(value):
             return False
-        # TS ``value.length`` 是 UTF-16 码元数（interaction-protocol.ts:142-143）。
+        # TS ``value.length`` 是 UTF-16 码元数（interaction-protocol.ts:142-143）；
+        # ``field.minLength ?? 0`` / ``field.maxLength ?? MAX_BYTES``（undefined 与 null 都取默认）。
         units = utf16_length(value)
-        return units >= field.get("minLength", 0) and units <= field.get("maxLength", MAX_BYTES)
+        return units >= _nullish(_get(field, "minLength"), 0) and units <= _nullish(_get(field, "maxLength"), MAX_BYTES)
     if kind == "number":
         if not _finite(value):
             return False
-        minimum = field.get("min")
-        maximum = field.get("max")
-        if minimum is not None and not is_undefined(minimum) and value < minimum:
+        minimum = _get(field, "min")
+        if not is_undefined(minimum) and value < (0 if minimum is None else minimum):
+            # TS ``value >= field.min``：null 经 JS ToNumber 归零（IP:144）。
             return False
-        if maximum is not None and not is_undefined(maximum) and value > maximum:
+        maximum = _get(field, "max")
+        if not is_undefined(maximum) and value > (0 if maximum is None else maximum):
             return False
         return True
     if kind == "boolean":
@@ -291,12 +332,12 @@ def make_prompt(spec: Any, intent_id: Any, revision: Any) -> Any:
     失败抛 ``Error('INTERACTION_INVALID_DATA')``；成功返回 ``MappingProxyType``（TS 冻结快照）。
     """
     raw = dict(_keys(_snapshot(spec), _ALLOWED_SPEC_KEYS))
-    if not opaque_id(raw.get("decisionKey")) or not _str(raw.get("title")) or (
-        "description" in raw and not isinstance(raw["description"], str)
+    if not opaque_id(_get(raw, "decisionKey")) or not _str(_get(raw, "title")) or (
+        not is_undefined(_get(raw, "description")) and not isinstance(_get(raw, "description"), str)
     ):
         return _invalid()
-    fields = _list(raw.get("fields"))
-    actions = _list(raw.get("actions"))
+    fields = _list(_get(raw, "fields"))
+    actions = _list(_get(raw, "actions"))
     if len(actions) == 0 or not _unique(actions) or any(
         not isinstance(action, str) or action not in _ACTIONS for action in actions
     ):
@@ -307,27 +348,27 @@ def make_prompt(spec: Any, intent_id: Any, revision: Any) -> Any:
     for field in fields:
         f = dict(_keys(field, _ALLOWED_FIELD_KEYS))
         if (
-            not opaque_id(f.get("id"))
+            not opaque_id(_get(f, "id"))
             or f["id"] in ids
-            or not _str(f.get("label"))
-            or ("required" in f and not isinstance(f["required"], bool))
+            or not _str(_get(f, "label"))
+            or not is_undefined(_get(f, "required")) and not isinstance(_get(f, "required"), bool)
         ):
             return _invalid()
         ids.add(f["id"])
-        kind = f.get("kind")
+        kind = _get(f, "kind")
         if kind in ("string", "text", "file"):
             _keys(f, _ALLOWED_FIELD_COMMON + ("minLength", "maxLength"))
-            min_length = f.get("minLength")
-            max_length = f.get("maxLength")
-            if (min_length is not None and not _size(min_length)) or (max_length is not None and not _size(max_length)):
+            min_length = _get(f, "minLength")
+            max_length = _get(f, "maxLength")
+            if (not is_undefined(min_length) and not _size(min_length)) or (not is_undefined(max_length) and not _size(max_length)):
                 return _invalid()
             if _size(min_length) and _size(max_length) and min_length > max_length:
                 return _invalid()
         elif kind == "number":
             _keys(f, _ALLOWED_FIELD_COMMON + ("min", "max"))
-            minimum = f.get("min")
-            maximum = f.get("max")
-            if (minimum is not None and not _finite(minimum)) or (maximum is not None and not _finite(maximum)):
+            minimum = _get(f, "min")
+            maximum = _get(f, "max")
+            if (not is_undefined(minimum) and not _finite(minimum)) or (not is_undefined(maximum) and not _finite(maximum)):
                 return _invalid()
             if _finite(minimum) and _finite(maximum) and minimum > maximum:
                 return _invalid()
@@ -352,8 +393,8 @@ def make_prompt(spec: Any, intent_id: Any, revision: Any) -> Any:
                 ):
                     return _invalid()
                 option_ids.add(o["id"])
-            comparison = f.get("comparison")
-            if comparison is not None:
+            comparison = _get(f, "comparison")
+            if not is_undefined(comparison):
                 for row in _list(comparison):
                     r = dict(_keys(row, _ALLOWED_COMPARISON_KEYS))
                     if not _str(r.get("label")) or not isinstance(r.get("cells"), dict):
@@ -368,8 +409,8 @@ def make_prompt(spec: Any, intent_id: Any, revision: Any) -> Any:
             or (kind == "file" and f.get("maxLength") == 0)
         ):
             return _invalid()
-        prefill = f.get("prefill")
-        if prefill is not None:
+        prefill = _get(f, "prefill")
+        if not is_undefined(prefill):
             p = dict(_keys(prefill, _ALLOWED_PREFILL_KEYS))
             if not _str(p.get("source")) or not _value_matches(f, p.get("value")):
                 return _invalid()
@@ -391,11 +432,11 @@ def read_response(response: Any, prompt: Any) -> Any:
     r = _keys(response, _ALLOWED_RESPONSE_KEYS)
     prompt_actions = prompt["actions"]
     if (
-        r.get("intentId") != prompt["intentId"]
-        or r.get("revision") != prompt["revision"]
-        or r.get("decisionKey") != prompt["decisionKey"]
-        or not isinstance(r.get("action"), str)
-        or r["action"] not in prompt_actions
+        _get(r, "intentId") != prompt["intentId"]
+        or _get(r, "revision") != prompt["revision"]
+        or _get(r, "decisionKey") != prompt["decisionKey"]
+        or not isinstance(_get(r, "action"), str)
+        or _get(r, "action") not in prompt_actions
     ):
         return _invalid()
     base_keys = ("intentId", "revision", "decisionKey", "action")
