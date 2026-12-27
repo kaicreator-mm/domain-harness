@@ -23,7 +23,7 @@ REFERENCE_DIR = HERE / "reference"
 WHITELIST_PATH = HERE / "ts" / "doubles.json"
 MANUAL_PATH = HERE / "manual" / "expectations.json"
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
-EXPECTED_CASES = 222
+EXPECTED_CASES = 227
 BUILT_IN_DOUBLE_NAMES = frozenset({
     "fake-clock", "fake-ids", "recording-log", "effect-counter", "cost-meter", "authz-table", "fault-at",
 })

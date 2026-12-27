@@ -9,7 +9,7 @@ from dh_oracle.tagged import canonical_json, loads_strict
 
 from .conftest import MANUAL_PATH, REFERENCE_DIR, WHITELIST_PATH
 
-EXPECTED_CASES = 222
+EXPECTED_CASES = 227
 
 
 def _whitelist() -> dict[str, set[str]]:

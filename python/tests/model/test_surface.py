@@ -180,7 +180,7 @@ def test_importing_model_subpackage_does_not_touch_root_public_surface() -> None
         " 'leaked': sorted(n for n in names if hasattr(domain_harness, n))}))\n"
     )
     completed = subprocess.run(
-        [sys.executable, "-c", script],
+        [sys.executable, "-B", "-c", script],
         capture_output=True,
         text=True,
         env={**os.environ, "PYTHONPATH": str(_repo_root() / "python" / "src")},

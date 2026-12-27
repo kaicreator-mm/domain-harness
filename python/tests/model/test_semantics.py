@@ -670,3 +670,68 @@ def test_element_generate_tool_suggestions_are_data_only() -> None:
     assert fx_calls.count("credential") == 1
     assert fx_calls.count("http-request") == 1
     assert state["requests"] == 1
+
+
+
+
+def test_wire_text_trim_follows_ecmascript_whitespace_set() -> None:
+    """``model-wire.ts:38`` ``s.trim()`` 按 ECMAScript 空白集合（不能用 ``str.strip()``）。
+
+    改回 ``s.strip()`` 即失败：U+FEFF-only 会从 MODEL_INVALID_REQUEST 变 MODEL_INVALID_TOOL，
+    U+0085/U+001C-only 会从 MODEL_INVALID_TOOL 变 MODEL_INVALID_REQUEST。
+    """
+    profile = {**OPENAI_PROFILE}
+    bom = chr(0xFEFF)
+    nel = chr(0x0085)
+    file_separator = chr(0x001C)
+    ideographic_space = chr(0x3000)
+
+    def tool_name_code(name: str) -> str:
+        try:
+            model.prepare(profile, {**BASE_REQUEST, "tools": [{**TOOL_SPEC, "name": name}]}, "run-1", "scope-1", "stamp-1")
+        except ModelJsonError as error:
+            return error.code
+        return "<accepted>"
+
+    # U+FEFF（BOM）在 JS 是空白：BOM-only 文本判空 -> MODEL_INVALID_REQUEST
+    assert tool_name_code(bom) == "MODEL_INVALID_REQUEST"
+    assert tool_name_code(bom + "quote") == "MODEL_INVALID_TOOL"  # 去掉 BOM 后 "quote" 合法
+    # U+0085（NEL）与 U+001C-U+001F 在 JS 不是空白：文本非空，走名字字符集检查
+    assert tool_name_code(nel) == "MODEL_INVALID_TOOL"
+    assert tool_name_code(file_separator) == "MODEL_INVALID_TOOL"
+    assert tool_name_code(chr(0x001F)) == "MODEL_INVALID_TOOL"
+    # 对照：ECMA 集合内的普通空白判空
+    assert tool_name_code(" ") == "MODEL_INVALID_REQUEST"
+    assert tool_name_code(ideographic_space) == "MODEL_INVALID_REQUEST"
+
+
+def test_wire_text_length_measured_in_utf16_units_and_bytes() -> None:
+    """``str`` 上限按 UTF-16 码元数与 UTF-8 字节数双界（``base.str_value``）。
+
+    非 BMP 字符的字节界总是先于码元界触发（TS ``Buffer.byteLength`` 同样如此）：
+    17 个 emoji（34 码元 <= 64 但 68 字节 > 64）-> MODEL_INVALID_JSON；
+    16 个 emoji（32 码元、64 字节，双界都在界内）-> 走名字字符集检查 MODEL_INVALID_TOOL。
+    改回 ``len()`` 码点计数即失败：17 个 emoji 的码点数 17 <= 64 会放行。
+    """
+    profile = {**OPENAI_PROFILE}
+    emoji = chr(0x1F680)
+    with pytest.raises(ModelJsonError) as err:
+        model.prepare(profile, {**BASE_REQUEST, "tools": [{**TOOL_SPEC, "name": emoji * 17}]}, "run-1", "scope-1", "stamp-1")
+    assert err.value.code == "MODEL_INVALID_JSON"
+    with pytest.raises(ModelJsonError) as err:
+        model.prepare(profile, {**BASE_REQUEST, "tools": [{**TOOL_SPEC, "name": emoji * 16}]}, "run-1", "scope-1", "stamp-1")
+    assert err.value.code == "MODEL_INVALID_TOOL"
+
+
+def test_decode_call_id_blank_judged_by_ecmascript_trim() -> None:
+    profile = model.capture_profile(dict(OPENAI_PROFILE))
+    prepared = model.prepare(profile, {**BASE_REQUEST, "tools": [TOOL_SPEC]}, "run-1", "scope-1", "stamp-1")
+    with pytest.raises(ModelJsonError) as err:
+        model.decode(
+            profile,
+            {"choices": [{"message": {"role": "assistant", "content": None, "tool_calls": [
+                {"id": chr(0xFEFF), "type": "function", "function": {"name": "quote", "arguments": '{"offer":"A"}'}}
+            ]}, "finish_reason": "tool_calls"}]},
+            prepared, "req-fixed-1", 1, {"input": None, "output": None, "total": None, "kind": "unavailable"},
+        )
+    assert err.value.code == "MODEL_INVALID_REQUEST"

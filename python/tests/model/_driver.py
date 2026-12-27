@@ -37,7 +37,7 @@ DECODE_CASES = frozenset({
     "model-wire-openai/empty-text-ok", "model-wire-openai/tool-call-ok", "model-wire-openai/tool-call-with-index-ok",
     "model-wire-openai/tool-call-wrong-index", "model-wire-openai/tool-call-string-index", "model-wire-openai/tool-call-opaque-field",
     "model-wire-openai/tool-call-bad-type", "model-wire-openai/tool-call-function-extra-key", "model-wire-openai/duplicate-call-ids",
-    "model-wire-openai/call-id-reused-from-request", "model-wire-openai/call-blank-id", "model-wire-openai/call-non-string-id",
+    "model-wire-openai/call-id-reused-from-request", "model-wire-openai/call-blank-id", "model-wire-openai/call-id-bom-only", "model-wire-openai/call-non-string-id",
     "model-wire-openai/call-arguments-invalid-json", "model-wire-openai/call-arguments-schema-violation",
     "model-wire-openai/call-unknown-tool-name", "model-wire-openai/finish-length-truncated", "model-wire-openai/finish-stop-with-calls",
     "model-wire-openai/refusal-nonempty", "model-wire-openai/role-not-assistant", "model-wire-openai/unknown-message-key",
