@@ -139,14 +139,19 @@ def test_decision_flow_record_and_metadata_key_order() -> None:
     ]
 
 
+class _ParentedScope(_FakeScope):
+    parent_id = "root-scope"
+
+
 def test_region_structure_flow_record_key_order() -> None:
     runtime = _flow_runtime()
-    runtime.capture_region_structure(_FakeScope(), "region-1", "initial", 7, 3, lambda: {"plan": ["a"]})
+    runtime.capture_region_structure(_ParentedScope(), "region-1", "initial", 7, 3, lambda: {"plan": ["a"]})
     records = runtime.execution_flow()["records"]
     assert len(records) == 1
+    # TS runtime.ts:370：parentScopeId 在 seq 前、planRevision 在 kind 前。
     assert list(records[0].keys()) == [
-        "runId", "scopeId", "seq", "factRevision", "planRevision", "kind", "phase", "metadata",
-    ]
+        "runId", "scopeId", "parentScopeId", "seq", "factRevision", "planRevision", "kind", "phase", "metadata",
+    ], list(records[0].keys())
     assert list(records[0]["metadata"].keys()) == ["regionId", "structure"]
 
 
