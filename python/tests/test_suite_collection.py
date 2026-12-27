@@ -114,16 +114,26 @@ def test_shared_helpers_imported_by_bare_name_only():
     )
 
 
-def test_python_subprocesses_do_not_write_bytecode():
-    """Subprocess calls launching ``sys.executable`` must pass ``"-B"`` or ``PYTHONDONTWRITEBYTECODE`` in the call text.
+def _is_sys_executable(node: ast.AST) -> bool:
+    return (
+        isinstance(node, ast.Attribute)
+        and isinstance(node.value, ast.Name)
+        and node.value.id == "sys"
+        and node.attr == "executable"
+    )
 
-    Scans ``python/tests/**`` and ``python/validation/**`` (skipping this guard file via ``_python_files``).
-    Known limitation: argv assembled indirectly via variables (e.g. ``subprocess.run(cmd, ...)`` where ``cmd``
-    is built outside the call text) does not contain ``sys.executable`` in the call segment and is invisible
-    to this static check; runtime cache hygiene (``sys.dont_write_bytecode`` / env / ``-B``) covers those paths.
+
+def _bytecode_offenders(*roots) -> list[str]:
+    """Scan for subprocess calls launching ``sys.executable`` without a bytecode off-switch.
+
+    AST-constant based (RV-FIX2-r3-1): a call counts as covered when its argument/keyword
+    subtree contains either a string constant with value ``"-B"`` (any quoting) or a string
+    constant with value ``"PYTHONDONTWRITEBYTECODE"`` (an env dict key or a plain constant).
+    The old implementation matched the call's source text (``'"-B"' not in segment``), so a
+    call written with single quotes (``'-B'``) was falsely flagged.
     """
     offenders = []
-    for path in _python_files(TESTS_DIR, VALIDATION_DIR):
+    for path in _python_files(*roots):
         source, tree, error = _parse_or_offender(path)
         if error is not None:
             offenders.append(error)
@@ -133,9 +143,32 @@ def test_python_subprocesses_do_not_write_bytecode():
                 continue
             if ast.unparse(node.func) not in _SUBPROCESS_CALLEES:
                 continue
-            segment = ast.get_source_segment(source, node) or ""
-            if "sys.executable" in segment and '"-B"' not in segment and "PYTHONDONTWRITEBYTECODE" not in segment:
-                offenders.append(f"{path}:{node.lineno}: {segment}")
+            subtrees = [*node.args, *(kw.value for kw in node.keywords)]
+            uses_executable = any(
+                any(_is_sys_executable(n) for n in ast.walk(subtree)) for subtree in subtrees
+            )
+            if not uses_executable:
+                continue
+            guarded = any(
+                isinstance(n, ast.Constant) and isinstance(n.value, str) and n.value in ("-B", "PYTHONDONTWRITEBYTECODE")
+                for subtree in subtrees
+                for n in ast.walk(subtree)
+            )
+            if not guarded:
+                offenders.append(f"{path}:{node.lineno}: {ast.get_source_segment(source, node) or ''}")
+    return offenders
+
+
+def test_python_subprocesses_do_not_write_bytecode():
+    """Subprocess calls launching ``sys.executable`` must pass ``"-B"`` or ``PYTHONDONTWRITEBYTECODE``.
+
+    Scans ``python/tests/**`` and ``python/validation/**`` (skipping this guard file via ``_python_files``).
+    The check compares AST string constants (quoting-style independent), not the call text.
+    Known limitation: argv assembled indirectly via variables (e.g. ``subprocess.run(cmd, ...)`` where ``cmd``
+    is built outside the call) does not contain ``sys.executable`` in the call subtree and is invisible
+    to this static check; runtime cache hygiene (``sys.dont_write_bytecode`` / env / ``-B``) covers those paths.
+    """
+    offenders = _bytecode_offenders(TESTS_DIR, VALIDATION_DIR)
     assert not offenders, (
         "subprocess calls using sys.executable must include \"-B\" or PYTHONDONTWRITEBYTECODE:\n"
         + "\n".join(offenders)
