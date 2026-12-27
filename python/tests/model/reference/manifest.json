@@ -4,18 +4,18 @@
   "records": {
     "a": {
       "file": "ts-record-a.jsonl",
-      "sha256": "319183dad0b6afe83f0bb48b54bce1b45442874e5e4e321e2ed772e52a9b10c7",
-      "cases": 222
+      "sha256": "ac5eba0858acea25559742eedd2c685b1190825c8e96dc06683c8f6c2a6d4614",
+      "cases": 227
     },
     "b": {
       "file": "ts-record-b.jsonl",
-      "sha256": "319183dad0b6afe83f0bb48b54bce1b45442874e5e4e321e2ed772e52a9b10c7",
-      "cases": 222
+      "sha256": "ac5eba0858acea25559742eedd2c685b1190825c8e96dc06683c8f6c2a6d4614",
+      "cases": 227
     }
   },
   "families": {
     "model-profile": 43,
-    "model-wire-openai": 67,
+    "model-wire-openai": 72,
     "model-wire-anthropic": 31,
     "model-capabilities": 12,
     "model-limits": 13,
@@ -36,6 +36,6 @@
     }
   },
   "equal": true,
-  "manual_total": 222,
+  "manual_total": 227,
   "manual_mismatch": []
 }
