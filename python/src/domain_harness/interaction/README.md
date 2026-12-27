@@ -87,6 +87,18 @@ TS 的 `Object.freeze`（对象）/冻结数组在 Python 表达为 `MappingProx
 子对象与 `bindings`）；`ClarificationElement` 实例构造后属性赋值抛 `TypeError`。
 可变性差异不影响观察等价（oracle 比较按键集合/下标进行，见 I01 README 同款说明）。
 
+## 可选字段缺失 ≠ `null`（RV-I02-1 取值口径）
+
+外部 JSON 对象的可选字段一律经模块私有 `_get(obj, key)` 取值：键缺失 → `UNDEFINED`，
+显式 JSON `null` **原样返回**（它是调用方显式提供的值）。判断「有没有」只用
+`not is_undefined(v)`；`null` 必须走进后续校验并被拒，或在 TS 同一个 `catch` 对应的
+`except` 里变成相同失败码（如 `projectPrefill: null` 调用时抛 `TypeError` →
+`PREFILL_FAILED`，`invalidate: null` 传入 `#invalidate` 后抛 →
+`INTERACTION_DECISION_FAILED`）。`?? default`（如 `minLength ?? 0`）移植为
+`_nullish(v, default)`：undefined 与 null 都取默认（`interaction-protocol.ts:143`）。
+TS 显式 falsy 判断（如 SC:71 `!binding.candidates`）移植为 `_js_falsy(v)`
+（undefined/null/false/0/NaN/空串为 falsy；空数组/空对象为 truthy）。
+
 ## 已解释差异（TS 宽松、Python 类型拒绝/等价构造）
 
 1. TS 快照按「描述符必须有 value 且可枚举」拒绝访问器对象；Python dict 无访问器，
@@ -110,27 +122,33 @@ TS 的 `Object.freeze`（对象）/冻结数组在 Python 表达为 `MappingProx
 
 ## 参照与手工期望交叉核对
 
-- 参照（终版）：`python/tests/interaction/reference/ts-record-{a,b}.jsonl`——**217 条、5 族**
-  （`protocol-boundary` 77、`clarification-fields` 60、`clarification-validate` 18、
+- 参照（终版）：`python/tests/interaction/reference/ts-record-{a,b}.jsonl`——**226 条、5 族**
+  （`protocol-boundary` 83、`clarification-fields` 63、`clarification-validate` 18、
   `interaction-submit` 40、`interactive-recognition` 22），a/b 逐字节一致，SHA-256
-  `0bdf3cb2e0d8f84b10a3deec620bbd77635642adf4f40157a367cbba21398f0e`；TS 基线
-  `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5`。两次录制均有手工期望先于录制的提交：
+  `53dd93b201253c80bdf3e0581053167739225b86aeba3dbcd50b6199fa57570b`；TS 基线
+  `7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5`。三次录制均有手工期望先于录制的提交：
   - **首录（210 条）**：A `cb36f226`（场景 + 初版手工期望 210 条，不含 `reference/`）→
     B `5446c5d5`（首录 210 条，零不符；与预备草稿参照 `cmp` 逐字节相同，
     草稿 SHA `1f97ed1b6fe473c49d27b69825257cdb7111f5b5b2417a25a68bf48a18512497`）。
-  - **勘误补录（+7 条 → 217 条）**：A′ `5e09b145`（+7 条场景与初版期望：6 条
-    `protocol-boundary` 的 trim/UTF-16 边界 + 1 条 `clarification-fields/prefill-source-bom-only-failed`，
-    先于录制）→ B′ `919ce1e8`（217 条，零不符，`0bdf3cb2…`；原 210 条按 id 逐条逐字节相同、
+  - **勘误补录（+7 条 → 217 条）**：A′ `5e09b145`（+7 条场景与初版期望，先于录制）→
+    B′ `919ce1e8`（217 条，零不符，`0bdf3cb2…`；原 210 条按 id 逐条逐字节相同、
     相对顺序不变，7 条新记录插在各自族内）。
-- 手工期望：`python/tests/interaction/manual/expectations.json`（210 + 7 = 217 条，逐条 `note`
+  - **null 负例补录（+9 条 → 226 条）**：A″ `c703a449`（+9 条场景与初版期望，先于录制；
+    覆盖第一轮 Review 的 10 处分歧中 TS 参照可确定性驱动的 7 处 + description/required
+    两条一致钉）→ CORRECTION `e491771f`（`build-choice-comparison-null` 期望修正为
+    INVALID_PROMPT，推导笔误）→ B″ `d04a0bec`（226 条，零不符，
+    `53dd93b2…`；原 217 条按 id 逐条逐字节相同、相对顺序不变，9 条新记录插在各自族内）。
+    剩余 3 处分歧（read_response `?? 0`、onPrompt 返回 null、invalidate null）写成
+    Python 语义测试（见 `test_semantics.py` 的 null 注入用例），期望从 TS 源码行推导。
+- 手工期望：`python/tests/interaction/manual/expectations.json`（210 + 7 + 9 = 226 条，逐条 `note`
   带源码行号），活文件 ↔ 记录内嵌 `manual` 的精确交叉核对与四种负例自证见
   `test_reference_integrity.py`。
 - 验证入口：`python -m pytest -q python/tests/interaction/`——3.13 与 3.12 均
-  **286 passed、0 警告**（`--collect-only` 按文件：`test_reference.py` 222、
+  **295 passed、0 警告**（`--collect-only` 按文件：`test_reference.py` 231、
   `test_reference_integrity.py` 12、`test_surface.py` 18、`test_semantics.py` 25、
   `test_typing.py` 9）；oracle `python -m pytest -q python/validation/oracle/`
-  **238 passed、0 警告**；整树一次收集 3.13 与 3.12 均 **5560 passed、0 警告**
-  （5274 + 286；3.12 venv 需 `build` + `hatchling>=1.27` 才能跑整树 wheel 测试）。
+  **238 passed、0 警告**；整树一次收集 3.13 与 3.12 均 **5569 passed、0 警告**
+  （5274 + 295；3.12 venv 需 `build` + `hatchling>=1.27` 才能跑整树 wheel 测试）。
 
 ## 变异自证（改坏实现 → 失败的测试，实测）
 
@@ -144,6 +162,8 @@ TS 的 `Object.freeze`（对象）/冻结数组在 Python 表达为 `MappingProx
 | M9 prefill 不走 unknown+单提案路径 | `[clarification-fields/prefill-from-single-proposal]`、`[clarification-fields/prefill-async-function-rejected]` 等 9 |
 | M10 invalidate 列表过滤反置 | `[interaction-submit/invalidate-listed-key-only]`、`[interaction-submit/two-rounds-monotonic-revision]` 等 4 |
 | M11 `read_response` 漏 revise 空 values 拒绝 | `[protocol-boundary/read-response-revise-empty-values]` |
+| M12 `_get` 改回 `.get`（缺失与 null 合并） | 9 条 null 负例全部失败（`make-prompt-*-null`、`build-choice-comparison-null-*`、`prefill-*-null-*`） |
+| M13 `_value_matches` 去掉 `?? 0`/`?? MAX_BYTES` | `[read-response-string-*-bounds]` 与 null 注入用例失败 |
 
 另 2 个锚点变异（cancel 先清 pending 的次序、current() 忽略 captured）在本测试集下
 语义等价、无可观察差异，不计入上表；行尾卫生变异（`str.strip()`/`len()` 回退）
