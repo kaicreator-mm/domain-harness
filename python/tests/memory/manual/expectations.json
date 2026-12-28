@@ -569,8 +569,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/exact-max-items-complete": {
     "note": "workflow-memory-context.ts:64 仅当已选数>=maxItems 且为可选组才截断；2/2 全收 complete=true",
@@ -920,8 +919,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/examined-total-equals-limit": {
     "note": "workflow-memory-context.ts:56-57 required 1 + optional 2 = 3 恰好等于 maxExaminedItems 补丁值 4 -> 通过",
@@ -1082,8 +1080,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/limit-maxitems-zero": {
     "note": "workflow-memory-context.ts:48-49 maxItems<1 -> BOUND_EXCEEDED",
@@ -1132,8 +1129,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/limit-maxitems-over-store-limit": {
     "note": "workflow-memory-context.ts:48-49 maxItems 3 > limits.maxReturnItems 2 -> BOUND_EXCEEDED",
@@ -1182,8 +1178,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/limit-maxitems-negative": {
     "note": "workflow-memory-context.ts:48-49 -1 非 [1,maxReturnItems] -> BOUND_EXCEEDED",
@@ -1232,8 +1227,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/limit-maxitems-float": {
     "note": "workflow-memory-context.ts:48-49 Number.isSafeInteger(1.5)=false -> BOUND_EXCEEDED",
@@ -1282,8 +1276,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/limit-maxbytes-one": {
     "note": "workflow-memory-context.ts:48-49 maxBytes<2（'[' 与 ']' 的记账起点）-> BOUND_EXCEEDED",
@@ -1332,8 +1325,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/limit-maxbytes-over-store-limit": {
     "note": "workflow-memory-context.ts:48-49 maxBytes 513 > limits.maxLocalMemoryBytes 512 -> BOUND_EXCEEDED",
@@ -1382,8 +1374,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/limit-maxbytes-float": {
     "note": "workflow-memory-context.ts:48-49 Number.isSafeInteger(7.5)=false -> BOUND_EXCEEDED",
@@ -1432,8 +1423,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/bytes-exact-fit-two-items": {
     "note": "workflow-memory-context.ts:95-99 成本=586+575+1 逗号 +2 括号=1164；maxBytes=1164 恰好装满两件 -> complete=true",
@@ -2171,8 +2161,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/selection-missing-optional-invalid-definition": {
     "note": "workflow-memory-context.ts:53-55 缺 optional 键 -> INVALID_DEFINITION",
@@ -2221,8 +2210,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/selection-array-invalid-definition": {
     "note": "workflow-memory-context.ts:53-55 数组选择的 chosen.required 非数组 -> INVALID_DEFINITION",
@@ -2271,8 +2259,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/selection-negzero-codec-invalid": {
     "note": "workflow-memory-context.ts:50-51 selection 先整棵 canonical 快照（durable-codec 拒绝 -0）-> 快照失败原样返回 CODEC_INVALID",
@@ -2321,8 +2308,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/selection-undefined-codec-invalid": {
     "note": "workflow-memory-context.ts:50-51 selection=undefined 在 canonical 阶段 -> CODEC_INVALID（早于形状检查）",
@@ -2371,8 +2357,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-select/records-direct-accepted-ok": {
     "note": "workflow-memory-context.ts:44-47 projectMemoryRecords 直连读取合同（{record,encoded} 形状），结果与 facts 层一致",
@@ -3174,8 +3159,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-required-fail/identity-over-maxrecordbytes-bound-exceeded": {
     "note": "workflow-memory-context.ts:69-73 身份 canonical 受 maxRecordBytes=64 约束而失败 -> 必需项原样返回该 BOUND_EXCEEDED；读取从未发生",
@@ -3224,8 +3208,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-required-fail/unknown-fieldkey-scope-denied-no-read": {
     "note": "workflow-memory-context.ts:34 projectMemoryFacts 先校验 ref.fieldKey 是 fields 的键 -> SCOPE_DENIED（先于任何读取）",
@@ -3274,8 +3257,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-required-fail/codec-boom-required-codec-invalid": {
     "note": "workflow-memory-context.ts:38,81-84 encodeDurableValue 抛错 -> CODEC_INVALID；必需项把它原样上抛",
@@ -4091,8 +4073,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-optional-fail/oversized-then-small-continues-not-break": {
     "note": "workflow-memory-context.ts:91-99 可选项超预算是 continue 不是 break：big 超出剩余 600 后 n2（574<=600）仍入选，complete=false",
@@ -9364,7 +9345,7 @@
     ]
   },
   "memory-artifact/artifact-stale-before-call-no-verify": {
-    "note": "workflow-memory-context.ts:186 调用前的 current 检查失败 -> ARTIFACT_STALE，verify 未被调用",
+    "note": "CORRECTION: 原期望以显式零计数（verify:0 / credential:0）钉住\"未调用\"；effect-counter 只登记被调用过的效果名，观察里永远不会出现零条目，故改为省略该键（缺席即未调用，多余的调用仍以 extra 差异暴露）。值本身不变。｜workflow-memory-context.ts:186 调用前的 current 检查失败 -> ARTIFACT_STALE，verify 未被调用",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9585,15 +9566,11 @@
       [
         "read",
         2
-      ],
-      [
-        "verify",
-        0
       ]
     ]
   },
   "memory-artifact/artifact-stale-in-callback-runner-mutates-before": {
-    "note": "workflow-memory-context.ts:187-188 runner 在回调前变异视图 -> 回调内 verify 前的检查失败 -> ARTIFACT_STALE，verify 未被调用",
+    "note": "CORRECTION: 原期望以显式零计数（verify:0 / credential:0）钉住\"未调用\"；effect-counter 只登记被调用过的效果名，观察里永远不会出现零条目，故改为省略该键（缺席即未调用，多余的调用仍以 extra 差异暴露）。值本身不变。｜workflow-memory-context.ts:187-188 runner 在回调前变异视图 -> 回调内 verify 前的检查失败 -> ARTIFACT_STALE，verify 未被调用",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -9792,10 +9769,6 @@
       [
         "read",
         3
-      ],
-      [
-        "verify",
-        0
       ]
     ]
   },
@@ -10214,7 +10187,7 @@
     ]
   },
   "memory-artifact/artifact-no-runner-control-stopped": {
-    "note": "durable-artifact.ts:28 根上未挂 artifact runner -> validateArtifactReference 返回 CONTROL_STOPPED（绑定仍在，前置检查通过）",
+    "note": "CORRECTION: 原期望以显式零计数（verify:0 / credential:0）钉住\"未调用\"；effect-counter 只登记被调用过的效果名，观察里永远不会出现零条目，故改为省略该键（缺席即未调用，多余的调用仍以 extra 差异暴露）。值本身不变。｜durable-artifact.ts:28 根上未挂 artifact runner -> validateArtifactReference 返回 CONTROL_STOPPED（绑定仍在，前置检查通过）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10413,15 +10386,11 @@
       [
         "read",
         2
-      ],
-      [
-        "verify",
-        0
       ]
     ]
   },
   "memory-artifact/artifact-unbound-root-artifact-stale-first": {
-    "note": "workflow-memory-context.ts:186 对未绑定 root 的第一道 current 检查先于 runner 查找 -> ARTIFACT_STALE 而非 CONTROL_STOPPED（检查顺序钉子）",
+    "note": "CORRECTION: 原期望以显式零计数（verify:0 / credential:0）钉住\"未调用\"；effect-counter 只登记被调用过的效果名，观察里永远不会出现零条目，故改为省略该键（缺席即未调用，多余的调用仍以 extra 差异暴露）。值本身不变。｜workflow-memory-context.ts:186 对未绑定 root 的第一道 current 检查先于 runner 查找 -> ARTIFACT_STALE 而非 CONTROL_STOPPED（检查顺序钉子）",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -10620,10 +10589,6 @@
       [
         "read",
         1
-      ],
-      [
-        "verify",
-        0
       ]
     ]
   },
@@ -13462,7 +13427,7 @@
     ]
   },
   "memory-request/generate-stale-context-failed": {
-    "note": "model.ts:12,26-29 readPreparedMemoryRequest 为 undefined（上下文过期）-> failed('MODEL_CONTEXT_STALE')，消息固定 'Model request did not complete'；六态 Outcome 而非 DurableReply；credential 未被调用",
+    "note": "CORRECTION: 原期望以显式零计数（verify:0 / credential:0）钉住\"未调用\"；effect-counter 只登记被调用过的效果名，观察里永远不会出现零条目，故改为省略该键（缺席即未调用，多余的调用仍以 extra 差异暴露）。值本身不变。｜model.ts:12,26-29 readPreparedMemoryRequest 为 undefined（上下文过期）-> failed('MODEL_CONTEXT_STALE')，消息固定 'Model request did not complete'；六态 Outcome 而非 DurableReply；credential 未被调用",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13715,15 +13680,11 @@
       [
         "read",
         3
-      ],
-      [
-        "credential",
-        0
       ]
     ]
   },
   "memory-request/generate-token-mismatch-failed": {
-    "note": "model.ts:26-29 句柄令牌属于 r1 的绑定，在 r2 下读不到 -> failed('MODEL_CONTEXT_STALE')",
+    "note": "CORRECTION: 原期望以显式零计数（verify:0 / credential:0）钉住\"未调用\"；effect-counter 只登记被调用过的效果名，观察里永远不会出现零条目，故改为省略该键（缺席即未调用，多余的调用仍以 extra 差异暴露）。值本身不变。｜model.ts:26-29 句柄令牌属于 r1 的绑定，在 r2 下读不到 -> failed('MODEL_CONTEXT_STALE')",
     "kind": "return",
     "value": {
       "t": "obj",
@@ -13976,10 +13937,6 @@
       [
         "read",
         2
-      ],
-      [
-        "credential",
-        0
       ]
     ]
   },
@@ -14030,8 +13987,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-scope/select-wrong-memory-denied": {
     "note": "workflow-memory-context.ts:143 binding.memory !== memory -> SCOPE_DENIED",
@@ -14102,8 +14058,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-scope/attach-duplicate-throws": {
     "note": "workflow-memory-context.ts:131 同一根作用域重复登记抛 Error('DH_CONTEXT_SCOPE')（异常通道，不是 DurableReply）",
@@ -14181,8 +14136,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-scope/detach-then-select-denied": {
     "note": "workflow-memory-context.ts:133 取消挂钩删除绑定后 select -> SCOPE_DENIED",
@@ -14275,8 +14229,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-scope/detach-twice-idempotent": {
     "note": "workflow-memory-context.ts:133 取消挂钩幂等（重复 delete 不抛错）",
@@ -14362,8 +14315,7 @@
           }
         ]
       ]
-    },
-    "effects": []
+    }
   },
   "memory-scope/two-roots-independent-bindings": {
     "note": "workflow-memory-context.ts:125,131-132 两个根各自独立登记互不冲突；各自 select 均成功（b1 走 quantity，n1 走 text）",
