@@ -490,6 +490,124 @@ def test_compact_foreign_memory_denied() -> None:
     assert denied == {"kind": "rejected", "code": "SCOPE_DENIED"}
 
 
+def test_identity_tables_reject_primitive_keys() -> None:
+    """TS ``WeakMap.set`` 的键必须是对象：原始值键抛 ``TypeError('Invalid value used as
+    weak map key')``（未捕获、穿出调用方）；``has``/``get`` 对原始值永不抛。三张表各钉：
+
+    - 登记表（``attach_memory_context``）：原始值根（str/None/int/float/bool/bytes/
+      UNDEFINED）→ TypeError 穿出；
+    - 签发表（``select_memory_context``）：reader 返回原始值投影（``accepted(5)``）→
+      ``set`` 抛 TypeError 穿出 select；
+    - 句柄表（``read_prepared_memory_request``）：原始值句柄不抛 → None；
+      ``compact`` / ``current`` 对原始值投影走 ``get`` → 不抛（SCOPE_DENIED / False）。
+    """
+    fixture, root, memory_obj = _bound_fixture()
+    for primitive in ("root", None, 5, 2.5, True, b"bytes", UNDEFINED):
+        with pytest.raises(TypeError) as info:
+            memory_mod.attach_memory_context(primitive, SimpleNamespace(tag="m"),
+                                             fixture.reader(), 4096)
+        assert str(info.value) == "Invalid value used as weak map key"
+
+    def primitive_reader(selection: Any, max_items: Any, max_bytes: Any) -> dict:
+        return accepted(5)
+
+    primitive_root = SimpleNamespace(run_id="run-1", scope_id="scope-1")
+    primitive_memory = SimpleNamespace(tag="mp")
+    memory_mod.attach_memory_context(primitive_root, primitive_memory, primitive_reader, 4096)
+    with pytest.raises(TypeError) as info:
+        memory_mod.select_memory_context(primitive_root, primitive_memory, 2, 4096,
+                                         {"required": [], "optional": []})
+    assert str(info.value) == "Invalid value used as weak map key"
+
+    assert memory_mod.read_prepared_memory_request(root, 5) is None
+    assert memory_mod.read_prepared_memory_request(root, "handle") is None
+    denied = memory_mod.compact_memory_context(root, memory_obj, 5, 4096)
+    assert denied == {"kind": "rejected", "code": "SCOPE_DENIED"}
+    assert memory_mod.current_memory_context(root, 5) is False
+    assert memory_mod.current_memory_context(root, None) is False
+
+
+def test_current_object_valued_fields_compare_by_identity() -> None:
+    """视图字段值是对象时按**身份**比较（TS ``===`` 对对象是 SameValue）：等值的不同对象
+    → False（过期投影不得被当成当前——危险方向），同一对象 → True。原始值字段保持按值
+    （布尔与数值不互等、字符串按值）。"""
+    fixture, root, memory_obj = _bound_fixture()
+    goal_one = {"g": 1}
+    fixture.view["goal"] = goal_one
+    b1 = fixture.registry.by_id["b1"]["ref"]
+    selected = memory_mod.select_memory_context(root, memory_obj, 2, 4096,
+                                                {"required": [b1], "optional": []})
+    projection = selected["value"]
+    # reader 的浅拷贝共享同一 goal 对象 → 身份相同 → True
+    assert memory_mod.current_memory_context(root, projection) is True
+    # 等值的新对象 → 身份不同 → False
+    fixture.view["goal"] = {"g": 1}
+    assert memory_mod.current_memory_context(root, projection) is False
+    # 回到同一对象 → True
+    fixture.view["goal"] = projection.current["goal"]
+    assert memory_mod.current_memory_context(root, projection) is True
+    # 原始值口径保持：布尔与数值不互等
+    fixture.view["factRevision"] = True
+    assert memory_mod.current_memory_context(root, projection) is False
+    fixture.view["factRevision"] = 7
+    assert memory_mod.current_memory_context(root, projection) is True
+
+
+def test_current_attribute_style_views_read_properties() -> None:
+    """类实例视图：``_property`` 走属性读取（TS ``a.runId`` 对类实例照常读属性）——goal
+    属性不同 → False；相同 → True；list 视图与 dict 缺键同口径（属性读取得 undefined，
+    全部 undefined 相等 → 由 complete/text/revision 决定）。"""
+    fixture = Fixture(base_entries())
+    root = SimpleNamespace(run_id="run-1", scope_id="scope-1")
+    memory_obj = SimpleNamespace(tag="m1")
+    fixture.attr_goal = "goal-1"
+
+    def attr_reader(selection: Any, max_items: Any, max_bytes: Any) -> dict:
+        fixture.reader_calls += 1
+        result = memory_mod.project_memory_records(fixture.raw_read(), selection, max_items,
+                                                   max_bytes, fixture.limits)
+        if result["kind"] != "accepted":
+            return result
+        value = result["value"]
+        view = SimpleNamespace(runId="run-1", scopeId="scope-1", goal=fixture.attr_goal,
+                               stage="stage-1", factRevision=7, planRevision=2, feedbackRevision=4)
+        return accepted(memory_mod.ContextProjection(
+            memory=value["memory"], required=value["required"], text=value["text"],
+            complete=value["complete"], current=view,
+            projectionRevision=fixture.revision["projection"],
+            sharedRevision=fixture.revision["shared"]))
+
+    memory_mod.attach_memory_context(root, memory_obj, attr_reader, 4096)
+    b1 = fixture.registry.by_id["b1"]["ref"]
+    selected = memory_mod.select_memory_context(root, memory_obj, 2, 4096,
+                                                {"required": [b1], "optional": []})
+    projection = selected["value"]
+    assert memory_mod.current_memory_context(root, projection) is True
+    fixture.attr_goal = "goal-2"
+    assert memory_mod.current_memory_context(root, projection) is False
+    fixture.attr_goal = "goal-1"
+    assert memory_mod.current_memory_context(root, projection) is True
+
+    def list_reader(selection: Any, max_items: Any, max_bytes: Any) -> dict:
+        result = memory_mod.project_memory_records(fixture.raw_read(), selection, max_items,
+                                                   max_bytes, fixture.limits)
+        if result["kind"] != "accepted":
+            return result
+        value = result["value"]
+        return accepted(memory_mod.ContextProjection(
+            memory=value["memory"], required=value["required"], text=value["text"],
+            complete=value["complete"], current=["not-a-view"],
+            projectionRevision=fixture.revision["projection"],
+            sharedRevision=fixture.revision["shared"]))
+
+    other_root = SimpleNamespace(run_id="run-1", scope_id="scope-1")
+    other_memory = SimpleNamespace(tag="m2")
+    memory_mod.attach_memory_context(other_root, other_memory, list_reader, 4096)
+    selected2 = memory_mod.select_memory_context(other_root, other_memory, 2, 4096,
+                                                 {"required": [b1], "optional": []})
+    assert memory_mod.current_memory_context(other_root, selected2["value"]) is True
+
+
 def test_compact_empty_projection_uses_max_one_floor() -> None:
     """``max_items = max(1, 投影条数)`` 的下限：空投影（memory=[]）的 reader 调用 maxItems=1。"""
     fixture, root, memory_obj = _bound_fixture()

@@ -114,10 +114,12 @@ API.tsv D04 的 8 项声明（`__all__` 恰为其集合）：
   （:167-178）：严格复读全部已选事实（`optional: []`、字节上限 = 旧文本的 UTF-8
   字节数），要求复读完整、文本逐字节相同、`projectionRevision`/`sharedRevision` 相同、
   视图 `runId/scopeId/stage/goal/factRevision/planRevision/feedbackRevision` 全部相同
-  （严格 `===` 语义：布尔与数值不互等、`undefined` 仅等于 `undefined`）。
+  （严格 `===` 语义：原始值按值——布尔与数值不互等、`undefined`/`null` 各自单例、
+  字符串按值；**对象字段按身份**——相等副本不等，过期投影不得被当成当前；视图本身可
+  作 dict 或属性式对象——类实例照常读属性，数组/list 与缺键同口径得 `undefined`）。
 - **`validate_memory_artifact`**（:184-193）：前后共四次 `current` 检查（调用前、
   `validate_artifact_reference` 回调内、`verify` 之后、最终返回前），`&&` 短路——
-  `verify` 拒绝时后两次检查不执行（该形态下 reader 计数 3 而非 5）；`verify` 返回接纳
+  `verify` 拒绝时后两次检查不执行；`verify` 返回接纳
   但上下文已过期要降为 `ARTIFACT_STALE`（「跨越 await 后不交付过期事实」）。
 - **`assemble_memory_model_request`**（:214-236）：绑定 + current 检查 → 快照
   `snapshot_json(request, maxRequestBytes)`（越界抛错捕获为 `INVALID_DEFINITION`）→
@@ -157,18 +159,25 @@ quantity codec + 绑定 reader + attach），Python 侧 1:1 同一世界。
    - 副本不是签发身份：TS/Python `current_memory_context(root, copy)` 都 `false`、
      `compact_memory_context(root, mem, copy)` 都 `rejected('SCOPE_DENIED')`；
      原投影 `current` 都 `true`。
-3. **作用域根键的生命周期**。JS 任何对象都可直接作 `WeakMap` 键；Python 合同根
-   （W02 `NativeWorkflowContext`，普通类实例）可弱引用、走 finalize 清理；合同外形态
-   （普通 dict 根，dict 不可弱引用）走强引用 + 进程级存活的保守回退（与 M01 `turns`
-   同型，select 在该形态下实测正常工作）。detach 幂等、detach 后重复 attach 两端实测
-   一致（`true`）。
+3. **作用域根键的生命周期与原始值键**。JS 任何对象都可直接作 `WeakMap` 键，而
+   `WeakMap.set` 对**原始值**键抛 `TypeError('Invalid value used as weak map key')`：
+   Node 实测 `attachMemoryContext("root" | null | 5, …)` 同文案 TypeError（未捕获、穿出
+   调用方），reader 返回 `accepted(5)` 时 `selectMemoryContext` 的
+   `issuedProjections.set(5, …)` 同样抛出，`compactMemoryContext(…, 5, …)` /
+   `has` / `get` 对原始值走 `get` → 不抛。Python 镜像同一裁决：`_IdentityTable.set`
+   对 None/UNDEFINED/str/int/float/bool/bytes/complex（含 bool 与 int 子类 bigint
+   标记）抛同文案 `TypeError`；可弱引用对象走 finalize；不可弱引用的**对象**（dict/
+   list/set/frozenset/tuple/SimpleNamespace 等仓库表达）走强引用 + 进程级存活的保守
+   回退（与 M01 `turns` 同型）；`get`/`has`/`delete` 对任意键永不抛。合同根
+   （W02 `NativeWorkflowContext`，普通类实例）可弱引用；detach 幂等、detach 后重复
+   attach 两端实测一致（`true`）。
 4. **`fields` 键匹配口径（Python 更严，保守方向）**。`project_memory_facts` 的
    `Object.hasOwn(fields, ref.fieldKey)`（:34）：JS 属性名总是字符串，
    `Object.hasOwn({1: x}, '1')` → `true`；Python dict 键保类型，`'1' in {1: x}` →
    `false` → `SCOPE_DENIED`。合同类型 `MemoryFields` 的键是字符串，非字符串键属合同外
    形态；三个形态实测：`{1: x}` 查 `'1'`（TS true / Python false）、`{'1': x}` 查
    `'1'`（两端 true）、`{'1': x}` 查 `'01'`（两端 false）。
-5. **组装快照按轮次值的形态裁决；表示选择的集成后果待裁定**。TS 的 `ModelTurn` 是
+5. **组装快照按轮次值的形态裁决（已裁定）**。TS 的 `ModelTurn` 是
    interface（model-contract.ts:35），decode 产出的运行时值是**普通冻结对象**
    （model-wire.ts decode：`Object.freeze({requestId, attempt, …})`）——原型是
    `Object.prototype`，`snapshotJson` 接纳。Python 侧 M01 把同一逻辑值表示为
@@ -177,10 +186,15 @@ quantity codec + 绑定 reader + attach），Python 侧 1:1 同一世界。
    一致：普通对象/dict 轮 → 两端 `accepted`（参照 `memory-request/
    assemble-ok-assistant-turn-carried`）；类实例轮 → 两端 `INVALID_DEFINITION`
    （TS 对 `class` 实例轮同样拒绝——proto 检查同一语义）；未登记轮 → 两端
-   `INVALID_DEFINITION`。因此 D04 代码本身逐形态与 TS 一致；**集成后果**是：真实 M01
-   轮次（dataclass）无法经 `assemble_memory_model_request` 组装（Python 拒、TS 对其
-   运行时形态接纳），这源于 M01/A02 的表示选择，超出本任务写集——已作为裁定项上报，
-   候选按源码语义实现，未擅自放宽快照边界。
+   `INVALID_DEFINITION`。因此 D04 代码本身逐形态与 TS 一致。**裁定（Controller）**：
+   根因在 M01 的表示选择，不在 D04——TS decode 产出普通冻结对象、`snapshotJson` 接纳；
+   M01 的 Python 把同一值做成冻结 dataclass，被同一道原型检查门拒绝。D04 按形态忠实
+   移植，予以接受；M01 的修正另开卫生轮 **HYG6**（`ModelTurn` 改为冻结映射类：dict
+   子类 + 同名关键字构造 + 属性访问 + `calls` 元组 + 身份散列 + 可弱引用 +
+   `__dh_frozen_mapping__` 标记，使 `is_plain_mapping` / `snapshot_json` 像 TS 一样
+   接纳真实轮）。本模块不改、不预转换、不放宽快照边界；`test_semantics.py` 的类实例
+   轮用例钉的是「任意非普通对象类实例 → 两端 INVALID_DEFINITION」的形态口径，HYG6
+   落地后 M01 的 `ModelTurn` 不再是 dataclass，该用例届时由 HYG6 同步。
 
 其余显式核对过的 JS 语义映射（都有两端用例）：`=== undefined` / `??`（键缺失 vs
 JSON `null`，`validUntil` 三形态、selection `undefined` vs `null` 分属两阶段两码）；
@@ -232,14 +246,14 @@ D01 canonical 内部）。`Number` 常量（`MAX_SAFE_INTEGER` 等）与
 ## 6. 验证入口与实测数字（最终 HEAD 上重测）
 
 - 任务入口：`python -B -m pytest -q -p no:cacheprovider python/tests/memory/`
-  - CPython 3.13.12：**170 passed**，0 警告。
-  - CPython 3.12.13（独立 venv，真实 3.12 解释器）：**170 passed**。
+  - CPython 3.13.12：**173 passed**，0 警告。
+  - CPython 3.12.13（独立 venv，真实 3.12 解释器）：**173 passed**。
 - oracle：`python -B -m pytest -q -p no:cacheprovider python/validation/oracle/`
   → **238 passed**。
 - 整树一次收集（3.13，本工位最终集成树 = 基线 9fb7e515 + 本任务提交 + HYG4
   合并 da806dea）：`python -B -m pytest -q -p no:cacheprovider python`
-  → **8146 passed**（7936 基线 + 本模块 170 + HYG4 40）；3.12 信息性数字相同
-  （8146 passed）。
+  → **8149 passed**（7936 基线 + 本模块 173 + HYG4 40）；3.12 信息性数字相同
+  （8149 passed）。
 - 变异自证（改坏实现 → 目标测试失败，恢复后全绿）：12 项全部被检出——
   字节记账起点 0（4 失败）、去重移除（3）、可选预算 continue→break（1）、
   必需失败掩蔽（7）、inferred/身份检查移除（5）、compact 不重签发（2）、

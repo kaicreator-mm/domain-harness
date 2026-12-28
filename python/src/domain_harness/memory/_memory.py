@@ -17,6 +17,7 @@ from typing import Any, Mapping, Protocol, TypedDict
 from weakref import finalize, ref as ref_of
 
 from domain_harness.base import UNDEFINED, is_safe_integer, snapshot_json, utf8_byte_length
+from domain_harness.base._pytypes import is_type_instance
 from domain_harness.codec import (
     accepted,
     canonical_durable_json,
@@ -123,9 +124,14 @@ class _PreparedRequest:
 
 
 class _IdentityTable:
-    """TS ``WeakMap`` 的镜像：可弱引用键经 ``weakref.finalize`` 回收清理，不可弱引用的键
-    （如普通 dict）沿用强引用 + 进程级存活的保守策略（与 M01 ``turns`` 登记表同型）。
-    ``get``/``has`` 对「键已回收但 finalize 尚未运行、id 被新对象复用」的陈旧条目按缺失处理。
+    """TS ``WeakMap`` 的镜像：``set`` 的键必须是 JS 对象——可弱引用对象经
+    ``weakref.finalize`` 回收清理；不可弱引用的**对象**（dict/list/set/frozenset/tuple/
+    SimpleNamespace 等仓库表达，对应 TS 普通对象/数组/Set）沿用强引用 + 进程级存活的
+    保守策略（与 M01 ``turns`` 登记表同型）；**原始值**（None/UNDEFINED/str/int/float/
+    bool/bytes/complex——含 bool 与 int 子类 bigint 标记）抛
+    ``TypeError('Invalid value used as weak map key')``（V8 同文案，未捕获、穿出调用方）。
+    ``get``/``has``/``delete`` 对任意键（含原始值）永不抛；对「键已回收但 finalize 尚未
+    运行、id 被新对象复用」的陈旧条目按缺失处理。
     """
 
     def __init__(self) -> None:
@@ -135,7 +141,10 @@ class _IdentityTable:
         try:
             weak = ref_of(key)
         except TypeError:
-            self._entries[id(key)] = (key, value)
+            if (isinstance(key, (str, int, float, bytes, complex))
+                    or key is None or key is UNDEFINED):
+                raise TypeError("Invalid value used as weak map key") from None
+            self._entries[id(key)] = (key, value)  # 不可弱引用的对象：强引用保守路径
             return
         self._entries[id(key)] = (weak, value)
 
@@ -188,13 +197,17 @@ def _truthy(value: Any) -> bool:
 
 
 def _property(value: Any, key: str) -> Any:
-    """JS ``value[key]`` 属性读取（JSON 值域）：null/undefined 抛 ``TypeError``（JS 对
-    null/undefined 取属性抛错）；原始值与数组得 ``undefined``；对象读属性。"""
+    """JS ``value[key]``：null/undefined 抛 ``TypeError``（JS 对 null/undefined 取属性
+    抛错）；原始值与数组/list/tuple 得 ``undefined``（JS 对原始值/数组取任意属性得
+    undefined）；**其它对象（含类实例——TS ``a.runId`` 对类实例照常读属性）读属性**，
+    缺失得 ``undefined``。"""
     if value is None or value is UNDEFINED:
         raise TypeError(f"Cannot read properties of {value!r} (reading '{key}')")
     if isinstance(value, dict):
         return value.get(key, UNDEFINED)
-    return UNDEFINED
+    if isinstance(value, (list, tuple, str, int, float, bytes)):
+        return UNDEFINED
+    return getattr(value, key, UNDEFINED)
 
 
 def _optional_property(value: Any, key: str) -> Any:
@@ -212,14 +225,26 @@ def _reply_kind(reply: Any) -> Any:
 
 
 def _strict_eq(a: Any, b: Any) -> bool:
-    """JS ``===``：布尔与数值不互等、``NaN`` 不等自身、``undefined`` 仅等于 ``undefined``。"""
+    """JS ``===``：原始值按值——布尔与数值不互等、``NaN`` 不等自身、``undefined``/``null``
+    各自单例、字符串按值；JS number 是 float 实例或**精确** ``int``（base 口径，
+    ``type(x) is int``），int 子类（bigint 标记）不是 number——两个同型 bigint 按值、
+    与 number 不互等；**对象（dict/list/set/类实例等）按身份**——TS ``===`` 对对象是
+    SameValue，相等副本不等。"""
     if a is UNDEFINED or b is UNDEFINED:
+        return a is b
+    if a is None or b is None:
         return a is b
     if isinstance(a, bool) or isinstance(b, bool):
         return isinstance(a, bool) and isinstance(b, bool) and a is b
-    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+    a_number = is_type_instance(a, float) or type(a) is int
+    b_number = is_type_instance(b, float) or type(b) is int
+    if a_number and b_number:
         return a == b
-    return type(a) is type(b) and a == b
+    if isinstance(a, str) and isinstance(b, str):
+        return a == b
+    if type(a) is type(b) and isinstance(a, int):
+        return a == b  # 两个同型 bigint 标记：JS ``bigint === bigint`` 按值
+    return a is b
 
 
 # ---------------------------------------------------------------- 投影核心（workflow-memory-context.ts:29-111）
