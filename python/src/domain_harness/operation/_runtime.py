@@ -31,8 +31,8 @@ readback）→ 结算。本模块只做意图身份、分类守卫与按根作�
 ``from __future__ import annotations``（注解在类创建期求值，``__required_keys__`` 才可靠）。
 """
 import inspect
+import math
 import weakref
-from re import compile as _re_compile
 from typing import Any, Callable, TypedDict
 
 from domain_harness.base import UNDEFINED
@@ -53,6 +53,7 @@ from domain_harness.codec import (
     registered_operation_adapter,
     rejected,
 )
+from domain_harness.codec._js import is_js_bigint, same_value, to_number, to_primitive
 from domain_harness.session._runtime import snapshot_outcome
 
 
@@ -83,10 +84,6 @@ _JS_TRIM_CHARS = (
     "\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
     "\u2028\u2029\u202f\u205f\u3000\ufeff"
 )
-
-#: ECMAScript ``StringNumericLiteral`` 的十进制文法（**只认 ASCII 数字**——Python ``re`` 的
-#: ``\d`` 会接受任意 Unicode 十进制数字而 ``Number()`` 不接受）。模块私有。
-_DECIMAL_LITERAL = _re_compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
 
 
 class _Frozen(dict):
@@ -141,22 +138,57 @@ def _is_js_number(value: Any) -> bool:
 
 
 def _le_bytes(count: int, bound: Any) -> bool:
-    """JS ``count <= bound``（``count`` 是 ``Buffer.byteLength`` 的数字）。
+    """JS ``count <= bound``（``count`` 是 ``Buffer.byteLength`` 的数字）：ECMAScript 抽象
+    关系比较的忠实移植（左操作数已是 number；D01 ``codec._contract._in_base_gt`` 同款）。
 
-    bound 按 ECMAScript ToNumber：数字原样、布尔 0/1、字符串按 ASCII 十进制文法
-    （``Number()`` 口径：非文法串 → NaN → 比较为 false）；undefined / null / 其它对象 →
-    NaN → false（``n <= undefined`` 与 ``n <= null`` 对 ``count >= 1`` 恒 false，与 TS 一致——
-    ``key`` 的调用点都已先保证 trim 非空，故 ``count >= 1``）。
+    右操作数先 ``ToPrimitive``（hint number）：结果为 ``JsBigInt`` → 按 ``int`` 数值比较
+    （关系运算符允许 BigInt 与 Number 混比，**不抛** TypeError）；否则 ``ToNumber``：
+    undefined/缺失 → NaN → false、null → 0、bool → 0/1、字符串 → StringNumericLiteral 全
+    文法（trim、``0x``/``0o``/``0b``、``Infinity``、十进制）、数组 → join、对象 →
+    valueOf/toString（映射键形态也认）；用户回调抛出的异常原样穿出（TS 同样抛，落在调用点
+    的 catch 通道：intent → CODEC_INVALID、classify → PROVIDER_UNKNOWN）。任一侧 NaN →
+    false。
     """
-    if is_type_instance(bound, bool):
-        return count <= (1 if bound else 0)
-    if _is_js_number(bound):
-        return count <= bound
-    if is_type_instance(bound, str):
-        if not _DECIMAL_LITERAL.fullmatch(bound):
-            return False
-        return count <= float(bound)
-    return False
+    rhs = to_primitive(bound)
+    if is_js_bigint(rhs):
+        return count <= int(rhs)
+    num = to_number(rhs)
+    if isinstance(num, float) and math.isnan(num):
+        return False
+    return count <= num
+
+
+def _strict_not_equal(left: Any, right: Any) -> bool:
+    """JS ``!==``（严格相等取反；durable-operation.ts:38 的 operationId 比较）。
+
+    两个 JS number → 数值相等判定（NaN 不等、``+0`` 与 ``-0`` 相等）；其余类型对按
+    ``SameValue`` 形状判等（bool/str/BigInt 按值、BigInt 与 number 跨类型恒不等、对象按
+    身份、None/UNDEFINED 单例）——不能用 Python ``!=``（dict/list 按值相等、``True != 1``
+    为 False、``JsBigInt(256) != 256`` 为 False）。
+    """
+    if _is_js_number(left) and _is_js_number(right):
+        return float(left) != float(right)
+    return not same_value(left, right)
+
+
+def _js_truthy(value: Any) -> bool:
+    """JS ``ToBoolean``（durable-operation.ts:55 ``runner ?`` 的真值判断）。
+
+    None/UNDEFINED → false；bool 自身；number 非 0 且非 NaN；str 非空；``JsBigInt`` 非 0；
+    其余（含空数组/空对象——Python 假值但 JS 真值）恒真。
+    """
+    if value is None or is_undefined(value):
+        return False
+    if is_type_instance(value, bool):
+        return value
+    if _is_js_number(value):
+        number = float(value)
+        return number == number and number != 0.0
+    if is_type_instance(value, str):
+        return value != ""
+    if is_js_bigint(value):
+        return int(value) != 0
+    return True
 
 
 def _key(value: Any, p: Any) -> bool:
@@ -259,12 +291,13 @@ def classify_operation(adapter: OperationAdapter, original: OperationReadback,
     """``durable-operation.ts:33-43`` ``classifyOperation``：仅真实权威读回可形成类型化结果。
 
     先 ``snapshot_outcome``（适配器看到的是快照，不是原 outcome），再问适配器分类；非 accepted
-    的分类原样返回；守卫：分类 ``operationId`` 必须等于 ``original.original.operationId``、
-    ``kind`` 不得是 ``unknown``、``receiptRef`` 是合法键、且快照 ``status == "COMPLETE"``——
-    否则 ``{kind: "unknown", code: "PROVIDER_UNKNOWN"}``。守卫之后输出编码 → 解码复核（失败
-    是 rejected，不是 unknown）；任何异常 → unknown 变体。TS-OBS-4：运行时只拒绝
-    ``kind === 'unknown'``，适配器返回其它非法 kind 原样透传——TS 侧类型联合在运行时未强制，
-    Python 不做 TS 没有的运行时拒绝。
+    的分类原样返回；守卫：分类 ``operationId`` 与 ``original.original.operationId`` 严格相等
+    （JS ``!==``，按 `_strict_not_equal`——对象按身份、bool/BigInt/number 跨类型恒不等）、
+    ``kind`` 不得是 ``unknown``、``receiptRef`` 是合法键（``key`` 的关系比较见 `_le_bytes`）、
+    且快照 ``status == "COMPLETE"``——否则 ``{kind: "unknown", code: "PROVIDER_UNKNOWN"}``。
+    守卫之后输出编码 → 解码复核（失败是 rejected，不是 unknown）；任何异常 → unknown 变体。
+    TS-OBS-4：运行时只拒绝 ``kind === 'unknown'``，适配器返回其它非法 kind 原样透传——TS 侧
+    类型联合在运行时未强制，Python 不做 TS 没有的运行时拒绝。
     """
     try:
         observed = snapshot_outcome(outcome)
@@ -272,7 +305,8 @@ def classify_operation(adapter: OperationAdapter, original: OperationReadback,
         if _member(classification, "kind") != "accepted":
             return classification
         c = _member(classification, "value")
-        if (_member(c, "operationId") != _member(_member(original, "original"), "operationId")
+        if (_strict_not_equal(_member(c, "operationId"),
+                              _member(_member(original, "original"), "operationId"))
                 or _member(c, "kind") == "unknown"
                 or not _key(_member(c, "receiptRef"), p)
                 or _member(observed, "status") != "COMPLETE"):
@@ -291,56 +325,61 @@ def classify_operation(adapter: OperationAdapter, original: OperationReadback,
         return {"kind": "unknown", "code": "PROVIDER_UNKNOWN"}
 
 
-#: ``durable-operation.ts:46`` ``liveRunners``：以根作用域为键的弱表。
-_RUNNERS: "weakref.WeakKeyDictionary[Any, Any]" = weakref.WeakKeyDictionary()
+#: ``durable-operation.ts:46`` ``liveRunners``：以根对象**身份**为键的弱表（TS ``WeakMap``
+#: 不用哈希/相等——键按引用身份）。Python 表达为 ``id(root) → (weakref.ref, runner)``：根被
+#: 回收时由 ``weakref`` 回调删条目（防 id 复用串号），查找时再校验 ``entry[0]() is root``。
+#: 值相等的两个不同根是两个独立键；不可哈希但可弱引用的根可正常登记。
+_RUNNERS: "dict[int, tuple[Any, Any]]" = {}
 
 
 def attach_durable_operations(root: Any, runner: Callable[..., Any]) -> Callable[[], None]:
-    """``durable-operation.ts:47-49`` ``attachDurableOperations``：同一根重复登记抛
-    ``Error('DH_OPERATION_SCOPE')``；返回的取消挂钩删除登记（幂等）。根对象必须可弱引用
-    （TS ``WeakMap`` 键必须是对象——普通对象即可，``NativeWorkflowContext`` 只是类型约束；
+    """``durable-operation.ts:47-49`` ``attachDurableOperations``：同一根（对象身份）重复登记
+    抛 ``Error('DH_OPERATION_SCOPE')``；返回的取消挂钩删除登记（幂等）。根对象必须可弱引用
+    （TS ``WeakMap`` 键必须是对象——普通对象即可，``NativeWorkflowContext`` 只是类型约束）；
     不可弱引用的键按 TS ``WeakMap.set`` 的 ``TypeError`` 抛出，文案取 Node v22.23.3 实测
     （``Invalid value used as weak map key``））。
     """
-    try:
-        present = root in _RUNNERS
-    except TypeError:
-        raise TypeError("Invalid value used as weak map key") from None
-    if present:
+    entry = _RUNNERS.get(id(root))
+    if entry is not None and entry[0]() is root:
         raise _ScopeError("DH_OPERATION_SCOPE")
     try:
-        _RUNNERS[root] = runner
+        ref = weakref.ref(root, lambda _ref, key=id(root): _RUNNERS.pop(key, None))
     except TypeError:
         raise TypeError("Invalid value used as weak map key") from None
+    _RUNNERS[id(root)] = (ref, runner)
 
     def detach() -> None:
         """``durable-operation.ts:49`` 取消挂钩：``liveRunners.delete(root)``（幂等）。"""
-        try:
-            del _RUNNERS[root]
-        except KeyError:
-            pass
+        entry = _RUNNERS.get(id(root))
+        if entry is not None and entry[0]() is root:
+            del _RUNNERS[id(root)]
 
     return detach
 
 
 def _lookup_runner(root: Any) -> Any:
-    """``liveRunners.get(root)``：非对象键在 TS 里得 ``undefined``（``WeakMap.get`` 不抛错）。"""
-    try:
-        return _RUNNERS.get(root)
-    except TypeError:
-        return None
+    """``liveRunners.get(root)``：身份键查找；非对象/不可弱引用键在 TS 里得 ``undefined``
+    （``WeakMap.get`` 对非对象键不抛错）——这里 ``id()`` 恒可用，缺席/残条目 → ``None``。"""
+    entry = _RUNNERS.get(id(root))
+    if entry is not None and entry[0]() is root:
+        return entry[1]
+    return None
 
 
 async def execute_durable_operation(root: Any, operation_slot: str, input: Any,
                                     adapter: OperationAdapter) -> dict[str, Any]:
     """``durable-operation.ts:54-56`` ``executeDurableOperation``：仅实际已接纳持久根作用域可
-    调度原始外部操作。登记表里没有该根的 runner 时返回已解决的 ``operation_unknown()``；
-    否则返回 ``runner(operation_slot, input, adapter)`` 的 awaitable（runner 由 D03 提供，
-    六态透传、异常原样传播，不包装不吞错）。必须先持久化意图并权威读回。"""
+    调度原始外部操作。``runner ?`` 是 **JS 真值判断**（不是 ``!== undefined``）：登记为假值
+    （``0`` / ``''`` / ``false`` / ``null`` / ``undefined`` / ``NaN`` / ``0n``）与未登记
+    一样返回已解决的 ``operation_unknown()``；真值但不可调用按 TS 抛 ``TypeError``。否则
+    返回 ``runner(operation_slot, input, adapter)`` 的 awaitable（runner 由 D03 提供，六态
+    透传、异常原样传播，不包装不吞错）。必须先持久化意图并权威读回。"""
     runner = _lookup_runner(root)
-    if runner is None:
+    if not _js_truthy(runner):
         return operation_unknown()
-    result = _call(runner, operation_slot, input, adapter)
+    if not callable(runner):
+        raise TypeError("runner is not a function")
+    result = runner(operation_slot, input, adapter)
     if inspect.isawaitable(result):
         result = await result
     return result
