@@ -69,6 +69,13 @@ function buildClassify(spec) {
     if (mode === 'unknown') {
       return { kind: 'accepted', value: { kind: 'unknown', operationId: original.original.operationId, code: spec.code ?? 'PROVIDER_UNKNOWN' } };
     }
+    if (mode === 'unknown-kind') {
+      // The classification VALUE carries kind 'unknown' while every other guard condition is
+      // clean (operationId matches the original, receiptRef is a valid key): only the
+      // `c.kind === 'unknown'` guard at durable-operation.ts:38 may fire — UNKNOWN must never
+      // be packaged as an authoritative conclusion.
+      return { kind: 'accepted', value: { kind: 'unknown', operationId: original.original.operationId, receiptRef: receipt } };
+    }
     if (mode === 'wrong-id') {
       return { kind: 'accepted', value: { kind: 'committed', operationId: 'other-op-id', receiptRef: receipt } };
     }
@@ -365,7 +372,7 @@ const intentCases = [
   intentCase('input-oversize-bound-exceeded', SPEC(), 'run-1', 'occ-1', 'slot-1', { blob: oversizeBlob }),
 ];
 
-// ---------------------------------------------------------------- operation-classify (16)
+// ---------------------------------------------------------------- operation-classify (16; +1 appended guard case at file end, see scenarios export)
 
 const CLASSIFY_OUTCOME = { status: 'COMPLETE', value: { remaining: 17 } };
 
@@ -432,4 +439,12 @@ export const scenarios = [
   { name: 'operation-classify', cases: classifyCases },
   { name: 'operation-route', cases: routeCases },
   { name: 'operation-recovery', cases: recoveryCases },
+  // Protocol A′/B′ append (review round: `c.kind === 'unknown'` guard coverage gap): the
+  // adapter-kind-unknown case is a trailing block of the same operation-classify family so the
+  // re-record appends exactly one line at the FILE end and the original 54 records keep their
+  // exact byte order (case id, scenario field and family accounting all stay consistent).
+  { name: 'operation-classify', cases: [
+    classifyCase('adapter-kind-unknown',
+      SPEC({ classify: { mode: 'unknown-kind', receipt: 'receipt-1' } }), ORIGINAL(), CLASSIFY_OUTCOME),
+  ] },
 ];

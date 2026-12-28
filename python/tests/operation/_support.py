@@ -88,7 +88,7 @@ def constant_getter(value: Any, message: str) -> Callable[..., Any]:
 
 def build_classify(spec: dict[str, Any]) -> Callable[[dict[str, Any], dict[str, Any]], dict[str, Any]]:
     """TS ``buildClassify``：mode ∈ committed | no-effect | never-committed | unknown |
-    wrong-id | rejected | throw | bogus-kind；receipt 缺席默认 ``receipt-1``。"""
+    unknown-kind | wrong-id | rejected | throw | bogus-kind；receipt 缺席默认 ``receipt-1``。"""
     mode = spec.get("mode")
     if is_undefined(mode) or mode is None:
         mode = "committed"
@@ -107,6 +107,13 @@ def build_classify(spec: dict[str, Any]) -> Callable[[dict[str, Any], dict[str, 
             return accepted({"kind": "unknown",
                              "operationId": original["original"]["operationId"],
                              "code": code if not is_undefined(code) and code is not None else "PROVIDER_UNKNOWN"})
+        if mode == "unknown-kind":
+            # 分类的 value 带 kind 'unknown' 而其余守卫条件全部干净（operationId 与 original
+            # 相等、receiptRef 是合法键）：只有 durable-operation.ts:38 的
+            # ``c.kind === 'unknown'`` 守卫允许触发——UNKNOWN 不得被包成权威结论。
+            return accepted({"kind": "unknown",
+                             "operationId": original["original"]["operationId"],
+                             "receiptRef": receipt})
         if mode == "wrong-id":
             return accepted({"kind": "committed", "operationId": "other-op-id", "receiptRef": receipt})
         return accepted({"kind": _CLASSIFY_KINDS[mode],

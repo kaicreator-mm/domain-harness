@@ -3549,5 +3549,92 @@
         1
       ]
     ]
+  },
+  "operation-classify/adapter-kind-unknown": {
+    "note": "durable-operation.ts:33-43 durable-operation.ts:38 c.kind==='unknown' 守卫：adapter.classify 返回 accepted({kind:'unknown', operationId 与 original.original.operationId('op-1') 相等, receiptRef:'receipt-1' 是合法键}) 且快照 COMPLETE——其余守卫条件全部干净，只有 :38 的 c.kind==='unknown' 触发 => {kind:'unknown',code:'PROVIDER_UNKNOWN'}；这是 DurableReply 第三变体（durable-contract.ts:29-30），不是 rejected；缺此守卫会被错误包成 accepted({kind:'unknown',…}) 权威结论",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "unknown"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "PROVIDER_UNKNOWN"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
   }
 }
