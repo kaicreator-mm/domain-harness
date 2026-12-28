@@ -62,6 +62,8 @@ class _Frozen(dict):
     ``__hash__`` 按对象身份；支持 ``weakref``（清单以身份登记进 ``WeakKeyDictionary``）。
     """
 
+    __dh_frozen_mapping__ = True  # HYG5 B：显式 opt-in 标记（is_plain_mapping）
+
     @staticmethod
     def _immutable(*_args: Any, **_kwargs: Any) -> Any:
         raise TypeError("frozen codec record")
@@ -100,16 +102,18 @@ def is_frozen(value: Any) -> bool:
 
 def is_plain_mapping(value: Any) -> bool:
     """TS 普通对象（原型 ``Object.prototype``/``null``，非 Proxy、非数组）的 Python 等价：
-    精确 ``dict``、``MappingProxyType``，以及 SDK 内部模块定义的冻结记录类
-    （``domain_harness.*`` 的 dict 子类是 TS ``Object.freeze`` 后普通对象的仓库先例表达，
-    见 region ``_Frozen``；调用方自定义 dict 子类仍拒绝，见 README 已解释差异）。"""
+    精确 ``dict``、``MappingProxyType``，以及带显式 opt-in 类属性标记
+    ``__dh_frozen_mapping__ = True`` 的 dict 子类（SDK 内部四个冻结记录类：本模块
+    ``_Frozen``、``database._durable._FrozenOptions``、``region._common._Frozen``、
+    ``region._capabilities._HybridBinding``——TS ``Object.freeze`` 后普通对象的仓库表达）。
+    调用方自定义 dict 子类（含伪造 ``__module__`` 前缀的）一律拒绝，见 README 已解释差异。"""
     if isinstance(value, _Frozen):
         return True
     if type(value) is dict:
         return True
     if type(value).__name__ == "mappingproxy":
         return True
-    return isinstance(value, dict) and getattr(type(value), "__module__", "").startswith("domain_harness.")
+    return isinstance(value, dict) and getattr(type(value), "__dh_frozen_mapping__", False) is True
 
 
 def is_plain_array(value: Any) -> bool:

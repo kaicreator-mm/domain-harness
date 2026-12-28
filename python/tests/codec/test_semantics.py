@@ -887,6 +887,64 @@ def test_tostring_member_control_rows() -> None:
     assert to_number(ValueOfObj()) == 50
 
 
+def test_frozen_mapping_classes_accepted_at_codec_gate() -> None:
+    """B/C（RV-D01-4）：SDK 内部四个冻结记录类带显式 opt-in 类属性标记
+    ``__dh_frozen_mapping__ = True``，进入 codec 的普通对象门被接受（外部三个类实例
+    直接过 ``snapshot_definition_pin`` 门；``mappingproxy`` 行为不变）。"""
+
+    class _Prep:
+        maxBindings = 2
+        child = None
+        current = None
+        input = None
+        encode = None
+        knownProofWork = None
+        predecessorFence = None
+        occurrence = None
+
+    from domain_harness.codec._js import is_plain_mapping
+    from domain_harness.database._durable import _FrozenOptions
+    from domain_harness.region._capabilities import _HybridBinding
+    from domain_harness.region._common import _Frozen as RegionFrozen
+
+    pin = {"definitionId": "d", "version": "1", "packageId": "p",
+           "packageDigest": "a" * 64, "schemaVersion": 1, "codecId": "c",
+           "codecVersion": 1, "codecManifestDigest": "b" * 64}
+    for maker in (_FrozenOptions, RegionFrozen):
+        instance = maker(dict(pin))
+        assert is_plain_mapping(instance) is True, maker
+        assert snapshot_definition_pin(instance, 256)["kind"] == "accepted", maker
+    hybrid = _HybridBinding(_Prep())
+    assert is_plain_mapping(hybrid) is True
+    for cls in (_FrozenOptions, RegionFrozen, _HybridBinding):
+        assert getattr(cls, "__dh_frozen_mapping__", False) is True, cls
+
+    import types
+
+    proxy = types.MappingProxyType(dict(pin))
+    assert is_plain_mapping(proxy) is True
+    assert snapshot_definition_pin(proxy, 256)["kind"] == "accepted"
+
+
+def test_frozen_mapping_marker_defeats_module_prefix_forgery() -> None:
+    """B（RV-D01-4）红→绿负例：调用方 dict 子类把 ``__module__`` 伪造成
+    ``domain_harness.x``，在旧的前缀规则下会被接受（fail-open），显式标记规则下必须
+    拒绝。无标记的调用方子类仍拒绝（既有用例）。"""
+
+    class ForgedPrefix(dict):
+        """调用方子类，伪造 ``__module__`` 前缀（旧规则的绕过路径）。"""
+
+    ForgedPrefix.__module__ = "domain_harness.x"
+    from domain_harness.codec._js import is_plain_mapping
+
+    assert is_plain_mapping(ForgedPrefix({"a": 1})) is False, "伪造前缀必须被拒"
+
+    class Unmarked(dict):
+        """无标记的调用方子类。"""
+
+    assert is_plain_mapping(Unmarked({"a": 1})) is False
+
+
 def test_bigint_to_number_message_is_to_number_not_arithmetic() -> None:
     """A1（RV-D01-9）：ToNumber 对 BigInt 的 TypeError 文案是 "Cannot convert a BigInt
     value to a number"（Node 22.23.3 实测 Math.min(5n) / +5n 原始输出）；

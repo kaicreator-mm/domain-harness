@@ -39,6 +39,8 @@ class _Frozen(dict):
     使 ``WeakSet``/``WeakKeyDictionary`` 的条目随对象存活期自动清理。
     """
 
+    __dh_frozen_mapping__ = True  # HYG5 C（配合 codec HYG5 B）：显式 opt-in 标记
+
     @staticmethod
     def _immutable(*_args: Any, **_kwargs: Any) -> Any:
         raise TypeError("frozen region record")

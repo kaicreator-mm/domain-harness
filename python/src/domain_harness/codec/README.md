@@ -132,9 +132,12 @@ TS 的 `!== undefined`、`=== undefined` 与可选字段「键缺失」在 Pytho
 
 1. **普通对象判定**（TS 大量 `Reflect.ownKeys` + 属性描述符拒绝访问器/非枚举/Proxy/非普通
    原型，`durable-codec.ts:123-135`、`durable-contract.ts:153-155`）：Python 只接受精确
-   `dict`、`MappingProxyType` 与 `domain_harness.*` 内部模块定义的冻结记录类（region
-   `_Frozen` 先例——TS `Object.freeze` 后普通对象在仓库里的既有表达）；调用方自定义 dict
-   子类、`tuple`、`dataclass`、`Mapping`/`Sequence` 协议实例一律按对应的
+   `dict`、`MappingProxyType` 与带显式 opt-in 类属性标记 `__dh_frozen_mapping__ = True`
+   的 dict 子类（SDK 内部四个冻结记录类：本模块 `_Frozen`、`database._durable._FrozenOptions`、
+   `region._common._Frozen`、`region._capabilities._HybridBinding`——TS `Object.freeze`
+   后普通对象在仓库里的既有表达；HYG5 起为显式标记，不再是 `__module__` 前缀约定，
+   伪造前缀的调用方子类一律拒绝）；调用方自定义 dict 子类、`tuple`、`dataclass`、
+   `Mapping`/`Sequence` 协议实例一律按对应的
    INVALID_DEFINITION / CODEC_INVALID 处理。TS 场景里的 Proxy、getter 对象、类实例、Symbol
    在 Python 用「非普通对象」等价物镜像（`codec_test_support._NotPlain`），同一失败码、同一
    观察投影。
