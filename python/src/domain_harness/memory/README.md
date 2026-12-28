@@ -232,13 +232,14 @@ D01 canonical 内部）。`Number` 常量（`MAX_SAFE_INTEGER` 等）与
 ## 6. 验证入口与实测数字（最终 HEAD 上重测）
 
 - 任务入口：`python -B -m pytest -q -p no:cacheprovider python/tests/memory/`
-  - CPython 3.13.12：**169 passed**，0 警告。
-  - CPython 3.12.13（独立 venv，真实 3.12 解释器）：**169 passed**。
+  - CPython 3.13.12：**170 passed**，0 警告。
+  - CPython 3.12.13（独立 venv，真实 3.12 解释器）：**170 passed**。
 - oracle：`python -B -m pytest -q -p no:cacheprovider python/validation/oracle/`
   → **238 passed**。
-- 整树一次收集（3.13，本工位最终集成树 = 基线 9fb7e515 + 本任务 8 个提交 + HYG4
+- 整树一次收集（3.13，本工位最终集成树 = 基线 9fb7e515 + 本任务提交 + HYG4
   合并 da806dea）：`python -B -m pytest -q -p no:cacheprovider python`
-  → **8145 passed**，361.99s（7936 基线 + 本模块 169 + HYG4 40）。
+  → **8146 passed**（7936 基线 + 本模块 170 + HYG4 40）；3.12 信息性数字相同
+  （8146 passed）。
 - 变异自证（改坏实现 → 目标测试失败，恢复后全绿）：12 项全部被检出——
   字节记账起点 0（4 失败）、去重移除（3）、可选预算 continue→break（1）、
   必需失败掩蔽（7）、inferred/身份检查移除（5）、compact 不重签发（2）、
