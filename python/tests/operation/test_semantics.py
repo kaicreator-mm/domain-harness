@@ -8,11 +8,15 @@ TS-OBS-4、快照语义、路由弱表语义与身份幂等的独立复核。
 from __future__ import annotations
 
 import asyncio
+import dataclasses
+import gc
 import hashlib
+import weakref
 from typing import Any
 
 import pytest
 from dh_oracle.tagged import UNDEFINED as ORACLE_UNDEFINED
+from dh_oracle.tagged import JsBigInt
 from domain_harness.base import UNDEFINED
 from domain_harness.codec import DurableRebindManifest, default_durable_store_limits
 
@@ -152,6 +156,66 @@ def test_key_counts_utf8_bytes_not_code_points() -> None:
     assert len(sixty_four) == 64 and len(sixty_five) == 65
     assert _intent(slot=sixty_four)["kind"] == "accepted"
     assert _intent(slot=sixty_five) == {"kind": "rejected", "code": "PIN_MISMATCH"}
+
+
+def _classify_with_bound(bound: Any) -> dict[str, Any]:
+    """receiptRef 合法性检查承受 bound 形态（与 Controller 探针同形：classifyOperation 无需
+    manifest，登记守卫不先行）。"""
+    import domain_harness.operation as op
+
+    adapter = build_adapter(_spec())
+    original = {"original": {"operationId": "op-1"}, "descriptor": {}}
+    limits = dict(default_durable_store_limits(), maxKeyBytes=bound)
+    return op.classify_operation(adapter, original,
+                                 {"status": "COMPLETE", "value": {"remaining": 17}}, limits)
+
+
+def test_key_bound_follows_ecmascript_relational_comparison() -> None:
+    """``count <= bound`` 是 ECMAScript 抽象关系比较（durable-operation.ts:12；与 Node
+    v22.23.3 直调 dist 的 25 形态矩阵逐形态一致，numObj/strObj 无 Python 模型标 N/A）：
+    右操作数 ToPrimitive → BigInt 按数值比（关系比较允许混比，不抛）→ ToNumber 全文法
+    （trim、0x/0o/0b、Infinity、十进制）。改回简化文法（只认 ASCII 十进制、非数值一律
+    False）即失败。"""
+    from domain_harness.operation._runtime import _le_bytes
+
+    passes_one = (" 256 ", "0x100", ".1e3", [256], {"valueOf": lambda: 256},
+                  {"valueOf": lambda: "256"}, {"toString": lambda: "256"},
+                  JsBigInt(256), JsBigInt(1), True, float("inf"))
+    fails_one = (float("nan"), None, UNDEFINED, ORACLE_UNDEFINED, "256n", {}, False, -1,
+                 JsBigInt(0))
+    for bound in passes_one:
+        assert _le_bytes(1, bound) is True, f"bound={bound!r}: 1 字节应通过"
+    for bound in fails_one:
+        assert _le_bytes(1, bound) is False, f"bound={bound!r}: 1 字节应不通过"
+    for bound in (" 256 ", "0x100", [256], {"valueOf": lambda: 256}, JsBigInt(256),
+                  float("inf")):
+        assert _le_bytes(256, bound) is True, f"bound={bound!r}: 256 字节应通过（含界）"
+    assert _le_bytes(256, ".1e3") is False and _le_bytes(256, True) is False \
+        and _le_bytes(256, JsBigInt(1)) is False
+
+
+def test_key_bound_end_to_end_matches_node_classify_probe() -> None:
+    """端到端与 Node 直调 classifyOperation 的观察一致：key 守卫通过的非安全整数 bound 由
+    canonical bounds 检查拒为 BOUND_EXCEEDED（不是 PIN_MISMATCH——那是「守卫通过」的证据）；
+    守卫失败是 PROVIDER_UNKNOWN。用户回调抛异常从 ``_le_bytes`` 原样穿出（TS 关系比较同样
+    抛）。"""
+    from domain_harness.operation._runtime import _le_bytes
+
+    for bound in (" 256 ", "0x100", ".1e3", [256], {"valueOf": lambda: 256},
+                  {"valueOf": lambda: "256"}, {"toString": lambda: "256"},
+                  JsBigInt(256), float("inf")):
+        assert _classify_with_bound(bound) == {"kind": "rejected", "code": "BOUND_EXCEEDED"}, \
+            f"bound={bound!r}: 守卫通过 → BOUND_EXCEEDED"
+    for bound in (float("nan"), None, UNDEFINED, ORACLE_UNDEFINED, "256n", {}, False, -1,
+                  JsBigInt(0)):
+        assert _classify_with_bound(bound) == {"kind": "unknown", "code": "PROVIDER_UNKNOWN"}, \
+            f"bound={bound!r}: 守卫失败 → PROVIDER_UNKNOWN"
+
+    def throwing_value_of() -> Any:
+        raise ZeroDivisionError("PRIVATE_VALUEOF")
+
+    with pytest.raises(ZeroDivisionError):
+        _le_bytes(1, {"valueOf": throwing_value_of})
 
 
 def test_undefined_input_is_rejected_but_json_null_is_a_value() -> None:
@@ -330,6 +394,46 @@ def test_ts_obs_4_only_unknown_kind_is_rejected_at_runtime() -> None:
     assert reply["value"]["kind"] == "fulfilled"
 
 
+def _classify_ids(x_original: Any, x_classified: Any) -> dict[str, Any]:
+    """手工 readback（original.operationId = x_original）+ 分类返回 operationId = x_classified
+    （kind committed、receiptRef 合法、快照 COMPLETE），只让 operationId 比较起作用。"""
+    import domain_harness.operation as op
+
+    adapter = build_adapter(_spec())
+
+    def classify(_original: Any, _observed: Any) -> dict[str, Any]:
+        return {"kind": "accepted",
+                "value": {"kind": "committed", "operationId": x_classified,
+                          "receiptRef": "receipt-1"}}
+
+    adapter["classify"] = classify
+    original = {"original": {"operationId": x_original}, "descriptor": {}}
+    return op.classify_operation(adapter, original,
+                                 {"status": "COMPLETE", "value": {"remaining": 17}},
+                                 default_durable_store_limits())
+
+
+def test_classify_operation_id_compares_js_strict_inequality() -> None:
+    """operationId 比较是 JS ``!==``（durable-operation.ts:38），不是 Python ``!=``（两端
+    实测）：值相等的不同对象、``true`` vs ``1``、BigInt vs number 都**不相等** →
+    PROVIDER_UNKNOWN——不能把非身份的 operationId 包成权威结论。改回 ``!=`` 即失败。"""
+    guard = {"kind": "unknown", "code": "PROVIDER_UNKNOWN"}
+    assert _classify_ids({}, {}) == guard                       # dict 按值相等但身份不同
+    assert _classify_ids([1], [1]) == guard                     # list 同上
+    assert _classify_ids(True, 1) == guard                      # bool 与 number 跨类型
+    assert _classify_ids(JsBigInt(256), 256) == guard           # BigInt 与 number 跨类型
+
+
+def test_classify_operation_id_strict_equal_forms_continue() -> None:
+    """严格相等的形态走后续流程（accepted）：``0`` 与 ``-0.0`` 相等（``===`` 口径）、
+    None/None、undefined/undefined、相同字符串。"""
+    for x_original, x_classified in ((0, -0.0), (None, None), (UNDEFINED, UNDEFINED),
+                                     (ORACLE_UNDEFINED, ORACLE_UNDEFINED), ("op", "op")):
+        reply = _classify_ids(x_original, x_classified)
+        assert reply["kind"] == "accepted", f"{x_original!r} vs {x_classified!r} 应相等"
+        assert reply["value"]["output"] == '{"remaining":17}'
+
+
 def test_classify_adapter_rejection_and_throw_paths() -> None:
     """非 accepted 分类原样返回（rejected 透传）；适配器异常 → PROVIDER_UNKNOWN。"""
     rejected = _classify(_spec(classify={"mode": "rejected", "code": "OWNER_UNPROVEN"}))
@@ -484,3 +588,85 @@ def test_non_object_roots_match_weakmap_semantics() -> None:
             op.attach_durable_operations(bad_root, runner)
         assert asyncio.run(op.execute_durable_operation(bad_root, "s", INPUT, None)) == \
             op.operation_unknown()
+
+
+def test_execute_falsy_runner_resolves_unknown_like_unattached() -> None:
+    """``runner ?`` 是 JS 真值判断（durable-operation.ts:55，两端实测）：登记假值 runner
+    （0 / '' / false / null / undefined / NaN / 0n）与未登记一样解析为 operationUnknown；
+    真值但不可调用（``[]``——JS 真值）按 TS 抛 ``TypeError('runner is not a function')``。
+    改回 ``is None`` 判断即失败。"""
+    import domain_harness.operation as op
+
+    for falsy in (0, 0.0, "", False, None, UNDEFINED, ORACLE_UNDEFINED, float("nan"), JsBigInt(0)):
+        root = _Root("falsy")
+        op.attach_durable_operations(root, falsy)
+        result = asyncio.run(op.execute_durable_operation(root, "s", INPUT, None))
+        assert result == op.operation_unknown(), f"runner={falsy!r} 应解析为 UNKNOWN"
+    truthy_uncallable: list[Any] = []
+    root = _Root("uncallable")
+    op.attach_durable_operations(root, truthy_uncallable)
+    with pytest.raises(TypeError, match="runner is not a function"):
+        asyncio.run(op.execute_durable_operation(root, "s", INPUT, None))
+
+
+@dataclasses.dataclass(frozen=True)
+class _EqRoot:
+    """值相等的不同实例（冻结记录类）：``__eq__`` 为真但对象身份不同。"""
+
+    name: str
+
+
+@dataclasses.dataclass
+class _PlainRoot:
+    """普通数据类：有 ``__eq__`` → ``__hash__`` 为 None（不可哈希），但可弱引用。"""
+
+    name: str
+
+
+def test_runners_table_is_identity_keyed_like_weakmap() -> None:
+    """``liveRunners``（durable-operation.ts:46）是身份键 ``WeakMap``，不用哈希/相等（两端
+    实测）：值相等的不同根各登各的；不可哈希但可弱引用的根可登记可执行；同一根二次登记
+    仍抛 ``DH_OPERATION_SCOPE``。改回 ``WeakKeyDictionary``（哈希/相等键）即失败。"""
+    import domain_harness.operation as op
+
+    async def runner_a(_slot: Any, _input: Any, _adapter: Any) -> dict[str, Any]:
+        return {"status": "COMPLETE", "value": "a"}
+
+    async def runner_b(_slot: Any, _input: Any, _adapter: Any) -> dict[str, Any]:
+        return {"status": "REJECT", "reason": {"code": "DENIED", "message": "b"}}
+
+    root_a = _EqRoot("same")
+    root_b = _EqRoot("same")
+    assert root_a == root_b and root_a is not root_b
+    op.attach_durable_operations(root_a, runner_a)
+    op.attach_durable_operations(root_b, runner_b)  # 不抛 DH_OPERATION_SCOPE
+    assert asyncio.run(op.execute_durable_operation(root_a, "s", INPUT, None))["status"] == "COMPLETE"
+    assert asyncio.run(op.execute_durable_operation(root_b, "s", INPUT, None))["status"] == "REJECT"
+    with pytest.raises(Exception) as exc_info:
+        op.attach_durable_operations(root_a, runner_a)
+    assert str(exc_info.value) == "DH_OPERATION_SCOPE"
+
+    plain = _PlainRoot("p")
+    with pytest.raises(TypeError):
+        hash(plain)  # 不可哈希
+    op.attach_durable_operations(plain, runner_a)  # 可弱引用 → 可登记
+    assert asyncio.run(op.execute_durable_operation(plain, "s", INPUT, None))["status"] == "COMPLETE"
+
+
+def test_collected_root_entry_is_removed_by_weakref_callback() -> None:
+    """根被回收后弱表条目由 ``weakref`` 回调删除（防 id 复用串号）：不保留取消挂钩时根可
+    被 GC，条目消失。"""
+    import domain_harness.operation as op
+
+    async def runner(_slot: Any, _input: Any, _adapter: Any) -> dict[str, Any]:
+        return {"status": "COMPLETE", "value": 1}
+
+    root = _Root("collected")
+    key = id(root)
+    op.attach_durable_operations(root, runner)  # 刻意不保留返回的挂钩（挂钩闭包会强引用 root）
+    assert key in op._runtime._RUNNERS
+    tag = weakref.ref(root)
+    del root
+    gc.collect()
+    assert tag() is None, "根应可被回收（表不得强引用根）"
+    assert key not in op._runtime._RUNNERS, "回收回调应已删除条目"
