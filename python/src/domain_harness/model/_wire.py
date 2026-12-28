@@ -176,7 +176,10 @@ def _normalize_url(text: str) -> dict[str, Any] | None:
     """复现 ``new URL(input)`` 的全部规范化；解析失败返回 ``None``。
 
     步骤：整串首尾 C0/空格剥离（WHATWG basic URL parser 第一步；urlsplit 只 lstrip）→
-    删除 TAB / LF / CR → special scheme（http / https 等）下 ``\\`` 等同 ``/`` →
+    删除 TAB / LF / CR → special scheme（http / https 等）下 ``\\`` 与 ``/`` 在
+    slashes/authority/path 分隔符处等同（R2-2：authority 区的 ``\\``→``/`` 只做到终结
+    分隔符含；path 内容的 ``\\`` 原样交给 ``_serialize_path``——ada 的 path_signature
+    在原始路径上算，含 ``\\`` 不走 trivial 捷径）→
     scheme 之后的 ``/`` ``\\`` 连串按 special-authority-ignore-slashes 折叠为 ``//``
     （``https:///x`` → 主机 ``x``；无 ``//`` 的 ``https:x`` Node 同样把 ``x`` 当主机）。
     主机名取自原始 ``netloc``（大小写保留）—— ``urlsplit`` 的 ``hostname`` 属性会先
@@ -192,7 +195,21 @@ def _normalize_url(text: str) -> dict[str, Any] | None:
         scheme = scheme_match.group(0)[:-1].lower() if scheme_match else ""
         is_special = scheme in _SPECIAL_SCHEMES
         if scheme_match and is_special:
-            stripped = stripped.replace("\\", "/")
+            # R2-2：'\'→'/' 只作用在 scheme 之后的「leading 斜杠连串 + authority + 终结分隔符
+            # （含）」上——urlsplit 的 netloc 不认 '\'，authority 区不换会破坏 host 解析；
+            # path 内容里的 '\' 必须原样保留给 _serialize_path（ada 的 path_signature 在
+            # 原始路径上算，含 '\' 就不走 trivial 捷径、进慢速分段）；query/fragment 区的
+            # '\' WHATWG 本来就不转换（Node 实测 'https://h?\q' 的 href 保留 '\'）。
+            after = stripped[scheme_match.end():]
+            run = 0
+            while run < len(after) and after[run] in "/\\":
+                run += 1
+            boundary = re.search(r"[/?\\#]", after[run:])
+            if boundary is not None:
+                boundary = scheme_match.end() + run + boundary.start()
+            else:
+                boundary = len(stripped) - 1
+            stripped = stripped[:boundary + 1].replace("\\", "/") + stripped[boundary + 1:]
             rest = stripped[scheme_match.end():].lstrip("/")
             stripped = stripped[:scheme_match.end()] + "//" + rest
         if scheme_match:

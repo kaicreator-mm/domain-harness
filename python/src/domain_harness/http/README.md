@@ -76,15 +76,31 @@ TS 声明为 void 的宿主回调不受此条影响（Controller 裁定）。参
     IDNA 为 UTS46 非过渡 punycode（`ς.de` → `xn--3xa.de`、`straße.de` → `xn--strae-oqa.de`，
     取代旧 IDNA 2003 nameprep；`xn--kha` 等 ACE 映射不稳定标签拒绝）；字面 `%`（`a%25b`）
     与 WHATWG 禁止域名码点同 `new URL` 一致拒绝，而 `a"b`、`a_b`、`a..b` 照 WHATWG 接受
-    （旧实现的禁止字符表把 `"` 一并拒绝，已修正）。14,467 条差分语料（M01 host_diff 全部
-    主机用例 + range 边界码点 + 单码点抽样 + http 参照全部 url + userinfo/端口/空 query/
+    （旧实现的禁止字符表把 `"` 一并拒绝，已修正）。差分语料第一轮 14,467 条（M01 host_diff
+    全部主机用例 + range 边界码点 + 单码点抽样 + http 参照全部 url + userinfo/端口/空 query/
     点段/反斜杠/TAB LF CR/IPv4 radix/IPv6 形态结构矩阵）上主机 / 端口 / 拒绝判定 / 请求
-    目标 **0 分歧**。
+    目标 0 分歧；**R2 又以 148,221 条独立语料复核**（结构矩阵 108,589 条 = 118 主机 × 16
+    端口 × 2 scheme + IPv6 53 形态 × 6 端口 + 路径点段 3 段全排列 46³ + 查询 56 × 4 +
+    M01 KEY/URL_CASES + http 参照 url + BMP 单码点嵌入；穷举矩阵 39,632 条 = 字母表
+    {a,/,.,\\} 长 1–7、{a,/,.,\\,%} 与 {a,/,.,%,2,e} 长 1–5 + IPv6 24 头 × 26 尾），修复
+    两类分歧后主机 / 端口 / 拒绝判定 / 请求目标 **0 分歧**（另含 69 行 IPv6 文法表与本仓
+    428 形态穷举文法矩阵 k 组 × `::` 位置 × j 组 × IPv4 尾，均 0 分歧）：
+    - **R2-1（IPv6 内嵌 IPv4）**：`_parse_ipv6` 按 URL Standard 指针算法重写——`::` 至多
+      一次且占一个槽；读到内嵌 IPv4 要求 pieceIndex ≤ 6（`[1:2:3:4:5:6:1.2.3.4]` 接受、
+      `[1:2:3:4:5:6::1.2.3.4]` 拒绝）；内嵌 IPv4 用严格 4 段十进制文法（每段 1–3 位、
+      无前导零、≤ 255——`::ffff:0x7f.1` / `::ffff:022.1.2.3` / `::1.2.3` / 尾点 / `256` /
+      `1234` 首段全拒绝），不再借用主机的 radix `_parse_ipv4`；尾部悬空 `:`（`1:` /
+      `::1:` / `1::2:`）拒绝。
+    - **R2-2（路径反斜杠）**：ada 的 `path_signature` 算在原始路径上——含 `\` 就不走
+      trivial 捷径，慢速分段把 `\` 当 `/`。`parse_endpoint` 与 `_normalize_url` 不再预先
+      把路径里的 `\` 换成 `/`（后者只在 slashes/authority/终结分隔符范围内替换，
+      `https:\h\x` 形态行为不变）；query/fragment 区的 `\` 不转换（Node 实测
+      `'https://h?\q'` 的 href 保留 `\q`）。
   - **请求目标（request line）**：`url.pathname + url.search` 口径——空 query 标记 `…?` 的
     WHATWG `.search` 为 `''`，undici 实发请求行不含 `?`（回环实测 `/p?` → 服务端收到
     `/p`），Python 同样丢弃；ada trivial-path 捷径路径（如 `//.|/a/.`）undici 按原样发送
     （回环实测），B07 现用共享 `_serialize_path` 同样原样保留（旧范围实现会改写尾点段，
-    差分抓到后已随 C2 对齐）。
+    差分抓到后已随 C2 对齐）；含 `\` 的路径同一口径（`/a\b/.a/.` → 请求行 `/a/b/.a/`）。
   - `username` 或 `password` 非空字符串拒绝（因此 `http://user@`、`http://:pw@` 拒绝，而 WHATWG 下两者均为空串的 `http://:@host`、`http://@host` 通过）。
   - `hash` 非空拒绝（带非空 fragment 的 URL 拒绝；末尾裸 `#` 的 WHATWG `.hash` 为 `""`，通过且 fragment 从不发往服务端）。
   - 用户名/密码/fragment/协议/URL 解析任一失败均为 `HTTP_INVALID_REQUEST`，且在打开 socket 之前完成（不触网）。
@@ -127,4 +143,4 @@ HYG2-A4 轮按两步协议补 3 条：**A** `f61c69bf`（num/null/sequence 三�
 "$PY" -B -m pytest -q -p no:cacheprovider python
 ```
 
-测试树已随 PR #1985 的测试布局包化改造收敛，`python/` **整树一次收集**（exit 0、0 警告）：本模块入口 **229** 项（含 families 直方图交叉核对与 HYG3b C2 的 WHATWG 主机/请求目标钉住）、`python/validation/oracle/` **238** 项均已包含在内，无需分开运行（wheel 回归测试需要 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。整树项数随版本分支每次集成变化，以命令的实际输出为准，不在本 README 固定。HTTP 边界直接返回 `{status, body}` 或抛带稳定错误码的异常，从不包装成 Workflow 六态结果。
+测试树已随 PR #1985 的测试布局包化改造收敛，`python/` **整树一次收集**（exit 0、0 警告）：本模块入口 **278** 项（含 families 直方图交叉核对与 HYG3b C2/R2 的 WHATWG 主机/请求目标钉住）、`python/validation/oracle/` **238** 项均已包含在内，无需分开运行（wheel 回归测试需要 `uv` 在 PATH 上且解释器装有 `build`、`hatchling`）。整树项数随版本分支每次集成变化，以命令的实际输出为准，不在本 README 固定。HTTP 边界直接返回 `{status, body}` 或抛带稳定错误码的异常，从不包装成 Workflow 六态结果。

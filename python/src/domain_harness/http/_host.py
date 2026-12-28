@@ -121,40 +121,106 @@ def _parse_ipv4(host: str) -> str | None:
     return ".".join(str((value >> shift) & 0xFF) for shift in (24, 16, 8, 0))
 
 
+def _parse_embedded_ipv4(parts: tuple[str, str, str, str]) -> tuple[int, int, int, int] | None:
+    """IPv6 内嵌 IPv4 的严格文法（HYG3b R2-1，Node v22.23.3 实测）：恰好 4 段、每段 1–3 位
+    ASCII 十进制、无前导零（``0`` 本身可以）、≤ 255。不是主机解析那套 radix 形式——
+    ``0x7f.1`` / ``022.1.2.3`` / ``01.2.3.4`` / 3 段 / 尾点 / 首点在这里全部拒绝。
+    第一段（十六进制循环已读出的数字串）也按同一文法校验（``255`` 合法、``1234`` /
+    ``256`` / ``01`` / ``00`` / ``a`` 非法）。
+    """
+    values: list[int] = []
+    for part in parts:
+        if part == "" or len(part) > 3 or any(c not in _ASCII_DIGITS for c in part):
+            return None
+        if len(part) > 1 and part[0] == "0":
+            return None
+        n = int(part, 10)
+        if n > 255:
+            return None
+        values.append(n)
+    return values[0], values[1], values[2], values[3]
+
+
 def _parse_ipv6(text: str) -> str | None:
-    """WHATWG IPv6 解析与压缩序列化（Node 实测：IPv4 映射段仍以十六进制组输出，无点分）。"""
+    """WHATWG IPv6 解析与压缩序列化（Node 实测：IPv4 映射段仍以十六进制组输出，无点分）。
+
+    按 URL Standard §"IPv6 parser" 的指针算法逐条实现（HYG3b R2-1 重写；序列化部分未动）：
+
+    - ``::`` 至多一次且**占一个槽**（compress 记在 pieceIndex 越过它的位置，填充时回移）；
+    - 读到内嵌 IPv4（``.`` 跟在数字片后）时要求 **pieceIndex ≤ 6**（IPv4 占两片），且此后
+      必须到串尾——``[1:2:3:4:5:6:1.2.3.4]`` 接受而 ``[1:2:3:4:5:6::1.2.3.4]`` 拒绝；
+    - 内嵌 IPv4 的文法是严格 4 段十进制（``_parse_embedded_ipv4``），不是主机的 radix 形式。
+    """
     if "%" in text:
         return None
     if text.count("::") > 1:
         return None
-    left_text, sep, right_text = text.partition("::")
-    has_compression = sep == "::"
-    left = left_text.split(":") if left_text != "" else []
-    right = right_text.split(":") if right_text != "" else []
-    if not has_compression and len(left) != 8:
+    n = len(text)
+    if text.startswith(":") and not text.startswith("::"):
         return None
-    if has_compression and len(left) + len(right) > 7:
-        return None
-    tail_groups: list[int] = []
-    if right and "." in right[-1]:
-        ipv4 = _parse_ipv4(right[-1])
-        if ipv4 is None:
+    address = [0] * 8
+    piece_index = 0
+    compress: int | None = None
+    pointer = 0
+    while pointer < n:
+        if piece_index == 8:
             return None
-        octets = [int(x) for x in ipv4.split(".")]
-        right = right[:-1] + [f"{octets[0] * 256 + octets[1]:x}", f"{octets[2] * 256 + octets[3]:x}"]
-    for pieces in (left, right):
-        for piece in pieces:
-            if piece == "" or len(piece) > 4 or any(c not in _HEX_DIGITS for c in piece):
+        if text[pointer] == ":":
+            if text[pointer:pointer + 2] != "::":
                 return None
-    groups: list[int] = [int(piece, 16) for piece in left]
-    for piece in right:
-        tail_groups.append(int(piece, 16))
-    if has_compression:
-        groups.extend([0] * (8 - len(groups) - len(tail_groups)))
-    groups.extend(tail_groups)
-    if len(groups) != 8:
+            pointer += 2
+            piece_index += 1
+            compress = piece_index
+            continue
+        value = 0
+        length = 0
+        while pointer < n and length < 4 and text[pointer] in _HEX_DIGITS:
+            value = value * 16 + int(text[pointer], 16)
+            pointer += 1
+            length += 1
+        if pointer < n and text[pointer] == ".":
+            if length == 0:
+                return None
+            if piece_index > 6:
+                return None
+            # '.' 前已按十六进制读出的数字串就是内嵌 IPv4 的第一段——连同其后三段按
+            # 严格十进制文法整体验证（'255.255.255.255' 合法；'1234' / '256' / '01' /
+            # 'a' 开头 / 少段 / 尾点全部拒绝）。严格解析消费到串尾，其后不允许任何字符。
+            rest_parts = text[pointer + 1:].split(".")
+            if len(rest_parts) != 3:
+                return None
+            ipv4 = _parse_embedded_ipv4((text[pointer - length:pointer], rest_parts[0], rest_parts[1], rest_parts[2]))
+            if ipv4 is None:
+                return None
+            address[piece_index] = (ipv4[0] << 8) | ipv4[1]
+            address[piece_index + 1] = (ipv4[2] << 8) | ipv4[3]
+            piece_index += 2
+            break
+        address[piece_index] = value
+        piece_index += 1
+        if pointer < n:
+            if text[pointer] != ":":
+                return None
+            if pointer + 1 >= n:
+                # 尾部悬空 ':'（'1:' / '::1:' / '1:2:' / '1::2:'）——Node 全部拒绝。
+                return None
+            if text[pointer + 1] != ":":
+                pointer += 1  # 单 ':' 分隔符；'::' 完整留给压缩分支消费两字符
+    if compress is not None:
+        # 压缩填充：'::' 之后的 tail 片（IPv4 已展开为 2 片）移到末尾（从后向前拷贝，
+        # 原地重叠安全）；compress 槽（pieceIndex 越过 '::' 前的那一格）与中间全为零。
+        # 对每个实测形态逐一核对（Node v22.23.3）：'::1:2:3:4:5:6:7'→[0,1,…,7]、
+        # '1:2::3:4:5:6:7'→[1,2,0,3,4,5,6,7]、'1::2'→[1,0,…,0,2]、
+        # '::ffff:1.2.3.4'→[0,…,0,ffff,102,304]、'1:2:3:4:5::0.0.0.0'→[1:2:3:4:5::]。
+        tail = piece_index - compress
+        for i in range(tail):
+            address[7 - i] = address[piece_index - 1 - i]
+        for i in range(compress - 1, 8 - tail):
+            address[i] = 0
+    elif piece_index != 8:
         return None
-    # 序列化：小写十六进制去前导零；最长零段（>= 2）压缩为 ::
+    groups = address
+# 序列化：小写十六进制去前导零；最长零段（>= 2）压缩为 ::
     best_start, best_len = -1, 0
     run_start, run_len = -1, 0
     for i, g in enumerate(groups):
@@ -613,16 +679,28 @@ def _serialize_path_fast(content: str) -> str:
             path += view
 
 
+def _next_path_separator(rest: str) -> int:
+    """首个 ``/`` 或 ``\\``（special scheme 下 ada 把 ``\\`` 也当段分隔符，R2-2）。"""
+    loc = rest.find("/")
+    bloc = rest.find("\\")
+    if loc == -1:
+        return bloc
+    if bloc == -1:
+        return loc
+    return min(loc, bloc)
+
+
 def _serialize_path_slow(content: str) -> str:
-    """ada `parse_prepared_path` slow 分支（路径含 % 或待编码字符）：逐段先按
+    """ada `parse_prepared_path` slow 分支（路径含 % / ``\\`` / 待编码字符）：逐段先按
     path percent-encode set 序列化，再在**编码后的段**上做点段判定（``%2e`` 写法
     参与；编码不会把别的字符变成 ``%2e``）。EOF 双点段 = 缩短后补 ``/``；EOF 单点段
-    = 补 ``/``。
+    = 补 ``/``。``\\`` 与 ``/`` 同为段分隔符（R2-2：入参是保留 ``\\`` 的原始路径——
+    ada 的 path_signature 在原始路径上算，含 ``\\`` 就不走 trivial 捷径）。
     """
     path = ""
     rest = content
     while True:
-        loc = rest.find("/")
+        loc = _next_path_separator(rest)
         if loc == -1:
             view, final = rest, True
         else:
@@ -648,7 +726,9 @@ def _serialize_path(path: str) -> str:
     等价实现（按其源码逐行移植，含 **trivial path 捷径** 这个 Node 特有怪癖：路径含
     '.' 但首个 ``/.`` 后面既不是串尾也不是 ``.``/``/`` 时，整条路径**原样保留**、完全
     不做点段处理——``//.|/a/.`` → ``//.|/a/.``、``/0/.a2[/v1/..`` → 原样，与 Node
-    实测一致）。入参是 authority 终结 ``/`` 之后的路径内容。
+    实测一致）。入参是 authority 终结 ``/`` 之后的路径内容，**保留原始 ``\\``**
+    （R2-2：signature 在原始路径上算，含 ``\\`` 即不走 trivial 捷径、进 slow 分段，
+    ``\\`` 与 ``/`` 同为分隔符；调用方不得预先把 ``\\`` 换成 ``/``）。
     """
     acc = _path_signature(path)
     if acc == 0:

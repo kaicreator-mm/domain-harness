@@ -42,15 +42,22 @@ def _target_path(before_frag: str) -> str:
 
     HYG3b C2: the old range ``_normalize_path`` disagreed with ada exactly on the
     trivial-path shortcut class (``//.|/a/.`` etc. — ada keeps the whole path verbatim);
-    the undici wire probe sends ada's pathname verbatim, so B07 now serializes the path
-    with the same shared implementation as M01's href (differential 0 divergences on the
-    14,467-item corpus).
+    the undici wire probe sends ada's pathname verbatim, so B07 serializes the path
+    with the same shared implementation as M01's href.
+
+    HYG3b R2-2: ``before_frag`` keeps its raw ``\\`` — ada computes ``path_signature`` on
+    the original path, so any ``\\`` disables the trivial shortcut and the slow branch
+    segments on ``/`` and ``\\`` alike (``a\\.b/.`` -> ``/a/.b/``). Replacing ``\\`` here
+    would let the shortcut fire on a path ada would fully parse.
     """
-    content = before_frag.replace("\\", "/")
     # The authority split leaves exactly one leading separator; ``_serialize_path`` takes the
-    # path content after that authority-terminating '/' and returns the serialized path.
-    if content.startswith("/"):
-        content = content[1:]
+    # path content after that authority-terminating '/' or '\\' and returns the serialized path.
+    if before_frag.startswith("/"):
+        content = before_frag[1:]
+    elif before_frag.startswith("\\"):
+        content = before_frag[1:]
+    else:
+        content = before_frag
     return _serialize_path(content)
 
 

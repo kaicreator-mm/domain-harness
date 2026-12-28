@@ -370,6 +370,22 @@ URL_CASES = [
     ("https://api.example.com/v1/chat/completions#", "https://api.example.com/v1/chat/completions#"),
     ("https://api.example.com/v1/chat/completions?x", "https://api.example.com/v1/chat/completions?x"),
     ("https://api.example.com/v1/chat/completions#x", "https://api.example.com/v1/chat/completions#x"),
+    # backslash paths (HYG3b R2-2): ada's path_signature sees the raw '\' -> no trivial
+    # shortcut, the slow branch segments on '\' like '/'; a '\' in the query/fragment is
+    # NOT converted (WHATWG query/fragment states keep it). All Node v22.23.3 measured.
+    ("https://example.com/a\\b/.a/.", "https://example.com/a/b/.a/"),
+    ("https://example.com/a\\.b/.", "https://example.com/a/.b/"),
+    ("https://example.com/a\\.b/..", "https://example.com/a/"),
+    ("https://example.com/a\\.b/c/./d", "https://example.com/a/.b/c/d"),
+    ("https://h/\\x", "https://h//x"),
+    ("https://h\\\\x", "https://h//x"),
+    ("https://h//\\x", "https://h///x"),
+    ("https://a\\b/x", "https://a/b/x"),
+    ("https://h?\\q", "https://h/?\\q"),
+    ("https://h#\\f", "https://h/#\\f"),
+    ("https://h/p\\", "https://h/p/"),
+    ("https://h/\\", "https://h//"),
+    ("https://example.com/x%5c\\.y", "https://example.com/x%5c/.y"),
 ]
 
 

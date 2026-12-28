@@ -134,3 +134,110 @@ def test_non_string_url_rejected_before_any_parsing() -> None:
     for bad in (None, 5, True, b"https://example.com/x", {}):
         with pytest.raises(_HttpError):
             parse_endpoint(bad, True)
+
+
+# ---------------------------------------------------------------- HYG3b R2
+
+# The full IPv6 grammar matrix (k hex groups x '::' position x j hex groups x IPv4 tail,
+# 428 forms) and the 148,221-item Controller matrices are compared against Node offline;
+# the forms below pin every rule that R2-1 changed, each with its Node measurement.
+IPV6_FORMS = [
+    # embedded IPv4 with pieceIndex == 6 (accepted; the old code rejected these)
+    ("1:2:3:4:5:6:1.2.3.4", "1:2:3:4:5:6:102:304"),
+    ("0:0:0:0:0:0:1.2.3.4", "::102:304"),
+    ("1:2:3:4:5:6:192.0.2.1", "1:2:3:4:5:6:c000:201"),
+    ("2:3:4:5:6:7:1.2.3.4", "2:3:4:5:6:7:102:304"),
+    # '::' occupies one slot: compression + groups + IPv4 (the old code accepted these)
+    ("1:2:3:4:5::1.2.3.4", "1:2:3:4:5:0:102:304"),
+    ("::ffff:1.2.3.4", "::ffff:102:304"),
+    ("64:ff9b::192.0.2.1", "64:ff9b::c000:201"),
+    ("::1:2:3:4:5:1.2.3.4", "0:1:2:3:4:5:102:304"),
+    ("1::2:3:4:5:1.2.3.4", "1:0:2:3:4:5:102:304"),
+    ("1:2::3:4:5:1.2.3.4", "1:2:0:3:4:5:102:304"),
+    # strict decimal grammar for the embedded IPv4 (first part included)
+    ("::ffff:255.255.255.255", "::ffff:ffff:ffff"),
+    ("::0.0.0.0", "::"),
+    ("::ffff:0.0.0.0", "::ffff:0:0"),
+    ("1:2:3:4:5::0.0.0.0", "1:2:3:4:5::"),
+    # compression-slot edges
+    ("::1:2:3:4:5:6:7", "0:1:2:3:4:5:6:7"),
+    ("1:2:3:4:5:6:7::", "1:2:3:4:5:6:7:0"),
+]
+
+
+@pytest.mark.parametrize("form,expected", IPV6_FORMS, ids=lambda v: str(v))
+def test_ipv6_compression_slot_and_embedded_ipv4_rules(form: str, expected: str) -> None:
+    ep = _ep("https://[" + form + "]/x")
+    assert ep.connect_host == expected
+    assert ep.host_header == "[" + expected + "]"
+
+
+@pytest.mark.parametrize(
+    "form",
+    [
+        "1:2:3:4:5:6::1.2.3.4",     # compress + 6 groups + IPv4: pieceIndex 7 > 6
+        "::1:2:3:4:5:0:1.2.3.4",    # compress + 6 groups + IPv4
+        "1::2:3:4:5:6:1.2.3.4",
+        "a:b:c:d:e:f::1.2.3.4",
+        "::ffff:0x7f.1",            # strict decimal grammar: radix / leading zero / parts
+        "::ffff:022.1.2.3",
+        "::01.2.3.4",
+        "::1.02.3.4",
+        "::1.2.3.04",
+        "::ffff:00.0.0.0",
+        "::1.2.3",
+        "::ffff:1.2",
+        "::ffff:1.2.3.",
+        "::1.2.3.4.",
+        "::ffff:256.1.1.1",
+        "::ffff:999.1.1.1",
+        "::ffff:1234.1.1.1",
+        "::ffff:1.2.3.4:5",
+        "1:2::3:4:5:6:1.2.3.4",
+    ],
+)
+def test_ipv6_rejections_r2(form: str) -> None:
+    from domain_harness.http._errors import _HttpError
+
+    with pytest.raises(_HttpError):
+        _ep("https://[" + form + "]/x")
+
+
+def test_ipv6_dangling_colon_edges_r2() -> None:
+    from domain_harness.http._errors import _HttpError
+
+    for form in ("1:", "::1:", "1:2:", "1::2:", ":::", "::::", "1:2:3:4:5:6:7:8:"):
+        with pytest.raises(_HttpError):
+            _ep("https://[" + form + "]/x")
+
+
+# backslash request targets: ada computes path_signature on the RAW path, so a path
+# containing a backslash must not take the trivial shortcut; the backslash segments
+# like a slash (R2-2).
+BS = chr(92)
+BACKSLASH_TARGETS = [
+    "https://example.com/a" + BS + "b/.a/.",
+    "https://example.com/a" + BS + ".b/.",
+    "https://example.com/a" + BS + ".b/..",
+    "https://example.com/a" + BS + ".b/c/./d",
+    "https://example.com/a" + BS + "b" + BS + "c/.",
+    "https://example.com/" + BS + ".a/.",
+    "https://example.com//.a" + BS + ".",
+    "https://example.com/./a" + BS + "b/./c" + BS + "./d/.",
+    "https://example.com/a" + BS + ".b/../c",
+    "https://example.com/x%5c" + BS + ".y",
+    "https://example.com/" + BS + "." + BS + "./a",
+    "https://example.com/a" + BS + "b",
+]
+BACKSLASH_EXPECTED = ["/a/b/.a/", "/a/.b/", "/a/", "/a/.b/c/d", "/a/b/c/", "//.a/", "//.a/",
+                      "/a/b/c/d/", "/a/c", "/x%5c/.y", "//a", "/a/b"]
+
+
+@pytest.mark.parametrize("url,expected_target", list(zip(BACKSLASH_TARGETS, BACKSLASH_EXPECTED)), ids=lambda v: str(v))
+def test_backslash_target_uses_ada_signature_on_raw_path(url: str, expected_target: str) -> None:
+    assert _ep(url).target == expected_target
+
+
+def test_no_backslash_trivial_paths_keep_existing_behavior() -> None:
+    assert _ep("https://example.com/a/b/.a/.").target == "/a/b/.a/."
+    assert _ep("https://example.com//.|/a/.").target == "//.|/a/."
