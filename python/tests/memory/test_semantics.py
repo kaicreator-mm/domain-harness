@@ -874,3 +874,13 @@ def test_generate_memory_model_stale_and_token_mismatch() -> None:
     mismatch = _run(memory_mod.generate_memory_model(other_root, model, handle))
     assert mismatch["status"] == "FAILED"
     assert mismatch["reason"]["code"] == "MODEL_CONTEXT_STALE"
+
+def test_property_null_undefined_typeerror_text_matches_v8() -> None:
+    """``_property`` 对 ``None`` / ``UNDEFINED`` 的 TypeError 文案逐字等于 V8（Node 22.23.3
+    实测 ``Cannot read properties of null|undefined (reading 'runId')``；与 HYG5 A2 在 codec
+    的口径一致，不能打成 Python 的 ``None`` / 哨兵名 ``UNDEFINED``）。"""
+    from domain_harness.memory import _memory as memory_impl
+    for value, name in ((None, "null"), (UNDEFINED, "undefined")):
+        with pytest.raises(TypeError) as info:
+            memory_impl._property(value, "runId")
+        assert str(info.value) == f"Cannot read properties of {name} (reading 'runId')"

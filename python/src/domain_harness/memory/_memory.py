@@ -202,7 +202,8 @@ def _property(value: Any, key: str) -> Any:
     undefined）；**其它对象（含类实例——TS ``a.runId`` 对类实例照常读属性）读属性**，
     缺失得 ``undefined``。"""
     if value is None or value is UNDEFINED:
-        raise TypeError(f"Cannot read properties of {value!r} (reading '{key}')")
+        kind = "null" if value is None else "undefined"
+        raise TypeError(f"Cannot read properties of {kind} (reading '{key}')")
     if isinstance(value, dict):
         return value.get(key, UNDEFINED)
     if isinstance(value, (list, tuple, str, int, float, bytes)):
