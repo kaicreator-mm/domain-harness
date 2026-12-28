@@ -3638,35 +3638,43 @@
     }
   },
   "operation-route/falsy-runner-unknown": {
-    "note": "durable-operation.ts:54-56 durable-operation.ts:55 `runner ?` 是 JS 真值判断：登记假值 runner （false）与未登记一样走 operationUnknown（durable-operation.ts:13）——result 为 {status:'UNKNOWN', reason:{code:'WORKFLOW_OPERATION_UNKNOWN', message:'Original operation not authoritatively settled'}}；缺真值判断会把假值 runner 当函数调用（TypeError）而不是 UNKNOWN",
+    "note": "durable-operation.ts:54-56 durable-operation.ts:55 `runner ?` 是 JS 真值判断：登记假值 runner （false）与未登记一样走 operationUnknown（durable-operation.ts:13）——result 为 {status:'UNKNOWN', reason:{code:'WORKFLOW_OPERATION_UNKNOWN', message:'Original operation not authoritatively settled'}}；缺真值判断会把假值 runner 当函数调用（TypeError）而不是 UNKNOWN；CORRECTION: 首录 manual_mismatch 暴露推导笔误——克隆了直接返回 outcome 的 unknown-without-runner 值形，而本 case 的 run 是 {result: await execute…} 包装（scenarios.mjs route-falsy-runner）；依据 durable-operation.ts:55 的 dispatch 结果外层再包一层 result 键，修正前值缺 result 包装，修正后 outcome 内容不变",
     "kind": "return",
     "value": {
       "t": "obj",
       "v": [
         [
-          "status",
-          {
-            "t": "str",
-            "v": "UNKNOWN"
-          }
-        ],
-        [
-          "reason",
+          "result",
           {
             "t": "obj",
             "v": [
               [
-                "code",
+                "status",
                 {
                   "t": "str",
-                  "v": "WORKFLOW_OPERATION_UNKNOWN"
+                  "v": "UNKNOWN"
                 }
               ],
               [
-                "message",
+                "reason",
                 {
-                  "t": "str",
-                  "v": "Original operation not authoritatively settled"
+                  "t": "obj",
+                  "v": [
+                    [
+                      "code",
+                      {
+                        "t": "str",
+                        "v": "WORKFLOW_OPERATION_UNKNOWN"
+                      }
+                    ],
+                    [
+                      "message",
+                      {
+                        "t": "str",
+                        "v": "Original operation not authoritatively settled"
+                      }
+                    ]
+                  ]
                 }
               ]
             ]
