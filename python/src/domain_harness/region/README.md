@@ -173,6 +173,8 @@ I01（`decision` 的 `resolve_evidence` / `invalidate_evidence` / `opaque_id` / 
     workflow-region-proposal.ts:21 的 `list`），而 TS 类型与冻结不改变该判定——
     `slotEvidence` 声明为 `readonly string[]`（workflow-slots.ts:329），
     `Object.freeze(['a'])` 仍 `Array.isArray === true`（Node v22.23.3 实测）。
+14. **`_read_js_prop` 与 typed `limit_value` 的属性读取口径不同（RV-HYG4-1，方向 fail-closed）**：本模块 `_read_js_prop` 对非 dict 对象一律返回 `UNDEFINED`（随后按缺键处理），而 typed（`typed/_element.py` 的 `limit_value`）对其它对象用`getattr(obj, name, UNDEFINED)`——两处口径不同是有意的：region 的知识条目来自 JSON 面（dict），非 dict 条目按缺键走 fail-closed；typed 的对象面更宽。两种口径各自与其模块的参照一致。
+15. **`_js_spread_items` 的可迭代面宽于 README 枚举（RV-HYG4-2）**：除数组/字符串外，实现实际接纳任何带 `__iter__` 的对象（`bytes`、`dict.keys()`、`range`、自定义迭代器）——TS 的展开语义（`[...x]`）同样接纳一切可迭代对象，该实现宽于早先 README 的枚举列举，行为无 TS 对应物的差异；此处补记以文档为准。
     Python 冻结数组的表达是 `tuple`（`_common.freeze`；`domain_harness.base` 没有
     freeze），因此同一判定必须同时接受 `list`（未冻结 JSON 数组）与 `tuple`
     （冻结数组）。内部路径实际传入 tuple：`proposal` / `node_proposal` 都先经
