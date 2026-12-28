@@ -693,6 +693,133 @@ def test_required_knowledge_missing_key_is_silent_missing_accepts_raises() -> No
     assert "r.accepts is not iterable" in str(err.value)
 
 
+# ---------------------------------------------------------------- HYG4 A1/A3：requiredKnowledge 条目形态
+
+def _run_region_with_required(required: Any, optional: Any = None) -> Any:
+    """端到端：把定义的 ``requiredKnowledge``（及可选 ``optionalKnowledge``）换成给定
+    条目后经 ``run_workflow_region`` 跑一次区域，返回 session outcome。"""
+    from .region_test_support import RegionEnv, completion
+    from dh_oracle.doubles import Context
+    import domain_harness.region as region_module
+
+    env = RegionEnv(region_module, Context({"log": {"name": "recording-log"},
+                                            "fx": {"name": "effect-counter"}}))
+    patch: dict[str, Any] = {"requiredKnowledge": required}
+    if optional is not None:
+        patch["optionalKnowledge"] = optional
+    d = env.region(patch)
+    s = env.session()
+
+    async def action(root: Any) -> Any:
+        return await region_module.run_workflow_region(root, d, None)
+
+    return asyncio.run(s.run(action, completion(lambda _v: True)))
+
+
+def _bind_calc_node(required: Any) -> Any:
+    """能力绑定面：``bind_workflow_function`` 的 ``node.requiredKnowledge`` 给定条目。"""
+    import domain_harness.region as region_module
+
+    integer = region_module.create_workflow_slot("integer", lambda v: True)
+    return region_module.bind_workflow_function({
+        "id": "calc", "description": "calc", "inputs": {"value": integer},
+        "outputs": {"value": integer},
+        "input": lambda reader: {"status": "COMPLETE", "value": 0},
+        "node": {"id": "calc", "goal": "calc", "requiredKnowledge": required,
+                 "replay": "pure-read-only",
+                 "before": lambda *a: {"status": "COMPLETE", "value": None},
+                 "run": lambda v, root=None, view=None: {"status": "COMPLETE", "value": v},
+                 "after": lambda *a: {"status": "COMPLETE", "value": None},
+                 "project": lambda *a: {"effect": "none", "detail": None}},
+        "output": lambda v, w: {"status": "COMPLETE", "value": None}})
+
+
+@pytest.mark.parametrize("entry", [
+    ["x", "y"], [], 5, "k", True, {}, {"key": 5}, {"key": "k"},
+], ids=["pair-array", "empty-array", "number", "string", "bool", "missing-key",
+        "key-number", "key-string"])
+def test_required_knowledge_entry_fails_region_knowledge(entry: Any) -> None:
+    """HYG4 A1（RV-W03-8）：TS ``workflow-region.ts:270/290`` 的 ``r.key`` 是 JS 属性
+    读取——非映射条目（数组 / 原始值装箱读取）静默为 undefined，随后被 :270 重复键
+    判定或 ``resolveEvidence``（INVALID_EVIDENCE）拒为 ``WORKFLOW_REGION_KNOWLEDGE``
+    （Node v22.23.3，dist @7775242a，逐形态实测）。旧实现 ``r.get("key")`` 对非映射
+    条目抛 AttributeError → 被收敛成 ``WORKFLOW_REGION_INVALID``（缺陷）；映射条目
+    （missing-key / key-number / key-string）是对照组，基线即 KNOWLEDGE。"""
+    r = _run_region_with_required([entry])
+    assert r["status"] == "FAILED"
+    assert r["reason"]["code"] == "WORKFLOW_REGION_KNOWLEDGE"
+
+
+def test_required_knowledge_nullish_entry_fails_region_invalid() -> None:
+    """HYG4 A1：TS ``r.key`` 对 ``null`` / ``undefined`` 条目抛裸 ``TypeError``
+    （``Cannot read properties of null/undefined (reading 'key')``），被
+    ``regionOperation`` 的 catch 收敛为 ``WORKFLOW_REGION_INVALID``（Node 实测）；
+    Python 按本模块「V8 同文案 TypeError」约定抛同款异常，失败码一致。"""
+    from domain_harness.base._sentinel import UNDEFINED
+
+    for entry in (None, UNDEFINED):
+        r = _run_region_with_required([entry])
+        assert r["status"] == "FAILED"
+        assert r["reason"]["code"] == "WORKFLOW_REGION_INVALID"
+
+
+def test_required_knowledge_earlier_gates_unchanged() -> None:
+    """HYG4 A1 对照组：更早的门不变——条目总数超 ``knowledge.maxItems`` 在定义门
+    ``fail()``（``WORKFLOW_REGION_INVALID``）；重复 key 在 :270 判
+    ``WORKFLOW_REGION_KNOWLEDGE``（两端 Node 实测一致）。"""
+    over = _run_region_with_required([
+        {"key": "a", "accepts": ["authority"]}, {"key": "b", "accepts": ["authority"]},
+        {"key": "c", "accepts": ["authority"]}])
+    assert over["status"] == "FAILED"
+    assert over["reason"]["code"] == "WORKFLOW_REGION_INVALID"
+    dup = _run_region_with_required([
+        {"key": "vehicle", "accepts": ["authority"]}, {"key": "vehicle", "accepts": ["authority"]}])
+    assert dup["status"] == "FAILED"
+    assert dup["reason"]["code"] == "WORKFLOW_REGION_KNOWLEDGE"
+
+
+def test_node_snapshot_entry_nullish_throws_v8_message() -> None:
+    """HYG4 A1：``nodeSnapshot``（workflow-capabilities.ts:64-65）先读条目的 ``r.key``
+    ——``null`` / ``undefined`` 抛 V8 同文案 ``TypeError``（Node v22.23.3 实测文案）；
+    旧实现 ``r.get`` 抛 AttributeError（缺陷）。"""
+    import domain_harness.region as region_module
+    from domain_harness.base._sentinel import UNDEFINED
+
+    with pytest.raises(TypeError) as err:
+        _bind_calc_node([None])
+    assert str(err.value) == "Cannot read properties of null (reading 'key')"
+    with pytest.raises(TypeError) as err:
+        _bind_calc_node([UNDEFINED])
+    assert str(err.value) == "Cannot read properties of undefined (reading 'key')"
+
+
+@pytest.mark.parametrize("entry", [["x", "y"], [], 5, "k", True],
+                         ids=["pair-array", "empty-array", "number", "string", "bool"])
+def test_node_snapshot_non_mapping_entry_accepts_not_iterable(entry: Any) -> None:
+    """HYG4 A1：条目为非映射原始值 / 数组时 ``r.key`` 静默为 undefined，随后
+    ``[...r.accepts]``（``accepts`` 同样缺失）抛 V8 同文案 ``r.accepts is not
+    iterable``（Node 实测）；旧实现抛 AttributeError（缺陷）。"""
+    with pytest.raises(TypeError) as err:
+        _bind_calc_node([entry])
+    assert str(err.value) == "r.accepts is not iterable"
+
+
+@pytest.mark.parametrize("entry", [{}, {"key": 5}, {"key": "k"}],
+                         ids=["missing-accepts", "key-number", "key-string"])
+def test_node_snapshot_mapping_entry_missing_accepts(entry: Any) -> None:
+    """HYG4 A1 对照组：映射条目缺 ``accepts`` 抛 V8 同文案 ``TypeError``（基线行为
+    不变，Node 实测同文案）。"""
+    with pytest.raises(TypeError) as err:
+        _bind_calc_node([entry])
+    assert str(err.value) == "r.accepts is not iterable"
+
+
+def test_node_snapshot_valid_entry_binds() -> None:
+    """HYG4 A1 对照组：``{"key": ..., "accepts": [...]}`` 正常绑定（Node 实测同路径）。"""
+    cap = _bind_calc_node([{"key": "k", "accepts": ["authority"]}])
+    assert cap["id"] == "calc"
+
+
 # ---------------------------------------------------------------- Validation (e)：被拒 edit 原子性
 
 def test_rejected_edit_leaves_node_table_unchanged(monkeypatch: Any) -> None:
