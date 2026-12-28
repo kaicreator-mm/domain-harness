@@ -34,7 +34,7 @@ from domain_harness.session._composition import (
 from domain_harness.session._resource import knowledge_scan_work, lease_scan_work
 from domain_harness.session._runtime import json_stringify, managed_failure, snapshot_outcome
 
-from domain_harness.region._capabilities import capability_data, invoke_capability
+from domain_harness.region._capabilities import _read_js_prop, capability_data, invoke_capability
 from domain_harness.region._common import freeze, js_trim, same_value
 from domain_harness.region._proposal import candidate, node_proposal, proposal
 from domain_harness.region._slots import SlotLeaseScope, slot_declarations
@@ -577,7 +577,10 @@ class Region:
             self._set_frame(frame)
             self._max_no_progress = max_no_progress
             max_items = self.d["knowledge"]["maxItems"]
-            requirement_keys = [r.get("key", UNDEFINED) for r in self.requirements]
+            # TS ``this.requirements.map(r => r.key)``（workflow-region.ts:270）：JS 属性
+            # 读取——null/undefined 条目抛 V8 同文案 TypeError（由 region_operation 收敛
+            # 为 WORKFLOW_REGION_INVALID），非映射条目静默为 UNDEFINED（原始值装箱读取）。
+            requirement_keys = [_read_js_prop(r, "key") for r in self.requirements]
             if len(self.requirements) > max_items or len(set(requirement_keys)) != len(requirement_keys):
                 return fail("WORKFLOW_REGION_KNOWLEDGE")
             previous = None
@@ -631,10 +634,11 @@ class Region:
             required_ok = False
             if resolved_outcome["status"] == "COMPLETE" and resolved.get("complete"):
                 def _resolved_key(r: Any) -> bool:
-                    # TS ``x.key === r.key``（workflow-region.ts:290）：宿主条目缺 key
-                    # 静默为 undefined（UNDEFINED 哨兵）。
+                    # TS ``x.key === r.key``（workflow-region.ts:290）：``r.key`` 是 JS
+                    # 属性读取（同 :270 口径）——宿主条目缺 key 静默为 undefined
+                    # （UNDEFINED 哨兵）；null/undefined 条目抛 V8 同文案 TypeError。
                     found = next((x for x in resolved["items"]
-                                  if x["key"] == r.get("key", UNDEFINED)), None)
+                                  if x["key"] == _read_js_prop(r, "key")), None)
                     return found is not None and found["status"] == "resolved"
 
                 required_ok = all(_resolved_key(r) for r in self.d["requiredKnowledge"])
