@@ -5,12 +5,12 @@
   "records": {
     "a": {
       "file": "ts-record-a.jsonl",
-      "sha256": "0f2577d5d696107204a2ed26302e87906dd738a1bf93ae55268df4702c52bf65",
+      "sha256": "28637e950b43b88ea522660533743d4eee8a3a9109e320554fb5c1c75bf265a6",
       "cases": 105
     },
     "b": {
       "file": "ts-record-b.jsonl",
-      "sha256": "0f2577d5d696107204a2ed26302e87906dd738a1bf93ae55268df4702c52bf65",
+      "sha256": "28637e950b43b88ea522660533743d4eee8a3a9109e320554fb5c1c75bf265a6",
       "cases": 105
     }
   },
@@ -38,42 +38,5 @@
   },
   "equal": true,
   "manual_total": 105,
-  "manual_mismatch": [
-    {
-      "case": "memory-artifact/artifact-stale-before-call-no-verify",
-      "diffs": [
-        "missing /expected/effects/verify: expected=0 actual=None"
-      ]
-    },
-    {
-      "case": "memory-artifact/artifact-stale-in-callback-runner-mutates-before",
-      "diffs": [
-        "missing /expected/effects/verify: expected=0 actual=None"
-      ]
-    },
-    {
-      "case": "memory-artifact/artifact-no-runner-control-stopped",
-      "diffs": [
-        "missing /expected/effects/verify: expected=0 actual=None"
-      ]
-    },
-    {
-      "case": "memory-artifact/artifact-unbound-root-artifact-stale-first",
-      "diffs": [
-        "missing /expected/effects/verify: expected=0 actual=None"
-      ]
-    },
-    {
-      "case": "memory-request/generate-stale-context-failed",
-      "diffs": [
-        "missing /expected/effects/credential: expected=0 actual=None"
-      ]
-    },
-    {
-      "case": "memory-request/generate-token-mismatch-failed",
-      "diffs": [
-        "missing /expected/effects/credential: expected=0 actual=None"
-      ]
-    }
-  ]
+  "manual_mismatch": []
 }
