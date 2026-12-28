@@ -1,0 +1,3553 @@
+{
+  "operation-intent/success-full-projection": {
+    "note": "durable-operation.ts:15-31 成功通道 accepted：operationId=durable-codec.ts:99-101 durableDigest=sha256 hex(UTF-8)(JSON.stringify(['dh-operation-v1','run-1','occ-1','slot-1']))（durable-operation.ts:22）；inputDigest=durable-codec.ts:99-101 durableDigest=sha256 hex(UTF-8)(canonical {\"amount\":7})（durable-operation.ts:22 encoded=durable-codec.ts:81-84 identity codec）；descriptorJson=canonical({original:ref,descriptor})（durable-operation.ts:23-25 identity descriptor codec，键排序无空白）；descriptorDigest=sha256(descriptorJson)、descriptorCodec=canonical(['op-desc-v1',1])（durable-operation.ts:26,29）；ref 被 Object.freeze（durable-operation.ts:22）",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "ref",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "operationId",
+                      {
+                        "t": "str",
+                        "v": "d105ca12f43e510620286011d2b16babfcd2259afca809f09bc4c61b9b212e6e"
+                      }
+                    ],
+                    [
+                      "providerId",
+                      {
+                        "t": "str",
+                        "v": "prov-1"
+                      }
+                    ],
+                    [
+                      "resourceNamespace",
+                      {
+                        "t": "str",
+                        "v": "ns-1"
+                      }
+                    ],
+                    [
+                      "inputDigest",
+                      {
+                        "t": "str",
+                        "v": "fb6632bd6651ff35747457d7d6aab3f5d91ff8521f5a79f7382c412da5ef081b"
+                      }
+                    ],
+                    [
+                      "resourceKey",
+                      {
+                        "t": "str",
+                        "v": "key-1"
+                      }
+                    ],
+                    [
+                      "operationSlot",
+                      {
+                        "t": "str",
+                        "v": "slot-1"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "input",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "amount",
+                      {
+                        "t": "num",
+                        "v": "401c000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "descriptor",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "original",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "operationId",
+                            {
+                              "t": "str",
+                              "v": "d105ca12f43e510620286011d2b16babfcd2259afca809f09bc4c61b9b212e6e"
+                            }
+                          ],
+                          [
+                            "providerId",
+                            {
+                              "t": "str",
+                              "v": "prov-1"
+                            }
+                          ],
+                          [
+                            "resourceNamespace",
+                            {
+                              "t": "str",
+                              "v": "ns-1"
+                            }
+                          ],
+                          [
+                            "inputDigest",
+                            {
+                              "t": "str",
+                              "v": "fb6632bd6651ff35747457d7d6aab3f5d91ff8521f5a79f7382c412da5ef081b"
+                            }
+                          ],
+                          [
+                            "resourceKey",
+                            {
+                              "t": "str",
+                              "v": "key-1"
+                            }
+                          ],
+                          [
+                            "operationSlot",
+                            {
+                              "t": "str",
+                              "v": "slot-1"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "descriptor",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "entity",
+                            {
+                              "t": "str",
+                              "v": "ticket"
+                            }
+                          ],
+                          [
+                            "op",
+                            {
+                              "t": "str",
+                              "v": "create"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "descriptorJson",
+                {
+                  "t": "str",
+                  "v": "{\"descriptor\":{\"entity\":\"ticket\",\"op\":\"create\"},\"original\":{\"inputDigest\":\"fb6632bd6651ff35747457d7d6aab3f5d91ff8521f5a79f7382c412da5ef081b\",\"operationId\":\"d105ca12f43e510620286011d2b16babfcd2259afca809f09bc4c61b9b212e6e\",\"operationSlot\":\"slot-1\",\"providerId\":\"prov-1\",\"resourceKey\":\"key-1\",\"resourceNamespace\":\"ns-1\"}}"
+                }
+              ],
+              [
+                "descriptorDigest",
+                {
+                  "t": "str",
+                  "v": "b0449474619df04feb8e3597fda08a927b79393eed113aace5bd9b0269c4f7e7"
+                }
+              ],
+              [
+                "descriptorCodec",
+                {
+                  "t": "str",
+                  "v": "[\"op-desc-v1\",1]"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/same-triple-same-operation-id": {
+    "note": "durable-operation.ts:15-31 同一 (rootId,occurrenceId,slot) 三元组两次调用：operationId 只绑三元组字符串（durable-operation.ts:22）， 身份不随执行 incarnation/调用者变化，故相同；inputDigest/descriptorDigest 同输入亦相同",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "a",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "operationId",
+                {
+                  "t": "str",
+                  "v": "d105ca12f43e510620286011d2b16babfcd2259afca809f09bc4c61b9b212e6e"
+                }
+              ],
+              [
+                "inputDigest",
+                {
+                  "t": "str",
+                  "v": "fb6632bd6651ff35747457d7d6aab3f5d91ff8521f5a79f7382c412da5ef081b"
+                }
+              ],
+              [
+                "descriptorDigest",
+                {
+                  "t": "str",
+                  "v": "b0449474619df04feb8e3597fda08a927b79393eed113aace5bd9b0269c4f7e7"
+                }
+              ],
+              [
+                "descriptorCodec",
+                {
+                  "t": "str",
+                  "v": "[\"op-desc-v1\",1]"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "b",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "operationId",
+                {
+                  "t": "str",
+                  "v": "d105ca12f43e510620286011d2b16babfcd2259afca809f09bc4c61b9b212e6e"
+                }
+              ],
+              [
+                "inputDigest",
+                {
+                  "t": "str",
+                  "v": "fb6632bd6651ff35747457d7d6aab3f5d91ff8521f5a79f7382c412da5ef081b"
+                }
+              ],
+              [
+                "descriptorDigest",
+                {
+                  "t": "str",
+                  "v": "b0449474619df04feb8e3597fda08a927b79393eed113aace5bd9b0269c4f7e7"
+                }
+              ],
+              [
+                "descriptorCodec",
+                {
+                  "t": "str",
+                  "v": "[\"op-desc-v1\",1]"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "sameOperationId",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "sameInputDigest",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/different-slot-different-operation-id": {
+    "note": "durable-operation.ts:22 slot 进入 operationId 摘要数组第 4 位，slot-2 摘要不同 => sameOperationId=false；输入不变 => inputDigest 相同",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "a",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "operationId",
+                {
+                  "t": "str",
+                  "v": "d105ca12f43e510620286011d2b16babfcd2259afca809f09bc4c61b9b212e6e"
+                }
+              ],
+              [
+                "inputDigest",
+                {
+                  "t": "str",
+                  "v": "fb6632bd6651ff35747457d7d6aab3f5d91ff8521f5a79f7382c412da5ef081b"
+                }
+              ],
+              [
+                "descriptorDigest",
+                {
+                  "t": "str",
+                  "v": "b0449474619df04feb8e3597fda08a927b79393eed113aace5bd9b0269c4f7e7"
+                }
+              ],
+              [
+                "descriptorCodec",
+                {
+                  "t": "str",
+                  "v": "[\"op-desc-v1\",1]"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "b",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "operationId",
+                {
+                  "t": "str",
+                  "v": "49d92c680e94628a1b1091ec409ffcc320375254f8e9a5346ca5d46c3ab2fdf9"
+                }
+              ],
+              [
+                "inputDigest",
+                {
+                  "t": "str",
+                  "v": "fb6632bd6651ff35747457d7d6aab3f5d91ff8521f5a79f7382c412da5ef081b"
+                }
+              ],
+              [
+                "descriptorDigest",
+                {
+                  "t": "str",
+                  "v": "a47a6b101d48d6123c8cd461cf84d8a0818343485fb2a356c0dba4d859700ebf"
+                }
+              ],
+              [
+                "descriptorCodec",
+                {
+                  "t": "str",
+                  "v": "[\"op-desc-v1\",1]"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "sameOperationId",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "sameInputDigest",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/different-root-id-different-operation-id": {
+    "note": "durable-operation.ts:22 rootId 进入摘要数组第 2 位，run-2 摘要不同 => sameOperationId=false",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "a",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "operationId",
+                {
+                  "t": "str",
+                  "v": "d105ca12f43e510620286011d2b16babfcd2259afca809f09bc4c61b9b212e6e"
+                }
+              ],
+              [
+                "inputDigest",
+                {
+                  "t": "str",
+                  "v": "fb6632bd6651ff35747457d7d6aab3f5d91ff8521f5a79f7382c412da5ef081b"
+                }
+              ],
+              [
+                "descriptorDigest",
+                {
+                  "t": "str",
+                  "v": "b0449474619df04feb8e3597fda08a927b79393eed113aace5bd9b0269c4f7e7"
+                }
+              ],
+              [
+                "descriptorCodec",
+                {
+                  "t": "str",
+                  "v": "[\"op-desc-v1\",1]"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "b",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "operationId",
+                {
+                  "t": "str",
+                  "v": "ca5566c519a423bc4112fab9928598cb827743fdad005ac593210ebf36df5592"
+                }
+              ],
+              [
+                "inputDigest",
+                {
+                  "t": "str",
+                  "v": "fb6632bd6651ff35747457d7d6aab3f5d91ff8521f5a79f7382c412da5ef081b"
+                }
+              ],
+              [
+                "descriptorDigest",
+                {
+                  "t": "str",
+                  "v": "f94732ccf08e4275a8de20e3dbfc20319a9f01826a033cd652cd037f115b1e87"
+                }
+              ],
+              [
+                "descriptorCodec",
+                {
+                  "t": "str",
+                  "v": "[\"op-desc-v1\",1]"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "sameOperationId",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "sameInputDigest",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/different-occurrence-id-different-operation-id": {
+    "note": "durable-operation.ts:22 occurrenceId 进入摘要数组第 3 位，occ-2 摘要不同 => sameOperationId=false",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "a",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "operationId",
+                {
+                  "t": "str",
+                  "v": "d105ca12f43e510620286011d2b16babfcd2259afca809f09bc4c61b9b212e6e"
+                }
+              ],
+              [
+                "inputDigest",
+                {
+                  "t": "str",
+                  "v": "fb6632bd6651ff35747457d7d6aab3f5d91ff8521f5a79f7382c412da5ef081b"
+                }
+              ],
+              [
+                "descriptorDigest",
+                {
+                  "t": "str",
+                  "v": "b0449474619df04feb8e3597fda08a927b79393eed113aace5bd9b0269c4f7e7"
+                }
+              ],
+              [
+                "descriptorCodec",
+                {
+                  "t": "str",
+                  "v": "[\"op-desc-v1\",1]"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "b",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "operationId",
+                {
+                  "t": "str",
+                  "v": "0d3b6ffe06979e9561f1b3f2a742b48f6ce200817781a89e6502cb662e971c8b"
+                }
+              ],
+              [
+                "inputDigest",
+                {
+                  "t": "str",
+                  "v": "fb6632bd6651ff35747457d7d6aab3f5d91ff8521f5a79f7382c412da5ef081b"
+                }
+              ],
+              [
+                "descriptorDigest",
+                {
+                  "t": "str",
+                  "v": "30afa72c2c11b7bee9613234440c8cf719417ac1402623352756254a29d926ed"
+                }
+              ],
+              [
+                "descriptorCodec",
+                {
+                  "t": "str",
+                  "v": "[\"op-desc-v1\",1]"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "sameOperationId",
+          {
+            "t": "bool",
+            "v": false
+          }
+        ],
+        [
+          "sameInputDigest",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/unicode-value-byte-digest": {
+    "note": "durable-operation.ts:15-31 非 ASCII 值：inputDigest=durable-codec.ts:99-101 durableDigest=sha256 hex(UTF-8)(canonical '{\"label\":\"值\"}' 的 UTF-8 字节)（durable-operation.ts:22、durable-codec.ts:29-30 Buffer.byteLength 口径）； operationId 与 ASCII 输入无关，仍为 slot-1 三元组摘要；descriptorValue 是常量，不含缺失字段",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "accepted"
+          }
+        ],
+        [
+          "value",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "ref",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "operationId",
+                      {
+                        "t": "str",
+                        "v": "d105ca12f43e510620286011d2b16babfcd2259afca809f09bc4c61b9b212e6e"
+                      }
+                    ],
+                    [
+                      "providerId",
+                      {
+                        "t": "str",
+                        "v": "prov-1"
+                      }
+                    ],
+                    [
+                      "resourceNamespace",
+                      {
+                        "t": "str",
+                        "v": "ns-1"
+                      }
+                    ],
+                    [
+                      "inputDigest",
+                      {
+                        "t": "str",
+                        "v": "d4e9197ec352911922ddb4a963743acf9bec2d9451ccfcd9e2abe9493ae91e65"
+                      }
+                    ],
+                    [
+                      "resourceKey",
+                      {
+                        "t": "str",
+                        "v": "key-1"
+                      }
+                    ],
+                    [
+                      "operationSlot",
+                      {
+                        "t": "str",
+                        "v": "slot-1"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "input",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "label",
+                      {
+                        "t": "str",
+                        "v": "值"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "descriptor",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "original",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "operationId",
+                            {
+                              "t": "str",
+                              "v": "d105ca12f43e510620286011d2b16babfcd2259afca809f09bc4c61b9b212e6e"
+                            }
+                          ],
+                          [
+                            "providerId",
+                            {
+                              "t": "str",
+                              "v": "prov-1"
+                            }
+                          ],
+                          [
+                            "resourceNamespace",
+                            {
+                              "t": "str",
+                              "v": "ns-1"
+                            }
+                          ],
+                          [
+                            "inputDigest",
+                            {
+                              "t": "str",
+                              "v": "d4e9197ec352911922ddb4a963743acf9bec2d9451ccfcd9e2abe9493ae91e65"
+                            }
+                          ],
+                          [
+                            "resourceKey",
+                            {
+                              "t": "str",
+                              "v": "key-1"
+                            }
+                          ],
+                          [
+                            "operationSlot",
+                            {
+                              "t": "str",
+                              "v": "slot-1"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "descriptor",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "entity",
+                            {
+                              "t": "str",
+                              "v": "ticket"
+                            }
+                          ],
+                          [
+                            "op",
+                            {
+                              "t": "str",
+                              "v": "create"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "descriptorJson",
+                {
+                  "t": "str",
+                  "v": "{\"descriptor\":{\"entity\":\"ticket\",\"op\":\"create\"},\"original\":{\"inputDigest\":\"d4e9197ec352911922ddb4a963743acf9bec2d9451ccfcd9e2abe9493ae91e65\",\"operationId\":\"d105ca12f43e510620286011d2b16babfcd2259afca809f09bc4c61b9b212e6e\",\"operationSlot\":\"slot-1\",\"providerId\":\"prov-1\",\"resourceKey\":\"key-1\",\"resourceNamespace\":\"ns-1\"}}"
+                }
+              ],
+              [
+                "descriptorDigest",
+                {
+                  "t": "str",
+                  "v": "b1a69898ad2fc5e2f5d621a0cc411afabbe9f2ed7bb138d964f6a64c4ab26327"
+                }
+              ],
+              [
+                "descriptorCodec",
+                {
+                  "t": "str",
+                  "v": "[\"op-desc-v1\",1]"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/adapter-not-registered": {
+    "note": "durable-operation.ts:15-31+durable-codec.ts:409-412 registeredOperationAdapter 要求 entries 里存在 e.original === adapter（同一对象身份）； passClone 用 {...adapter} 结构克隆（属性同引用但对象身份不同）=> PIN_MISMATCH；同名同构替身不获得权限",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "PIN_MISMATCH"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/manifest-without-operation-entry": {
+    "note": "durable-operation.ts:15-31 空清单 declare(() => 无操作) 无 operation 登记，entries.some(...)=false（durable-codec.ts:411）=> PIN_MISMATCH",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "PIN_MISMATCH"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/blank-root-id": {
+    "note": "durable-operation.ts:12 key(): 非 string/空白/NUL/超 maxKeyBytes=256 均非法；'   '.trim() 为空 => key=false => durable-operation.ts:17 PIN_MISMATCH（键检查先于编码）",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "PIN_MISMATCH"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/nul-byte-in-slot": {
+    "note": "durable-operation.ts:12 key(): 非 string/空白/NUL/超 maxKeyBytes=256 均非法 slot 含 NUL（v.includes('\\0')）=> PIN_MISMATCH",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "PIN_MISMATCH"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/oversize-occurrence-id": {
+    "note": "durable-operation.ts:12 key(): 非 string/空白/NUL/超 maxKeyBytes=256 均非法 257 个 'x' 的 UTF-8 字节数 257 > p.maxKeyBytes=256（durable-contract.ts:113 默认限额）=> PIN_MISMATCH",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "PIN_MISMATCH"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/non-string-root-id": {
+    "note": "durable-operation.ts:12 key(): 非 string/空白/NUL/超 maxKeyBytes=256 均非法 rootId=7 非 string（typeof 检查）=> PIN_MISMATCH；TS 签名声明 string，运行时按 key() 拒绝——类型化边界由 Python 侧按已解释差异处理",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "PIN_MISMATCH"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/key-check-precedes-input-encode": {
+    "note": "durable-operation.ts:15-31 slot='   ' 非法且 input codec encode-throw：durable-operation.ts:17 键检查先于 :18 encodeDurableValue， 故结果是 PIN_MISMATCH 而非 CODEC_INVALID——钉住检查顺序",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "PIN_MISMATCH"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/input-encode-throws": {
+    "note": "durable-operation.ts:18 encodeDurableValue 内 codec.encode 抛异常被 durable-codec.ts:82-83 catch => rejected('CODEC_INVALID') 原样透传",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "CODEC_INVALID"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/input-encode-undefined-field": {
+    "note": "durable-operation.ts:18 encode 产出 {…,bad:undefined}：durable-codec.ts:52 typeof undefined!=='object' => rejected('CODEC_INVALID')",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "CODEC_INVALID"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/input-decode-rejected": {
+    "note": "durable-operation.ts:19 decodeDurableValue 把 codec.decode 的任何拒绝映射为 rejected('CODEC_INVALID')（durable-codec.ts:92-93），适配器自己的 code 不外泄",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "CODEC_INVALID"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/input-decode-re-encode-mismatch": {
+    "note": "durable-operation.ts:19 decode 加字段后重编码与原文不等 => durable-codec.ts:94-95 rejected('CODEC_INVALID')",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "CODEC_INVALID"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/blank-resource-namespace": {
+    "note": "durable-operation.ts:15-31 durable-operation.ts:20-21 resourceNamespace()='   ' 未过 key() => rejected('INVALID_DEFINITION')（先于 makeReadback/描述符）",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "INVALID_DEFINITION"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/nul-byte-in-resource-key": {
+    "note": "durable-operation.ts:20-21 resourceKey 含 NUL => INVALID_DEFINITION",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "INVALID_DEFINITION"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/resource-namespace-throws": {
+    "note": "durable-operation.ts:20 adapter.resourceNamespace 抛异常冒泡到 :30 整体 catch => rejected('CODEC_INVALID')",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "CODEC_INVALID"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/make-readback-throws": {
+    "note": "durable-operation.ts:23 adapter.makeReadback 抛异常冒泡到 :30 整体 catch => rejected('CODEC_INVALID')",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "CODEC_INVALID"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/unstable-re-encode-pin-mismatch": {
+    "note": "durable-operation.ts:27-28 输入再次编码（第 3 次 encode，flip-after-two 在前两次稳定、第 3 次翻面）与第一次逐字节不同 => rejected('PIN_MISMATCH')； decode 期复核（durable-codec.ts:94）用的是第 2 次输出，故能走到 :28 而不是 CODEC_INVALID",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "PIN_MISMATCH"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/adapter-mutated-mid-flight": {
+    "note": "durable-operation.ts:28 最终 registeredOperationAdapter 重跑 inspectRebindManifest：encode 期间把 adapterPin 从 pin-1 改成 pin-2， 与 declare 时快照不符（durable-codec.ts:150-158 snapshotOwn unchanged() 失败、:366）=> PIN_MISMATCH（『适配器仍已登记』分支）",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "PIN_MISMATCH"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/descriptor-encode-throws": {
+    "note": "durable-operation.ts:24 描述符 encodeDurableValue 抛异常 => durable-codec.ts:82-83 rejected('CODEC_INVALID') 原样透传",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "CODEC_INVALID"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/descriptor-decode-rejected": {
+    "note": "durable-operation.ts:25 描述符 decodeDurableValue 把 codec.decode 拒绝映射为 rejected('CODEC_INVALID')（durable-codec.ts:92-93）",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "CODEC_INVALID"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-intent/input-oversize-bound-exceeded": {
+    "note": "durable-operation.ts:18 canonical 文本 {\"blob\":\"y×70000\"} 约 70008 字节 > p.maxRecordBytes=65536：durable-codec.ts:28-35 append 超界 => rejected('BOUND_EXCEEDED') 原样透传",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "kind",
+          {
+            "t": "str",
+            "v": "rejected"
+          }
+        ],
+        [
+          "code",
+          {
+            "t": "str",
+            "v": "BOUND_EXCEEDED"
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/committed-complete-success": {
+    "note": "durable-operation.ts:33-43 observed=COMPLETE（workflow-managed-runtime.ts:48-52 snapshotOutcome 冻结浅拷贝），classify 回显 operationId、receiptRef 合法（key()）、observed.status==='COMPLETE'（durable-operation.ts:38）=>  输出 encode→decode 复核后 accepted({kind:'committed',receipt,output,value})（durable-operation.ts:39-41）；output=canonical({\"remaining\":17})",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "accepted"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "committed"
+                      }
+                    ],
+                    [
+                      "receipt",
+                      {
+                        "t": "str",
+                        "v": "receipt-1"
+                      }
+                    ],
+                    [
+                      "output",
+                      {
+                        "t": "str",
+                        "v": "{\"remaining\":17}"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "remaining",
+                            {
+                              "t": "num",
+                              "v": "4031000000000000"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/authoritative-no-effect-success": {
+    "note": "durable-operation.ts:33-43 kind='authoritative-no-effect' 非 'unknown' 且其余守卫通过 => accepted 原样携带该 kind（durable-operation.ts:38,41）",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "accepted"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "authoritative-no-effect"
+                      }
+                    ],
+                    [
+                      "receipt",
+                      {
+                        "t": "str",
+                        "v": "receipt-1"
+                      }
+                    ],
+                    [
+                      "output",
+                      {
+                        "t": "str",
+                        "v": "{\"remaining\":17}"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "remaining",
+                            {
+                              "t": "num",
+                              "v": "4031000000000000"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/definitively-never-committed-success": {
+    "note": "durable-operation.ts:33-43 kind='definitively-never-committed' 守卫通过 => accepted（durable-operation.ts:38,41）；『从未提交且权威确认』也是类型化结果，不是 UNKNOWN",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "accepted"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "definitively-never-committed"
+                      }
+                    ],
+                    [
+                      "receipt",
+                      {
+                        "t": "str",
+                        "v": "receipt-1"
+                      }
+                    ],
+                    [
+                      "output",
+                      {
+                        "t": "str",
+                        "v": "{\"remaining\":17}"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "remaining",
+                            {
+                              "t": "num",
+                              "v": "4031000000000000"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/wrong-operation-id-unknown": {
+    "note": "durable-operation.ts:33-43 durable-operation.ts:38 c.operationId('other-op-id')!==original.original.operationId('op-1') => {kind:'unknown',code:'PROVIDER_UNKNOWN'}； 这是 DurableReply 第三变体（durable-contract.ts:29-30），不是 rejected",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "unknown"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "PROVIDER_UNKNOWN"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/unknown-observation-unknown": {
+    "note": "durable-operation.ts:33-43 durable-operation.ts:38 c.kind==='unknown' => PROVIDER_UNKNOWN；适配器承认无法权威判定时结果必须保持 unknown",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "unknown"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "PROVIDER_UNKNOWN"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/blank-receipt-ref-unknown": {
+    "note": "durable-operation.ts:33-43+durable-operation.ts:12 key(): 非 string/空白/NUL/超 maxKeyBytes=256 均非法 durable-operation.ts:38 receiptRef='   ' 未过 key() => PROVIDER_UNKNOWN",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "unknown"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "PROVIDER_UNKNOWN"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/nul-receipt-ref-unknown": {
+    "note": "durable-operation.ts:33-43+durable-operation.ts:12 key(): 非 string/空白/NUL/超 maxKeyBytes=256 均非法 durable-operation.ts:38 receiptRef 含 NUL => PROVIDER_UNKNOWN",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "unknown"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "PROVIDER_UNKNOWN"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/failed-outcome-unknown": {
+    "note": "durable-operation.ts:33-43 durable-operation.ts:38 observed.status!=='COMPLETE' => PROVIDER_UNKNOWN；即使适配器声称 committed 也无效——dispatch 返回值不等于权威证据； seen 记录 classify 实际收到的 workflow-managed-runtime.ts:48-52 snapshotOutcome 冻结快照（status 与 reason.code/reason.message）",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "unknown"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "PROVIDER_UNKNOWN"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "FAILED"
+                              }
+                            ],
+                            [
+                              "reason",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "code",
+                                    {
+                                      "t": "str",
+                                      "v": "PROVIDER_DOWN"
+                                    }
+                                  ],
+                                  [
+                                    "message",
+                                    {
+                                      "t": "str",
+                                      "v": "dispatch failed"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/unknown-outcome-dispatch-not-evidence": {
+    "note": "durable-operation.ts:33-43 outcome UNKNOWN（reason 多余字段 extra 被 workflow-managed-runtime.ts:48-52 snapshotOutcome 丢弃，:51 只复制 code/message）=> durable-operation.ts:38 PROVIDER_UNKNOWN",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "unknown"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "PROVIDER_UNKNOWN"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "UNKNOWN"
+                              }
+                            ],
+                            [
+                              "reason",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "code",
+                                    {
+                                      "t": "str",
+                                      "v": "COMMIT_UNKNOWN"
+                                    }
+                                  ],
+                                  [
+                                    "message",
+                                    {
+                                      "t": "str",
+                                      "v": "lost"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/malformed-outcome-missing-value-unknown": {
+    "note": "workflow-managed-runtime.ts:48-52 snapshotOutcome isManagedOutcome(workflow-managed-runtime.ts:39-46) 要求 COMPLETE 有自有 value 字段；{status:'COMPLETE'} 缺 value =>  快照转为 FAILED/{code:'WORKFLOW_INVALID_OUTCOME',message:'Managed workflow did not complete'}（workflow-managed-runtime.ts:21-22,49）=> durable-operation.ts:38 PROVIDER_UNKNOWN； 非法结果绝不变成 COMPLETE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "unknown"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "PROVIDER_UNKNOWN"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "FAILED"
+                              }
+                            ],
+                            [
+                              "reason",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "code",
+                                    {
+                                      "t": "str",
+                                      "v": "WORKFLOW_INVALID_OUTCOME"
+                                    }
+                                  ],
+                                  [
+                                    "message",
+                                    {
+                                      "t": "str",
+                                      "v": "Managed workflow did not complete"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/adapter-rejected-passthrough": {
+    "note": "durable-operation.ts:33-43 durable-operation.ts:36 classification.kind!=='accepted' 原样返回 rejected('OWNER_UNPROVEN')（适配器自己的拒绝码透传，不被改写）",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "rejected"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "OWNER_UNPROVEN"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/adapter-throw-unknown": {
+    "note": "durable-operation.ts:33-43 durable-operation.ts:42 适配器 classify 抛异常被整体 catch => {kind:'unknown',code:'PROVIDER_UNKNOWN'}",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "unknown"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "PROVIDER_UNKNOWN"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/output-encode-throws-codec-invalid": {
+    "note": "durable-operation.ts:33-43 守卫全部通过后 durable-operation.ts:39 输出 encode 抛异常 => rejected('CODEC_INVALID') 原样透传； 注意此分支是 rejected 通道而非 unknown——分类成立但结果不可编码",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "rejected"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "CODEC_INVALID"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/output-decode-mismatch-codec-invalid": {
+    "note": "durable-operation.ts:33-43 durable-operation.ts:40 输出 decode 重编码不等 => durable-codec.ts:94-95 rejected('CODEC_INVALID') 透传",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "rejected"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "CODEC_INVALID"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/bogus-kind-passes-through": {
+    "note": "durable-operation.ts:33-43 TS 疑点钉子：durable-operation.ts:38 运行时只拒绝 c.kind==='unknown'，'fulfilled' 不在类型联合  （durable-contract.ts:536-537 committed/authoritative-no-effect/definitively-never-committed）却被透传为 accepted——事实照录，Python 侧实现须决定按类型边界拒绝并作为已解释差异",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "accepted"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "fulfilled"
+                      }
+                    ],
+                    [
+                      "receipt",
+                      {
+                        "t": "str",
+                        "v": "receipt-1"
+                      }
+                    ],
+                    [
+                      "output",
+                      {
+                        "t": "str",
+                        "v": "{\"remaining\":17}"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "remaining",
+                            {
+                              "t": "num",
+                              "v": "4031000000000000"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/complete-undefined-value-output-invalid": {
+    "note": "workflow-managed-runtime.ts:48-52 snapshotOutcome COMPLETE+自有 value 字段（值为 undefined，Object.hasOwn 成立）快照保留 value=undefined（:50）=> 守卫通过， durable-operation.ts:39 adapter.output.encode(undefined) 不可规范化 => rejected('CODEC_INVALID')；observed.value 在 seen 里以 undef 标签出现",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "rejected"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "CODEC_INVALID"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "undef",
+                                "v": null
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-route/unknown-without-runner": {
+    "note": "durable-operation.ts:54-56 executeDurableOperation liveRunners WeakMap 无该根 => 返回已解决的 durable-operation.ts:13 operationUnknown()；未登记的持久根作用域不能调度原始外部操作",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "UNKNOWN"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_OPERATION_UNKNOWN"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Original operation not authoritatively settled"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "operation-route/operation-unknown-constant": {
+    "note": "durable-operation.ts:13 operationUnknown() 常量形状逐字段钉住：status='UNKNOWN'，reason.code='WORKFLOW_OPERATION_UNKNOWN'，message='Original operation not authoritatively settled'",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "UNKNOWN"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_OPERATION_UNKNOWN"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Original operation not authoritatively settled"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "operation-route/complete-two-calls-runner-counted": {
+    "note": "durable-operation.ts:54-56 executeDurableOperation runner 返回值原样透传为 COMPLETE（不包装）；同一根执行两次， effects.effects 计数 runner=2——『计数捕获重复执行』（durable-operation.ts:55 runner(slot,input,adapter)）",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "results",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "remaining",
+                              {
+                                "t": "num",
+                                "v": "4031000000000000"
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "COMPLETE"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "remaining",
+                              {
+                                "t": "num",
+                                "v": "4031000000000000"
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "runner",
+        2
+      ]
+    ]
+  },
+  "operation-route/reject-passthrough": {
+    "note": "durable-operation.ts:54-56 executeDurableOperation 六态透传：REJECT 原样返回，reason 逐字段保持——不得把非 COMPLETE 态改写成 COMPLETE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "results",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "REJECT"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "code",
+                              {
+                                "t": "str",
+                                "v": "DENIED"
+                              }
+                            ],
+                            [
+                              "message",
+                              {
+                                "t": "str",
+                                "v": "rejected by host policy"
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "runner",
+        1
+      ]
+    ]
+  },
+  "operation-route/ask-passthrough": {
+    "note": "durable-operation.ts:54-56 executeDurableOperation 六态透传：ASK 原样返回",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "results",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "ASK"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "code",
+                              {
+                                "t": "str",
+                                "v": "NEEDS_INPUT"
+                              }
+                            ],
+                            [
+                              "message",
+                              {
+                                "t": "str",
+                                "v": "ask the user"
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "runner",
+        1
+      ]
+    ]
+  },
+  "operation-route/wait-passthrough": {
+    "note": "durable-operation.ts:54-56 executeDurableOperation 六态透传：WAIT 原样返回——WAIT 不得变成 COMPLETE",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "results",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "WAIT"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "code",
+                              {
+                                "t": "str",
+                                "v": "EVENT_PENDING"
+                              }
+                            ],
+                            [
+                              "message",
+                              {
+                                "t": "str",
+                                "v": "waiting for event"
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "runner",
+        1
+      ]
+    ]
+  },
+  "operation-route/failed-passthrough": {
+    "note": "durable-operation.ts:54-56 executeDurableOperation 六态透传：FAILED 原样返回",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "results",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "FAILED"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "code",
+                              {
+                                "t": "str",
+                                "v": "PROVIDER_DOWN"
+                              }
+                            ],
+                            [
+                              "message",
+                              {
+                                "t": "str",
+                                "v": "provider failed"
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "runner",
+        1
+      ]
+    ]
+  },
+  "operation-route/attach-twice-throws-scope-error": {
+    "note": "durable-operation.ts:47-56 durable-operation.ts:48 liveRunners.has(root) 已登记时第二次 attach 抛 Error('DH_OPERATION_SCOPE')（同步 throw，name='Error'，无自有可枚举字段）； 同一根只允许一个 runner（每作用域单一执行权）",
+    "kind": "throw"
+  },
+  "operation-route/detach-hook-restores-unknown": {
+    "note": "durable-operation.ts:47-56 durable-operation.ts:48 返回的取消挂钩删除登记（调用两次幂等，WeakMap.delete）后 execute 回到 durable-operation.ts:13 operationUnknown()； runner 未被调用（无 runner 效果计数）",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "result",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "UNKNOWN"
+                }
+              ],
+              [
+                "reason",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "code",
+                      {
+                        "t": "str",
+                        "v": "WORKFLOW_OPERATION_UNKNOWN"
+                      }
+                    ],
+                    [
+                      "message",
+                      {
+                        "t": "str",
+                        "v": "Original operation not authoritatively settled"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "effects": []
+  },
+  "operation-route/runner-throw-surfaces": {
+    "note": "durable-operation.ts:54-56 executeDurableOperation runner 抛 Error('PRIVATE_RUNNER')：durable-operation.ts:55 直接返回 runner 的 Promise，异常不吞不包装， await 后以 kind=throw 原样出现——路由层没有 try/catch",
+    "kind": "throw"
+  },
+  "operation-recovery/reply-lost-then-authoritative-recovery": {
+    "note": "durable-operation.ts:22+54-56 模拟已提交后回包丢失：第一次 dispatch 后 outcome=UNKNOWN(COMMIT_UNKNOWN)， classifyOperation 因 observed.status!=='COMPLETE' 判 PROVIDER_UNKNOWN（durable-operation.ts:38），runner 返回 durable-operation.ts:13 operationUnknown()； 第二次恢复对同一 (run-1,occ-1,reservation) 三元组重建意图：operationId 与 inputDigest 与第一次逐字节相同（sameOperationId/sameInputDigest=true，身份幂等）， 权威读回 COMPLETE 后 classify=committed => runner 返回 COMPLETE(value.remaining=17)； effects：runner=2、dispatch=2——计数捕获重复执行",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "first",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "UNKNOWN"
+                }
+              ],
+              [
+                "reason",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "code",
+                      {
+                        "t": "str",
+                        "v": "WORKFLOW_OPERATION_UNKNOWN"
+                      }
+                    ],
+                    [
+                      "message",
+                      {
+                        "t": "str",
+                        "v": "Original operation not authoritatively settled"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "second",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "status",
+                {
+                  "t": "str",
+                  "v": "COMPLETE"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "remaining",
+                      {
+                        "t": "num",
+                        "v": "4031000000000000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "operationIds",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "str",
+                    "v": "d2c647fb0d3e12d3e376f7d8308f2e22622ac67160852faa2e2739e191b3d46e"
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "str",
+                    "v": "d2c647fb0d3e12d3e376f7d8308f2e22622ac67160852faa2e2739e191b3d46e"
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "inputDigests",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "str",
+                    "v": "fb6632bd6651ff35747457d7d6aab3f5d91ff8521f5a79f7382c412da5ef081b"
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "str",
+                    "v": "fb6632bd6651ff35747457d7d6aab3f5d91ff8521f5a79f7382c412da5ef081b"
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "sameOperationId",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "sameInputDigest",
+          {
+            "t": "bool",
+            "v": true
+          }
+        ],
+        [
+          "classifications",
+          {
+            "t": "arr",
+            "v": {
+              "n": 2,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "kind",
+                        {
+                          "t": "str",
+                          "v": "unknown"
+                        }
+                      ],
+                      [
+                        "code",
+                        {
+                          "t": "str",
+                          "v": "PROVIDER_UNKNOWN"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "kind",
+                        {
+                          "t": "str",
+                          "v": "accepted"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "kind",
+                              {
+                                "t": "str",
+                                "v": "committed"
+                              }
+                            ],
+                            [
+                              "receipt",
+                              {
+                                "t": "str",
+                                "v": "receipt-1"
+                              }
+                            ],
+                            [
+                              "output",
+                              {
+                                "t": "str",
+                                "v": "{\"remaining\":17}"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "dispatch",
+        2
+      ],
+      [
+        "runner",
+        2
+      ]
+    ]
+  },
+  "operation-recovery/dispatch-alone-never-completes": {
+    "note": "durable-operation.ts:38『dispatch 成功不能单独产生完成』：dispatch 效果已计数（effects dispatch=1、runner=1）， 但权威读回是 UNKNOWN => 调度结果保持 UNKNOWN（runner 原样透传），不升级为 COMPLETE；无权威读回保持 UNKNOWN",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "results",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "status",
+                        {
+                          "t": "str",
+                          "v": "UNKNOWN"
+                        }
+                      ],
+                      [
+                        "reason",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "code",
+                              {
+                                "t": "str",
+                                "v": "COMMIT_UNKNOWN"
+                              }
+                            ],
+                            [
+                              "message",
+                              {
+                                "t": "str",
+                                "v": "provider reply lost"
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "effects": [
+      [
+        "dispatch",
+        1
+      ],
+      [
+        "runner",
+        1
+      ]
+    ]
+  }
+}
