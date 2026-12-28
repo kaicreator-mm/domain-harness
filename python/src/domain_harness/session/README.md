@@ -223,6 +223,34 @@ python -m pytest -q python/tests/session/
     ManagedRuntime 构造期由 `valid_managed_control` 校验（_runtime.py:282 起 ↔
     workflow-managed-runtime.ts:116：`maxRecords` 必须为合法安全整数且 > 0），能到达
     capture_decision 的运行时其 `maxRecords` 已合法，分歧不可达。
+17. **模型 stamp 的 revisions 形状**（RV-W02R4-1，登记不修；在差异 13 的排序口径之外，
+    形状本身两端也不同）：TS（native-workflow-composition.ts:375-377）`[...f.context.revisions]`
+    把 Map 展开为**键值对数组**再 `sort(([a],[b])=>a.localeCompare(b))`——Node v22.23.3 实测
+    `new Map([['a','1'],['B','2']])` 得 `[["a","1"],["B","2"]]`（外层 stamp 形如
+    `[[epoch,scope,[["a","1"],["B","2"]]]]`）；Python（_composition.py:692）用
+    `sorted(f["context"]["revisions"].keys())` 是**仅键数组**（`["a","B"]` 或码点序
+    `["B","a"]`，排序口径见差异 13）。因此 `revisions` 非空时两端 stamp 逐字节必然
+    不同。不修的依据：stamp 只传给 `prepare`/`action` 回调做续接校验（同端自洽即可，
+    Python 侧登记表按对象身份五字段全等判定），stamp 不进入本模块的任何记录 / 投影 /
+    预算 / 参照断言（参照 session-model 12 条用例亦不断言 stamp），跨端字面值无合同意义。
+18. **contextBytes / safeDetail 的字节核算口径**（RV-W02R4-2，登记不修）：
+    `context_bytes`（node:188 ↔ _node.py:442-444）TS 按逐项
+    `Buffer.byteLength(JSON.stringify(item)) + 1`——JSON.stringify 含引号与括号
+    （Node v22.23.3 实测 `{"k":"pä"}` = 11 字节、字符串项 `'pä'` 含引号 = 5 字节）；
+    Python 用裸 UTF-8 长度 + 1（`_string_bytes(item) + 1`，不含引号）——字符串项少算
+    2 字节、对象/数组项少算括号字节。同类 safeDetail（node:22-65 的逐项保守记账：
+    bool = 5、number = 32、键 = `Buffer.byteLength(JSON.stringify(k)) + 2`）Python
+    （_node.py:57-123）不做逐项扣减，只在投影完成后按最终精确序列化
+    `utf8_byte_length(json_stringify(result)) > limit` 一次核算（RV-M01-2 的
+    `json_stringify` 与 JS `JSON.stringify` 已逐字节一致，故这是精确值 vs TS 的保守
+    上界近似）。可观测条件：仅当恰好触 65536 / limit 边界（逐项近似先越界而精确值
+    未越界）时两端判定不同，Python 方向更宽松。不影响的依据：预算校验只要求
+    「非法不得 COMPLETE」，Python 的精确核算不会放过 TS 拒绝的**超限**输入——
+    精确值 ≥ 实际线上字节，`> limit` 仍在精确值越界即拒；TS 保守近似多拒的只有
+    「近似越界但实际不越界」的边界输入，两端对该输入都不产生错误结果（Python 放行
+    的输入其真实字节确实未超限）。VAL-W02R4-1（R4-6 把 safeDetail 字节核算改回手写
+    拼接）是行为保持变换：五个键无重名、全为 str、固定插入序、无数组索引键，与
+    `_json_object` 输出逐字节等价——无可补的测试，登记。
 
 ## 参照未覆盖的时间敏感行为（由注入时钟的 Python 测试覆盖）
 
@@ -283,5 +311,5 @@ python -m pytest -q python/tests/session/
 | HYG2-A4 headers（http） | ToString/sequence 回退为「仅 str record」 | `test_hyg2_null_shapes.py::test_serialize_headers_*`（7 例）+ 参照 `http/headers/{num,null}-value-*`、`sequence-form-pairs` | 10 failed（修复后全绿） |
 | HYG2 (g) RootBudget | `limits_arg` 回退旧实现 `UNDEFINED if _absent(control) or control.get("limits") is None else control["limits"]`（null→非托管） | `test_hyg2_null_shapes.py::test_root_budget_null_limits_is_managed_zero_budget`（reserve 得 `WORKFLOW_INVALID_LIMIT` ≠ 期望的 `WORKFLOW_WORK_BUDGET`） | 1 failed（修复后全绿） |
 | HYG2 (g) RootBudget 反向 | 缺键形态回退成 managed 零预算（缺键→None） | `test_hyg2_null_shapes.py::test_root_budget_empty_control_limits_key_missing_is_unmanaged`（`WORKFLOW_WORK_BUDGET` ≠ 期望的 `WORKFLOW_INVALID_LIMIT`） | 1 failed（修复后全绿） |
-| RV-HYG2-3 | list 分支回退元素相等（`"maxReservedTokens" not in model_value`） | `test_hyg2_null_shapes.py::test_ledger_model_array_element_is_not_a_property_admits`（2 个参数） | 2 failed（修复后全绿） |
+| RV-HYG2-3 | list 分支回退元素相等（`"maxReservedTokens" not in model_value`） | `test_hyg2_null_shapes.py::test_ledger_model_array_element_is_not_a_property_admits`（单个非参数化测试，内含 2 种数组形态的循环；RV-HYG2-5 勘误：原文误写「2 个参数」「2 failed」，实测变异还原后恰 1 failed） | 1 failed（修复后全绿） |
 | RV-HYG2-4（http） | `_js_tostring` 的 undefined 分支删除（回退兜底失败） | `test_hyg2_null_shapes.py::test_serialize_headers_undefined_value_tostring` | 1 failed（修复后全绿） |

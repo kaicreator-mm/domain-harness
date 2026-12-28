@@ -607,3 +607,149 @@ def test_typing_assertions_and_runtime_types() -> None:
     finally:
         if db2._state != "closed":
             db2.close()
+
+
+# ---------------------------------------------------------------- HYG3b E1 (RV-B05-4)
+
+class _RenamedMessageConn:
+    """Fake connection whose bind-count failure carries a DIFFERENT message text.
+
+    Simulates a future CPython renaming ``Incorrect number of bindings supplied. …``:
+    execute succeeds only at the exact placeholder count, otherwise raises a
+    ``ProgrammingError`` whose text matches nothing the old regex knew. The recovery must
+    not depend on driver message wording.
+    """
+
+    def __init__(self, placeholder_count: int, limit: int = 100) -> None:
+        self.placeholder_count = placeholder_count
+        self.limit = limit
+        self.executed_with: list[int] = []
+
+    def getlimit(self, which: int) -> int:
+        return self.limit
+
+    def execute(self, sql: str, parameters: Any = ()) -> Any:
+        params = tuple(parameters)
+        if len(params) != self.placeholder_count:
+            raise sqlite3.ProgrammingError("Future CPython wording changed entirely (uses=? given=?)")
+        self.executed_with.append(len(params))
+        return f"cursor-after-{len(params)}-bindings"
+
+
+def test_missing_bindings_recover_without_driver_message_text() -> None:
+    """E1 消息无关性：缺参 NULL 补齐只靠行为探测（补一个 NULL 重试），不解析 CPython 文案。
+
+    旧实现（``_BIND_COUNT_RE`` 正则）对另一种文案的 ``ProgrammingError`` 只能原样重抛；
+    新实现从 ``len(bound)`` 起逐次补一个 ``None`` 直到计数恰好（上限取词法上界与
+    ``getlimit(SQLITE_LIMIT_VARIABLE_NUMBER)`` 的较小者）。
+    """
+    element = SQLiteDatabaseElement(":memory:")
+    try:
+        element._authz_calls = 1  # non-zero so the comment-only short-circuit does not fire
+        fake = _RenamedMessageConn(placeholder_count=3)
+        got = element._execute_prepared(fake, "SELECT ?, ?, ?", (), authz_before=0, mode="read")
+        assert got == "cursor-after-3-bindings"
+        assert fake.executed_with == [3]  # exactly one successful probe, no partial steps
+
+        over = _RenamedMessageConn(placeholder_count=2)
+        element._authz_calls = 2
+        with pytest.raises(sqlite3.ProgrammingError):
+            # over-supplied bindings can never succeed by padding: 3 > lexical ceiling 2
+            element._execute_prepared(over, "SELECT ?, ?", ("x", "y", "z"), authz_before=1, mode="read")
+        assert over.executed_with == []  # lexical ceiling short-circuits before any probe
+    finally:
+        if element._state != "closed":
+            element.close()
+
+
+def test_binding_recovery_source_has_no_driver_message_dependency() -> None:
+    """静态断言：产品源码不再出现 CPython 绑定计数文案或其正则（E1）。"""
+    source = (SRC_DIR / "domain_harness" / "database" / "_element.py").read_text(encoding="utf-8")
+    assert "Incorrect number of bindings" not in source
+    assert "_BIND_COUNT_RE" not in source
+
+
+def test_placeholder_upper_bound_never_underestimates_sqlite_count() -> None:
+    """E1 lexical-bound differential: ``_placeholder_count_upper_bound(sql) >= true count``.
+
+    The true count is discovered behaviorally (CPython requires an exact sequence length,
+    so the minimal successful pad equals ``sqlite3_bind_parameter_count``). The executable
+    corpus uses positional forms only (``?`` / ``?NNN`` / string literals / ``--`` and
+    ``/* */`` comments / double-quoted, bracketed and backtick identifiers): a named
+    (``:``/``@``/``$``) statement bound from a sequence makes CPython 3.13 emit a
+    DeprecationWarning, which would pollute the zero-warning gate, so those token counts
+    are pinned by a hand-derived expectation table instead (every named token is exactly
+    one parameter per SQLite's documented counting rules). SELECT-only statements;
+    probing has no side effects.
+    """
+    from domain_harness.database._element import _placeholder_count_upper_bound
+
+    conn = sqlite3.connect(":memory:", isolation_level=None, cached_statements=0)
+    try:
+        executable = [
+            "SELECT ?", "SELECT ?, ?", "SELECT ?, ?, ?",
+            "SELECT ?1", "SELECT ?2", "SELECT ?1 ?1", "SELECT ?2 ?",
+            "SELECT ?05", "SELECT ?0", "SELECT ?007", "SELECT ?10 ?2",
+            "SELECT 'a?b:c@d$e'", 'SELECT "ident?x"', "SELECT [brack?et]", "SELECT `tick?y`",
+            "SELECT ? -- ?x :y @z", "SELECT ? /* @z $w ?9 */",
+            "SELECT 'it''s ?' || ?", "SELECT ?\n-- trailing ?\n",
+            "SELECT 1", "SELECT 'plain'", "SELECT ?||':a'||?", "SELECT ':a' || ?1 || ?",
+            "SELECT ? UNION ALL SELECT ?",
+        ]
+        import random
+
+        rng = random.Random(20261228)
+        exprs = ["?", "?1", "?2", "?17", "?06", "'?lit'", "'?:@x'", '"?q"',
+                 "'x'", "1", "'a' || '?'"]
+        for _ in range(200):
+            row = ", ".join(rng.choice(exprs) for _ in range(rng.randint(1, 4)))
+            executable.append("SELECT " + row)
+        checked = 0
+        for sql in executable:
+            bound = _placeholder_count_upper_bound(sql)
+            true_count = None
+            for pad in range(0, min(bound, 60) + 1):
+                try:
+                    cur = conn.execute(sql, (None,) * pad)
+                except sqlite3.OperationalError:
+                    break  # invalid SQL: never reaches the bind path
+                except sqlite3.ProgrammingError:
+                    continue
+                true_count = pad
+                cur.close()
+                break
+            if true_count is None:
+                # never succeeds within the cap (e.g. ?NNN beyond the cap): soundly skipped
+                continue
+            assert bound >= true_count, f"under-estimate for {sql!r}: bound={bound} true={true_count}"
+            checked += 1
+        assert checked >= 200, f"executable differential too small: {checked}"
+
+        # named-token forms: SQLite counts every :/@/$ token as exactly one parameter
+        # (documented counting rules), so the bound must equal the token count here
+        named_table = [
+            ("SELECT :a", 1), ("SELECT @v", 1), ("SELECT $p", 1),
+            ("SELECT :a :b", 2), ("SELECT :a :a", 2), ("SELECT :a, @b, $c", 3),
+            ("SELECT :name||'x'", 1),
+        ]
+        for sql, expected in named_table:
+            assert _placeholder_count_upper_bound(sql) == expected, sql
+    finally:
+        conn.close()
+
+
+def test_missing_bindings_null_pad_on_real_connection_still_works() -> None:
+    """既有缺参用例的直构对照：2 占位符 1 绑定 → NULL 补齐；3 占位符 0 绑定 → 全 NULL。"""
+    db = SQLiteDatabaseElement(":memory:")
+    try:
+        def work(tx: SQLiteTransaction) -> Any:
+            tx.run("INSERT INTO t VALUES (?, ?)", ["only-k"])
+            return tx.get("SELECT coalesce(k, 'none') AS k, coalesce(v, 'none') AS v FROM t WHERE k = ?", ["only-k"])
+
+        db.transaction(lambda tx: tx.run("CREATE TABLE t (k TEXT, v TEXT)", []))
+        assert db.transaction(work) == {"k": "only-k", "v": "none"}
+        assert db.transaction(lambda tx: tx.get("SELECT coalesce(?, 'n1') AS a, coalesce(?, 'n2') AS b, coalesce(?, 'n3') AS c", [])) == {
+            "a": "n1", "b": "n2", "c": "n3",
+        }
+    finally:
+        db.close()

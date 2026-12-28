@@ -269,6 +269,69 @@ def test_prepare_continuation_replay_and_foreign_turn_rejections() -> None:
     assert err.value.code == "MODEL_FOREIGN_TURN"
 
 
+def _tool_results_request(profile: Any, result: Any) -> Any:
+    """构造能到达 tool-results 分支的 continue 请求：登记带 pending 调用的已接纳轮次。"""
+    initial = model.prepare(
+        profile,
+        {**BASE_REQUEST, "tools": [TOOL_SPEC]},
+        "run-1", "scope-1", "stamp-1",
+    )
+    turn = {
+        "requestId": "req-1", "attempt": 1, "text": "",
+        "calls": [{"id": "call-A", "name": "quote", "input": {"offer": "A"}}],
+        "usage": {"input": None, "output": None, "total": None, "kind": "unavailable"},
+    }
+    model.turns.set(turn, {
+        "profile": profile, "runId": "run-1", "scopeId": "scope-1",
+        "wire": {"role": "assistant", "content": None, "tool_calls": [
+            {"id": "call-A", "type": "function", "function": {"name": "quote", "arguments": '{"offer":"A"}'}}
+        ]},
+        "turn": turn, "stamp": "stamp-1", "prefix": initial["prefix"],
+    })
+    return {
+        "system": "Use current authority", "tools": [TOOL_SPEC], "output": {"kind": "text"},
+        "maxOutputTokens": 32, "requestKey": "next", "action": "continue",
+        "input": [
+            {"role": "user", "text": "Compare offers"},
+            {"role": "assistant", "turn": turn},
+            {"role": "tool-results", "results": [result]},
+        ],
+    }
+
+
+@pytest.mark.parametrize("protocol", ["openai-chat", "anthropic-messages"])
+def test_prepare_tool_results_missing_value_key_is_invalid_json_not_null(protocol: str) -> None:
+    """RV-M01-9（CTRL-OBS-10）：tool-results 条目缺 ``value`` 键是 ``undefined``，不是 ``null``。
+
+    TS ``model-wire.ts:107`` ``snapshotJson(result.value, left)`` 对缺键读出 undefined 并立即
+    抛 ``MODEL_INVALID_JSON``；显式 ``value: null`` 是已提供的合法 JSON 值，两端一致接受并
+    产出 ``"value":null``（openai）/ ``"null"``（anthropic content）。旧 Python 实现用
+    ``result.get("value")`` 把缺键混同 None，错误地产出与 TS 不同的线协议。
+    """
+    profile_dict = OPENAI_PROFILE if protocol == "openai-chat" else ANTHROPIC_PROFILE
+    profile = model.capture_profile(dict(profile_dict))
+
+    # 缺 value 键 → MODEL_INVALID_JSON（undefined ≠ null；两协议同码，先于协议分支）
+    with pytest.raises(ModelJsonError) as err:
+        model.prepare(profile, _tool_results_request(profile, {"callId": "call-A", "error": False}), "run-1", "scope-1", "stamp-1")
+    assert err.value.code == "MODEL_INVALID_JSON"
+
+    # 对照组：显式 null 与 0 / "" / false 与 TS 一致被接受（openai 的 content 是内嵌 JSON 串，
+    # 引号在线协议里是 \" 转义；anthropic 的 content 是 json_stringify(value) 本身）
+    for marker, value in (
+        ('\\"value\\":null' if protocol == "openai-chat" else '"content":"null"', None),
+        ('\\"value\\":0' if protocol == "openai-chat" else '"content":"0"', 0),
+        ('\\"value\\":\\"\\"' if protocol == "openai-chat" else '"content":"\\"\\""', ""),
+        ('\\"value\\":false' if protocol == "openai-chat" else '"content":"false"', False),
+    ):
+        prepared = model.prepare(
+            profile,
+            _tool_results_request(profile, {"callId": "call-A", "error": False, "value": value}),
+            "run-1", "scope-1", "stamp-1",
+        )
+        assert marker in prepared["body"], (protocol, value, prepared["body"])
+
+
 def test_decode_openai_text_and_tool_calls_wire_shape() -> None:
     profile = model.capture_profile(dict(OPENAI_PROFILE))
     prepared = model.prepare(profile, dict(BASE_REQUEST), "run-1", "scope-1", "stamp-1")
@@ -418,6 +481,89 @@ def test_plan_lease_and_proposal_identity_semantics() -> None:
     primitive = {"requestId": "req-2", "attempt": 1, "text": "t", "calls": [], "usage": {"input": None, "output": None, "total": None, "kind": "unavailable"}, "json": 5}
     model.register_model_json(primitive, "run-1", "scope-1", plan)
     assert model.is_model_json(5) is False
+
+
+def _collect_unraisables() -> tuple[list, Any]:
+    """换装 ``sys.unraisablehook`` 收集被忽略的异常（weakref.finalize 回调错误走这里）。"""
+    import sys
+
+    captured: list[Any] = []
+
+    def _hook(unraisable: Any) -> None:
+        captured.append((type(unraisable.exc_value).__name__, str(unraisable.exc_value)))
+
+    old = sys.unraisablehook
+    sys.unraisablehook = _hook
+    return captured, old
+
+
+def test_plan_lease_release_after_end_emits_no_unraisable() -> None:
+    """HYG3b H（CTRL-OBS-16，W03 Builder 上报）：``end_model_plan`` 弹出条目后释放 root，
+    ``weakref.finalize`` 的清理回调不得再对已不存在的键抛 ``KeyError``（旧实现经
+    ``sys.unraisablehook`` 以「Exception ignored in: <weakref.finalize …>」泄漏到 stderr）。
+    """
+    import gc
+    import weakref
+
+    import sys
+
+    class _Root:
+        """可弱引用宿主的最小形态（``object()`` 实例不可弱引用；dict 形态走不可弱引用分支）。"""
+
+    captured, old_hook = _collect_unraisables()
+    try:
+        root = _Root()
+        plan = model.begin_model_plan(root)
+        model.end_model_plan(root, plan)
+        ref = weakref.ref(root)
+        del root
+        gc.collect()
+        assert ref() is None
+        assert captured == [], f"unraisable exceptions leaked: {captured}"
+    finally:
+        sys.unraisablehook = old_hook
+        gc.collect()
+
+
+def test_turn_registry_and_proposal_finalize_tolerate_absent_entries() -> None:
+    """同型修复：``_TurnRegistry.set`` / ``register_model_json`` 的清理回调对同一键的
+    二次登记（两次 set → 两个 finalize）也不产生被忽略异常。"""
+    import gc
+    import sys
+    import weakref
+
+    class _Turn:
+        pass
+
+    captured, old_hook = _collect_unraisables()
+    try:
+        profile = model.capture_profile(dict(OPENAI_PROFILE))
+        turn = _Turn()
+        model.turns.set(turn, {"profile": profile, "runId": "run-1", "scopeId": "scope-1",
+                               "wire": {"role": "assistant", "content": "x"}, "turn": turn,
+                               "stamp": "stamp-1", "prefix": "{}"})
+        model.turns.set(turn, {"profile": profile, "runId": "run-1", "scopeId": "scope-1",
+                               "wire": {"role": "assistant", "content": "y"}, "turn": turn,
+                               "stamp": "stamp-1", "prefix": "{}"})
+        turn_ref = weakref.ref(turn)
+        del turn
+        gc.collect()
+        assert turn_ref() is None
+        assert captured == [], f"unraisable exceptions leaked from _TurnRegistry: {captured}"
+
+        carrier = _Turn()
+        json_value = {"lead": 1}
+        model.register_model_json(carrier, "run-1", "scope-1", object())
+        model.register_model_json(carrier, "run-1", "scope-1", object())
+        carrier_ref = weakref.ref(carrier)
+        del carrier
+        gc.collect()
+        assert carrier_ref() is None
+        assert captured == [], f"unraisable exceptions leaked from _proposals: {captured}"
+    finally:
+        sys.unraisablehook = old_hook
+        gc.collect()
+
 
 
 # ---------------------------------------------------------------- 元素级行为（经 W02 会话与回环替身）

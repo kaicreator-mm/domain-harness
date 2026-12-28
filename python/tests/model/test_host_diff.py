@@ -27,8 +27,8 @@ from pathlib import Path
 
 import pytest
 
-from domain_harness.model import _wire
-from domain_harness.model._uts46_table import (
+from domain_harness.http import _host
+from domain_harness.http._uts46_table import (
     _ADA_BIDI_CLASS_OVERRIDES,
     _ADA_BIDI_NONE_RANGES,
     _ADA_COMBINING_FIRST_RANGES,
@@ -39,6 +39,7 @@ from domain_harness.model._uts46_table import (
     _UTS46_DISALLOWED_RANGES,
     _UTS46_IGNORE_RANGES,
 )
+from domain_harness.model import _wire
 
 from .host_diff import pins_data
 
@@ -98,7 +99,7 @@ def test_ada_bidi_delta_counts() -> None:
 def test_table_payload_sha_matches_provenance_header() -> None:
     payload = "\n".join(f"{name} = {ranges!r}" for name, ranges in GENERATED_TABLES.items())
     computed = hashlib.sha256(payload.encode("utf-8")).hexdigest()
-    header = Path(_wire.__file__).with_name("_uts46_table.py").read_text(encoding="utf-8")
+    header = Path(_host.__file__).with_name("_uts46_table.py").read_text(encoding="utf-8")
     match = re.search(r"Canonical table payload SHA-256: ([0-9a-f]{64})", header)
     assert match is not None
     assert computed == match.group(1)
@@ -106,7 +107,7 @@ def test_table_payload_sha_matches_provenance_header() -> None:
 
 
 def test_probe_input_sha_in_provenance_header() -> None:
-    header = Path(_wire.__file__).with_name("_uts46_table.py").read_text(encoding="utf-8")
+    header = Path(_host.__file__).with_name("_uts46_table.py").read_text(encoding="utf-8")
     assert "85d505b2ca19f874461a54425a181a9572d54b8406d6a45c74d401c08adfc5c2" in header  # cp2-node.tsv
     assert "93161a702516046e1d855843e994551e5509d988a2fbc21b2032c11361ae8de7" in header  # cp-node.tsv
     assert "Node v22.23.3 (ICU 78.3)" in header
@@ -236,6 +237,13 @@ KEY_CASES = [
     ("xn--strae-oqa", "xn--strae-oqa"),
     ("xn--i-9bb", "xn--i-9bb"),
     ("xn--zzzzzzzzzzzzzzz", "!"),
+    # mapping stability inside _validate_ace_label (RV-M01-10): decoding these labels yields
+    # text whose UTS46 re-mapping (or NFC) differs from the decoded form, so Node rejects them
+    # (probe: new URL('https://<label>/x') throws Invalid URL on Node v22.23.3). Removing the
+    # mapped != decoded / NFC subcheck in _validate_ace_label makes exactly these three fail.
+    ("xn--kha", "!"),
+    ("xn--kkg", "!"),
+    ("xn--a-xbb", "!"),
     # forbidden domain code points (percent-decoded)
     ("a%25b", "!"),
     ("a%2fb", "!"),
@@ -362,6 +370,22 @@ URL_CASES = [
     ("https://api.example.com/v1/chat/completions#", "https://api.example.com/v1/chat/completions#"),
     ("https://api.example.com/v1/chat/completions?x", "https://api.example.com/v1/chat/completions?x"),
     ("https://api.example.com/v1/chat/completions#x", "https://api.example.com/v1/chat/completions#x"),
+    # backslash paths (HYG3b R2-2): ada's path_signature sees the raw '\' -> no trivial
+    # shortcut, the slow branch segments on '\' like '/'; a '\' in the query/fragment is
+    # NOT converted (WHATWG query/fragment states keep it). All Node v22.23.3 measured.
+    ("https://example.com/a\\b/.a/.", "https://example.com/a/b/.a/"),
+    ("https://example.com/a\\.b/.", "https://example.com/a/.b/"),
+    ("https://example.com/a\\.b/..", "https://example.com/a/"),
+    ("https://example.com/a\\.b/c/./d", "https://example.com/a/.b/c/d"),
+    ("https://h/\\x", "https://h//x"),
+    ("https://h\\\\x", "https://h//x"),
+    ("https://h//\\x", "https://h///x"),
+    ("https://a\\b/x", "https://a/b/x"),
+    ("https://h?\\q", "https://h/?\\q"),
+    ("https://h#\\f", "https://h/#\\f"),
+    ("https://h/p\\", "https://h/p/"),
+    ("https://h/\\", "https://h//"),
+    ("https://example.com/x%5c\\.y", "https://example.com/x%5c/.y"),
 ]
 
 

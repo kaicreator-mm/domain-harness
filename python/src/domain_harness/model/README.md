@@ -177,9 +177,19 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
      两端 file:line：TS `packages/domain-harness/src/model-wire.ts:44-46`；
      Python `python/src/domain_harness/model/_wire.py` 的 `_domain_to_ascii` /
      `_uts46_label_valid` / `_normalize_url`（行内注释逐条标注对应 ada 语义）。
-   - **与 B07 `http/_url.py` 的并行实现**：`_wire.py` 的主机解析与 B07 的
-     `_url.py` 是两处独立实现（B07 IPv6 不做 RFC 5952 压缩、IPv4 不做 WHATWG 归一、
-     IDNA 用标准库 IDNA 2003）。差异已另行登记，后续卫生轮可评估合并。
+   - **与 B07 `http/_url.py` 的实现关系（HYG3b C1 起合并为单一事实源）**：主机解析与
+     special-scheme 路径序列化已整体迁入 `http/_host.py`，`_wire.py` 按名再导入（B07 的
+     旧「IPv6 不压缩 / IPv4 不归一 / IDNA 2003」范围实现已随之消除）。R2 对两端再跑
+     href 差分（`new URL(x).href` ↔ `_normalize_url(x)["href"]`，语料 = http 侧两张
+     148,221 条矩阵）：`\` 路径形态 0 分歧（ada 的 path_signature 算在原始路径上，
+     含 `\` 不走 trivial 捷径——`_normalize_url` 只在 slashes/authority/终结分隔符区
+     做 `\`→`/`，path 内容的 `\` 原样交给 `_serialize_path`；query/fragment 区的 `\`
+     不转换，Node 实测 `'https://h?\q'` 的 href 保留 `\q`）。已登记（非本轮缺陷、
+     合同层不可达）的残余：**userinfo 形态的 href 两侧不同**——`_normalize_url` 产出的
+     href 不含 `user@` 前缀（Node 保留，23 条：`https://user@example.com/` 类），且
+     `https://[::1]@evil/x` 两侧一拒一收；这些输入全部被 `capture_profile` 的
+     `urlsplit(endpoint_value).username or .password` 门拒绝（`MODEL_INVALID_ENDPOINT`，
+     实测 23/23），href 值在合同上不可观测，登记不修。
    - **改正上版登记的两处错误**：「64 ASCII 字符」实测两端一致保留（原表写 ✗——
      Node 与本实现都原样保留 64 字符纯 ASCII 标签）；`ς` 一行的原因写反——
      `xn--3xa` 解码是 ς（Node **保留** ς），把 ς 折成 σ 的是上一版 Python 用的
@@ -193,7 +203,10 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
 ## 参照与手工期望交叉核对
 
 - 参照录制：`python/tests/model/ts/record.mjs`（薄 CLI；`--sdk` 必填或环境变量
-  `DH_TS_SDK`，无本机默认路径）+ `ts/scenarios.mjs`（**284 条，9 族**；含 ECMAScript
+  `DH_TS_SDK`，无本机默认路径）+ `ts/scenarios.mjs`（**304 条，10 族**——profile 73 /
+  wire-openai 72 / wire-anthropic 31 / capabilities 12 / limits 13 / usage 17 / plan 6 /
+  run 33 / endpoint-host 27 / endpoint-path 20，与 `reference/manifest.json` 的
+  `records`/`families` 实测一致；含 ECMAScript
   trim / UTF-16 计量边界 5 条、WHATWG 端点主机解析 24 条、eszett IDNA 4 条、
   model-endpoint-host 27 条）+
   `ts/doubles.json`（A01 内置 7 个 + 族级 `fake-uuid`）。
