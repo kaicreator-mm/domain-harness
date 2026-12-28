@@ -259,5 +259,7 @@ D01 canonical 内部）。`Number` 常量（`MAX_SAFE_INTEGER` 等）与
   必需失败掩蔽（7）、inferred/身份检查移除（5）、compact 不重签发（2）、
   current 不比文本（2）、validate 无最终降级（2）、system 分隔符改写（4）、
   重复登记不抛错（2）、generate 失败码改写（1）、形状检查提前于快照（3）。
+  r2 复核修复再补三项（各「改 → 目标用例失败 → 还原 → 通过」）：原始值键判断移除、
+  `_strict_eq` 改回对象按值比较、`_property` 改回非 dict 一律 `undefined`。
 - 门禁：两条整词 grep（警告过滤记号、占位与跳过类记号）在 `python/` 上均零输出
   （包括本 README）；工位无字节码缓存提交。
