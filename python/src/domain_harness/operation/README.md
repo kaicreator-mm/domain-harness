@@ -129,13 +129,16 @@ Python 3.13.12）：
 
 ## 验证入口与实测数字（最终 HEAD 实测）
 
+以下数字在候选树 = 集成树（合并提交 `e483687c`：本任务提交 + 合并 HYG4 后的版本分支
+`origin/version/python-v0.1.0` @ `e5e6fa8c`）上重新实测：
+
 - 模块入口（3.13.12，工位 venv）：`python -B -m pytest -q -p no:cacheprovider
   python/tests/operation/` → **107 passed**，0 警告。
 - 模块入口（3.12.13，真实 3.12 venv 同包装）：同上 → **107 passed**。
 - oracle：`python -B -m pytest -q -p no:cacheprovider python/validation/oracle/` →
   **238 passed**。
-- 整树一次收集：`python -B -m pytest -q -p no:cacheprovider python` → **8043 passed**
-  （基线 7936 + 本任务 107），0 警告。
+- 整树一次收集：`python -B -m pytest -q -p no:cacheprovider python` → **8083 passed**
+  （版本分支开工基线 7936 + 本任务 107，合并 HYG4 后 +40），0 警告（322.28s）。
 - 变异自证：14 个变异（见提交说明与 `test_` 断言映射）全部被现有测试杀死，无一存活；
   每个变异至少 1 条、至多 13 条测试失败。代表例：`_js_trim`→`strip()`、
   `utf8_byte_length`→`len()`、删 NUL 检查、`<=`→`<`、删重编码逐字节比较、删再登记检查、
