@@ -106,6 +106,14 @@ undefined」为唯一豁免。Python 取值口径：`_declared_semantics` 缺失
    NEL-only 与 U+001C-only（收）、`"a"+1023/1024 空格`（原串 1024 收 / 1025 拒——裁剪后只有 1，
    若量裁剪串即漏）。`id()` 只校验不回写，投影与元数据保留未裁剪原串（有专项测试；
    `scoreSemantics`、`decisionId`、`goal`、候选 `id` 等全部走同一判据）。
+10. **构造期属性读取的 JS 口径**（:57-58；RV3-M02-OBS-1 + HYG4 RV-HYG3b-1，畸形适配器逐形态
+    Node v22.23.3 实测）：缺 `id`/`revision`/`infer` 属性 → 同一合同错误（不是原生
+    AttributeError）；`limits` 缺失（undefined）/ null → V8 同文案裸 `TypeError`；
+    `limits` 为**非 dict**（字符串 / 数字 / 布尔 / 数组 / 函数 / 任意无该属性的对象）时
+    `limits.requestBytes` 是 JS 属性读取、读出 undefined → `positive(undefined)` 假 →
+    `TYPED_DECISION_ADAPTER_INVALID`（Python 与 `getattr(adapter, name, UNDEFINED)` 同口径：
+    dict 含子类 `.get(name, UNDEFINED)`，装箱原始值 / `list` / `tuple` → `UNDEFINED`，
+    其它对象 → `getattr` 缺省）。
 
 ## TS 参照与手工期望
 

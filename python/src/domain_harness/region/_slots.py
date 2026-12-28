@@ -590,6 +590,10 @@ class SlotLeaseScope:
                 if not value or name in out or not isinstance(name, str):
                     return fail()
                 keys_list = slot_evidence[name]
+                # TS ``Array.isArray(keys)``（workflow-slots.ts:351，slotEvidence 类型
+                # ``readonly string[]`` :329）：Object.freeze 后的数组仍是 Array.isArray=true；
+                # Python 冻结数组以 ``tuple`` 表达（``_common.freeze``），故接受
+                # (list, tuple) 是同一判定的忠实镜像。
                 if not isinstance(keys_list, (list, tuple)) or not keys_list or len(keys_list) > 4096:
                     return fail()
                 entry_sources: list[Any] = []
