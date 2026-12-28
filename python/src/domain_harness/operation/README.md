@@ -40,20 +40,41 @@
   变化：同一 `(root, occurrence, slot)` 重复执行得到相同 `operationId`/`inputDigest`
   （幂等身份，崩溃恢复沿用原身份；参照 `operation-recovery/reply-lost-then-authoritative-
   recovery` 用 `effect-counter` 计数钉住 runner/dispatch 各执行两次）。
-- **`key(v,p)`**（:12）：字符串、ECMAScript trim 非空、无 NUL、UTF-8 字节 ≤
-  `p.maxKeyBytes`。trim 用模块私有的 JS 空白集合常量（含 U+FEFF/U+00A0/U+2000–U+200A/
-  U+2028/U+2029/U+202F/U+205F/U+3000，不含 U+0085 与 U+001C–U+001F），长度按
-  `Buffer.byteLength`（UTF-8 字节，非码点数）。
+- **`key(v,p)`**（:12）：字符串、ECMAScript trim 非空、无 NUL、UTF-8 字节数与
+  `p.maxKeyBytes` 的 **ECMAScript 抽象关系比较**（`count <= bound`）。trim 用模块私有的
+  JS 空白集合常量（含 U+FEFF/U+00A0/U+2000–U+200A/U+2028/U+2029/U+202F/U+205F/U+3000，
+  不含 U+0085 与 U+001C–U+001F）；长度按 `Buffer.byteLength`（UTF-8 字节，非码点数）；
+  关系比较按 D01 `_in_base_gt` 同款移植：右操作数 ToPrimitive（hint number）→ `JsBigInt`
+  按 int 数值比（关系比较允许 BigInt/Number 混比，不抛）→ ToNumber 全文法（trim、
+  `0x`/`0o`/`0b`、`Infinity`、十进制；数组 join；对象 valueOf/toString 含映射键形态），
+  NaN → false，用户回调异常原样穿出。与 Node v22.23.3 直调 dist 的 25 形态 bound 矩阵
+  （`" 256 "` / `"0x100"` / `".1e3"` / `[256]` / valueOf / toString / `256n` / `1n` /
+  `true` / `Infinity` 通过；`NaN` / `null` / `undefined` / `"256n"` / `{}` / `false` /
+  `-1` / `0n` 不通过；numObj/strObj 无 Python 模型标 N/A）逐形态一致——见
+  `test_key_bound_follows_ecmascript_relational_comparison` 与
+  `test_key_bound_end_to_end_matches_node_classify_probe`（守卫通过的非安全整数 bound 端到
+  端落在 canonical bounds 的 BOUND_EXCEEDED，与 Node classify 直调观察相同）。
 - **校验顺序**（:17-28）：登记+键（PIN_MISMATCH）→ 输入编码 → 解码复核 → 资源键
   （INVALID_DEFINITION）→ `make_readback` → 描述符编码/解码 → `descriptorCodec` →
   输入**再次**编码逐字节相同 **且** 适配器仍已登记（对象身份；encode 期间变异 `adapterPin`
-  或第三次编码不稳定 → PIN_MISMATCH）。登记检查是 `WeakKeyDictionary` 式对象身份，结构相同
-  的替身不通过（参照 `adapter-not-registered` 用浅克隆钉住）。
+  或第三次编码不稳定 → PIN_MISMATCH）。登记检查按对象身份（结构相同的替身不通过，参照
+  `adapter-not-registered` 用浅克隆钉住）。
+- **路由弱表与真值**（:46,55）：`liveRunners` 是 TS `WeakMap`——键按**对象身份**（不用
+  哈希/相等）：值相等的两个不同根各登各的、不可哈希但可弱引用的根可正常登记、同一根二次
+  登记抛 `DH_OPERATION_SCOPE`、根被回收由 `weakref` 回调删条目（防 id 复用串号）。
+  `executeDurableOperation` 的 `runner ?` 是 **JS 真值判断**：登记假值 runner（`0` / `''` /
+  `false` / `null` / `undefined` / `NaN` / `0n`）与未登记一样解析为 `operationUnknown()`；
+  真值但不可调用抛 `TypeError('runner is not a function')`（Node 实测文案）。
 - **`ref` 冻结**（:22）：`Object.freeze` → 写入抛 `TypeError` 的 `_Frozen` dict（codec/region
   先例）。
-- **分类守卫**（:38）：`operationId` 相等 + `kind !== 'unknown'` + `receiptRef` 合法键 +
+- **分类守卫**（:38）：`operationId` 与 `original.original.operationId` **JS 严格相等**
+  （`!==` 取反：两个 JS number 数值判等——NaN 不等、`+0` == `-0`；其余按 SameValue 形状
+  ——对象按身份、bool/BigInt/number 跨类型恒不等。不能用 Python `!=`：dict/list 按值相等、
+  `True != 1` 为 False）+ `kind !== 'unknown'` + `receiptRef` 合法键 +
   快照 `COMPLETE` 四条件，任一失败 → PROVIDER_UNKNOWN；先 `snapshot_outcome`（:35）——
-  适配器看到的是快照（多余字段丢弃、对象身份不同），不是原 outcome。
+  适配器看到的是快照（多余字段丢弃、对象身份不同），不是原 outcome。`kind === 'unknown'`
+  守卫有独立落点：其余三条件全部干净时仅它触发（参照 `adapter-kind-unknown`，Node
+  v22.23.3 直调 dist 实测同形输入 → `{kind:'unknown', code:'PROVIDER_UNKNOWN'}`）。
 - **undefined ≠ null**（#1986）：`classify` 的 outcome 键**缺失**（`{status:"COMPLETE"}`）→
   快照 FAILED/WORKFLOW_INVALID_OUTCOME → UNKNOWN；`value: null` 是显式提供的值 → 输出
   编码为 `"null"` 并 accepted。intent 输入 `undefined` → CODEC_INVALID；JSON `null` →
@@ -65,15 +86,17 @@
 以下差异都已两端实测（Node v22.23.3 直调 dist@`7775242a` ↔ Python 3.13.12），没有
 「Python 误收」方向的差异：
 
-1. **根对象可弱引用性**（`attach_durable_operations` / `execute_durable_operation`）：
-   TS `WeakMap` 接受任意对象键；Python `WeakKeyDictionary` 要求键可弱引用。实测对照
-   （`tests/operation/test_semantics.py::test_non_object_roots_match_weakmap_semantics`
-   钉住 Python 侧三形态）：
-   - 可弱引用对象：TS hook returned / Python hook returned（一致）
-   - `{}` 普通对象（TS）/ 普通 dict（Python）：TS 接受并返回挂钩；Python 抛
-     `TypeError('Invalid value used as weak map key')`——**TS 接受、Python 拒绝**（保守方向，
-     dict 不是 TS 普通对象的合法仓库表达）；生产方传入每用例新建的可弱引用对象即可（测试
-     支撑 `_support._Root` 先例）。
+1. **根对象可弱引用性**（`attach_durable_operations` 唯一真正的表达差异）：TS `WeakMap`
+   接受任意对象键；Python 弱表（`id(root) → (weakref.ref, runner)` 身份键）要求键可弱引用。
+   实测对照（`test_non_object_roots_match_weakmap_semantics` 与
+   `test_runners_table_is_identity_keyed_like_weakmap` 钉住）：
+   - 可弱引用对象（含不可哈希的普通数据类实例）：TS hook returned / Python hook returned
+     （一致；身份键不用哈希，`test_runners_table_is_identity_keyed_like_weakmap` 钉住值相等
+     的不同根各登各的）。
+   - dict / list：TS 的 `{}` 普通对象等价物在仓库表达里从来不是普通 dict（canonical JSON、
+     清单登记都要求可弱引用或纯数据 dict），而 Python dict 实例不可弱引用 → attach 抛
+     `TypeError('Invalid value used as weak map key')`——**TS 接受、Python 拒绝**（保守
+     方向）；生产方传入可弱引用的根对象（测试支撑 `_support._Root` 先例，D03 同）。
    - 非对象键（`1` / `"x"` / `null`）：两端都抛 `TypeError`，文案逐字一致（见下）。
    - `execute` 非对象键：两端都返回已解决的 `operation_unknown()`（`WeakMap.get` 非对象键
      得 undefined，不抛错）。
@@ -111,15 +134,30 @@ Python 3.13.12）：
 
 ## 参照与手工期望（协议）
 
-- 场景 54 条、4 族（operation-intent 26 / operation-classify 16 / operation-route 10 /
-  operation-recovery 2），手工期望 54 条（全部 case 逐条带源码行号 note），由提交
+- 场景 56 条、4 族（operation-intent 26 / operation-classify 17 / operation-route 11 /
+  operation-recovery 2），手工期望 56 条（全部 case 逐条带源码行号 note），由提交
   `16ef1905`（场景 + 替身白名单 + 录制器 + 手工期望，先于录制）带入；首录提交 `6d0d56bf`
   （两个独立 Node v22.23.3 进程重录 a/b），a/b SHA-256
   `a6a4571e82760e27de08fbfe00e87e5679792b1626d3c486504a5ffb4894347e`（逐字节相同，且与
-  预备阶段草稿参照逐字节一致），`manual_mismatch` 为空（54/54 全符）。录制器
-  `ts/record.mjs` 必填 `--sdk`（或 `DH_TS_SDK`），无本机默认路径。
-- `test_reference.py`：54 条逐条 `diff_observation == []`；b 录按族首/中/尾抽查重放；
-  关键语义到参照条目的映射断言；恢复场景的幂等身份与计数断言。
+  预备阶段草稿参照逐字节一致），`manual_mismatch` 为空。
+- 送审复核补钉第一轮（`c.kind === 'unknown'` 守卫独立覆盖缺口）：A′ 提交 `0aed11fb` 追加
+  场景 `operation-classify/adapter-kind-unknown`（classify mode `unknown-kind`：分类值为
+  `{kind:'unknown', operationId 与 original 相等, receiptRef:'receipt-1'}`，快照 COMPLETE，
+  只有 :38 的 kind 守卫允许触发）与手工期望（先于录制）；B′ 提交 `af4089c5` 重录 a/b
+  `70fafd3443d0e7a0732fcb7dde021c7934acb94d1684a5e07b5fe46d9c0040a1`（原 54 条按 id 逐字节
+  不变，新记录追加在文件末尾；手工期望首录即符）。
+- 送审复核补钉第二轮（:55 `runner ?` 真值覆盖）：A″ 提交 `879b678b` 追加
+  `operation-route/falsy-runner-unknown`（登记假值 runner `false` → 与未登记一样解析为
+  `operationUnknown`）与手工期望；首录暴露推导笔误（克隆了裸 outcome 值形，缺 `result`
+  包装），CORRECTION 提交 `2d11f49b` 按协议修正（note 追加 `CORRECTION:` 写明原值与
+  依据）；B″ 提交 `15b6de53` 重录 a/b，最终 a/b SHA-256
+  `ba851a0cb6f89cab1df3cda5925cdb28606e5e25b1a8ca5825d04d6d1a0d7ae4`（逐字节相同；原 55
+  条按 id 逐字节不变、相对顺序不变，新记录追加在文件末尾一行；`manual_total: 56`、
+  `manual_mismatch` 为空）。每一轮原参照都保留逐字节前缀，录制器 `ts/record.mjs` 必填
+  `--sdk`（或 `DH_TS_SDK`），无本机默认路径；manifest.json 每轮重录前删除重建（已存在的
+  manifest 会把旧 `families` 原样带过，Node 录制器只在新建时计算 families）。
+- `test_reference.py`：56 条逐条 `diff_observation == []`；b 录按族首/中/尾抽查重放
+  （含末尾追加行）；关键语义到参照条目的映射断言；恢复场景的幂等身份与计数断言。
 - `test_reference_integrity.py`：双录字节一致、manifest 哈希与重算、活文件
   `manual/expectations.json` ↔ 记录内嵌 `manual` 的精确交叉核对（逐条完全相等、键集合
   不多不少、条数 = `manual_total`、重算不符清单 = `manual_mismatch`），以及四种负例自证
@@ -129,22 +167,25 @@ Python 3.13.12）：
 
 ## 验证入口与实测数字（最终 HEAD 实测）
 
-以下数字在候选树 = 集成树（合并提交 `e483687c`：本任务提交 + 合并 HYG4 后的版本分支
-`origin/version/python-v0.1.0` @ `e5e6fa8c`）上重新实测：
+以下数字在候选树 = 集成树（合并 HYG4 `e5e6fa8c` 之后叠加送审复核两轮补钉：
+修复 `0efd19b8`、A″ `879b678b`、CORRECTION `2d11f49b`、B″ `15b6de53` 及其后的 README
+收尾提交）上实测：
 
 - 模块入口（3.13.12，工位 venv）：`python -B -m pytest -q -p no:cacheprovider
-  python/tests/operation/` → **107 passed**，0 警告。
-- 模块入口（3.12.13，真实 3.12 venv 同包装）：同上 → **107 passed**。
+  python/tests/operation/` → **119 passed**，0 警告。
+- 模块入口（3.12.13，真实 3.12 venv 同包装）：同上 → **119 passed**。
 - oracle：`python -B -m pytest -q -p no:cacheprovider python/validation/oracle/` →
   **238 passed**。
-- 整树一次收集：`python -B -m pytest -q -p no:cacheprovider python` → **8083 passed**
-  （版本分支开工基线 7936 + 本任务 107，合并 HYG4 后 +40），0 警告（322.28s）。
-- 变异自证：14 个变异（见提交说明与 `test_` 断言映射）全部被现有测试杀死，无一存活；
-  每个变异至少 1 条、至多 13 条测试失败。代表例：`_js_trim`→`strip()`、
-  `utf8_byte_length`→`len()`、删 NUL 检查、`<=`→`<`、删重编码逐字节比较、删再登记检查、
-  删 COMPLETE 守卫、删 operationId 相等守卫、catch 改 rejected、路由恒 UNKNOWN、
-  身份域分隔符改 v2、放开重复登记、弱化 UNKNOWN 文案、适配器改看原始 outcome——
-  分别由 trim/长度/幂等身份/dispatch-非证据/快照纪律等测试识别。
+- 整树一次收集：`python -B -m pytest -q -p no:cacheprovider python` → **8095 passed**
+  （版本分支开工基线 7936 + 合并 HYG4 +40 + 本任务 119），0 警告（353.92s）。
+- 变异自证：19 个变异（含送审复核两轮）全部被现有测试杀死，无一存活。第一轮 14 个：
+  `_js_trim`→`strip()`、`utf8_byte_length`→`len()`、删 NUL 检查、`<=`→`<`、删重编码逐字节
+  比较、删再登记检查、删 COMPLETE 守卫、删 operationId 相等守卫、catch 改 rejected、路由
+  恒 UNKNOWN、身份域分隔符改 v2、放开重复登记、弱化 UNKNOWN 文案、适配器改看原始
+  outcome。第二轮 5 个：`_le_bytes` 改回简化文法（2 条失败）、operationId 改回 Python
+  `!=`（1 条失败）、execute 改回 `is None`（3 条失败，含新参照场景）、弱表改回
+  `WeakKeyDictionary`（2 条失败）、删 `kind === 'unknown'` 守卫子句（2 条失败，含新参照
+  场景）——每个都是「改 → 失败 → 还原 → 通过」实测。
 - 门禁：`python/` 全树无警告过滤记号；写集无整词停止码记号（两条 grep 零命中）。
 
 ## TS 疑点（保留 TS 行为，不改参照迎合）
