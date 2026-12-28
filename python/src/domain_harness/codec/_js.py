@@ -288,7 +288,7 @@ def _to_number_primitive(primitive: Any) -> Any:
     if is_js_number(primitive):
         return primitive
     if is_js_bigint(primitive):
-        raise TypeError("Cannot mix BigInt and other types, use explicit conversions")
+        raise TypeError("Cannot convert a BigInt value to a number")
     if is_type_instance(primitive, str):
         return _number_of(primitive)
     return math.nan

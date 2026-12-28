@@ -513,7 +513,7 @@ def test_to_number_null_undefined_bool_bigint() -> None:
     assert to_number(True) == 1
     assert to_number(False) == 0
     assert to_number(50) == 50 and to_number(50.0) == 50.0
-    with pytest.raises(TypeError, match=r"^Cannot mix BigInt and other types, use explicit conversions$"):
+    with pytest.raises(TypeError, match=r"^Cannot convert a BigInt value to a number$"):
         to_number(_js_bigint(50))
 
 
@@ -569,7 +569,7 @@ def test_js_min_returns_converted_numbers() -> None:
     assert js_min([50], 64) == 50
     assert js_min(UNDEFINED, 64) != js_min(UNDEFINED, 64)  # NaN
     assert js_min(None, 64) == 0
-    with pytest.raises(TypeError, match="Cannot mix BigInt"):
+    with pytest.raises(TypeError, match="Cannot convert a BigInt value to a number"):
         js_min(_js_bigint(50), 64)
     neg_zero = js_min(-0.0, 0)
     assert neg_zero == 0 and math.copysign(1.0, neg_zero) < 0  # Math.min(-0, +0) = -0
@@ -618,7 +618,7 @@ def test_intersect_to_number_matrix_matches_node_probe() -> None:
         original = dict(limits)
         if name == "big":
             original["maxDepth"] = _js_bigint(50)
-            with pytest.raises(TypeError, match="Cannot mix BigInt"):
+            with pytest.raises(TypeError, match="Cannot convert a BigInt value to a number"):
                 intersect_durable_limits(original, limits)
             continue
         original["maxDepth"] = value
@@ -640,7 +640,7 @@ def test_intersect_bigint_throws_v8_typeerror() -> None:
     with pytest.raises(TypeError) as excinfo:
         intersect_durable_limits(original, limits)
     assert str(excinfo.value) == \
-        "Cannot mix BigInt and other types, use explicit conversions"
+        "Cannot convert a BigInt value to a number"
 
 
 def test_canonical_checks_max_bytes_before_bounds() -> None:
@@ -885,3 +885,58 @@ def test_tostring_member_control_rows() -> None:
 
     assert _in_base_gt(32768, ValueOfObj()) is True
     assert to_number(ValueOfObj()) == 50
+
+
+def test_bigint_to_number_message_is_to_number_not_arithmetic() -> None:
+    """A1（RV-D01-9）：ToNumber 对 BigInt 的 TypeError 文案是 "Cannot convert a BigInt
+    value to a number"（Node 22.23.3 实测 Math.min(5n) / +5n 原始输出）；
+    "Cannot mix BigInt and other types, use explicit conversions" 是 5n + 1 这类算术混用
+    文案，不是 ToNumber 的。"""
+    from domain_harness.codec._js import to_number
+
+    with pytest.raises(TypeError) as excinfo:
+        to_number(_js_bigint(5))
+    assert str(excinfo.value) == "Cannot convert a BigInt value to a number"
+    assert "Cannot mix BigInt" not in str(excinfo.value)
+
+
+def test_canonical_bounds_argument_gate() -> None:
+    """A2（RV-D01-8）：TS durable-codec.ts:19 只做属性读取——bounds 为 null / undefined
+    → 裸 TypeError（V8 文案按 Node 22.23.3 实测）；其余非对象或缺键 → 属性 undefined →
+    BOUND_EXCEEDED；带三键的对象 / 数组（属性形态）→ accepted；encode / decode 路径的
+    误差码与 TS 一致（null bounds 的 TypeError 被 encode/decode 捕获 → CODEC_INVALID；
+    非 null 非对象的 BOUND_EXCEEDED 原样返回）。"""
+    from domain_harness.codec import decode_durable_value, encode_durable_value
+    from domain_harness.codec._js import freeze
+
+    with pytest.raises(TypeError, match=r"^Cannot read properties of null \(reading 'maxDepth'\)$"):
+        canonical_durable_json(1, None, 1000)
+    with pytest.raises(TypeError, match=r"^Cannot read properties of undefined \(reading 'maxDepth'\)$"):
+        canonical_durable_json(1, UNDEFINED, 1000)
+    for bounds in ("x", 5, True, {}, [], [1]):
+        assert canonical_durable_json(1, bounds, 1000) == \
+            {"kind": "rejected", "code": "BOUND_EXCEEDED"}, bounds
+    assert canonical_durable_json(
+        1, {"maxDepth": 64, "maxJsonItems": 16384, "maxKeyBytes": 256}, 1000
+    ) == {"kind": "accepted", "value": "1"}
+    assert canonical_durable_json(
+        1, freeze({"maxDepth": 64, "maxJsonItems": 16384, "maxKeyBytes": 256}), 1000
+    ) == {"kind": "accepted", "value": "1"}
+
+    class ArrayBounds(list):
+        """TS Object.assign([], {...}) 的 Python 镜像：带属性的 list 子类。"""
+
+    array_bounds = ArrayBounds([1])
+    array_bounds.maxDepth = 64
+    array_bounds.maxJsonItems = 16384
+    array_bounds.maxKeyBytes = 256
+    assert canonical_durable_json(1, array_bounds, 1000) == {"kind": "accepted", "value": "1"}
+
+    codec = {"id": "c", "version": 1, "encode": lambda v: v,
+             "decode": lambda v: {"kind": "accepted", "value": v}}
+    assert encode_durable_value(codec, "x", None, 1000) == \
+        {"kind": "rejected", "code": "CODEC_INVALID"}
+    assert decode_durable_value(codec, '"x"', None, 1000) == \
+        {"kind": "rejected", "code": "CODEC_INVALID"}
+    assert encode_durable_value(codec, "x", "x", 1000) == \
+        {"kind": "rejected", "code": "BOUND_EXCEEDED"}

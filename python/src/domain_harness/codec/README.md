@@ -57,6 +57,13 @@ SQLite 接线属 D03 机制，其 Python 等价物已由 B05 放在 `domain_harn
   `.sort()` 即 **UTF-16 码元序** 升序输出（astral 代理对排在 U+E000..U+FFFF 之前——
   `utf16_sort_key` 用码元元组排序，Python 码点排序会把 astral 放到最后）；输出无空白；
   `max_bytes` 预算按 UTF-8 字节记账（`append` 逐段记账，先查剩余额再入账）。
+  **bounds 实参门**（A2 / RV-D01-8，对齐 TS `durable-codec.ts:19` 的属性读取）：
+  先判 `maxBytes`，再读 bounds——null / undefined → 裸 `TypeError`（V8 文案按 Node
+  22.23.3 实测：`Cannot read properties of null (reading 'maxDepth')` / undefined 版）；
+  其它非对象（str / num / bool / 函数 / Map 等价物）或缺键 → 属性 undefined →
+  BOUND_EXCEEDED；带三键的对象 / 数组（属性形态，TS `Object.assign([], {…})` 镜像）→
+  accepted。encode / decode 路径：null bounds 的 TypeError 被捕获 → CODEC_INVALID；
+  非 null 非对象的 BOUND_EXCEEDED 原样返回（两端实测一致）。
 - **maxBytes 上界**：TS 读 `buffer.constants.MAX_LENGTH`（本 Node v22.23.3 构建为
   2^53-1）；Python 把 `MAX_LENGTH = 2**53 - 1` 作为冻结合同常量（`_js.py`），超过即
   BOUND_EXCEEDED。`buffer.constants.MAX_STRING_LENGTH`（Node v22.23.3 实测
@@ -168,9 +175,11 @@ TS 的 `!== undefined`、`=== undefined` 与可选字段「键缺失」在 Pytho
 `intersect_durable_limits` 逐键取较小值走 JS `Math.min` 语义，`_js.js_min` 恒返回**数字**
 （第一轮曾返回原值导致字符串 `"50"` 被放回 result 而被误拒——已修）；任一侧转出 NaN 即
 NaN，`+0`/`-0` 平局取 `-0`。`_js.to_number` 按 ECMAScript `ToNumber`：`undefined`/缺失 →
-NaN、`null` → 0、布尔 → 0/1、数字原样、`JsBigInt` → 抛 `TypeError("Cannot mix BigInt and
-other types, use explicit conversions")`（`Math.min` 混 BigInt 的同步 TypeError，穿出
-`intersect_durable_limits`，与 TS 一致）、字符串按 `StringNumericLiteral` 文法（首尾
+NaN、`null` → 0、布尔 → 0/1、数字原样、`JsBigInt` → 抛 `TypeError("Cannot convert a BigInt
+value to a number")`（ToNumber 对 BigInt 的同步 TypeError，Node 22.23.3 实测
+`Math.min(5n)` 原始输出 `TypeError: Cannot convert a BigInt value to a number`——
+`Cannot mix BigInt and other types, use explicit conversions` 是 `5n + 1` 这类算术混用
+的文案，不是 ToNumber 的；穿出 `intersect_durable_limits`，与 TS 一致）、字符串按 `StringNumericLiteral` 文法（首尾
 `JS_TRIM_CHARS` 全集裁剪、十进制含符号/指数**只认 ASCII 数字**——`re` 的 `\d` 与
 `float()` 会接受 Unicode 数字而 TS 不接受，r3 修正并钉住阿拉伯-印度数字 U+0663 与全角
 U+FF11 U+FF10、`0x`/`0o`/`0b` 无符号整数字面量、`Infinity` 带符号、空串 → 0；

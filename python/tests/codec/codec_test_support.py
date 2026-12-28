@@ -155,7 +155,7 @@ def _bigint_text(v: Any) -> str:
     if isinstance(v, JsBigInt):
         return str(int(v))
     if isinstance(v, bool):
-        raise _DomainError("Cannot mix BigInt and other types")
+        raise _DomainError("Cannot convert a BigInt value to a number")
     return str(v)
 
 
