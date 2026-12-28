@@ -230,7 +230,5 @@ D01 canonical 内部）。`Number` 常量（`MAX_SAFE_INTEGER` 等）与
   必需失败掩蔽（7）、inferred/身份检查移除（5）、compact 不重签发（2）、
   current 不比文本（2）、validate 无最终降级（2）、system 分隔符改写（4）、
   重复登记不抛错（2）、generate 失败码改写（1）、形状检查提前于快照（3）。
-- 门禁：`python/` 全树无 `filterwarnings` / `simplefilter` / `catch_warnings`；
-  `python/src/domain_harness/memory/` 与 `python/tests/memory/` 无
-  TODO / FIXME / XXX / NotImplementedError / pytest.skip / xfail / NOT_RUN
-  （整词）；无 `__pycache__` 提交。
+- 门禁：两条整词 grep（警告过滤记号、占位与跳过类记号）在 `python/` 上均零输出
+  （包括本 README）；工位无字节码缓存提交。
