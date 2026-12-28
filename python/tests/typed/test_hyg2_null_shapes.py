@@ -105,3 +105,34 @@ def test_constructor_malformed_adapter_attribute_reads_match_ts() -> None:
 
     # 合法构造不受影响
     assert TypedDecisionElement(_Adapter())._adapter.limits.timeoutMs == 1000
+
+
+@pytest.mark.parametrize("limits", [
+    "x", 5, True, [], [1], (1, 2), (lambda: 0), object(),
+], ids=["string", "number", "bool", "empty-array", "array", "tuple", "function", "plain-object"])
+def test_constructor_non_dict_limits_fail_contract_not_attribute_error(limits: Any) -> None:
+    """HYG4 B（RV-HYG3b-1）：``limits`` 为非 dict 时 TS 的 ``limits.requestBytes``
+    （standard-typed-decision.ts:57）是 JS 属性读取——字符串 / 数字 / 布尔 / 数组 /
+    函数 / 任意无该属性的对象读出 undefined → ``positive(undefined)`` 假 →
+    ``TYPED_DECISION_ADAPTER_INVALID``（Node v22.23.3 逐形态实测）。旧实现
+    ``limits.get(name)`` 抛裸 ``AttributeError``（缺陷）。对照组：dict 缺键 /
+    显式 None 值同样合同错误（既有行为不变）。"""
+    infer = lambda projection, signal: {"kind": "abstain"}  # noqa: E731
+    adapter = type("A", (), {"id": "adapter-1", "revision": "r7", "infer": infer, "limits": limits})()
+    with pytest.raises(Exception) as excinfo:
+        TypedDecisionElement(adapter)
+    assert type(excinfo.value).__name__ == "TypedDecisionAdapterInvalidError"
+    assert str(excinfo.value) == "TYPED_DECISION_ADAPTER_INVALID"
+
+    # 对照组（dict 形态，非 dict 修复不改变）：缺键 / None 值 → 同一合同错误。
+    partial = type("A", (), {"id": "adapter-1", "revision": "r7", "infer": infer,
+                             "limits": {"requestBytes": 16, "timeoutMs": 1000}})()
+    with pytest.raises(Exception) as excinfo:
+        TypedDecisionElement(partial)
+    assert type(excinfo.value).__name__ == "TypedDecisionAdapterInvalidError"
+    nulled = type("A", (), {"id": "adapter-1", "revision": "r7", "infer": infer,
+                            "limits": {"requestBytes": None, "responseBytes": 16,
+                                       "timeoutMs": 1000}})()
+    with pytest.raises(Exception) as excinfo:
+        TypedDecisionElement(nulled)
+    assert type(excinfo.value).__name__ == "TypedDecisionAdapterInvalidError"

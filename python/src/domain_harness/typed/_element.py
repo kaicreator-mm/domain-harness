@@ -225,13 +225,24 @@ class TypedDecisionElement:
             # Node 实测：`new TypedDecisionElement({id,revision,infer})` →
             # TypeError: Cannot read properties of undefined (reading 'requestBytes')；
             # limits: null → 同文案 null 版）。RV3-M02-OBS-1：旧实现此处抛原生 AttributeError。
+            # HYG4（RV-HYG3b-1）：limits 为非 dict（字符串 / 数字 / 布尔 / 数组 / 函数 /
+            # 任意无该属性的对象）时 TS 的 `limits.requestBytes` 读出 undefined →
+            # `positive(undefined)` 假 → `TYPED_DECISION_ADAPTER_INVALID`（Node v22.23.3
+            # 逐形态实测）；与本文件 `getattr(adapter, name, UNDEFINED)` 同口径——
+            # dict（含子类）→ `.get(name, UNDEFINED)`，装箱原始值 / list / tuple / 函数
+            # 没有该属性 → UNDEFINED，其它对象 → getattr 缺省 UNDEFINED。旧实现
+            # `limits.get(name)` 对非 dict 抛裸 AttributeError（缺陷）。
             if is_undefined(limits) or limits is None:
                 raise TypeError(
                     "Cannot read properties of "
                     + ("undefined" if is_undefined(limits) else "null")
                     + " (reading '" + name + "')"
                 )
-            return limits.get(name)
+            if isinstance(limits, dict):
+                return limits.get(name, UNDEFINED)
+            if isinstance(limits, (list, tuple, str, int, float, bool)):
+                return UNDEFINED
+            return getattr(limits, name, UNDEFINED)
 
         # TS `!id(adapter.id)||!id(adapter.revision)||typeof adapter.infer!=='function'||…`
         # （:57-58）逐项短路：缺 id / revision / infer 属性读出 undefined → 同一合同错误
