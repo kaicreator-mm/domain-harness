@@ -490,6 +490,23 @@ def test_compact_foreign_memory_denied() -> None:
     assert denied == {"kind": "rejected", "code": "SCOPE_DENIED"}
 
 
+def test_compact_empty_projection_uses_max_one_floor() -> None:
+    """``max_items = max(1, 投影条数)`` 的下限：空投影（memory=[]）的 reader 调用 maxItems=1。"""
+    fixture, root, memory_obj = _bound_fixture()
+    selected = memory_mod.select_memory_context(root, memory_obj, 2, 8, {"required": [], "optional": []})
+    assert selected["kind"] == "accepted"
+    projection = selected["value"]
+    assert projection.memory == []
+    compacted = memory_mod.compact_memory_context(root, memory_obj, projection, 8)
+    assert compacted["kind"] == "accepted"
+    assert compacted["value"].memory == []
+    assert compacted["value"].text == "[]"
+    assert compacted["value"].complete is True
+    assert fixture.reader_calls == 2
+    # reader 收到的两次 maxItems 都 ≥ 1（空投影时是下限 1，而非 0）
+    assert fixture.read_calls == 0  # 空选择零读取
+
+
 def test_current_byte_limit_uses_old_text_bytes() -> None:
     fixture, root, memory_obj = _bound_fixture()
     b1 = fixture.registry.by_id["b1"]["ref"]
