@@ -246,14 +246,15 @@ D01 canonical 内部）。`Number` 常量（`MAX_SAFE_INTEGER` 等）与
 ## 6. 验证入口与实测数字（最终 HEAD 上重测）
 
 - 任务入口：`python -B -m pytest -q -p no:cacheprovider python/tests/memory/`
-  - CPython 3.13.12：**173 passed**，0 警告。
-  - CPython 3.12.13（独立 venv，真实 3.12 解释器）：**173 passed**。
+  - CPython 3.13.12：**174 passed**，0 警告。
+  - CPython 3.12.13（独立 venv，真实 3.12 解释器）：**174 passed**。
 - oracle：`python -B -m pytest -q -p no:cacheprovider python/validation/oracle/`
   → **238 passed**。
 - 整树一次收集（3.13，本工位最终集成树 = 基线 9fb7e515 + 本任务提交 + HYG4
   合并 da806dea）：`python -B -m pytest -q -p no:cacheprovider python`
-  → **8149 passed**（7936 基线 + 本模块 173 + HYG4 40）；3.12 信息性数字相同
-  （8149 passed）。
+  → **8150 passed**（7936 基线 + 本模块 174 + HYG4 40）；3.12 信息性数字相同
+  （8150 passed）。入口按文件：test_reference 110 / test_reference_integrity 10 /
+  test_semantics 31 / test_surface 16 / test_typing 7。
 - 变异自证（改坏实现 → 目标测试失败，恢复后全绿）：12 项全部被检出——
   字节记账起点 0（4 失败）、去重移除（3）、可选预算 continue→break（1）、
   必需失败掩蔽（7）、inferred/身份检查移除（5）、compact 不重签发（2）、
@@ -261,5 +262,8 @@ D01 canonical 内部）。`Number` 常量（`MAX_SAFE_INTEGER` 等）与
   重复登记不抛错（2）、generate 失败码改写（1）、形状检查提前于快照（3）。
   r2 复核修复再补三项（各「改 → 目标用例失败 → 还原 → 通过」）：原始值键判断移除、
   `_strict_eq` 改回对象按值比较、`_property` 改回非 dict 一律 `undefined`。
+  另有 Controller（builder 角色）补的 V8 文案钉住：`_property` 对 `None` / `UNDEFINED`
+  的 TypeError 消息逐字等于 `Cannot read properties of null|undefined (reading 'runId')`
+  （Node 22.23.3 实测），改回 `{value!r}` 格式化即失败。
 - 门禁：两条整词 grep（警告过滤记号、占位与跳过类记号）在 `python/` 上均零输出
   （包括本 README）；工位无字节码缓存提交。
