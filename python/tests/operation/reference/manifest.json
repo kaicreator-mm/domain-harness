@@ -5,18 +5,18 @@
   "records": {
     "a": {
       "file": "ts-record-a.jsonl",
-      "sha256": "a6a4571e82760e27de08fbfe00e87e5679792b1626d3c486504a5ffb4894347e",
-      "cases": 54
+      "sha256": "70fafd3443d0e7a0732fcb7dde021c7934acb94d1684a5e07b5fe46d9c0040a1",
+      "cases": 55
     },
     "b": {
       "file": "ts-record-b.jsonl",
-      "sha256": "a6a4571e82760e27de08fbfe00e87e5679792b1626d3c486504a5ffb4894347e",
-      "cases": 54
+      "sha256": "70fafd3443d0e7a0732fcb7dde021c7934acb94d1684a5e07b5fe46d9c0040a1",
+      "cases": 55
     }
   },
   "families": {
     "operation-intent": 26,
-    "operation-classify": 16,
+    "operation-classify": 17,
     "operation-route": 10,
     "operation-recovery": 2
   },
@@ -33,6 +33,6 @@
     }
   },
   "equal": true,
-  "manual_total": 54,
+  "manual_total": 55,
   "manual_mismatch": []
 }

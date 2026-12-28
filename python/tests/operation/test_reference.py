@@ -1,4 +1,4 @@
-"""D02 全部 54 条 TS 参照记录驱动 Python 候选，逐字段断言观察零差异（含失败码、错误文案、效果计数）。
+"""D02 全部 55 条 TS 参照记录驱动 Python 候选，逐字段断言观察零差异（含失败码、错误文案、效果计数）。
 """
 from __future__ import annotations
 
@@ -17,10 +17,10 @@ REFERENCE_PATH = OPERATION_TESTS_DIR / "reference" / "ts-record-a.jsonl"
 REFERENCE_B_PATH = OPERATION_TESTS_DIR / "reference" / "ts-record-b.jsonl"
 DOUBLES_PATH = OPERATION_TESTS_DIR / "ts" / "doubles.json"
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
-EXPECTED_CASES = 54
+EXPECTED_CASES = 55
 EXPECTED_FAMILIES = {
     "operation-intent": 26,
-    "operation-classify": 16,
+    "operation-classify": 17,
     "operation-route": 10,
     "operation-recovery": 2,
 }
@@ -47,8 +47,9 @@ def test_operation_matches_ts_reference(record: Any) -> None:
 def test_reference_b_replays_identically_on_key_families() -> None:
     records_b = _load(REFERENCE_B_PATH)
     assert [r.case for r in records_b] == [r.case for r in RECORDS]
-    # 抽查每族首/中/尾各一条，b 录与 a 录逐字节一致已由 test_reference_integrity 验证。
-    picks = [0, 26, 33, 42, 52, -1]
+    # 抽查每族首/中/尾各一条（-1 = 追加在文件末尾的守卫场景），b 录与 a 录逐字节一致已由
+    # test_reference_integrity 验证。
+    picks = [0, 26, 33, 41, 42, 52, -1]
     for index in picks:
         record = records_b[index]
         decoded_args = [records.tagged.decode(tv, f"/input/{i}") for i, tv in enumerate(record.input)]
@@ -101,7 +102,8 @@ def test_semantic_checklist_is_represented_in_reference() -> None:
                  "unknown-outcome-dispatch-not-evidence", "malformed-outcome-missing-value-unknown",
                  "adapter-rejected-passthrough", "adapter-throw-unknown",
                  "output-encode-throws-codec-invalid", "output-decode-mismatch-codec-invalid",
-                 "bogus-kind-passes-through", "complete-undefined-value-output-invalid"):
+                 "bogus-kind-passes-through", "complete-undefined-value-output-invalid",
+                 "adapter-kind-unknown"):
         assert has(f"operation-classify/{case}")
     # 路由：无 runner → UNKNOWN；六态透传；重复登记抛错；取消挂钩后回到 UNKNOWN；runner 异常。
     for case in ("unknown-without-runner", "operation-unknown-constant",

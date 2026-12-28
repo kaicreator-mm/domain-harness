@@ -269,6 +269,36 @@ def test_dispatch_success_alone_never_yields_completion() -> None:
     assert reply == guard
 
 
+def test_classify_kind_unknown_guard_fires_alone() -> None:
+    """``c.kind === 'unknown'`` 守卫独立落点（durable-operation.ts:38，送审复核补钉）：适配器
+    分类值是 ``{kind:'unknown', operationId 与 original 相等, receiptRef 合法}`` 且快照
+    COMPLETE——其余守卫条件全部干净，只有 kind 守卫触发 → PROVIDER_UNKNOWN。缺此守卫会把
+    UNKNOWN 包成 ``accepted({kind:'unknown', …})`` 权威结论。"""
+    guard = {"kind": "unknown", "code": "PROVIDER_UNKNOWN"}
+    spec = _spec(classify={"mode": "unknown-kind", "receipt": "receipt-1"})
+    assert _classify(spec) == guard
+
+
+def test_classify_kind_unknown_and_status_guards_trigger_independently() -> None:
+    """同一 unknown-kind 分类在非 COMPLETE 快照下同样 PROVIDER_UNKNOWN：kind 守卫与
+    COMPLETE 守卫各自独立触发（对照 Node 22.23.3 dist 实测的两条形态）。"""
+    guard = {"kind": "unknown", "code": "PROVIDER_UNKNOWN"}
+    spec = _spec(classify={"mode": "unknown-kind", "receipt": "receipt-1"})
+    assert _classify(spec, outcome={"status": "FAILED",
+                                    "reason": {"code": "DOWN", "message": "x"}}) == guard
+    assert _classify(spec, outcome={"status": "UNKNOWN",
+                                    "reason": {"code": "K", "message": "m"}}) == guard
+
+
+def test_classify_kind_unknown_control_committed_is_accepted() -> None:
+    """对照组：同一输入形状只把分类值换成 ``kind:'committed'`` → accepted（证明上面的
+    PROVIDER_UNKNOWN 来自 kind 守卫，不是输入或编解码差异）。"""
+    reply = _classify(_spec(classify={"mode": "committed", "receipt": "receipt-1"}))
+    assert reply["kind"] == "accepted"
+    assert reply["value"] == {"kind": "committed", "receipt": "receipt-1",
+                              "output": '{"remaining":17}', "value": {"remaining": 17}}
+
+
 def test_classify_sees_snapshot_not_raw_outcome() -> None:
     """适配器看到的是 ``snapshot_outcome`` 快照（durable-operation.ts:35）：多余字段被丢弃、
     对象身份不同。"""
