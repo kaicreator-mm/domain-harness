@@ -168,6 +168,19 @@ quantity codec + 绑定 reader + attach），Python 侧 1:1 同一世界。
    `false` → `SCOPE_DENIED`。合同类型 `MemoryFields` 的键是字符串，非字符串键属合同外
    形态；三个形态实测：`{1: x}` 查 `'1'`（TS true / Python false）、`{'1': x}` 查
    `'1'`（两端 true）、`{'1': x}` 查 `'01'`（两端 false）。
+5. **组装快照按轮次值的形态裁决；表示选择的集成后果待裁定**。TS 的 `ModelTurn` 是
+   interface（model-contract.ts:35），decode 产出的运行时值是**普通冻结对象**
+   （model-wire.ts decode：`Object.freeze({requestId, attempt, …})`）——原型是
+   `Object.prototype`，`snapshotJson` 接纳。Python 侧 M01 把同一逻辑值表示为
+   `ModelTurn` 冻结 dataclass（`weakref_slot`，M01 README 的已解释差异），而
+   `base.snapshot_json` 按 TS 原型检查口径拒绝类实例。按**值的形态**两端逐形态实测
+   一致：普通对象/dict 轮 → 两端 `accepted`（参照 `memory-request/
+   assemble-ok-assistant-turn-carried`）；类实例轮 → 两端 `INVALID_DEFINITION`
+   （TS 对 `class` 实例轮同样拒绝——proto 检查同一语义）；未登记轮 → 两端
+   `INVALID_DEFINITION`。因此 D04 代码本身逐形态与 TS 一致；**集成后果**是：真实 M01
+   轮次（dataclass）无法经 `assemble_memory_model_request` 组装（Python 拒、TS 对其
+   运行时形态接纳），这源于 M01/A02 的表示选择，超出本任务写集——已作为裁定项上报，
+   候选按源码语义实现，未擅自放宽快照边界。
 
 其余显式核对过的 JS 语义映射（都有两端用例）：`=== undefined` / `??`（键缺失 vs
 JSON `null`，`validUntil` 三形态、selection `undefined` vs `null` 分属两阶段两码）；
