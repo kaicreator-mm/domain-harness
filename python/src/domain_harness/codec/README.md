@@ -131,13 +131,15 @@ TS 的 `!== undefined`、`=== undefined` 与可选字段「键缺失」在 Pytho
 ## 已解释差异（Python 侧与 TS 的可观察差异，含两端行号）
 
 1. **普通对象判定**（TS 大量 `Reflect.ownKeys` + 属性描述符拒绝访问器/非枚举/Proxy/非普通
-   原型，`durable-codec.ts:123-135`、`durable-contract.ts:153-155`）：Python 只接受精确
-   `dict`、`MappingProxyType` 与带显式 opt-in 类属性标记 `__dh_frozen_mapping__ = True`
-   的 dict 子类（SDK 内部四个冻结记录类：本模块 `_Frozen`、`database._durable._FrozenOptions`、
+   原型，`durable-codec.ts:123-135`、`durable-contract.ts:153-155`）：Python 只接受**精确**
+   `dict` 与**精确** `types.MappingProxyType`（按类型同一性判定），以及**自有类属性**
+   （`cls.__dict__`，不沿 MRO 继承）标记 `__dh_frozen_mapping__ = True` 的 dict 子类
+   （SDK 内部四个冻结记录类：本模块 `_Frozen`、`database._durable._FrozenOptions`、
    `region._common._Frozen`、`region._capabilities._HybridBinding`——TS `Object.freeze`
-   后普通对象在仓库里的既有表达；HYG5 起为显式标记，不再是 `__module__` 前缀约定，
-   伪造前缀的调用方子类一律拒绝）；调用方自定义 dict 子类、`tuple`、`dataclass`、
-   `Mapping`/`Sequence` 协议实例一律按对应的
+   后普通对象在仓库里的既有表达；HYG5 起为显式标记，不再是 `__module__` 前缀约定）。
+   这四类的任何用户子类（继承标记或 opt-out `= False`）、伪造 `__module__` 前缀的、
+   按 `__name__` 冒名 `mappingproxy` 的调用方 dict 子类一律拒绝；调用方自定义 dict
+   子类、`tuple`、`dataclass`、`Mapping`/`Sequence` 协议实例一律按对应的
    INVALID_DEFINITION / CODEC_INVALID 处理。TS 场景里的 Proxy、getter 对象、类实例、Symbol
    在 Python 用「非普通对象」等价物镜像（`codec_test_support._NotPlain`），同一失败码、同一
    观察投影。
@@ -227,10 +229,10 @@ r4b toString 成员形态 5 项两端一致（见验证节）。不可表示的�
 
 ## 验证入口与实测数字
 
-- 任务入口：`python -m pytest -q python/tests/codec/` → **448 passed，0 警告**
+- 任务入口：`python -m pytest -q python/tests/codec/` → **449 passed，0 警告**
   （test_reference 324 = 321 条参数化逐条 + 双录抽查/族计数/清单覆盖 3；
   test_reference_integrity 10；test_surface 56 = 49 项声明参数化 + 7；
-  test_semantics 53；test_typing 5）。
+  test_semantics 54；test_typing 5）。
 - oracle 入口：`python -m pytest -q python/validation/oracle/` → **238 passed**。
 - 整树：`python -m pytest -q python` → 全绿 0 警告（数字见提交记录里的合并后实测）。
 - **F1 / F2 退回修复的两端实测（Node v22.23.3 ↔ 候选，Controller `sv2` 探针）**：

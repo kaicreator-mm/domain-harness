@@ -945,6 +945,55 @@ def test_frozen_mapping_marker_defeats_module_prefix_forgery() -> None:
     assert is_plain_mapping(Unmarked({"a": 1})) is False
 
 
+def test_plain_mapping_marker_is_own_class_attribute_and_types_are_exact() -> None:
+    """收紧（HYG5 复核）：标记只认**自有类属性**（`cls.__dict__`，不沿 MRO 继承）——
+    继承标记的用户子类与 opt-out `= False` 的用户子类一律 False；dict / mappingproxy
+    按**类型同一性**判定——用户类取名 `mappingproxy` 不能冒名。四个 SDK 冻结类本身
+    （走自有标记）仍 True。"""
+    from types import MappingProxyType
+
+    from domain_harness.codec._js import _Frozen as CodecFrozen
+    from domain_harness.codec._js import is_plain_mapping
+    from domain_harness.database._durable import _FrozenOptions
+    from domain_harness.region._capabilities import _HybridBinding
+    from domain_harness.region._common import _Frozen as RegionFrozen
+
+    def bare(cls: type) -> Any:
+        return cls.__new__(cls)
+
+    for cls in (CodecFrozen, _FrozenOptions, RegionFrozen, _HybridBinding):
+        assert is_plain_mapping(bare(cls)) is True, cls
+
+    class EvilCodec(CodecFrozen):
+        """继承标记的用户子类。"""
+
+    class EvilRegion(RegionFrozen):
+        """继承标记的用户子类。"""
+
+    class EvilOptions(_FrozenOptions):
+        """继承标记的用户子类。"""
+
+    class EvilHybrid(_HybridBinding):
+        """继承标记的用户子类。"""
+
+    for cls in (EvilCodec, EvilRegion, EvilOptions, EvilHybrid):
+        assert is_plain_mapping(bare(cls)) is False, cls
+
+    class OptOut(CodecFrozen):
+        """显式 opt-out：标记 = False 的用户子类。"""
+
+        __dh_frozen_mapping__ = False
+
+    assert is_plain_mapping(bare(OptOut)) is False, "opt-out 子类必须拒绝"
+
+    class mappingproxy(dict):  # noqa: A001 - 故意与类型同名（冒名形态）
+        """按名字冒充 mappingproxy 的用户 dict 子类。"""
+
+    assert is_plain_mapping(bare(mappingproxy)) is False, "按 __name__ 冒名必须拒绝"
+    assert is_plain_mapping(MappingProxyType({"a": 1})) is True
+    assert is_plain_mapping({"a": 1}) is True
+
+
 def test_bigint_to_number_message_is_to_number_not_arithmetic() -> None:
     """A1（RV-D01-9）：ToNumber 对 BigInt 的 TypeError 文案是 "Cannot convert a BigInt
     value to a number"（Node 22.23.3 实测 Math.min(5n) / +5n 原始输出）；

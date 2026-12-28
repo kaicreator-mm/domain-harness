@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import math
 import re
+from types import MappingProxyType
 from typing import Any
 
 from domain_harness.base import Undefined, is_safe_integer, utf8_byte_length
@@ -102,18 +103,17 @@ def is_frozen(value: Any) -> bool:
 
 def is_plain_mapping(value: Any) -> bool:
     """TS 普通对象（原型 ``Object.prototype``/``null``，非 Proxy、非数组）的 Python 等价：
-    精确 ``dict``、``MappingProxyType``，以及带显式 opt-in 类属性标记
-    ``__dh_frozen_mapping__ = True`` 的 dict 子类（SDK 内部四个冻结记录类：本模块
+    **精确** ``dict``、**精确** ``types.MappingProxyType``（按类型同一性判定，不按
+    ``__name__``），以及**自有类属性**（不沿 MRO 继承）标记
+    ``__dh_frozen_mapping__ is True`` 的 dict 子类（SDK 内部四个冻结记录类：本模块
     ``_Frozen``、``database._durable._FrozenOptions``、``region._common._Frozen``、
     ``region._capabilities._HybridBinding``——TS ``Object.freeze`` 后普通对象的仓库表达）。
-    调用方自定义 dict 子类（含伪造 ``__module__`` 前缀的）一律拒绝，见 README 已解释差异。"""
-    if isinstance(value, _Frozen):
+    这四类的任何用户子类（继承标记或 opt-out ``= False``）、伪造 ``__module__`` 前缀的、
+    以 ``mappingproxy`` 命名冒名的调用方 dict 子类一律拒绝，见 README 已解释差异。"""
+    cls = type(value)
+    if cls is dict or cls is MappingProxyType:
         return True
-    if type(value) is dict:
-        return True
-    if type(value).__name__ == "mappingproxy":
-        return True
-    return isinstance(value, dict) and getattr(type(value), "__dh_frozen_mapping__", False) is True
+    return cls.__dict__.get("__dh_frozen_mapping__") is True
 
 
 def is_plain_array(value: Any) -> bool:
