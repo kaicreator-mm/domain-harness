@@ -140,7 +140,7 @@ def same_value(left: Any, right: Any) -> bool:
     return False
 
 
-_DECIMAL_LITERAL = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
+_DECIMAL_LITERAL = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
 _HEX_LITERAL = re.compile(r"0[xX][0-9a-fA-F]+")
 _OCTAL_LITERAL = re.compile(r"0[oO][0-7]+")
 _BINARY_LITERAL = re.compile(r"0[bB][01]+")
@@ -151,7 +151,8 @@ def _number_of(text: str) -> Any:
     """ECMAScript ``StringNumericLiteral`` 文法（TS ``+text`` / ``ToNumber(string)``）。
 
     首尾 ``JS_TRIM_CHARS`` 全集裁剪；空串 → 0；``Infinity``（带符号）→ ±inf；
-    ``0x`` / ``0o`` / ``0b`` 整数字面量（无符号）；十进制字面量（符号 / 小数 / 指数）；
+    ``0x`` / ``0o`` / ``0b`` 整数字面量（无符号）；十进制字面量（符号 / 小数 / 指数，
+    **只认 ASCII 数字**——Python ``re`` 的 ``\\d`` 会接受 Unicode 数字而 TS 不接受）；
     其余（``1_0``、``inf``、``nan``、``1e``、``-0x10`` 等）→ NaN。指数溢出按 IEEE754
     得 ±Infinity（与 ``ToNumber("1e999") === Infinity`` 一致）。
     """
@@ -210,22 +211,18 @@ def _to_primitive_string(value: Any) -> str:
 
 def _to_number_object(value: Any) -> Any:
     """``ToPrimitive`` hint number（``OrdinaryToPrimitive``）：``valueOf()`` 返回原始值则用之
-    （递归按原始值转换），否则 ``toString()`` / ``__str__`` → 字符串文法；都不行 → NaN。"""
+    （递归按原始值转换），否则 ``toString()`` / ``__str__`` → 字符串文法；不可得 → NaN。
+    用户 ``valueOf`` / ``toString`` 抛出的异常按 JS 语义**原样穿出**（TS `intersectDurableLimits`
+    没有 try/catch，同步异常穿出）。"""
     value_of = getattr(value, "valueOf", None)
     if callable(value_of):
-        try:
-            primitive = value_of()
-        except Exception:
-            primitive = UNDEFINED
+        primitive = value_of()
         if (
             primitive is None or is_undefined(primitive) or isinstance(primitive, Undefined)
             or is_type_instance(primitive, (str, bool, int, float))
         ):
             return to_number(primitive)
-    try:
-        return _number_of(_to_primitive_string(value))
-    except Exception:
-        return math.nan
+    return _number_of(_to_primitive_string(value))
 
 
 def to_number(value: Any) -> Any:

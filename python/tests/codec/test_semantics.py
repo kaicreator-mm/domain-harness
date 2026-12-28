@@ -463,6 +463,47 @@ def test_to_number_string_grammar() -> None:
         assert to_number(bad) != to_number(bad) or to_number(bad) == math.nan, bad  # NaN
 
 
+def test_to_number_rejects_unicode_digits() -> None:
+    """StringNumericLiteral 只认 ASCII 数字：阿拉伯-印度数字（U+0663）与全角数字（U+FF11
+    U+FF10）→ NaN（Python ``float``/``re`` 的 ``\\d`` 会接受 Unicode 数字——TS 不接受，
+    r3 修正的回归钉子）。"""
+    from domain_harness.codec._js import to_number
+
+    arabic_indic = "٣"  # U+0663 ARABIC-INDIC DIGIT THREE
+    fullwidth = "１０"  # U+FF11 U+FF10 FULLWIDTH DIGIT ONE / ZERO
+    assert float(arabic_indic) == 3  # Python float 本身接受——守卫确认差异面真实存在
+    assert to_number(arabic_indic) != to_number(arabic_indic)  # NaN
+    assert to_number(fullwidth) != to_number(fullwidth)  # NaN
+    assert to_number(f"{arabic_indic}0") != to_number(f"{arabic_indic}0")  # "٣0" → NaN
+
+    limits = default_durable_store_limits()
+    for value in (arabic_indic, fullwidth):
+        original = dict(limits)
+        original["maxDepth"] = value
+        assert intersect_durable_limits(original, limits) == \
+            {"kind": "rejected", "code": "BOUND_EXCEEDED"}, value
+
+
+def test_to_number_valueof_exception_propagates() -> None:
+    """用户 ``valueOf`` 抛出的异常按 JS ``ToPrimitive`` 语义**原样穿出**
+    ``to_number`` 与 ``intersect_durable_limits``（TS 侧同步异常穿出，无 try/catch）。"""
+
+    class RangeError(Exception):
+        """镜像 JS ``new RangeError("boom")``。"""
+
+        name = "RangeError"
+
+    class ValueOfThrows:
+        def valueOf(self) -> int:
+            raise RangeError("boom")
+
+    limits = default_durable_store_limits()
+    original = dict(limits)
+    original["maxDepth"] = ValueOfThrows()
+    with pytest.raises(RangeError, match=r"^boom$"):
+        intersect_durable_limits(original, limits)
+
+
 def test_to_number_null_undefined_bool_bigint() -> None:
     """``null`` → 0；``undefined`` → NaN；布尔 → 0/1；bigint → 抛 V8 文案的 TypeError。"""
     from domain_harness.codec._js import to_number

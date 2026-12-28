@@ -139,6 +139,16 @@ TS 的 `!== undefined`、`=== undefined` 与可选字段「键缺失」在 Pytho
    （`_js._Frozen`）表达，`Object.isFrozen` 投影为真。冻结是浅冻结，与 TS 一致。
 7. **TS 场景用例 `codec-canonical/reject-date`**：TS 传 `new Date(0)`；Python 镜像传 TV 还原
    的 `datetime`——两者都在「非普通对象」处 CODEC_INVALID。
+8. **`maxDepth` 为 Date 时的 `ToPrimitive`（Python 更严方向）**：TS 的 `Date` 经
+   `Date.prototype.valueOf`（`ToPrimitive` hint number）转成数值——Node v22.23.3 实测
+   `intersectDurableLimits({...base, maxDepth: new Date(50000)}, base)` → `Math.min(50000, 64)`
+   → **accepted maxDepth=64**；Python 镜像的 `datetime` 没有数值转换（`valueOf` 缺失、
+   `__str__` 不是数值字面量 → NaN）→ **rejected BOUND_EXCEEDED**。Python API 没有 Date
+   类型，`datetime` 是 TV wire 的解码形态而非合同输入（限额合同只承载整数值），镜像
+   「`datetime` → 毫秒时间戳」需要就 naive/aware 与时区语义另行立约，且限额表面从不合法
+   地接收 Date——故按类型化边界记为已解释差异（方向：Python 更严），不镜像。
+   `test_semantics.py::test_intersect_to_number_matrix_matches_node_probe` 的扩展矩阵行
+   `date` 记录同一实测。
 
 ### `Math.min` / `ToNumber`（`intersect_durable_limits`，按 ECMAScript 文法移植）
 
@@ -148,13 +158,17 @@ NaN，`+0`/`-0` 平局取 `-0`。`_js.to_number` 按 ECMAScript `ToNumber`：`un
 NaN、`null` → 0、布尔 → 0/1、数字原样、`JsBigInt` → 抛 `TypeError("Cannot mix BigInt and
 other types, use explicit conversions")`（`Math.min` 混 BigInt 的同步 TypeError，穿出
 `intersect_durable_limits`，与 TS 一致）、字符串按 `StringNumericLiteral` 文法（首尾
-`JS_TRIM_CHARS` 全集裁剪、十进制含符号/指数、`0x`/`0o`/`0b` 无符号整数字面量、
-`Infinity` 带符号、空串 → 0；`1_0`/`inf`/`nan`/`1e` → NaN）、数组 →
-`Array.prototype.toString`（null/undefined → 空串、嵌套递归）→ 字符串文法、其它对象 →
-`ToPrimitive` hint number（`valueOf()` 原始值优先，否则 `toString()`/`__str__`，都不行 →
-NaN）。用 Controller 的 22 形态矩阵（`defaultDurableStoreLimits()` 副本换 `maxDepth`，
-Node v22.23.3 实测）逐项钉住：`test_semantics.py::test_intersect_to_number_matrix_matches_node_probe`
-——第一轮 13 个分歧（13 个误拒 + `"inf"` 1 个误收）全部收敛。
+`JS_TRIM_CHARS` 全集裁剪、十进制含符号/指数**只认 ASCII 数字**——`re` 的 `\d` 与
+`float()` 会接受 Unicode 数字而 TS 不接受，r3 修正并钉住阿拉伯-印度数字 U+0663 与全角
+U+FF11 U+FF10、`0x`/`0o`/`0b` 无符号整数字面量、`Infinity` 带符号、空串 → 0；
+`1_0`/`inf`/`nan`/`1e` → NaN）、数组 → `Array.prototype.toString`（null/undefined →
+空串、嵌套递归）→ 字符串文法、其它对象 → `ToPrimitive` hint number（`valueOf()` 原始值
+优先，否则 `toString()`/`__str__`；用户回调抛出的异常**原样穿出**——JS 语义、
+`intersectDurableLimits` 无 try/catch；不可得 → NaN）。用 Controller 的 22 形态矩阵
+（`defaultDurableStoreLimits()` 副本换 `maxDepth`，Node v22.23.3 实测）逐项钉住：
+`test_semantics.py::test_intersect_to_number_matrix_matches_node_probe`——第一轮 13 个
+分歧（13 个误拒 + `"inf"` 1 个误收）全部收敛；r3 扩展矩阵（54 字符串文法 + 20 容器/
+对象/数字形态）74 项两端一致（除第 8 条 Date 已解释差异与镜像夹具的异常类型名）。
 
 ## 参照与手工期望交叉核对
 
@@ -183,10 +197,10 @@ Node v22.23.3 实测）逐项钉住：`test_semantics.py::test_intersect_to_numb
 
 ## 验证入口与实测数字
 
-- 任务入口：`python -m pytest -q python/tests/codec/` → **434 passed，0 警告**
+- 任务入口：`python -m pytest -q python/tests/codec/` → **436 passed，0 警告**
   （test_reference 324 = 321 条参数化逐条 + 双录抽查/族计数/清单覆盖 3；
   test_reference_integrity 10；test_surface 56 = 49 项声明参数化 + 7；
-  test_semantics 39；test_typing 5）。
+  test_semantics 41；test_typing 5）。
 - oracle 入口：`python -m pytest -q python/validation/oracle/` → **238 passed**。
 - 整树：`python -m pytest -q python` → 全绿 0 警告（数字见提交记录里的合并后实测）。
 - Python 3.12 门禁：同套件在 3.12 真实环境重跑（写集无 3.13 专有标准库 API；
