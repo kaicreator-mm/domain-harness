@@ -2916,212 +2916,227 @@
     }
   },
   "codec-digest/decode-value-full": {
-    "note": "durable-contract.ts:340-348 decodePolicy(canonicalPolicy(resolved), policyDigest(resolved)) accepts (29 keys, canonical re-encode byte-equal, digest match) and returns the frozen resolved limits -> DurableReply accepted, value = the 29-key limits object with maxRecordBytes=32768, maxReturnItems=100, everything else at defaults (durable-contract.ts:105-115).",
+    "note": "CORRECTION: original expectation single-unwrapped decodePolicy's return (29-key limits object at value). Actual TS: decodePolicy returns the DurableReply itself (durable-contract.ts:221 'return resolved' -> {kind:'accepted', value: frozen limits}), and the scenario's reply() wraps again, so the observation value is {kind:'accepted', value:{29-key limits with maxRecordBytes=32768, maxReturnItems=100, rest defaults}}. Correction taken from the B-prime TS observation (structure only; the limits keys and the digest derivation of codec-digest/policy-digest-override were already correct).",
     "kind": "return",
     "value": {
       "t": "obj",
       "v": [
         [
-          "maxRecordBytes",
+          "kind",
           {
-            "t": "num",
-            "v": "0000000000008000"
+            "t": "str",
+            "v": "accepted"
           }
         ],
         [
-          "maxCheckpointBytes",
+          "value",
           {
-            "t": "num",
-            "v": "0000000000100000"
-          }
-        ],
-        [
-          "maxLocalMemoryBytes",
-          {
-            "t": "num",
-            "v": "0000000000100000"
-          }
-        ],
-        [
-          "maxReturnItems",
-          {
-            "t": "num",
-            "v": "0000000000000064"
-          }
-        ],
-        [
-          "maxExaminedItems",
-          {
-            "t": "num",
-            "v": "00000000000003e8"
-          }
-        ],
-        [
-          "maxRuns",
-          {
-            "t": "num",
-            "v": "00000000000003e8"
-          }
-        ],
-        [
-          "maxMemoryRecords",
-          {
-            "t": "num",
-            "v": "0000000000002710"
-          }
-        ],
-        [
-          "maxOccurrencesPerRun",
-          {
-            "t": "num",
-            "v": "00000000000003e8"
-          }
-        ],
-        [
-          "maxWaitsPerRun",
-          {
-            "t": "num",
-            "v": "00000000000003e8"
-          }
-        ],
-        [
-          "maxOperationsPerRun",
-          {
-            "t": "num",
-            "v": "00000000000003e8"
-          }
-        ],
-        [
-          "maxDependencyVertices",
-          {
-            "t": "num",
-            "v": "00000000000003e8"
-          }
-        ],
-        [
-          "maxDependencyEdges",
-          {
-            "t": "num",
-            "v": "0000000000000fa0"
-          }
-        ],
-        [
-          "maxDepth",
-          {
-            "t": "num",
-            "v": "0000000000000040"
-          }
-        ],
-        [
-          "maxJsonItems",
-          {
-            "t": "num",
-            "v": "0000000000004000"
-          }
-        ],
-        [
-          "maxKeyBytes",
-          {
-            "t": "num",
-            "v": "0000000000000100"
-          }
-        ],
-        [
-          "maxPayloadBytes",
-          {
-            "t": "num",
-            "v": "0000000010000000"
-          }
-        ],
-        [
-          "maxPhysicalBytes",
-          {
-            "t": "num",
-            "v": "0000000020000000"
-          }
-        ],
-        [
-          "busyTimeoutMs",
-          {
-            "t": "num",
-            "v": "0000000000000064"
-          }
-        ],
-        [
-          "activeSliceMs",
-          {
-            "t": "num",
-            "v": "00000000000003e8"
-          }
-        ],
-        [
-          "maxSafeRetries",
-          {
-            "t": "num",
-            "v": "0000000000000001"
-          }
-        ],
-        [
-          "localOperationMs",
-          {
-            "t": "num",
-            "v": "00000000000007d0"
-          }
-        ],
-        [
-          "pageOperationMs",
-          {
-            "t": "num",
-            "v": "0000000000001388"
-          }
-        ],
-        [
-          "maintenanceMs",
-          {
-            "t": "num",
-            "v": "000000000000ea60"
-          }
-        ],
-        [
-          "observationMs",
-          {
-            "t": "num",
-            "v": "0000000000002710"
-          }
-        ],
-        [
-          "maxObservationsPerOperation",
-          {
-            "t": "num",
-            "v": "0000000000000010"
-          }
-        ],
-        [
-          "maxStageSubjects",
-          {
-            "t": "num",
-            "v": "0000000000004e20"
-          }
-        ],
-        [
-          "maxManagedFiles",
-          {
-            "t": "num",
-            "v": "0000000000000020"
-          }
-        ],
-        [
-          "maxRetainedBackups",
-          {
-            "t": "num",
-            "v": "0000000000000002"
-          }
-        ],
-        [
-          "maxReconcileSubjectsPerCall",
-          {
-            "t": "num",
-            "v": "0000000000000064"
+            "t": "obj",
+            "v": [
+              [
+                "maxRecordBytes",
+                {
+                  "t": "num",
+                  "v": "0000000000008000"
+                }
+              ],
+              [
+                "maxCheckpointBytes",
+                {
+                  "t": "num",
+                  "v": "0000000000100000"
+                }
+              ],
+              [
+                "maxLocalMemoryBytes",
+                {
+                  "t": "num",
+                  "v": "0000000000100000"
+                }
+              ],
+              [
+                "maxReturnItems",
+                {
+                  "t": "num",
+                  "v": "0000000000000064"
+                }
+              ],
+              [
+                "maxExaminedItems",
+                {
+                  "t": "num",
+                  "v": "00000000000003e8"
+                }
+              ],
+              [
+                "maxRuns",
+                {
+                  "t": "num",
+                  "v": "00000000000003e8"
+                }
+              ],
+              [
+                "maxMemoryRecords",
+                {
+                  "t": "num",
+                  "v": "0000000000002710"
+                }
+              ],
+              [
+                "maxOccurrencesPerRun",
+                {
+                  "t": "num",
+                  "v": "00000000000003e8"
+                }
+              ],
+              [
+                "maxWaitsPerRun",
+                {
+                  "t": "num",
+                  "v": "00000000000003e8"
+                }
+              ],
+              [
+                "maxOperationsPerRun",
+                {
+                  "t": "num",
+                  "v": "00000000000003e8"
+                }
+              ],
+              [
+                "maxDependencyVertices",
+                {
+                  "t": "num",
+                  "v": "00000000000003e8"
+                }
+              ],
+              [
+                "maxDependencyEdges",
+                {
+                  "t": "num",
+                  "v": "0000000000000fa0"
+                }
+              ],
+              [
+                "maxDepth",
+                {
+                  "t": "num",
+                  "v": "0000000000000040"
+                }
+              ],
+              [
+                "maxJsonItems",
+                {
+                  "t": "num",
+                  "v": "0000000000004000"
+                }
+              ],
+              [
+                "maxKeyBytes",
+                {
+                  "t": "num",
+                  "v": "0000000000000100"
+                }
+              ],
+              [
+                "maxPayloadBytes",
+                {
+                  "t": "num",
+                  "v": "0000000010000000"
+                }
+              ],
+              [
+                "maxPhysicalBytes",
+                {
+                  "t": "num",
+                  "v": "0000000020000000"
+                }
+              ],
+              [
+                "busyTimeoutMs",
+                {
+                  "t": "num",
+                  "v": "0000000000000064"
+                }
+              ],
+              [
+                "activeSliceMs",
+                {
+                  "t": "num",
+                  "v": "00000000000003e8"
+                }
+              ],
+              [
+                "maxSafeRetries",
+                {
+                  "t": "num",
+                  "v": "0000000000000001"
+                }
+              ],
+              [
+                "localOperationMs",
+                {
+                  "t": "num",
+                  "v": "00000000000007d0"
+                }
+              ],
+              [
+                "pageOperationMs",
+                {
+                  "t": "num",
+                  "v": "0000000000001388"
+                }
+              ],
+              [
+                "maintenanceMs",
+                {
+                  "t": "num",
+                  "v": "000000000000ea60"
+                }
+              ],
+              [
+                "observationMs",
+                {
+                  "t": "num",
+                  "v": "0000000000002710"
+                }
+              ],
+              [
+                "maxObservationsPerOperation",
+                {
+                  "t": "num",
+                  "v": "0000000000000010"
+                }
+              ],
+              [
+                "maxStageSubjects",
+                {
+                  "t": "num",
+                  "v": "0000000000004e20"
+                }
+              ],
+              [
+                "maxManagedFiles",
+                {
+                  "t": "num",
+                  "v": "0000000000000020"
+                }
+              ],
+              [
+                "maxRetainedBackups",
+                {
+                  "t": "num",
+                  "v": "0000000000000002"
+                }
+              ],
+              [
+                "maxReconcileSubjectsPerCall",
+                {
+                  "t": "num",
+                  "v": "0000000000000064"
+                }
+              ]
+            ]
           }
         ]
       ]
