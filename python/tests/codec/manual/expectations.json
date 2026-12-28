@@ -2673,23 +2673,16 @@
     }
   },
   "codec-digest/policy-digest-override": {
-    "note": "CORRECTION: v1 expected a policy digest; resolveDurableLimits at level 'store' rejects {maxReturnItems:10} because the store-level cross constraint maxReconcileSubjectsPerCall(100) <= maxReturnItems(10) fails - my v1 derivation missed that the constraint evaluates resolved values, not only overrides. durable-contract.ts:146-186,176 the store-level resolve returns BOUND_EXCEEDED before any digest is computed.",
+    "note": "durable-contract.ts:331-335 resolveDurableLimits(store) accepts maxRecordBytes=32768 + maxReturnItems=100 (>= maxReconcileSubjectsPerCall 100, durable-contract.ts:176), then policyDigest = sha256(dh-store-policy-v1 + NUL + canonicalPolicy(resolved)) (durable-contract.ts:204-206); canonicalPolicy is the 29 integer keys sorted by name, compact separators; digest derived independently with hashlib over the same bytes.",
     "kind": "return",
     "value": {
       "t": "obj",
       "v": [
         [
-          "kind",
+          "digest",
           {
             "t": "str",
-            "v": "rejected"
-          }
-        ],
-        [
-          "code",
-          {
-            "t": "str",
-            "v": "BOUND_EXCEEDED"
+            "v": "146120fa420bc084b6bc76c5d43819414a071db4159c2c7cbcc2e01b70514cf9"
           }
         ]
       ]
@@ -2923,23 +2916,212 @@
     }
   },
   "codec-digest/decode-value-full": {
-    "note": "CORRECTION: v1 expected the resolved 29-field policy; the direct store-level resolve of the same override fails the reconcile/return cross constraint (durable-contract.ts:176) and the scenario projects that reply verbatim. durable-contract.ts:146-186 the resolveDurableLimits rejection is BOUND_EXCEEDED.",
+    "note": "durable-contract.ts:340-348 decodePolicy(canonicalPolicy(resolved), policyDigest(resolved)) accepts (29 keys, canonical re-encode byte-equal, digest match) and returns the frozen resolved limits -> DurableReply accepted, value = the 29-key limits object with maxRecordBytes=32768, maxReturnItems=100, everything else at defaults (durable-contract.ts:105-115).",
     "kind": "return",
     "value": {
       "t": "obj",
       "v": [
         [
-          "kind",
+          "maxRecordBytes",
           {
-            "t": "str",
-            "v": "rejected"
+            "t": "num",
+            "v": "0000000000008000"
           }
         ],
         [
-          "code",
+          "maxCheckpointBytes",
           {
-            "t": "str",
-            "v": "BOUND_EXCEEDED"
+            "t": "num",
+            "v": "0000000000100000"
+          }
+        ],
+        [
+          "maxLocalMemoryBytes",
+          {
+            "t": "num",
+            "v": "0000000000100000"
+          }
+        ],
+        [
+          "maxReturnItems",
+          {
+            "t": "num",
+            "v": "0000000000000064"
+          }
+        ],
+        [
+          "maxExaminedItems",
+          {
+            "t": "num",
+            "v": "00000000000003e8"
+          }
+        ],
+        [
+          "maxRuns",
+          {
+            "t": "num",
+            "v": "00000000000003e8"
+          }
+        ],
+        [
+          "maxMemoryRecords",
+          {
+            "t": "num",
+            "v": "0000000000002710"
+          }
+        ],
+        [
+          "maxOccurrencesPerRun",
+          {
+            "t": "num",
+            "v": "00000000000003e8"
+          }
+        ],
+        [
+          "maxWaitsPerRun",
+          {
+            "t": "num",
+            "v": "00000000000003e8"
+          }
+        ],
+        [
+          "maxOperationsPerRun",
+          {
+            "t": "num",
+            "v": "00000000000003e8"
+          }
+        ],
+        [
+          "maxDependencyVertices",
+          {
+            "t": "num",
+            "v": "00000000000003e8"
+          }
+        ],
+        [
+          "maxDependencyEdges",
+          {
+            "t": "num",
+            "v": "0000000000000fa0"
+          }
+        ],
+        [
+          "maxDepth",
+          {
+            "t": "num",
+            "v": "0000000000000040"
+          }
+        ],
+        [
+          "maxJsonItems",
+          {
+            "t": "num",
+            "v": "0000000000004000"
+          }
+        ],
+        [
+          "maxKeyBytes",
+          {
+            "t": "num",
+            "v": "0000000000000100"
+          }
+        ],
+        [
+          "maxPayloadBytes",
+          {
+            "t": "num",
+            "v": "0000000010000000"
+          }
+        ],
+        [
+          "maxPhysicalBytes",
+          {
+            "t": "num",
+            "v": "0000000020000000"
+          }
+        ],
+        [
+          "busyTimeoutMs",
+          {
+            "t": "num",
+            "v": "0000000000000064"
+          }
+        ],
+        [
+          "activeSliceMs",
+          {
+            "t": "num",
+            "v": "00000000000003e8"
+          }
+        ],
+        [
+          "maxSafeRetries",
+          {
+            "t": "num",
+            "v": "0000000000000001"
+          }
+        ],
+        [
+          "localOperationMs",
+          {
+            "t": "num",
+            "v": "00000000000007d0"
+          }
+        ],
+        [
+          "pageOperationMs",
+          {
+            "t": "num",
+            "v": "0000000000001388"
+          }
+        ],
+        [
+          "maintenanceMs",
+          {
+            "t": "num",
+            "v": "000000000000ea60"
+          }
+        ],
+        [
+          "observationMs",
+          {
+            "t": "num",
+            "v": "0000000000002710"
+          }
+        ],
+        [
+          "maxObservationsPerOperation",
+          {
+            "t": "num",
+            "v": "0000000000000010"
+          }
+        ],
+        [
+          "maxStageSubjects",
+          {
+            "t": "num",
+            "v": "0000000000004e20"
+          }
+        ],
+        [
+          "maxManagedFiles",
+          {
+            "t": "num",
+            "v": "0000000000000020"
+          }
+        ],
+        [
+          "maxRetainedBackups",
+          {
+            "t": "num",
+            "v": "0000000000000002"
+          }
+        ],
+        [
+          "maxReconcileSubjectsPerCall",
+          {
+            "t": "num",
+            "v": "0000000000000064"
           }
         ]
       ]
