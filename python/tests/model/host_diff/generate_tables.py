@@ -293,7 +293,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("cp1_tsv")
     parser.add_argument("--node", default=REF_NODE_VERSION)
     parser.add_argument("--icu", default=REF_ICU_VERSION)
-    parser.add_argument("--out-table", default=str(HERE.parent.parent.parent / "src" / "domain_harness" / "model" / "_uts46_table.py"))
+    parser.add_argument("--out-table", default=str(HERE.parent.parent.parent / "src" / "domain_harness" / "http" / "_uts46_table.py"))
     parser.add_argument("--out-pins", default=str(HERE / "pins_data.py"))
     parser.add_argument("--path-tsv", default=None, help="probe_path.mjs output (two exhaustive path positions)")
     parser.add_argument("--path-random-tsv", default=None, help="probe_pathrandom.mjs output (provenance only)")

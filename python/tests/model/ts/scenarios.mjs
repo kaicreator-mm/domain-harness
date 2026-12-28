@@ -10,6 +10,8 @@
  *   model-plan          WeakMap identity semantics for proposals/planning leases
  *   model-run           end-to-end ModelElement.generate through StandardWorkflowSession and a
  *                       loopback HTTP double (127.0.0.1, OS-assigned port, port never recorded)
+ *   model-endpoint-host WHATWG endpoint host parsing vs new URL (UTS46/ada, IPv4 radix, ACE)
+ *   model-endpoint-path endpoint path normalization vs new URL (dot segments, encoding)
  *
  * Determinism: the runtime draws runId/scopeId/requestId from node:crypto randomUUID; the module
  * installs a deterministic source at import time (before the recorder imports the dist build) and

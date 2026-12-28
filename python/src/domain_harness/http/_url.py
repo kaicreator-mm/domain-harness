@@ -1,17 +1,14 @@
 """Endpoint URL policy mirroring ``standard-http.ts`` ``endpoint`` (WHATWG ``new URL`` semantics)."""
 from dataclasses import dataclass
-import ipaddress
 import re
-from urllib.parse import unquote
 
 from domain_harness.base import to_well_formed
 
 from ._errors import _HttpError
+from ._host import _host_to_ascii, _parse_ipv6, _serialize_path
 
 _SCHEME_RE = re.compile(r"^([A-Za-z][A-Za-z0-9+.-]*):")
-_BAD_PCT_RE = re.compile(r"%(?![0-9A-Fa-f]{2})")
 _TAB_NEWLINE_TABLE = str.maketrans({"\t": None, "\n": None, "\r": None})
-_FORBIDDEN_DOMAIN_CHARS = set(" #%/:<>?@[\\]^|\x7f")
 
 
 @dataclass(frozen=True)
@@ -28,13 +25,6 @@ def _invalid() -> _HttpError:
     return _HttpError("HTTP_INVALID_REQUEST")
 
 
-def _has_forbidden_domain_char(host: str) -> bool:
-    for ch in host:
-        if ord(ch) < 0x20 or ch in _FORBIDDEN_DOMAIN_CHARS:
-            return True
-    return False
-
-
 def _encode_component(text: str, forbidden: str) -> str:
     out: list[str] = []
     for ch in text:
@@ -47,29 +37,39 @@ def _encode_component(text: str, forbidden: str) -> str:
     return "".join(out)
 
 
-def _normalize_path(path_part: str) -> str:
-    p = path_part.replace("\\", "/")
-    if not p.startswith("/"):
-        p = "/" + p
-    segments = p.split("/")[1:]
-    stack: list[str] = []
-    last_index = len(segments) - 1
-    for i, seg in enumerate(segments):
-        low = seg.lower()
-        is_dot = low == "." or low == "%2e"
-        is_dotdot = low in ("..", ".%2e", "%2e.", "%2e%2e")
-        if is_dot or is_dotdot:
-            if is_dotdot and stack:
-                stack.pop()
-            if i == last_index and (not stack or stack[-1] != ""):
-                stack.append("")
-        else:
-            stack.append(seg)
-    return "/" + "/".join(stack)
+def _target_path(before_frag: str) -> str:
+    """Request-target path: ada ``parse_prepared_path`` (shared ``_serialize_path``).
+
+    HYG3b C2: the old range ``_normalize_path`` disagreed with ada exactly on the
+    trivial-path shortcut class (``//.|/a/.`` etc. — ada keeps the whole path verbatim);
+    the undici wire probe sends ada's pathname verbatim, so B07 serializes the path
+    with the same shared implementation as M01's href.
+
+    HYG3b R2-2: ``before_frag`` keeps its raw ``\\`` — ada computes ``path_signature`` on
+    the original path, so any ``\\`` disables the trivial shortcut and the slow branch
+    segments on ``/`` and ``\\`` alike (``a\\.b/.`` -> ``/a/.b/``). Replacing ``\\`` here
+    would let the shortcut fire on a path ada would fully parse.
+    """
+    # The authority split leaves exactly one leading separator; ``_serialize_path`` takes the
+    # path content after that authority-terminating '/' or '\\' and returns the serialized path.
+    if before_frag.startswith("/"):
+        content = before_frag[1:]
+    elif before_frag.startswith("\\"):
+        content = before_frag[1:]
+    else:
+        content = before_frag
+    return _serialize_path(content)
 
 
 def parse_endpoint(raw_url: object, allow_http: bool) -> _Endpoint:
     """Validate URL per ``endpoint`` (TS lines 32-38) and extract request target.
+
+    The host is parsed by the shared WHATWG implementation in ``_host.py`` (HYG3b C2,
+    CTRL-OBS-9 (2); RV-B07-4): IPv6 gets ada's compressed serialization (``[::1]``),
+    IPv4 radix forms normalize (``127.000.000.001`` / ``0x7f.1`` -> ``127.0.0.1``) and
+    non-ASCII hosts go through UTS46 domain-to-ASCII punycode (``ς.de`` ->
+    ``xn--3xa.de``) exactly like Node's ``new URL``. This matches what undici sends as
+    Host header / connect host in TS.
 
     Raises ``_HttpError('HTTP_INVALID_REQUEST')`` on URL parse failure, non-empty username or
     password, non-empty fragment, or disallowed scheme.
@@ -120,9 +120,10 @@ def parse_endpoint(raw_url: object, allow_http: bool) -> _Endpoint:
         if close_idx == -1:
             raise _invalid()
         ipv6_text = hostport[1:close_idx]
-        try:
-            ipaddress.IPv6Address(ipv6_text)
-        except ValueError:
+        # WHATWG IPv6 parser + ada compressed serialization (Node: [0:0:0:0:0:0:0:1] -> [::1]);
+        # zone ids (%) are rejected exactly like new URL.
+        connect_host = _parse_ipv6(ipv6_text)
+        if connect_host is None:
             raise _invalid() from None
         after_bracket = hostport[close_idx + 1:]
         if after_bracket == "":
@@ -131,7 +132,6 @@ def parse_endpoint(raw_url: object, allow_http: bool) -> _Endpoint:
             port_digits = after_bracket[1:]
         else:
             raise _invalid()
-        connect_host = ipv6_text.lower()
         host_display = f"[{connect_host}]"
         is_ipv6 = True
     else:
@@ -141,20 +141,12 @@ def parse_endpoint(raw_url: object, allow_http: bool) -> _Endpoint:
             raw_host, port_digits = hostport, None
         if raw_host == "":
             raise _invalid()
-        if _BAD_PCT_RE.search(raw_host):
-            raise _invalid()
-        try:
-            unquoted_host = unquote(raw_host, encoding="utf-8", errors="strict")
-        except UnicodeDecodeError:
+        # WHATWG host parsing (percent-decode with forbidden-code-point rejection ->
+        # UTS46 domain-to-ASCII -> ends-in-number -> IPv4 normalization); any failure is
+        # exactly what new URL rejects (literal %, forbidden chars, bad ACE, bad radix).
+        connect_host = _host_to_ascii(raw_host, False)
+        if connect_host is None:
             raise _invalid() from None
-        if not unquoted_host or _has_forbidden_domain_char(unquoted_host):
-            raise _invalid()
-        try:
-            connect_host = unquoted_host.encode("idna").decode("ascii").lower()
-        except UnicodeError:
-            raise _invalid() from None
-        if not connect_host or _has_forbidden_domain_char(connect_host):
-            raise _invalid()
         host_display = connect_host
 
     if port_digits is None or port_digits == "":
@@ -178,9 +170,11 @@ def parse_endpoint(raw_url: object, allow_http: bool) -> _Endpoint:
         path_part, query_part = before_frag.split("?", 1)
     else:
         path_part, query_part = before_frag, None
-    path_norm = _normalize_path(path_part)
-    target = _encode_component(path_norm, '"<>`{}')
-    if query_part is not None:
+    target = _target_path(path_part)
+    # TS sends url.pathname + url.search: WHATWG's search getter is '' for an empty query,
+    # so a bare '?' marker is dropped from the request target (undici wire probe: '/p?' ->
+    # server saw '/p').
+    if query_part:
         target += "?" + _encode_component(query_part, '"<>\'')
 
     host_header = host_display if port == default_port else f"{host_display}:{port}"

@@ -1,6 +1,7 @@
 """Endpoint (host + path) differential toolkit (M01 WHATWG alignment, RV-M01-1).
 
-Thin, re-runnable tools that pin ``domain_harness.model._wire`` endpoint parsing to
+Thin, re-runnable tools that pin the WHATWG endpoint parsing (since HYG3b C1 the host
+halo lives in ``domain_harness.http._host``, re-imported by ``domain_harness.model._wire``) to
 Node v22.23.3 ``new URL(...)`` byte-for-byte — hostname (six batteries) and href path
 serialization (two exhaustive positions, fixed set, random pool):
 
@@ -17,7 +18,7 @@ serialization (two exhaustive positions, fixed set, random pool):
 
 The directory keeps its ``host_diff`` name (it grew out of the host battery; the
 probes' provenance hashes and the README commands stay stable) but covers the whole
-endpoint now. Raw probe outputs (several MB each) are NOT committed: keep them under
-``D:\\xDev\\_tmp\\dh-py010-m01\\host-diff\\`` and re-record with the probe scripts
-when needed. See README.md in this directory for the exact commands.
+endpoint now. Raw probe outputs (several MB each) are NOT committed: keep them in an
+out-of-tree scratch directory and re-record with the probe scripts when needed. See
+README.md in this directory for the exact commands.
 """
