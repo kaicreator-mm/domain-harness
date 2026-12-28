@@ -113,15 +113,32 @@ def _read_js_prop(value: Any, name: str) -> Any:
     return UNDEFINED
 
 
+def _js_spread_items(value: Any) -> list:
+    """JS ``[...value]`` 展开（workflow-capabilities.ts:65 的 ``[...r.accepts]``）。
+
+    JS 可迭代性 = 有 ``@@iterator``：Python 镜像为类型有 ``__iter__``，但 ``dict``
+    （JS 普通对象）在 JS 不可迭代，须显式排除。不可迭代 → V8 同文案 ``TypeError``
+    （Node v22.23.3 实测成员表达式 ``[...r.accepts]`` 对 ``5`` / ``true`` / ``null`` /
+    ``undefined`` / ``{}`` / 函数一律 ``r.accepts is not iterable``）；字符串按码点
+    展开（``[...'a\\ud83d\\ude00b']`` → ``['a', '\\ud83d\\ude00', 'b']``）；其余可迭代值
+    （list / tuple / set / frozenset / 生成器）逐项展开。
+    """
+    if not hasattr(type(value), "__iter__"):
+        raise TypeError("r.accepts is not iterable")
+    if isinstance(value, dict):
+        raise TypeError("r.accepts is not iterable")
+    return list(value)
+
+
 def node_snapshot(node: Any) -> Any:
     """``workflow-capabilities.ts:62-67``。
 
     ``requiredKnowledge`` 保持 ``list``（逐项冻结）：W02 的 ``admit_node`` 以
     ``isinstance(required, list)`` 校验节点声明，冻结数组语义由逐项 ``_Frozen`` 表达。
     条目按 JS 语义读属性（``_read_js_prop``）：``null`` / ``undefined`` 条目在读
-    ``key`` 时抛 V8 同文案 ``TypeError``；缺 ``key`` 静默为 undefined（:64-65）；
-    缺 ``accepts`` 抛与 V8 同文案的 ``TypeError``（``[...r.accepts]`` 的
-    not-iterable，:65）。
+    ``key`` 时抛 V8 同文案 ``TypeError``；缺 ``key`` 静默为 undefined（:64-65）。
+    ``accepts`` 经 ``[...r.accepts]`` 展开（:65）：缺失或不可迭代抛 V8 同文案
+    ``TypeError``（``r.accepts is not iterable``）；JS 普通对象（``dict``）不可迭代。
     """
     required = node.get("requiredKnowledge") if isinstance(node, dict) else None
     if not node or not _is_array(required) or len(required) > 4096:
@@ -131,10 +148,8 @@ def node_snapshot(node: Any) -> Any:
         # TS 对象字面量 ``{ key: r.key, accepts: Object.freeze([...r.accepts]) }``：
         # 先读 key 再展开 accepts（条目 null/undefined 报读 'key' 的 TypeError）。
         key = _read_js_prop(r, "key")
-        accepts = _read_js_prop(r, "accepts")
-        if is_undefined(accepts):
-            raise TypeError("r.accepts is not iterable")
-        frozen_required.append(freeze({"key": key, "accepts": freeze(list(accepts))}))
+        accepts = _js_spread_items(_read_js_prop(r, "accepts"))
+        frozen_required.append(freeze({"key": key, "accepts": freeze(accepts)}))
     return freeze({**node, "requiredKnowledge": frozen_required})
 
 

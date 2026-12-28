@@ -820,6 +820,36 @@ def test_node_snapshot_valid_entry_binds() -> None:
     assert cap["id"] == "calc"
 
 
+@pytest.mark.parametrize("accepts", [None, 5, True, {}, (lambda: 0)],
+                         ids=["null", "number", "bool", "plain-object", "function"])
+def test_node_snapshot_accepts_non_iterable_forms(accepts: Any) -> None:
+    """HYG4 A3（RV-W03-10）：``[...r.accepts]``（workflow-capabilities.ts:65）对
+    ``null`` / ``undefined`` / 原始值 / JS 普通对象 / 函数一律抛 V8 同文案
+    ``TypeError``（Node v22.23.3 逐形态实测；成员表达式报 ``r.accepts is not
+    iterable``）。JS 普通对象（Python ``dict``）不可迭代——旧实现 ``list({})``
+    静默绑定为空集（缺陷）。"""
+    with pytest.raises(TypeError) as err:
+        _bind_calc_node([{"key": "k", "accepts": accepts}])
+    assert str(err.value) == "r.accepts is not iterable"
+
+
+@pytest.mark.parametrize("accepts,expected", [
+    ("ab", ("a", "b")), ("a\U0001f600b", ("a", "\U0001f600", "b")),
+    ([], ()), ([1], (1,)), ((1, 2), (1, 2)), ({7}, (7,)), (frozenset({9}), (9,)),
+], ids=["string", "astral-string", "empty-array", "array", "tuple", "set", "frozenset"])
+def test_node_snapshot_accepts_iterable_forms_expand_like_js(accepts: Any, expected: Any) -> None:
+    """HYG4 A3 对照组：可迭代值按 JS 展开语义逐项展开——字符串按码点（``[...'ab']``
+    → ``['a','b']``、星形面字符单元素，Node 实测 direct-spread），list / tuple /
+    set / frozenset 逐项。"""
+    from domain_harness.region._capabilities import node_snapshot
+
+    _bind_calc_node([{"key": "k", "accepts": accepts}])
+    snap = node_snapshot({"id": "calc", "requiredKnowledge": [{"key": "k", "accepts": accepts}]})
+    item = snap["requiredKnowledge"][0]
+    assert item["key"] == "k"
+    assert tuple(item["accepts"]) == expected
+
+
 # ---------------------------------------------------------------- Validation (e)：被拒 edit 原子性
 
 def test_rejected_edit_leaves_node_table_unchanged(monkeypatch: Any) -> None:
