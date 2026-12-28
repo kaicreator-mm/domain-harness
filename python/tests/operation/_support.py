@@ -324,6 +324,20 @@ def run_python_candidate(scenario: str, ctx: Context, decoded_args: list[Any]) -
 
         return _run()
 
+    if key == "route-falsy-runner":
+        # durable-operation.ts:55 的 ``runner ?`` 是 JS 真值判断：登记假值 runner（声明式
+        # ``runner_spec["falsy"]``，如 ``false``）与未登记一样解析为 operationUnknown()，
+        # 而不是调用它。
+        _, spec, runner_spec, slot, input = _pad(decoded_args, 5)
+        adapter = build_adapter(spec)
+
+        async def _run() -> dict[str, Any]:
+            root = _Root("falsy-runner-root")
+            op.attach_durable_operations(root, runner_spec["falsy"])
+            return {"result": await op.execute_durable_operation(root, slot, input, adapter)}
+
+        return _run()
+
     if key == "recovery":
         _, spec, root_id, occurrence_id, slot, input = _pad(decoded_args, 6)
         adapter = build_adapter(spec)

@@ -220,6 +220,16 @@ async function run(api, args, ctx) {
       api.attachDurableOperations(root, async () => { throw new Error(runnerSpec.throwMessage); });
       return api.executeDurableOperation(root, slot, input, adapter);
     }
+    case 'route-falsy-runner': {
+      // `runner ?` at durable-operation.ts:55 is JS truthiness: a FALSY registered runner
+      // (declarative `runnerSpec.falsy`, e.g. `false`) resolves to operationUnknown() exactly
+      // like an unattached root, instead of calling it.
+      const [spec, runnerSpec, slot, input] = args.slice(1);
+      const adapter = buildAdapter(spec);
+      const root = { role: 'falsy-runner-root' };
+      api.attachDurableOperations(root, runnerSpec.falsy);
+      return { result: await api.executeDurableOperation(root, slot, input, adapter) };
+    }
     case 'recovery': {
       const [spec, rootId, occurrenceId, slot, input] = args.slice(1);
       const adapter = buildAdapter(spec);
@@ -446,5 +456,11 @@ export const scenarios = [
   { name: 'operation-classify', cases: [
     classifyCase('adapter-kind-unknown',
       SPEC({ classify: { mode: 'unknown-kind', receipt: 'receipt-1' } }), ORIGINAL(), CLASSIFY_OUTCOME),
+  ] },
+  // Protocol A″/B″ append (second review round: `runner ?` truthiness coverage): same
+  // trailing-block pattern — one more line at the file end, everything before byte-identical.
+  { name: 'operation-route', cases: [
+    routeCase('falsy-runner-unknown', 'route-falsy-runner',
+      [SPEC(), { falsy: false }, 'slot-1', AMOUNT_INPUT]),
   ] },
 ];

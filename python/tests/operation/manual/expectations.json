@@ -3636,5 +3636,43 @@
         ]
       ]
     }
+  },
+  "operation-route/falsy-runner-unknown": {
+    "note": "durable-operation.ts:54-56 durable-operation.ts:55 `runner ?` 是 JS 真值判断：登记假值 runner （false）与未登记一样走 operationUnknown（durable-operation.ts:13）——result 为 {status:'UNKNOWN', reason:{code:'WORKFLOW_OPERATION_UNKNOWN', message:'Original operation not authoritatively settled'}}；缺真值判断会把假值 runner 当函数调用（TypeError）而不是 UNKNOWN",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "status",
+          {
+            "t": "str",
+            "v": "UNKNOWN"
+          }
+        ],
+        [
+          "reason",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "WORKFLOW_OPERATION_UNKNOWN"
+                }
+              ],
+              [
+                "message",
+                {
+                  "t": "str",
+                  "v": "Original operation not authoritatively settled"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
   }
 }
