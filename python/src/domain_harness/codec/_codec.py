@@ -69,14 +69,15 @@ def canonical_durable_json(value: Any, bounds: Any, max_bytes: Any) -> dict[str,
     （UTF-16 码元序）升序输出，数组按下标；输出无空白。``max_bytes`` 的上界是
     ``buffer.constants.MAX_LENGTH``（本 Node 构建为 2^53-1，冻结合同常量）。
     """
+    # TS ``durable-codec.ts:19`` 先判 ``maxBytes > MAX_LENGTH``，再读 ``bounds.maxDepth``。
+    if not safe_integer(max_bytes) or max_bytes > MAX_LENGTH:
+        return _bound_exceeded()
     if bounds is None or is_undefined(bounds) or not isinstance(bounds, dict):
         # TS ``bounds.maxDepth`` 对非对象实参直接抛 TypeError（本函数没有 try/catch）。
         raise TypeError("Cannot read properties of bounds (reading 'maxDepth')")
     max_depth = bounds.get("maxDepth", UNDEFINED)
     max_json_items = bounds.get("maxJsonItems", UNDEFINED)
     max_key_bytes = bounds.get("maxKeyBytes", UNDEFINED)
-    if not safe_integer(max_bytes) or max_bytes > MAX_LENGTH:
-        return _bound_exceeded()
     for bound in (max_depth, max_json_items, max_key_bytes):
         if not safe_integer(bound) or bound <= 0:
             return _bound_exceeded()

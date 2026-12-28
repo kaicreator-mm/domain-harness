@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import re
 from typing import Any
 
 from domain_harness.base import Undefined, is_safe_integer, utf8_byte_length
@@ -28,8 +29,9 @@ JS_TRIM_CHARS = (
 #: TS ``buffer.constants.MAX_LENGTH``（本 Node 构建为 2^53-1）；冻结合同常量（README 说明）。
 MAX_LENGTH = 2**53 - 1
 
-#: TS ``buffer.constants.MAX_STRING_LENGTH``（V8 字符串长度上限，64 位构建为 2^30-9）。
-MAX_STRING_LENGTH = 2**30 - 9
+#: TS ``buffer.constants.MAX_STRING_LENGTH``（Node v22.23.3 实测 ``require('buffer').constants``
+#: → 536870888，即 2^29 − 24；``MAX_LENGTH`` 为 2^53 − 1）。冻结合同常量。
+MAX_STRING_LENGTH = 2**29 - 24
 
 
 def js_trim(value: str) -> str:
@@ -138,12 +140,100 @@ def same_value(left: Any, right: Any) -> bool:
     return False
 
 
-def to_number(value: Any) -> Any:
-    """JS ``ToNumber`` 的本模块值域子集（``Math.min`` 用）；不可转换为 ``NaN``。
+_DECIMAL_LITERAL = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
+_HEX_LITERAL = re.compile(r"0[xX][0-9a-fA-F]+")
+_OCTAL_LITERAL = re.compile(r"0[oO][0-7]+")
+_BINARY_LITERAL = re.compile(r"0[bB][01]+")
+_INFINITY_LITERAL = re.compile(r"[+-]?Infinity")
 
-    ``undefined``/缺失 → NaN；``null`` → 0；布尔 → 0/1；数字原样；纯数字字符串 → 数值；
-    其余（含 bigint——``Math.min(1n,2)`` 在 JS 抛 TypeError，此处按不可转 NaN 保守处理）
-    → NaN。
+
+def _number_of(text: str) -> Any:
+    """ECMAScript ``StringNumericLiteral`` 文法（TS ``+text`` / ``ToNumber(string)``）。
+
+    首尾 ``JS_TRIM_CHARS`` 全集裁剪；空串 → 0；``Infinity``（带符号）→ ±inf；
+    ``0x`` / ``0o`` / ``0b`` 整数字面量（无符号）；十进制字面量（符号 / 小数 / 指数）；
+    其余（``1_0``、``inf``、``nan``、``1e``、``-0x10`` 等）→ NaN。指数溢出按 IEEE754
+    得 ±Infinity（与 ``ToNumber("1e999") === Infinity`` 一致）。
+    """
+    trimmed = js_trim(text)
+    if trimmed == "":
+        return 0
+    if _INFINITY_LITERAL.fullmatch(trimmed):
+        return math.inf if not trimmed.startswith("-") else -math.inf
+    if _HEX_LITERAL.fullmatch(trimmed):
+        return int(trimmed, 16)
+    if _OCTAL_LITERAL.fullmatch(trimmed):
+        return int(trimmed, 8)
+    if _BINARY_LITERAL.fullmatch(trimmed):
+        return int(trimmed, 2)
+    if _DECIMAL_LITERAL.fullmatch(trimmed):
+        num = float(trimmed)
+        if math.isinf(num) or math.isnan(num):
+            return num
+        if num.is_integer() and num != 0:
+            return int(num)
+        return num  # 保留 -0.0 与小数
+    return math.nan
+
+
+def _array_to_string(value: Any) -> str:
+    """``Array.prototype.toString``：元素 ``null``/``undefined`` → 空串、嵌套数组递归、
+    其余 ``ToString(element)``，逗号连接。"""
+    parts = []
+    for item in value:
+        if is_undefined(item) or isinstance(item, Undefined):
+            parts.append("")
+        elif item is None:
+            parts.append("")
+        elif is_type_instance(item, bool):
+            parts.append("true" if item else "false")
+        elif is_js_number(item):
+            parts.append(js_number_text(item))
+        elif is_type_instance(item, str):
+            parts.append(item)
+        elif is_js_bigint(item):
+            parts.append(str(int(item)))
+        elif is_plain_array(item):
+            parts.append(_array_to_string(item))
+        else:
+            parts.append(_to_primitive_string(item))
+    return ",".join(parts)
+
+
+def _to_primitive_string(value: Any) -> str:
+    """``ToPrimitive`` hint string 的对象回退：``toString()`` 否则 ``__str__``。"""
+    to_str = getattr(value, "toString", None)
+    if callable(to_str):
+        return str(to_str())
+    return str(value)
+
+
+def _to_number_object(value: Any) -> Any:
+    """``ToPrimitive`` hint number（``OrdinaryToPrimitive``）：``valueOf()`` 返回原始值则用之
+    （递归按原始值转换），否则 ``toString()`` / ``__str__`` → 字符串文法；都不行 → NaN。"""
+    value_of = getattr(value, "valueOf", None)
+    if callable(value_of):
+        try:
+            primitive = value_of()
+        except Exception:
+            primitive = UNDEFINED
+        if (
+            primitive is None or is_undefined(primitive) or isinstance(primitive, Undefined)
+            or is_type_instance(primitive, (str, bool, int, float))
+        ):
+            return to_number(primitive)
+    try:
+        return _number_of(_to_primitive_string(value))
+    except Exception:
+        return math.nan
+
+
+def to_number(value: Any) -> Any:
+    """ECMAScript ``ToNumber``（``Math.min`` / ``intersect_durable_limits`` 用）。
+
+    ``undefined``/缺失 → NaN；``null`` → 0；布尔 → 0/1；数字原样；``JsBigInt`` → 抛
+    ``TypeError``（V8 文案，``Math.min`` 混 BigInt 的同步 TypeError）；数组 →
+    ``Array.prototype.toString`` → 字符串文法；其它对象 → ``ToPrimitive`` hint number。
     """
     if is_undefined(value) or isinstance(value, Undefined):
         return math.nan
@@ -153,24 +243,37 @@ def to_number(value: Any) -> Any:
         return 1 if value else 0
     if is_js_number(value):
         return value
+    if is_js_bigint(value):
+        raise TypeError("Cannot mix BigInt and other types, use explicit conversions")
     if isinstance(value, str):
-        text = value.strip(" \t\n\v\f\r ﻿")
-        if text == "":
-            return 0
-        try:
-            num = float(text)
-        except ValueError:
-            return math.nan
-        return num
-    return math.nan
+        return _number_of(value)
+    if is_plain_array(value):
+        return _number_of(_array_to_string(value))
+    return _to_number_object(value)
+
+
+def _as_float(value: Any) -> float:
+    try:
+        return float(value)
+    except OverflowError:
+        return math.inf if value > 0 else -math.inf
 
 
 def js_min(left: Any, right: Any) -> Any:
-    """JS ``Math.min(a, b)``：任一侧不可转数字即 NaN，否则取较小原值。"""
-    fa, fb = to_number(left), to_number(right)
-    if (isinstance(fa, float) and math.isnan(fa)) or (isinstance(fb, float) and math.isnan(fb)):
+    """JS ``Math.min(a, b)``：恒返回**数字**（任一侧转出 NaN 即 NaN；BigInt 抛 TypeError；
+    ``+0``/``-0`` 平局取 ``-0``，与规范一致）。"""
+    a = to_number(left)
+    b = to_number(right)
+    if (isinstance(a, float) and math.isnan(a)) or (isinstance(b, float) and math.isnan(b)):
         return math.nan
-    return left if fa <= fb else right
+    fa, fb = _as_float(a), _as_float(b)
+    if fa < fb:
+        return a
+    if fb < fa:
+        return b
+    if fa == 0.0 and fb == 0.0 and (math.copysign(1.0, fa) < 0 or math.copysign(1.0, fb) < 0):
+        return -0.0
+    return a
 
 
 def stringify(value: Any) -> str:

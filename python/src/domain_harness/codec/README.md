@@ -59,7 +59,8 @@ SQLite 接线属 D03 机制，其 Python 等价物已由 B05 放在 `domain_harn
   `max_bytes` 预算按 UTF-8 字节记账（`append` 逐段记账，先查剩余额再入账）。
 - **maxBytes 上界**：TS 读 `buffer.constants.MAX_LENGTH`（本 Node v22.23.3 构建为
   2^53-1）；Python 把 `MAX_LENGTH = 2**53 - 1` 作为冻结合同常量（`_js.py`），超过即
-  BOUND_EXCEEDED。`buffer.constants.MAX_STRING_LENGTH`（64 位构建为 2^30-9）同样钉为
+  BOUND_EXCEEDED。`buffer.constants.MAX_STRING_LENGTH`（Node v22.23.3 实测
+  `require('buffer').constants` → **536870888 = 2^29 − 24**）钉为 `MAX_STRING_LENGTH`；
   `MAX_STRING_LENGTH`。
 - **摘要**：`sha256(...).update(text)` 对 **UTF-8 字节** 求摘要、小写十六进制；孤立代理项按
   U+FFFD 替换（Node `Buffer` 语义，`base.utf8_bytes`）。前缀串与 `\0` 分隔：
@@ -138,10 +139,22 @@ TS 的 `!== undefined`、`=== undefined` 与可选字段「键缺失」在 Pytho
    （`_js._Frozen`）表达，`Object.isFrozen` 投影为真。冻结是浅冻结，与 TS 一致。
 7. **TS 场景用例 `codec-canonical/reject-date`**：TS 传 `new Date(0)`；Python 镜像传 TV 还原
    的 `datetime`——两者都在「非普通对象」处 CODEC_INVALID。
-8. **类型化边界的拒绝**：TS 因 JS 隐式转换宽松接受的输入（如 `Math.min('1000', 5)` 的
-   字符串 ToNumber、`v > base[key]` 对 undefined 恒假），Python 按显式类型处理：
-   `intersect_durable_limits` 的 `_js.to_number` 只对 bool/int/float/纯数字字符串做 ToNumber，
-   其余（含缺失键）→ NaN → BOUND_EXCEEDED；比较结果与 TS 在全部参照用例上逐位一致。
+
+### `Math.min` / `ToNumber`（`intersect_durable_limits`，按 ECMAScript 文法移植）
+
+`intersect_durable_limits` 逐键取较小值走 JS `Math.min` 语义，`_js.js_min` 恒返回**数字**
+（第一轮曾返回原值导致字符串 `"50"` 被放回 result 而被误拒——已修）；任一侧转出 NaN 即
+NaN，`+0`/`-0` 平局取 `-0`。`_js.to_number` 按 ECMAScript `ToNumber`：`undefined`/缺失 →
+NaN、`null` → 0、布尔 → 0/1、数字原样、`JsBigInt` → 抛 `TypeError("Cannot mix BigInt and
+other types, use explicit conversions")`（`Math.min` 混 BigInt 的同步 TypeError，穿出
+`intersect_durable_limits`，与 TS 一致）、字符串按 `StringNumericLiteral` 文法（首尾
+`JS_TRIM_CHARS` 全集裁剪、十进制含符号/指数、`0x`/`0o`/`0b` 无符号整数字面量、
+`Infinity` 带符号、空串 → 0；`1_0`/`inf`/`nan`/`1e` → NaN）、数组 →
+`Array.prototype.toString`（null/undefined → 空串、嵌套递归）→ 字符串文法、其它对象 →
+`ToPrimitive` hint number（`valueOf()` 原始值优先，否则 `toString()`/`__str__`，都不行 →
+NaN）。用 Controller 的 22 形态矩阵（`defaultDurableStoreLimits()` 副本换 `maxDepth`，
+Node v22.23.3 实测）逐项钉住：`test_semantics.py::test_intersect_to_number_matrix_matches_node_probe`
+——第一轮 13 个分歧（13 个误拒 + `"inf"` 1 个误收）全部收敛。
 
 ## 参照与手工期望交叉核对
 
@@ -170,10 +183,10 @@ TS 的 `!== undefined`、`=== undefined` 与可选字段「键缺失」在 Pytho
 
 ## 验证入口与实测数字
 
-- 任务入口：`python -m pytest -q python/tests/codec/` → **425 passed，0 警告**
+- 任务入口：`python -m pytest -q python/tests/codec/` → **426 passed，0 警告**
   （test_reference 324 = 321 条参数化逐条 + 双录抽查/族计数/清单覆盖 3；
   test_reference_integrity 10；test_surface 56 = 49 项声明参数化 + 7；
-  test_semantics 30；test_typing 5）。
+  test_semantics 31；test_typing 5）。
 - oracle 入口：`python -m pytest -q python/validation/oracle/` → **238 passed**。
 - 整树：`python -m pytest -q python` → 全绿 0 警告（数字见提交记录里的合并后实测）。
 - Python 3.12 门禁：同套件在 3.12 真实环境重跑（写集无 3.13 专有标准库 API；

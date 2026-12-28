@@ -21,6 +21,7 @@ from domain_harness.codec import (
     default_durable_store_limits,
     definition_pin_digest,
     durable_digest,
+    intersect_durable_limits,
     resolve_durable_limits,
     snapshot_definition_pin,
     validate_artifact_reference,
@@ -417,3 +418,194 @@ def test_fake_slot_with_matching_shape_is_rejected() -> None:
     declaration = {"key": "k", "slot": fake_slot, "codec": codec}
     with pytest.raises(Exception, match=r"^DH_DURABLE_INVALID_DEFINITION$"):
         DurableRebindManifest.declare(lambda r: r.slot(declaration))
+
+
+# ---------------------------------------------------------------- 冻结合同常量与 ToNumber/Math.min（r2）
+
+def test_max_string_length_constant_matches_node_runtime() -> None:
+    """``buffer.constants.MAX_STRING_LENGTH`` 在 Node v22.23.3 实测为 536870888（2^29 − 24）；
+    ``MAX_LENGTH`` 为 9007199254740991（2^53 − 1）。冻结合同常量按基线运行时取值。"""
+    from domain_harness.codec._js import MAX_LENGTH, MAX_STRING_LENGTH
+
+    assert MAX_STRING_LENGTH == 536870888 == 2**29 - 24
+    assert MAX_LENGTH == 9007199254740991 == 2**53 - 1
+
+
+def _js_bigint(value: int) -> Any:
+    return type("JsBigInt", (int,), {})(value)
+
+
+def test_to_number_string_grammar() -> None:
+    """ECMAScript ``StringNumericLiteral``：十进制（含符号/前导零/指数/纯小数）、
+    ``0x``/``0o``/``0b``（无符号）、``Infinity``、空串 → 0、全 JS 空白集裁剪；
+    ``1_0`` / ``inf`` / ``nan`` / ``1e`` / ``-0x10`` → NaN。"""
+    from domain_harness.codec._js import to_number
+
+    assert to_number("50") == 50
+    assert to_number("+50") == 50
+    assert to_number("-5") == -5
+    assert to_number("050") == 50
+    assert to_number("5e1") == 50
+    assert to_number("50.0") == 50
+    assert to_number(".5") == 0.5
+    assert to_number(" 50 ") == 50
+    assert to_number(" 50") == 50  # U+00A0 前缀（JS 空白集，str.strip() 也会裁）
+    assert to_number("﻿50") == 50  # U+FEFF 前缀（JS 空白集；str.strip() 不裁——差异面）
+    assert to_number("0x10") == 16
+    assert to_number("0o62") == 50
+    assert to_number("0b110010") == 50
+    assert to_number("Infinity") == math.inf
+    assert to_number("+Infinity") == math.inf
+    assert to_number("-Infinity") == -math.inf
+    assert to_number("") == 0
+    assert to_number("1e999") == math.inf
+    for bad in ("1_0", "inf", "nan", "1e", "-0x10", "50x", "0x", "五十"):
+        assert to_number(bad) != to_number(bad) or to_number(bad) == math.nan, bad  # NaN
+
+
+def test_to_number_null_undefined_bool_bigint() -> None:
+    """``null`` → 0；``undefined`` → NaN；布尔 → 0/1；bigint → 抛 V8 文案的 TypeError。"""
+    from domain_harness.codec._js import to_number
+
+    assert to_number(None) == 0
+    assert to_number(UNDEFINED) != to_number(UNDEFINED)  # NaN
+    assert to_number(True) == 1
+    assert to_number(False) == 0
+    assert to_number(50) == 50 and to_number(50.0) == 50.0
+    with pytest.raises(TypeError, match=r"^Cannot mix BigInt and other types, use explicit conversions$"):
+        to_number(_js_bigint(50))
+
+
+def test_to_number_array_and_objects() -> None:
+    """数组 → ``Array.prototype.toString``（null/undefined → 空串、嵌套递归、逗号连接）→
+    字符串文法；其它对象 → ``ToPrimitive`` hint number：``valueOf()`` 原始值优先，
+    否则 ``toString()`` / ``__str__``。"""
+    from domain_harness.codec._js import to_number
+
+    assert to_number([50]) == 50
+    assert to_number([]) == 0
+    assert to_number([None, "2"]) != to_number([None, "2"])  # ",2" → NaN
+    assert to_number([" 50"]) == 50  # 单元素 " 50" → 字符串文法裁剪 → 50
+    assert to_number([[50]]) == 50
+    assert to_number([True]) != to_number([True])  # "true" 不是数值字面量 → NaN（与 TS 一致）
+
+    class ValueOnly:
+        def valueOf(self) -> int:
+            return 50
+
+    assert to_number(ValueOnly()) == 50
+
+    class StringOnly:
+        def __str__(self) -> str:
+            return " 50 "
+
+    assert to_number(StringOnly()) == 50
+
+    class ValueReturnsObject:
+        def valueOf(self) -> Any:
+            return self
+
+        def __str__(self) -> str:
+            return "25"
+
+    assert to_number(ValueReturnsObject()) == 25
+
+    class Neither:
+        pass
+
+    assert to_number(Neither()) != to_number(Neither())  # str(Neither()) → NaN
+
+
+def test_js_min_returns_converted_numbers() -> None:
+    """``Math.min`` 恒返回数字：``"50"`` 参与 min 得数字 50（不再把原字符串放回 result）。"""
+    from domain_harness.codec._js import js_min
+
+    result = js_min("50", 64)
+    assert isinstance(result, (int, float)) and not isinstance(result, bool)
+    assert result == 50
+    assert js_min(3, "0x10") == 3
+    assert js_min(True, 64) == 1
+    assert js_min([50], 64) == 50
+    assert js_min(UNDEFINED, 64) != js_min(UNDEFINED, 64)  # NaN
+    assert js_min(None, 64) == 0
+    with pytest.raises(TypeError, match="Cannot mix BigInt"):
+        js_min(_js_bigint(50), 64)
+    neg_zero = js_min(-0.0, 0)
+    assert neg_zero == 0 and math.copysign(1.0, neg_zero) < 0  # Math.min(-0, +0) = -0
+
+
+#: Controller 22 形态矩阵（Node v22.23.3 实测 `intersectDurableLimits`，见
+#: `D:\xDev\_tmp\dh-py010-controller\probes\d01\intersect_node.mjs`；TS 基线 7775242a）。
+#: 形态：`defaultDurableStoreLimits()` 副本把 `maxDepth` 换成该值后调 intersect。
+_TS_INTERSECT_MATRIX = [
+    ("str50", "50", "accepted 50"),
+    ("und", "1_0", "rejected BOUND_EXCEEDED"),
+    ("inf", "inf", "rejected BOUND_EXCEEDED"),
+    ("hex", "0x10", "accepted 16"),
+    ("nbsp", " 50", "accepted 50"),
+    ("spaced", " 50 ", "accepted 50"),
+    ("nul", None, "rejected BOUND_EXCEEDED"),
+    ("undef", UNDEFINED, "rejected BOUND_EXCEEDED"),
+    ("bool", True, "accepted 1"),
+    ("arr", [50.0], "accepted 50"),
+    ("big", None, "throw TypeError"),
+    ("nan", "nan", "rejected BOUND_EXCEEDED"),
+    ("empty", "", "rejected BOUND_EXCEEDED"),
+    ("Infinity", "Infinity", "accepted 64"),
+    ("neg", "-5", "rejected BOUND_EXCEEDED"),
+    ("exp", "5e1", "accepted 50"),
+    ("dot", "50.0", "accepted 50"),
+    ("octal", "0o62", "accepted 50"),
+    ("bin", "0b110010", "accepted 50"),
+    ("plus", "+50", "accepted 50"),
+    ("zero", "050", "accepted 50"),
+]
+
+
+def test_intersect_to_number_matrix_matches_node_probe() -> None:
+    """22 形态逐项与 Node 实测一致（第一轮 13 个分歧全部收敛；`big` 形态在 Python 侧补
+    ``valueOf`` 对象形态单列——两端的 throw 位置在第一个 ``js_min`` 相同）。"""
+    limits = default_durable_store_limits()
+
+    class ValueOnly:
+        def valueOf(self) -> int:
+            return 50
+
+    variants = list(_TS_INTERSECT_MATRIX) + [("obj", ValueOnly(), "accepted 50")]
+    assert len(variants) == 22
+    for name, value, expected in variants:
+        original = dict(limits)
+        if name == "big":
+            original["maxDepth"] = _js_bigint(50)
+            with pytest.raises(TypeError, match="Cannot mix BigInt"):
+                intersect_durable_limits(original, limits)
+            continue
+        original["maxDepth"] = value
+        outcome = intersect_durable_limits(original, limits)
+        if expected.startswith("accepted"):
+            assert outcome["kind"] == "accepted", f"{name}: {outcome}"
+            assert outcome["value"]["maxDepth"] == int(expected.split()[1]), name
+        else:
+            assert outcome == {"kind": "rejected", "code": "BOUND_EXCEEDED"}, \
+                f"{name}: {outcome} != {expected}"
+
+
+def test_intersect_bigint_throws_v8_typeerror() -> None:
+    """``Math.min`` 混 BigInt：同步 TypeError（V8 文案）穿出 ``intersect_durable_limits``
+    （该函数没有 try/catch，与 TS 一致）。"""
+    limits = default_durable_store_limits()
+    original = dict(limits)
+    original["maxDepth"] = _js_bigint(50)
+    with pytest.raises(TypeError) as excinfo:
+        intersect_durable_limits(original, limits)
+    assert str(excinfo.value) == \
+        "Cannot mix BigInt and other types, use explicit conversions"
+
+
+def test_canonical_checks_max_bytes_before_bounds() -> None:
+    """TS ``durable-codec.ts:19`` 先判 ``maxBytes > MAX_LENGTH`` 再读 ``bounds.maxDepth``：
+    ``bounds=None`` 且 maxBytes 超界 → BOUND_EXCEEDED（不是 TypeError）；maxBytes 合法而
+    bounds 非对象 → TypeError（与 V8 一致）。"""
+    assert canonical_durable_json(1, None, 2.0**53)["code"] == "BOUND_EXCEEDED"
+    with pytest.raises(TypeError):
+        canonical_durable_json(1, None, 1000)
