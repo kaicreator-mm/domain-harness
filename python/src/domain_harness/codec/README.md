@@ -183,10 +183,10 @@ Node v22.23.3 实测）逐项钉住：`test_semantics.py::test_intersect_to_numb
 
 ## 验证入口与实测数字
 
-- 任务入口：`python -m pytest -q python/tests/codec/` → **426 passed，0 警告**
+- 任务入口：`python -m pytest -q python/tests/codec/` → **434 passed，0 警告**
   （test_reference 324 = 321 条参数化逐条 + 双录抽查/族计数/清单覆盖 3；
   test_reference_integrity 10；test_surface 56 = 49 项声明参数化 + 7；
-  test_semantics 31；test_typing 5）。
+  test_semantics 39；test_typing 5）。
 - oracle 入口：`python -m pytest -q python/validation/oracle/` → **238 passed**。
 - 整树：`python -m pytest -q python` → 全绿 0 警告（数字见提交记录里的合并后实测）。
 - Python 3.12 门禁：同套件在 3.12 真实环境重跑（写集无 3.13 专有标准库 API；
