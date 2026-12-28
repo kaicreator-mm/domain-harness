@@ -299,18 +299,19 @@ def attach_durable_operations(root: Any, runner: Callable[..., Any]) -> Callable
     """``durable-operation.ts:47-49`` ``attachDurableOperations``：同一根重复登记抛
     ``Error('DH_OPERATION_SCOPE')``；返回的取消挂钩删除登记（幂等）。根对象必须可弱引用
     （TS ``WeakMap`` 键必须是对象——普通对象即可，``NativeWorkflowContext`` 只是类型约束；
-    不可弱引用的键按 TS ``WeakMap.set`` 的 ``TypeError`` 文案抛出）。
+    不可弱引用的键按 TS ``WeakMap.set`` 的 ``TypeError`` 抛出，文案取 Node v22.23.3 实测
+    （``Invalid value used as weak map key``））。
     """
     try:
         present = root in _RUNNERS
     except TypeError:
-        raise TypeError("Invalid value used in weak map") from None
+        raise TypeError("Invalid value used as weak map key") from None
     if present:
         raise _ScopeError("DH_OPERATION_SCOPE")
     try:
         _RUNNERS[root] = runner
     except TypeError:
-        raise TypeError("Invalid value used in weak map") from None
+        raise TypeError("Invalid value used as weak map key") from None
 
     def detach() -> None:
         """``durable-operation.ts:49`` 取消挂钩：``liveRunners.delete(root)``（幂等）。"""

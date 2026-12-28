@@ -442,15 +442,15 @@ def test_attach_routes_are_independent_per_root() -> None:
 
 
 def test_non_object_roots_match_weakmap_semantics() -> None:
-    """TS ``WeakMap``：``set`` 非对象键抛 TypeError（V8 文案）；``get`` 非对象键得 undefined
-    → UNKNOWN。"""
+    """TS ``WeakMap``：``set`` 非对象键抛 TypeError（Node v22.23.3 实测文案
+    ``Invalid value used as weak map key``）；``get`` 非对象键得 undefined → UNKNOWN。"""
     import domain_harness.operation as op
 
     async def runner(_slot: Any, _input: Any, _adapter: Any) -> dict[str, Any]:
         return {"status": "COMPLETE", "value": 1}
 
     for bad_root in (7, "root", ("t",), True):
-        with pytest.raises(TypeError, match="Invalid value used in weak map"):
+        with pytest.raises(TypeError, match="Invalid value used as weak map key"):
             op.attach_durable_operations(bad_root, runner)
         assert asyncio.run(op.execute_durable_operation(bad_root, "s", INPUT, None)) == \
             op.operation_unknown()
