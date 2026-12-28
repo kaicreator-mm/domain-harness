@@ -650,3 +650,184 @@ def test_canonical_checks_max_bytes_before_bounds() -> None:
     assert canonical_durable_json(1, None, 2.0**53)["code"] == "BOUND_EXCEEDED"
     with pytest.raises(TypeError):
         canonical_durable_json(1, None, 1000)
+
+
+# ---------------------------------------------------------------- F1（RV-D01-1）Object.is 原始值按值
+
+def _js_bigint_cls() -> type:
+    return type("JsBigInt", (int,), {})
+
+
+def test_same_value_primitive_semantics() -> None:
+    """JS ``Object.is``：原始值按值——运行时拼出的等值新串判等（长度 7/100/4096、CJK、
+    astral）、相等 ``JsBigInt`` 判等（正/负）、BigInt vs number 恒 false；``Undefined``
+    单例两次构造同对象（``base/_sentinel.__new__`` 复用），``same_value`` 走 ``is`` 为真。"""
+    from domain_harness.base import Undefined
+    from domain_harness.codec._js import same_value
+
+    build = lambda n, seed: "".join([seed] * n)  # noqa: E731  运行时拼接，不用字面量
+    for n in (1, 7, 100, 4096):
+        assert same_value(build(n, "q"), build(n, "q")) is True, n
+    assert same_value(build(7, "q"), build(7, "Q")) is False
+    assert same_value(build(3, "漢"), build(3, "漢")) is True
+    assert same_value(build(2, "\U0001F600"), build(2, "\U0001F600")) is True
+    big = 123456789012345678901234567890
+    js_bigint = _js_bigint_cls()
+    assert same_value(js_bigint(big), js_bigint(big)) is True
+    assert same_value(js_bigint(-5), js_bigint(-5)) is True
+    assert same_value(js_bigint(5), 5) is False  # BigInt vs number 恒 false
+    assert same_value(5, js_bigint(5)) is False
+    assert Undefined() is Undefined(), "Undefined 单例前提（依赖 _sentinel.__new__）"
+    assert same_value(Undefined(), Undefined()) is True
+    assert same_value(build(3, "x"), 1) is False  # str vs 非 str
+
+
+def _declared_wait_manifest(api: Any) -> tuple[Any, dict[str, Any]]:
+    codec = {"id": "c", "version": 1, "encode": lambda v: v,
+             "decode": lambda v: {"kind": "accepted", "value": v}}
+    big = 123456789012345678901234567890
+    wait = {"id": "w", "pin": "".join(["q"] * 4096), "tag": _js_bigint_cls()(big),
+            "codec": codec, "verify": lambda _event: {"kind": "rejected", "code": "SCOPE_DENIED"}}
+    manifest = api.DurableRebindManifest.declare(lambda r: r.wait(wait))
+    return manifest, wait
+
+
+def test_snapshot_own_equal_value_reassignment_accepted() -> None:
+    """RV-D01-1 manifest 级（``snapshotOwn``）：等值新串（``pin``/``id``）与相等 ``JsBigInt``
+    （``tag``）重赋后 ``inspect`` 仍 accepted 且摘要不变；真改值 → ``PIN_MISMATCH``
+    （durable-codec.ts:155 ``Object.is``：原始值按值）。"""
+    import domain_harness.codec as codec_mod
+
+    api = codec_mod
+    manifest, wait = _declared_wait_manifest(api)
+    p = default_durable_store_limits()
+    before = api.inspect_rebind_manifest(manifest, p)
+    assert before["kind"] == "accepted"
+    wait["pin"] = "".join(["q"] * 4096)  # 等值新串（非同一对象）
+    wait["tag"] = _js_bigint_cls()(123456789012345678901234567890)  # 相等 BigInt
+    wait["id"] = "".join(["w"])  # 等值新串
+    after = api.inspect_rebind_manifest(manifest, p)
+    assert after == before, "等值重赋必须 accepted 且摘要不变"
+    wait["pin"] = "".join(["Q"] * 4096)  # 真改值
+    assert api.inspect_rebind_manifest(manifest, p) == \
+        {"kind": "rejected", "code": "PIN_MISMATCH"}
+
+
+def test_snapshot_array_equal_value_reassignment_accepted() -> None:
+    """RV-D01-1 manifest 级（``snapshotArray``）：数组元素**原位**等值重赋（同一 list 对象、
+    等值新串元素）→ ``inspect`` accepted；真改值 → ``PIN_MISMATCH``（durable-codec.ts:172
+    逐元素 ``Object.is``）。"""
+    import domain_harness.codec as codec_mod
+
+    api = codec_mod
+    p = default_durable_store_limits()
+    codec = {"id": "c", "version": 1, "encode": lambda v: v,
+             "decode": lambda v: {"kind": "accepted", "value": v}}
+
+    async def run_stage(_stage: Any, _input: Any, _root: Any) -> dict[str, Any]:
+        return {"status": "COMPLETE", "value": 1.0}
+
+    actor = {"key": "a", "pin": {"definitionId": "d", "version": "1", "packageId": "p",
+                                 "packageDigest": "a" * 64, "schemaVersion": 1,
+                                 "codecId": "c", "codecVersion": 1,
+                                 "codecManifestDigest": "b" * 64},
+             "input": codec, "output": codec, "stages": ["prepare"],
+             "validateStage": lambda _s, _i: {"kind": "accepted", "value": UNDEFINED},
+             "runStage": run_stage}
+    manifest = api.DurableRebindManifest.declare(lambda r: r.actor(actor))
+    before = api.inspect_rebind_manifest(manifest, p)
+    assert before["kind"] == "accepted"
+    actor["stages"][0] = "".join(["prep", "are"])  # 原位等值重赋（"prepare"）
+    after = api.inspect_rebind_manifest(manifest, p)
+    assert after == before, "数组元素等值重赋必须 accepted"
+    actor["stages"][0] = "finish"  # 真改值
+    assert api.inspect_rebind_manifest(manifest, p) == \
+        {"kind": "rejected", "code": "PIN_MISMATCH"}
+
+
+# ---------------------------------------------------------------- F2（RV-D01-2）抽象关系比较
+
+def test_in_base_gt_relational_table() -> None:
+    """RV-D01-2 Controller 表逐行：``_in_base_gt(32768, rhs)`` 按 JS 抽象关系比较
+    （BigInt 数值比较不抛 TypeError；字符串/数组/对象走 ToPrimitive + ToNumber）。"""
+    from domain_harness.codec._contract import _in_base_gt
+
+    class ValueOf:
+        def valueOf(self) -> int:
+            return 50
+
+    cases = [
+        (None, True), (UNDEFINED, False), ("50", True), (" 50 ", True), ("", True),
+        ("abc", False), (True, True), (False, True), (_js_bigint_cls()(50), True),
+        (_js_bigint_cls()(32769), False), (_js_bigint_cls()(32767), True),
+        ([], True), ([50.0], True), (ValueOf(), True), ({}, False),
+    ]
+    for rhs, expected in cases:
+        assert _in_base_gt(32768, rhs) is expected, (rhs, expected)
+
+
+def test_resolve_base_comparison_levels() -> None:
+    """resolve 级：run/workflow 的 ``null`` / ``\"50\"`` / ``50n`` base → rejected（TS 一致）；
+    键缺失（undefined）→ 不做 base 拒绝 → accepted；``maxSafeRetries: 0`` 配 null base →
+    accepted（``0 > 0`` 假）、``1`` → rejected；store 级不做 base 比较；``valueOf`` 抛异常
+    原样穿出。"""
+    limits = dict(default_durable_store_limits())
+
+    def level_outcome(level: str, override: dict[str, Any], patch: dict[str, Any]) -> dict[str, Any]:
+        base = dict(limits)
+        base.update(patch)
+        return resolve_durable_limits(override, base, level)
+
+    assert level_outcome("run", {"maxRecordBytes": 32768}, {"maxRecordBytes": None}) == \
+        {"kind": "rejected", "code": "BOUND_EXCEEDED"}
+    assert level_outcome("workflow", {"maxRecordBytes": 32768}, {"maxRecordBytes": None}) == \
+        {"kind": "rejected", "code": "BOUND_EXCEEDED"}
+    # 键缺失（undefined）：base 比较恒假，覆盖值本身合法 → accepted
+    base_without = {k: v for k, v in limits.items() if k != "maxRecordBytes"}
+    assert resolve_durable_limits({"maxRecordBytes": 32768}, base_without, "run")["kind"] == "accepted"
+    assert level_outcome("run", {"maxDepth": 2}, {"maxDepth": None}) == \
+        {"kind": "rejected", "code": "BOUND_EXCEEDED"}
+    assert level_outcome("run", {"maxSafeRetries": 0}, {"maxSafeRetries": None})["kind"] == "accepted"
+    assert level_outcome("run", {"maxSafeRetries": 1}, {"maxSafeRetries": None}) == \
+        {"kind": "rejected", "code": "BOUND_EXCEEDED"}
+    assert level_outcome("run", {"maxRecordBytes": 32768}, {"maxRecordBytes": "50"}) == \
+        {"kind": "rejected", "code": "BOUND_EXCEEDED"}
+    assert level_outcome("run", {"maxRecordBytes": 32768}, {"maxRecordBytes": _js_bigint_cls()(50)}) == \
+        {"kind": "rejected", "code": "BOUND_EXCEEDED"}
+    assert level_outcome("run", {"maxRecordBytes": 32768}, {"maxRecordBytes": True}) == \
+        {"kind": "rejected", "code": "BOUND_EXCEEDED"}
+    assert level_outcome("run", {"maxRecordBytes": 32768}, {"maxRecordBytes": {}})["kind"] == "accepted"
+    # store 级不做 base 比较：base 是字符串也不拒（覆盖值本身合法）
+    assert level_outcome("store", {"maxRecordBytes": 65536}, {"maxRecordBytes": "50"})["kind"] == "accepted"
+
+    class RangeError(Exception):
+        name = "RangeError"
+
+    class ValueOfThrows:
+        def valueOf(self) -> int:
+            raise RangeError("boom")
+
+    base = dict(limits)
+    base["maxRecordBytes"] = ValueOfThrows()
+    with pytest.raises(RangeError, match=r"^boom$"):
+        resolve_durable_limits({"maxRecordBytes": 32768}, base, "run")
+
+
+# ---------------------------------------------------------------- F3（RV-D01-4）调用方 dict 子类拒绝
+
+def test_plain_mapping_rejects_caller_dict_subclass() -> None:
+    """README 已解释差异 1 的负例钉子：``__module__`` 不以 ``domain_harness.`` 开头的
+    dict 子类不是普通对象——``is_plain_mapping`` 拒绝，pin 门给出 INVALID_DEFINITION
+    （门实现不改，架构调整留后续卫生轮）。"""
+    from domain_harness.codec._js import is_plain_mapping
+
+    class UserRecord(dict):
+        """调用方自定义 dict 子类（tests.codec.test_semantics 模块内定义）。"""
+
+    record = UserRecord({"definitionId": "d", "version": "1", "packageId": "p",
+                         "packageDigest": "a" * 64, "schemaVersion": 1, "codecId": "c",
+                         "codecVersion": 1, "codecManifestDigest": "b" * 64})
+    assert is_plain_mapping(record) is False
+    assert type(record).__module__.startswith("domain_harness.") is False
+    assert snapshot_definition_pin(record, 256) == \
+        {"kind": "rejected", "code": "INVALID_DEFINITION"}

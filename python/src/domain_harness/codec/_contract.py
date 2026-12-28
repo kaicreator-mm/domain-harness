@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import math
 import re
 from typing import Any
 
@@ -16,6 +17,7 @@ from domain_harness.base._sentinel import is_undefined
 from ._js import (
     freeze,
     is_frozen,
+    is_js_bigint,
     is_js_number,
     is_plain_mapping,
     js_min,
@@ -23,6 +25,8 @@ from ._js import (
     safe_integer,
     sha256_hex_text,
     stringify,
+    to_number,
+    to_primitive,
     utf16_sort_key,
     utf8_len,
 )
@@ -103,14 +107,22 @@ def bound_exceeded() -> dict[str, Any]:
 
 
 def _in_base_gt(v: Any, base_value: Any) -> bool:
-    """``v > base[key]``：``base[key]`` 为 undefined/缺失时比较恒假（TS NaN 语义）。"""
-    if is_undefined(base_value) or base_value is None:
+    """``v > base[key]``（``durable-contract.ts:163``）：JS 抽象关系比较的忠实移植
+    （左操作数 ``v`` 已是 number）。
+
+    右操作数先 ``ToPrimitive``（hint number）：结果为 ``JsBigInt`` → 按 ``int`` 数值比较
+    （关系运算符允许 BigInt 与 Number 混比，**不抛** TypeError——这是它与 ``Math.min``
+    的差别）；否则 ``ToNumber``：undefined/缺失 → NaN → false、null → 0、bool → 0/1、
+    字符串 → StringNumericLiteral 文法、数组 → join、对象 → valueOf/toString（映射键形态
+    也认）；用户回调抛出的异常原样穿出（TS 无 try/catch）。任一侧 NaN → false。
+    """
+    rhs = to_primitive(base_value)
+    if is_js_bigint(rhs):
+        return bool(v > int(rhs))
+    num = to_number(rhs)
+    if isinstance(num, float) and math.isnan(num):
         return False
-    if is_type_instance(base_value, bool):
-        return v > (1 if base_value else 0)
-    if is_js_number(base_value):
-        return bool(v > base_value)
-    return False
+    return bool(v > num)
 
 
 def resolve_durable_limits(override: Any = UNDEFINED, base: Any = None, level: str = "store") -> dict[str, Any]:

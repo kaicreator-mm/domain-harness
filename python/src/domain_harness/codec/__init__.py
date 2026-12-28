@@ -86,7 +86,6 @@ from domain_harness.codec._types import (
     PersistentRegion,
     PersistentSlot,
     RejectedReply,
-    WorkflowMemoryAccess,
 )
 from domain_harness.codec._types import (
     AcceptedWaitInput,

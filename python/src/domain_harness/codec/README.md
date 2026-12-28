@@ -69,6 +69,11 @@ SQLite 接线属 D03 机制，其 Python 等价物已由 B05 放在 `domain_harn
 - **pin 摘要**按 pinKeys **插入序** stringify（`snapshot_definition_pin` 按
   `durable-contract.ts:224-227` 的 pinKeys 序构造冻结对象，`definition_pin_digest` 对其做
   `JSON.stringify`）——输入键序无关（参照 `codec-pin/digest-key-order-insensitive`）。
+- **`unchanged()` 按 `Object.is` 语义**（`snapshotOwn`/`snapshotArray` 的「未变更」检查，
+  `durable-codec.ts:155/:172`）：**原始值按值、对象按身份**——str 与 `JsBigInt` 按值比较
+  （运行时拼出的等值新串、相等 BigInt 判等，`_js.same_value`），跨类型恒 false，其余对象
+  按身份；manifest 级由 `test_snapshot_own_equal_value_reassignment_accepted` /
+  `test_snapshot_array_equal_value_reassignment_accepted` 钉住。
 - **定义摘要**不含自身的 codecManifestDigest 字段，也不含应用部署的可变配置
   （`durable-codec.ts:477` 注释）；`describe_definition` 校验顺序照源码：pin.schemaVersion==1
   → snapshotDefinitionPin → state codec id/version 对 pin → manifest inspect → memory 记录
@@ -92,9 +97,12 @@ operationRecovery slot、artifact key）一律 `x.strip(JS_TRIM_CHARS)`。
 `test_semantics.py::test_js_trim_set_differs_from_python_strip` 与
 `test_pin_string_fields_use_js_trim_and_utf8_bytes` 钉住 U+FEFF、U+0085、U+001C–U+001F、
 非 BMP（emoji）四类边界：改回 `strip()` 后 U+FEFF 用例与 U+0085/U+001C 用例双向翻转即失败。
-字符串长度按 UTF-16 码元（`base.utf16_length`）不使用 `len()`；键字节与预算按 UTF-8 字节
-（`base.utf8_byte_length`，孤立代理项计 3 字节）。TS `v.length <= 1024` 一类量的是原串还是
-裁剪后串：本模块涉及的两处（pin 字段 `!v.trim()`、artifact key `!!v.trim()`）都只做
+字符串长度口径：本模块的三份 TS 输入（durable-contract / durable-codec / durable-artifact）
+**没有字符串 `.length` 调用点**——源码里全部 `.length` 都是数组长度或键计数，不涉字符串长度；
+「字符串长度按 UTF-16 码元（`base.utf16_length`）、不使用 `len()`」是本仓库的通用口径，
+供后续模块（含字符串 `.length` 调用点的）遵循，本模块先按此口径自守。键字节与预算按 UTF-8
+字节（`base.utf8_byte_length`，孤立代理项计 3 字节）。TS `v.length <= 1024` 一类量的是原串
+还是裁剪后串：本模块涉及的两处（pin 字段 `!v.trim()`、artifact key `!!v.trim()`）都只做
 「裁剪后非空」判断，原串长度不做上限，字节上限单独用 `Buffer.byteLength` 判断，与源码一致。
 
 ### `undefined ≠ null`（#1986 RV2-W02-3 / RV-I02-1）
@@ -149,6 +157,11 @@ TS 的 `!== undefined`、`=== undefined` 与可选字段「键缺失」在 Pytho
    地接收 Date——故按类型化边界记为已解释差异（方向：Python 更严），不镜像。
    `test_semantics.py::test_intersect_to_number_matrix_matches_node_probe` 的扩展矩阵行
    `date` 记录同一实测。
+9. **无 Symbol 类型（RV-D01-3）**：JS `ToNumber(Symbol())` / `Symbol` 参与关系比较抛
+   `TypeError: Cannot convert a Symbol value to a number`（Node 实测）；Python 无 Symbol
+   类型，等价镜像（任意无 `valueOf`/`toString` 的对象）走 NaN → `BOUND_EXCEEDED`
+   （拒绝方向一致、异常形态不同）；TV wire 没有 Symbol 载体（`UNSUPPORTED_VALUE`），
+   参照无法表达该形态，故记为已解释差异（sv2 探针的 `sym` 行 Python 侧无对应）。
 
 ### `Math.min` / `ToNumber`（`intersect_durable_limits`，按 ECMAScript 文法移植）
 
@@ -197,11 +210,27 @@ U+FF11 U+FF10、`0x`/`0o`/`0b` 无符号整数字面量、`Infinity` 带符号�
 
 ## 验证入口与实测数字
 
-- 任务入口：`python -m pytest -q python/tests/codec/` → **436 passed，0 警告**
+- 任务入口：`python -m pytest -q python/tests/codec/` → **442 passed，0 警告**
   （test_reference 324 = 321 条参数化逐条 + 双录抽查/族计数/清单覆盖 3；
   test_reference_integrity 10；test_surface 56 = 49 项声明参数化 + 7；
-  test_semantics 41；test_typing 5）。
+  test_semantics 47；test_typing 5）。
 - oracle 入口：`python -m pytest -q python/validation/oracle/` → **238 passed**。
 - 整树：`python -m pytest -q python` → 全绿 0 警告（数字见提交记录里的合并后实测）。
+- **F1 / F2 退回修复的两端实测（Node v22.23.3 ↔ 候选，Controller `sv2` 探针）**：
+  - `Object.is`：运行时拼接等值串（长 1/7/100/4096、CJK、astral）→ 两端全 true；相等
+    `JsBigInt`（正/负）→ 两端 true；`5n` vs `5` → 两端 false；manifest 级 `pin`/`id` 等值
+    新串 + `tag` 相等 BigInt 重赋 → 两端 accepted 且摘要不变（a0==a1），真改值 → 两端
+    `rejected PIN_MISMATCH`（a2）。
+  - `v > base[key]`（左 32768，16 行）：null→true / undefined→false / `"50"` `" 50 "` `""`→
+    true / `"abc"`→false / `true` `false`→true / `50n` `32767n`→true / `32769n`→false /
+    `[]` `[50]` `{valueOf(){return 50}}`→true / `{}`→false——**两端逐项一致**（Symbol 行
+    Node 抛 TypeError，Python 无载体，见已解释差异 9）。
+  - `resolve` 级 11 行：run/workflow × null、键缺失(undefined)、`maxDepth` null、
+    `maxSafeRetries` 0/1 配 null、`"50"`、`50n`、`true`、`{}`、store×null——**处置与值两端
+    全部一致**（`50n` 行 Node 探针自身 JSON.stringify 对 BigInt 抛错被其 try/catch 记为
+    THROW，属探针序列化限制；TS 语义按 Controller 表为 rejected BOUND_EXCEEDED，候选一致）。
+  - 变异自证 4 条（改 → 必须失败 → 还原 → 通过）：删 `same_value` str 分支 → 3 例失败；
+    删 BigInt 按值分支 → 2 例失败；`_in_base_gt` 恢复 None→恒假 → 2 例失败；BigInt 改走
+    `to_number`（抛 TypeError）→ 2 例失败。
 - Python 3.12 门禁：同套件在 3.12 真实环境重跑（写集无 3.13 专有标准库 API；
   `typing.is_protocol` / `annotationlib` 等未使用）。

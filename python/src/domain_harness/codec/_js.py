@@ -123,9 +123,13 @@ def is_js_number(value: Any) -> bool:
 
 
 def same_value(left: Any, right: Any) -> bool:
-    """JS ``Object.is``：NaN 相等、+0 与 -0 不等、对象按身份。"""
+    """JS ``Object.is``：**原始值按值、对象按身份**——NaN 相等、+0 与 -0 不等、str 与
+    ``JsBigInt`` 按值比较（运行时拼出的等值新串/相等 BigInt 与 TS 一致判等）、跨类型恒
+    false（BigInt vs number、str vs 非 str）、其余对象按身份。"""
     if left is right:
         return True
+    if is_js_bigint(left) and is_js_bigint(right):
+        return int(left) == int(right)
     if is_js_bigint(left) != is_js_bigint(right):
         return False
     if is_type_instance(left, bool) or is_type_instance(right, bool):
@@ -137,6 +141,8 @@ def same_value(left: Any, right: Any) -> bool:
         if fa == 0.0 and fb == 0.0:
             return fa == fb and math.copysign(1.0, fa) == math.copysign(1.0, fb)
         return fa == fb
+    if is_type_instance(left, str) and is_type_instance(right, str):
+        return left == right
     return False
 
 
@@ -202,27 +208,65 @@ def _array_to_string(value: Any) -> str:
 
 
 def _to_primitive_string(value: Any) -> str:
-    """``ToPrimitive`` hint string 的对象回退：``toString()`` 否则 ``__str__``。"""
-    to_str = getattr(value, "toString", None)
+    """``ToPrimitive`` hint string 的对象回退：``toString()``（属性或映射键）否则 ``__str__``。"""
+    to_str = _member_callable(value, "toString")
     if callable(to_str):
         return str(to_str())
     return str(value)
 
 
-def _to_number_object(value: Any) -> Any:
-    """``ToPrimitive`` hint number（``OrdinaryToPrimitive``）：``valueOf()`` 返回原始值则用之
-    （递归按原始值转换），否则 ``toString()`` / ``__str__`` → 字符串文法；不可得 → NaN。
-    用户 ``valueOf`` / ``toString`` 抛出的异常按 JS 语义**原样穿出**（TS `intersectDurableLimits`
-    没有 try/catch，同步异常穿出）。"""
-    value_of = getattr(value, "valueOf", None)
+def _member_callable(value: Any, name: str) -> Any:
+    """属性的 TS 属性访问镜像：先对象属性，普通映射再查同名**键**（TS 夹具
+    ``{valueOf(){…}}`` 的 Python 镜像是 ``{"valueOf": fn}`` 普通字典）。"""
+    member = getattr(value, name, None)
+    if callable(member):
+        return member
+    if is_plain_mapping(value):
+        keyed = value.get(name)
+        if callable(keyed):
+            return keyed
+    return None
+
+
+def to_primitive(value: Any) -> Any:
+    """``ToPrimitive`` hint number：原始值原样（str/bool/int/float/``JsBigInt``/null/
+    undefined）；数组 → ``Array.prototype.toString`` 文本；其它对象 → ``valueOf()`` 返回
+    原始值则用之（含映射键形态），否则 ``toString()`` / ``__str__``。用户回调抛出的异常
+    **原样穿出**（JS 语义）。"""
+    if (
+        value is None or is_undefined(value) or isinstance(value, Undefined)
+        or is_type_instance(value, (str, bool, int, float))
+    ):
+        return value
+    if is_plain_array(value):
+        return _array_to_string(value)
+    value_of = _member_callable(value, "valueOf")
     if callable(value_of):
         primitive = value_of()
         if (
             primitive is None or is_undefined(primitive) or isinstance(primitive, Undefined)
             or is_type_instance(primitive, (str, bool, int, float))
         ):
-            return to_number(primitive)
-    return _number_of(_to_primitive_string(value))
+            return primitive
+    return _to_primitive_string(value)
+
+
+def _to_number_primitive(primitive: Any) -> Any:
+    """原始值的 ``ToNumber``：``undefined`` → NaN、``null`` → 0、布尔 → 0/1、数字原样、
+    ``JsBigInt`` → 抛 V8 文案的 ``TypeError``（``Math.min`` 的语义）、字符串 → 文法。"""
+    if is_undefined(primitive) or isinstance(primitive, Undefined):
+        return math.nan
+    if primitive is None:
+        return 0
+    if is_type_instance(primitive, bool):
+        return 1 if primitive else 0
+    if is_js_number(primitive):
+        return primitive
+    if is_js_bigint(primitive):
+        raise TypeError("Cannot mix BigInt and other types, use explicit conversions")
+    if is_type_instance(primitive, str):
+        return _number_of(primitive)
+    return math.nan
 
 
 def to_number(value: Any) -> Any:
@@ -232,21 +276,7 @@ def to_number(value: Any) -> Any:
     ``TypeError``（V8 文案，``Math.min`` 混 BigInt 的同步 TypeError）；数组 →
     ``Array.prototype.toString`` → 字符串文法；其它对象 → ``ToPrimitive`` hint number。
     """
-    if is_undefined(value) or isinstance(value, Undefined):
-        return math.nan
-    if value is None:
-        return 0
-    if is_type_instance(value, bool):
-        return 1 if value else 0
-    if is_js_number(value):
-        return value
-    if is_js_bigint(value):
-        raise TypeError("Cannot mix BigInt and other types, use explicit conversions")
-    if isinstance(value, str):
-        return _number_of(value)
-    if is_plain_array(value):
-        return _number_of(_array_to_string(value))
-    return _to_number_object(value)
+    return _to_number_primitive(to_primitive(value))
 
 
 def _as_float(value: Any) -> float:
