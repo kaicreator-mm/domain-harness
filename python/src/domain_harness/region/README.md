@@ -101,6 +101,14 @@ I01（`decision` 的 `resolve_evidence` / `invalidate_evidence` / `opaque_id` / 
 - JSON 字节序列化复用 session/base 的 JS 口径（CTRL-OBS-9）：`json_stringify` /
   `json_quote`（`captureStructure` 的 `JSON.stringify`、`_edit` 的 rebind 文本比较、
   `_view` 的元数据字节上限），不另写 `json.dumps` / `repr`。
+- 宿主知识条目的属性读取是 JS 语义（HYG4 A1/A3，workflow-region.ts:270/290、
+  workflow-capabilities.ts:64-65）：``r.key`` / ``r.accepts`` 对 ``null`` /
+  ``undefined`` 条目抛 V8 同文案 ``TypeError``（经 region_operation 收敛为
+  ``WORKFLOW_REGION_INVALID``）；非映射条目（数组 / 原始值装箱读取）静默为
+  ``UNDEFINED``（随后走 ``WORKFLOW_REGION_KNOWLEDGE``）；``accepts`` 的可迭代性按
+  JS（有 ``@@iterator``）判定——JS 普通对象（Python ``dict`` 镜像）不可迭代，
+  字符串按码点展开（``_capabilities._read_js_prop`` / ``_js_spread_items``，
+  Node v22.23.3 逐形态实测）。
 
 ## 已解释差异（TS → Python）
 
@@ -160,6 +168,21 @@ I01（`decision` 的 `resolve_evidence` / `invalidate_evidence` / `opaque_id` / 
 12. **`read()` 的 `seen` 按身份去重**（RV-W03-7 对齐）：TS `Set<SlotEntry>` 按
     对象身份（workflow-slots.ts:223,247）；Python 以 `id()` 键登记。内容相等的不同
     entry 在值相等去重下会被误并（当前不可观察，按 TS 直接对齐）。
+13. **数组判定接受 `(list, tuple)` 是冻结数组表达的必然结果**（HYG4 A2，不改行为）：
+    TS 侧判定是 `Array.isArray`（workflow-slots.ts:351 的 `keys`、
+    workflow-region-proposal.ts:21 的 `list`），而 TS 类型与冻结不改变该判定——
+    `slotEvidence` 声明为 `readonly string[]`（workflow-slots.ts:329），
+    `Object.freeze(['a'])` 仍 `Array.isArray === true`（Node v22.23.3 实测）。
+    Python 冻结数组的表达是 `tuple`（`_common.freeze`；`domain_harness.base` 没有
+    freeze），因此同一判定必须同时接受 `list`（未冻结 JSON 数组）与 `tuple`
+    （冻结数组）。内部路径实际传入 tuple：`proposal` / `node_proposal` 都先经
+    `candidate` 深拷贝（数组冻结为 tuple），即 `_region.initLayout` 的
+    `node_proposal(candidate(...))` 与 `proposal` 的 `o = _object(candidate(...))`
+    → `_list(o["edits"])`；`context_entries` 的 `keys_list` 来自可信 refresh 回调
+    返回值（宿主按冻结惯例返回即得 tuple，`_region.refresh` 原样转发）。
+    JSON 面不可达：这两处都不是 JSON 文本解析入口（`candidate` 边界先把 JSON
+    `list` 转成 tuple；`slotEvidence` 不是文本解析产物），纯 JSON 输入只会产生
+    `list`。
 
 ## 参照与手工期望交叉核对
 
