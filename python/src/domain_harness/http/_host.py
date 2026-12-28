@@ -220,7 +220,7 @@ def _parse_ipv6(text: str) -> str | None:
     elif piece_index != 8:
         return None
     groups = address
-# 序列化：小写十六进制去前导零；最长零段（>= 2）压缩为 ::
+    # 序列化：小写十六进制去前导零；最长零段（>= 2）压缩为 ::
     best_start, best_len = -1, 0
     run_start, run_len = -1, 0
     for i, g in enumerate(groups):
