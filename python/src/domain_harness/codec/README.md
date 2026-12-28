@@ -176,12 +176,17 @@ other types, use explicit conversions")`（`Math.min` 混 BigInt 的同步 TypeE
 U+FF11 U+FF10、`0x`/`0o`/`0b` 无符号整数字面量、`Infinity` 带符号、空串 → 0；
 `1_0`/`inf`/`nan`/`1e` → NaN）、数组 → `Array.prototype.toString`（null/undefined →
 空串、嵌套递归）→ 字符串文法、其它对象 → `ToPrimitive` hint number（`valueOf()` 原始值
-优先，否则 `toString()`/`__str__`；用户回调抛出的异常**原样穿出**——JS 语义、
-`intersectDurableLimits` 无 try/catch；不可得 → NaN）。用 Controller 的 22 形态矩阵
-（`defaultDurableStoreLimits()` 副本换 `maxDepth`，Node v22.23.3 实测）逐项钉住：
-`test_semantics.py::test_intersect_to_number_matrix_matches_node_probe`——第一轮 13 个
-分歧（13 个误拒 + `"inf"` 1 个误收）全部收敛；r3 扩展矩阵（54 字符串文法 + 20 容器/
-对象/数字形态）74 项两端一致（除第 8 条 Date 已解释差异与镜像夹具的异常类型名）。
+优先、成员存在但不可调用则跳过，否则 toString 步——成员**存在但不可调用**或调用结果
+为对象 → 抛 `TypeError("Cannot convert object to primitive value")`（V8 文案，Node
+实测）；成员缺席 → `str(value)` 镜像继承的 `Object.prototype.toString`；用户回调抛出的
+异常**原样穿出**——JS 语义、`intersectDurableLimits` 无 try/catch）。用 Controller 的
+22 形态矩阵（`defaultDurableStoreLimits()` 副本换 `maxDepth`，Node v22.23.3 实测）逐项
+钉住：`test_semantics.py::test_intersect_to_number_matrix_matches_node_probe`——第一轮
+13 个分歧（13 个误拒 + `"inf"` 1 个误收）全部收敛；r3 扩展矩阵（54 字符串文法 + 20 容器/
+对象/数字形态）74 项两端一致（除第 8 条 Date 已解释差异与镜像夹具的异常类型名）；
+r4b toString 成员形态 5 项两端一致（见验证节）。不可表示的形态（不实现，登记）：
+`Object.create(null)` 无 toString 继承 → TS 抛 TypeError，Python 侧该形态无从构造；
+数组带自有 `valueOf` 成员 → Python 精确 `list` 不能挂属性。
 
 ## 参照与手工期望交叉核对
 
@@ -210,10 +215,10 @@ U+FF11 U+FF10、`0x`/`0o`/`0b` 无符号整数字面量、`Infinity` 带符号�
 
 ## 验证入口与实测数字
 
-- 任务入口：`python -m pytest -q python/tests/codec/` → **442 passed，0 警告**
+- 任务入口：`python -m pytest -q python/tests/codec/` → **444 passed，0 警告**
   （test_reference 324 = 321 条参数化逐条 + 双录抽查/族计数/清单覆盖 3；
   test_reference_integrity 10；test_surface 56 = 49 项声明参数化 + 7；
-  test_semantics 47；test_typing 5）。
+  test_semantics 49；test_typing 5）。
 - oracle 入口：`python -m pytest -q python/validation/oracle/` → **238 passed**。
 - 整树：`python -m pytest -q python` → 全绿 0 警告（数字见提交记录里的合并后实测）。
 - **F1 / F2 退回修复的两端实测（Node v22.23.3 ↔ 候选，Controller `sv2` 探针）**：
@@ -227,10 +232,16 @@ U+FF11 U+FF10、`0x`/`0o`/`0b` 无符号整数字面量、`Infinity` 带符号�
     Node 抛 TypeError，Python 无载体，见已解释差异 9）。
   - `resolve` 级 11 行：run/workflow × null、键缺失(undefined)、`maxDepth` null、
     `maxSafeRetries` 0/1 配 null、`"50"`、`50n`、`true`、`{}`、store×null——**处置与值两端
-    全部一致**（`50n` 行 Node 探针自身 JSON.stringify 对 BigInt 抛错被其 try/catch 记为
-    THROW，属探针序列化限制；TS 语义按 Controller 表为 rejected BOUND_EXCEEDED，候选一致）。
-  - 变异自证 4 条（改 → 必须失败 → 还原 → 通过）：删 `same_value` str 分支 → 3 例失败；
+    全部一致**（`50n` 行：`maxRecordBytes: 50n` 作 base，Node 22.23.3 实测
+    `resolveDurableLimits(..., 'run')` → **rejected BOUND_EXCEEDED**，候选一致）。
+  - r4b `toString` 步成员形态（Node 22.23.3 实测 / 候选一致）：`{toString: 5}`、
+    `{valueOf: 5, toString: "x"}`、`{valueOf: () => ({}), toString: 5}` → 两端
+    `TypeError("Cannot convert object to primitive value")`（resolve / `js_min` /
+    `intersect_durable_limits` 同步抛出）；`{valueOf: 5}` → false；`{valueOf: () => ({}),
+    toString(){return "50"}}` → true。
+  - 变异自证 5 条（改 → 必须失败 → 还原 → 通过）：删 `same_value` str 分支 → 3 例失败；
     删 BigInt 按值分支 → 2 例失败；`_in_base_gt` 恢复 None→恒假 → 2 例失败；BigInt 改走
-    `to_number`（抛 TypeError）→ 2 例失败。
+    `to_number`（抛 TypeError）→ 2 例失败；`toString` 步两处 TypeError 改回 `str(value)` →
+    `test_tostring_member_not_callable_raises` 失败。
 - Python 3.12 门禁：同套件在 3.12 真实环境重跑（写集无 3.13 专有标准库 API；
   `typing.is_protocol` / `annotationlib` 等未使用）。

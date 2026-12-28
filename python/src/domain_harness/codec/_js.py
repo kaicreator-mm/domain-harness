@@ -203,36 +203,61 @@ def _array_to_string(value: Any) -> str:
         elif is_plain_array(item):
             parts.append(_array_to_string(item))
         else:
-            parts.append(_to_primitive_string(item))
+            parts.append(_to_string_text(_to_primitive_string(item)))
     return ",".join(parts)
 
 
-def _to_primitive_string(value: Any) -> str:
-    """``ToPrimitive`` hint string 的对象回退：``toString()``（属性或映射键）否则 ``__str__``。"""
-    to_str = _member_callable(value, "toString")
-    if callable(to_str):
-        return str(to_str())
-    return str(value)
+def _to_string_text(primitive: Any) -> str:
+    """JS ``ToString``（原始值）：``null`` → ``"null"``、``undefined`` → ``"undefined"``、
+    其余 ``str()``（数字最短往返、布尔字面量）。"""
+    if primitive is None:
+        return "null"
+    if is_undefined(primitive) or isinstance(primitive, Undefined):
+        return "undefined"
+    return str(primitive)
 
 
-def _member_callable(value: Any, name: str) -> Any:
-    """属性的 TS 属性访问镜像：先对象属性，普通映射再查同名**键**（TS 夹具
-    ``{valueOf(){…}}`` 的 Python 镜像是 ``{"valueOf": fn}`` 普通字典）。"""
-    member = getattr(value, name, None)
-    if callable(member):
-        return member
-    if is_plain_mapping(value):
-        keyed = value.get(name)
-        if callable(keyed):
-            return keyed
-    return None
+_MEMBER_ABSENT = object()
+
+
+def _member_of(value: Any, name: str) -> Any:
+    """TS 属性访问镜像：先对象属性，普通映射再查同名**键**（TS 夹具 ``{valueOf(){…}}`` 的
+    Python 镜像是 ``{"valueOf": fn}`` 普通字典）；缺席返回 ``_MEMBER_ABSENT``——
+    「成员存在但不可调用」与「成员缺席」是两种不同形态（``OrdinaryToPrimitive`` 对前者
+    跳过、对 toString 步的最后缺席回退不同）。"""
+    if hasattr(value, name):
+        return getattr(value, name)
+    if is_plain_mapping(value) and name in value:
+        return value[name]
+    return _MEMBER_ABSENT
+
+
+def _to_primitive_string(value: Any) -> Any:
+    """``OrdinaryToPrimitive`` 的 **toString 步**（hint number 收尾）：``toString`` 成员
+    缺席 → ``str(value)``（镜像继承的 ``Object.prototype.toString`` → 字符串文法）；成员
+    **存在但不可调用**、或调用结果不是原始值（None/UNDEFINED/str/bool/int/float）→ 抛
+    ``TypeError("Cannot convert object to primitive value")``（V8 文案，Node 实测）。返回
+    原始值（可含 ``null`` / undefined，由 ``ToNumber`` / ``ToString`` 继续处理）。"""
+    to_str = _member_of(value, "toString")
+    if to_str is _MEMBER_ABSENT:
+        return str(value)
+    if not callable(to_str):
+        raise TypeError("Cannot convert object to primitive value")
+    result = to_str()
+    if not (
+        result is None or is_undefined(result) or isinstance(result, Undefined)
+        or is_type_instance(result, (str, bool, int, float))
+    ):
+        raise TypeError("Cannot convert object to primitive value")
+    return result
 
 
 def to_primitive(value: Any) -> Any:
     """``ToPrimitive`` hint number：原始值原样（str/bool/int/float/``JsBigInt``/null/
     undefined）；数组 → ``Array.prototype.toString`` 文本；其它对象 → ``valueOf()`` 返回
-    原始值则用之（含映射键形态），否则 ``toString()`` / ``__str__``。用户回调抛出的异常
-    **原样穿出**（JS 语义）。"""
+    原始值则用之（含映射键形态；成员存在但不可调用则**跳过**），否则走 toString 步
+    （见 :func:`_to_primitive_string` 的 TypeError 规则）。用户回调抛出的异常**原样穿出**
+    （JS 语义）。"""
     if (
         value is None or is_undefined(value) or isinstance(value, Undefined)
         or is_type_instance(value, (str, bool, int, float))
@@ -240,7 +265,7 @@ def to_primitive(value: Any) -> Any:
         return value
     if is_plain_array(value):
         return _array_to_string(value)
-    value_of = _member_callable(value, "valueOf")
+    value_of = _member_of(value, "valueOf")
     if callable(value_of):
         primitive = value_of()
         if (

@@ -831,3 +831,57 @@ def test_plain_mapping_rejects_caller_dict_subclass() -> None:
     assert type(record).__module__.startswith("domain_harness.") is False
     assert snapshot_definition_pin(record, 256) == \
         {"kind": "rejected", "code": "INVALID_DEFINITION"}
+
+
+# ---------------------------------------------------------------- r4b：toString 步 TypeError
+
+def test_tostring_member_not_callable_raises() -> None:
+    """``toString`` 成员**存在但不可调用**、或调用结果为对象 → ``OrdinaryToPrimitive``
+    抛 ``TypeError("Cannot convert object to primitive value")``（V8 文案，Node 22.23.3
+    实测）；``_in_base_gt`` / ``resolve_durable_limits`` / ``js_min`` /
+    ``intersect_durable_limits`` 原样抛出（修复前 fail-open false）。"""
+    from domain_harness.codec._contract import _in_base_gt
+    from domain_harness.codec._js import js_min
+
+    shapes = (
+        {"toString": 5},
+        {"valueOf": 5, "toString": "x"},
+        {"valueOf": (lambda: {}), "toString": 5},
+    )
+    for rhs in shapes:
+        with pytest.raises(TypeError, match=r"^Cannot convert object to primitive value$"):
+            _in_base_gt(32768, rhs)
+    limits = dict(default_durable_store_limits())
+    for key, rhs in (("maxRecordBytes", shapes[0]), ("maxDepth", shapes[0])):
+        base = dict(limits)
+        base[key] = rhs
+        override = {"maxRecordBytes": 32768} if key == "maxRecordBytes" else {"maxDepth": 2}
+        with pytest.raises(TypeError, match=r"^Cannot convert object to primitive value$"):
+            resolve_durable_limits(override, base, "run")
+    with pytest.raises(TypeError, match=r"^Cannot convert object to primitive value$"):
+        js_min(32768, shapes[0])
+    base = dict(limits)
+    base["maxDepth"] = shapes[0]
+    with pytest.raises(TypeError, match=r"^Cannot convert object to primitive value$"):
+        intersect_durable_limits(base, limits)
+
+
+def test_tostring_member_control_rows() -> None:
+    """对照组：``{"valueOf": 5}``（不可调用 valueOf 按 OrdinaryToPrimitive 跳过、继承
+    toString → NaN）方向不变；``{valueOf: () => ({}), toString: "50"}`` → true。"""
+    from domain_harness.codec._contract import _in_base_gt
+    from domain_harness.codec._js import to_number
+
+    assert _in_base_gt(32768, {"valueOf": 5}) is False
+    assert to_number({"valueOf": 5}) != to_number({"valueOf": 5})  # NaN
+    assert to_number({}) != to_number({})  # str({}) → NaN（继承 toString 镜像）
+
+    class ValueOfObj:
+        def valueOf(self) -> dict:
+            return {}
+
+        def toString(self) -> str:
+            return "50"
+
+    assert _in_base_gt(32768, ValueOfObj()) is True
+    assert to_number(ValueOfObj()) == 50
