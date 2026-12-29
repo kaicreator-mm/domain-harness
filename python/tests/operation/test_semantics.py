@@ -407,6 +407,22 @@ def _classify_with_observed_tamper(outcome: dict[str, Any], tamper: Any) -> tupl
     return reply, seen[0]
 
 
+def test_frozen_operation_records_remain_plain_mappings_for_durable_codec() -> None:
+    """HYG5 合并接缝：D02 的冻结记录对应 TS 普通冻结对象，必须带自有
+    ``__dh_frozen_mapping__`` 标记，才能继续通过公开 canonical；缺标记时 intent 会整体
+    退化为 CODEC_INVALID（试合并回归曾抓到此跨模块冲突）。"""
+    from domain_harness.codec import canonical_durable_json
+
+    limits = default_durable_store_limits()
+    ref = _intent()["value"]["ref"]
+    _reply, observed = _classify_with_observed_tamper(
+        {"status": "UNKNOWN", "reason": {"code": "COMMIT_UNKNOWN", "message": "lost"}},
+        lambda _observed: None)
+    for value in (ref, observed, observed["reason"]):
+        reply = canonical_durable_json(value, limits, limits["maxRecordBytes"])
+        assert reply["kind"] == "accepted", (type(value), reply)
+
+
 def _promote_observed_to_complete(observed: dict[str, Any]) -> None:
     observed["status"] = "COMPLETE"
     observed["value"] = {"remaining": 17}

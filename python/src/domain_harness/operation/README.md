@@ -66,7 +66,8 @@
   `false` / `null` / `undefined` / `NaN` / `0n`）与未登记一样解析为 `operationUnknown()`；
   真值但不可调用抛 `TypeError('runner is not a function')`（Node 实测文案）。
 - **`ref` 冻结**（:22）：`Object.freeze` → 写入抛 `TypeError` 的 `_Frozen` dict（codec/region
-  先例）。
+  先例）。HYG5 起 `_Frozen` 与 `_FrozenOutcome` 各自声明 `__dh_frozen_mapping__ = True`
+  （`is_plain_mapping` 只认自有类标记），保持 TS 普通冻结对象可通过公开 canonical 的接缝。
 - **分类守卫**（:38）：`operationId` 与 `original.original.operationId` **JS 严格相等**
   （`!==` 取反：两个 JS number 数值判等——NaN 不等、`+0` == `-0`；其余按 SameValue 形状
   ——对象按身份、bool/BigInt/number 跨类型恒不等。不能用 Python `!=`：dict/list 按值相等、
@@ -115,7 +116,9 @@
    不改动，映射为 `pop()` 无操作返回 `False`（不是严格 `delete`，后续仍可 accepted）。
    `Object.defineProperty` 把 COMPLETE 的 `status` 重定义为同一个值在 TS 不抛错；Python 没有
    同名 dict API，矩阵按「同值不操作 / 改值走拒绝写入」映射。语义测试另钉住业务 `value`
-   保持身份且仍可被可信适配器修改，防止误做深冻结。
+   保持身份且仍可被可信适配器修改，防止误做深冻结。**非管理 outcome 的回退差异（RV-D02-4）**：
+   TS `managedFailure` 回退未 freeze，候选统一冻结；只有非法 outcome 且适配器主动篡改时可观察，
+   候选一律 PROVIDER_UNKNOWN（更保守），不复刻 TS 可能把伪造回退提升为 committed 的行为。
 5. **Promise → awaitable**：`executeDurableOperation` 返回 Promise；Python 为 `async`
    函数，runner 返回 awaitable 或普通值都透传（`inspect.isawaitable` 判定，语义与
    async-return 包装一致，`test_execute_runner_awaitable_and_plain_returns_both_pass_through`
@@ -189,18 +192,17 @@ Python 3.13.12）：
 
 ## 验证入口与实测数字（最终 HEAD 实测）
 
-以下数字在候选树 = 集成树（合并 HYG4 `e5e6fa8c` 之后叠加送审复核两轮补钉：
-修复 `0efd19b8`、A″ `879b678b`、CORRECTION `2d11f49b`、B″ `15b6de53` 及其后的 README
-收尾提交）上实测：
+以下数字在候选树 = 集成树（合并 HYG4 `e5e6fa8c`、再合并 HYG5 `99df91f6` 后叠加
+D02 全部修复与 canonical 标记接缝提交）上实测：
 
 - 模块入口（3.13.12，工位 venv）：`python -B -m pytest -q -p no:cacheprovider
-  python/tests/operation/` → **127 passed**，0 警告。
-- 模块入口（3.12.13，真实 3.12 venv 同包装）：同上 → **127 passed**。
+  python/tests/operation/` → **128 passed**，0 警告。
+- 模块入口（3.12.13，真实 3.12 venv 同包装）：同上 → **128 passed**。
 - oracle：`python -B -m pytest -q -p no:cacheprovider python/validation/oracle/` →
   **238 passed**。
-- 整树一次收集：`python -B -m pytest -q -p no:cacheprovider python` → **8103 passed**
-  （版本分支开工基线 7936 + 合并 HYG4 +40 + 本任务 127），0 警告（最终隔离导出实测耗时见
-  本段收尾提交与 PR 复核记录）。
+- 整树一次收集：`python -B -m pytest -q -p no:cacheprovider python` → **8113 passed**
+  （版本分支开工基线 7936 + HYG4 +40 + HYG5 +9 + 本任务 128），0 警告（最终隔离导出实测
+  耗时见本段收尾提交与 PR 复核记录）。
 - 变异自证：19 个变异（含送审复核两轮）全部被现有测试杀死，无一存活。第一轮 14 个：
   `_js_trim`→`strip()`、`utf8_byte_length`→`len()`、删 NUL 检查、`<=`→`<`、删重编码逐字节
   比较、删再登记检查、删 COMPLETE 守卫、删 operationId 相等守卫、catch 改 rejected、路由
@@ -210,7 +212,8 @@ Python 3.13.12）：
   `WeakKeyDictionary`（2 条失败）、删 `kind === 'unknown'` 守卫子句（2 条失败，含新参照
   场景）——每个都是「改 → 失败 → 还原 → 通过」实测。RV-D02-1 修复轮新增「取消快照冻结」
   变异：4 个语义测试 + 3 个新参照用例失败，还原后全绿；最终 HEAD 另复跑 Controller 14 项
-  回归变异，连同此项 15/15 全部检出。
+  回归变异，连同此项 15/15 全部检出。HYG5 合并接缝新增「两个冻结映射标记失效」变异：
+  canonical 接缝测试与 intent 成功路径各 1 个失败，还原后全绿；累计本轮复核 16/16。
 - 门禁：`python/` 全树无警告过滤记号；写集无整词停止码记号（两条 grep 零命中）。
 
 ## TS 疑点（保留 TS 行为，不改参照迎合）

@@ -89,6 +89,8 @@ _JS_TRIM_CHARS = (
 class _Frozen(dict):
     """TS ``Object.freeze`` 的浅冻结表达（region/codec 先例）：拒绝写入，按对象身份散列。"""
 
+    __dh_frozen_mapping__ = True
+
     @staticmethod
     def _immutable(*_args: Any, **_kwargs: Any) -> Any:
         raise TypeError("frozen operation record")
@@ -124,6 +126,9 @@ class _FrozenOutcome(_Frozen):
     ``Reflect.deleteProperty`` 对冻结属性返回 ``false``、不抛错也不改动，映射为 ``pop`` 的
     无操作 ``False`` 返回。业务 ``value`` 不在此递归冻结。
     """
+
+    # HYG5 的 is_plain_mapping 只认自有类标记；本类与 _Frozen 分别对应 TS 普通冻结对象。
+    __dh_frozen_mapping__ = True
 
     def pop(self, _key: Any, _default: Any = None) -> Any:
         return False
