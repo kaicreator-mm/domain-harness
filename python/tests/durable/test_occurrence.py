@@ -309,6 +309,7 @@ def _interrupt_child(path, ident):
 
     manifest, d, _, _ = scenario("child", crash=True)
     opts = options(path, manifest)
+    opts["policy"].clock = 1_700_000_000_000  # Shared synthetic clock across spawn.
     s = ok(ClientWorkflowStoreElement.open(opts, "open-known"))
     f = ok(s.bind(d))
     asyncio.run(f.resume(ident, 0))
@@ -321,6 +322,7 @@ def test_proven_interrupted_child_reentry(tmp_path):
     path = tmp_path / "crash.db"
     manifest, d, calls, _ = scenario("child")
     opts = options(path, manifest)
+    opts["policy"].clock = 1_700_000_000_000  # Shared synthetic clock across spawn.
     s = ok(ClientWorkflowStoreElement.open(opts, "create-new"))
     f = ok(s.bind(d))
     ident = ok(asyncio.run(f.start("order", 42)))["id"]
@@ -335,7 +337,7 @@ def test_proven_interrupted_child_reentry(tmp_path):
         child.join()
     assert child.exitcode == 24
     policy = opts["policy"]
-    policy.clock += 1000
+    policy.clock += 1
     s = ok(ClientWorkflowStoreElement.open(opts, "open-known"))
     f = ok(s.bind(d))
     rev = ok(s.inspect(ident))["revision"]

@@ -70,6 +70,8 @@ def check_member(cls, m):
         assert hasattr(instance, m["name"])
         return
     raw = inspect.getattr_static(cls, name)
+    if cls is not sdk.WorkflowElement:
+        assert not getattr(raw, "__isabstractmethod__", False)
     static = m["scope"] == "static"
     if m["kind"] == "property":
         assert isinstance(raw, property) and raw.fset is None
@@ -135,3 +137,51 @@ def test_deleted_member_is_detected(monkeypatch):
     monkeypatch.delattr(sdk.ClientWorkflowStoreElement, "bind")
     with pytest.raises(AttributeError):
         check_member(sdk.ClientWorkflowStoreElement, member)
+
+
+def test_static_exports_match_runtime():
+    """Keep the dynamic loader invisible to static import resolution."""
+    import ast
+
+    tree = ast.parse(Path(sdk.__file__).read_text(encoding="utf8"))
+    guarded = [node for node in tree.body if isinstance(node, ast.If)]
+    static = next(n for n in guarded if ast.unparse(n.test) == "_typing.TYPE_CHECKING")
+    actual = {
+        a.asname: n.module
+        for n in static.body
+        if isinstance(n, ast.ImportFrom)
+        for a in n.names
+        if a.asname == a.name
+    }
+    assert actual == sdk._MODULES
+    runtime = next(
+        n for n in guarded if ast.unparse(n.test) == "not _typing.TYPE_CHECKING"
+    )
+    assert [
+        n.name
+        for n in ast.walk(tree)
+        if isinstance(n, ast.FunctionDef)
+        and n.name == "__getattr__"
+        and n in runtime.body
+    ] == ["__getattr__"]
+    assert not any(
+        isinstance(n, ast.FunctionDef) and n.name == "__getattr__" for n in tree.body
+    )
+
+
+def test_inherited_abstract_method_is_not_an_implementation(monkeypatch):
+    entry = BY_NAME["XStateWorkflowElement"]
+    member = next(m for m in entry["members"] if m["name"] == "run")
+    monkeypatch.delattr(sdk.XStateWorkflowElement, "run")
+    with pytest.raises(AssertionError):
+        check_member(sdk.XStateWorkflowElement, member)
+
+
+def test_external_index_is_current():
+    from .index_api import render
+
+    lines = list(render())
+    assert len(lines[5:]) == 206
+    assert (PYTHON / "examples/API.md").read_text(encoding="utf8").splitlines() == [
+        line for idx, v in enumerate(lines) for line in ([v, ""] if idx < 3 else [v])
+    ]

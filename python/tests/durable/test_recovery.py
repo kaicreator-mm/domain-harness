@@ -14,6 +14,7 @@ from .test_oracle import definition, ok
 
 def pair(path, create=False, stop=None, stopped=False):
     opts = options(path)
+    opts["policy"].clock = 1_700_000_000_000  # Same logical time in every spawned process.
     opts["policy"].stopped = stopped
     opts["limits"] = {"busyTimeoutMs": 2000}
     store = ok(

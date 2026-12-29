@@ -27,3 +27,9 @@ python -m pip wheel --no-index --no-build-isolation --no-deps --wheel-dir rebuil
 ```
 
 升级前停派新任务、关闭存储并备份旧环境锁、原工件、私有库和宿主连续性记录。验证失败时停止新进程，执行 `python -m pip uninstall -y domain-harness`，确认 `python -I -c "import domain_harness"` 因模块不存在而失败。重建旧环境，使用已核验的旧工件和配套备份，复核外部效果和授权后再恢复派发。首次安装可直接移除新环境。不要跨语言复制私有表。示例不会修改 R6，也不执行真实训练。
+
+## 接口与验证
+
+[API 索引](examples/API.md) 按声明列出 TypeScript 名、Python 名、源位置及访问方式。类型检查器通过 py.typed 识别公开名。对未公开的 UNDEFINED、ManagedRuntime 和未登记的模块成员，运行时和静态导入均应失败。
+
+从仓库根目录运行 `python -m pytest -q python/tests/exports`，对照固定声明清单检查 206 个根名、公开成员、位置参数和工厂约束。负例删除实际方法，也检查继承的抽象方法不能冒充实现。应用侧在安装环境以 `python -m mypy --strict --follow-imports=silent examples/consumer.py` 检查示例。项目跟踪记录位于 [G01](https://github.com/kaicreator-mm/domain-harness/issues/1977)，最终安装矩阵以 [V03](https://github.com/kaicreator-mm/domain-harness/issues/1981) 为准。

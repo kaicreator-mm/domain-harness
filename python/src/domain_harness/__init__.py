@@ -1,11 +1,11 @@
 """DomainHarness 0.1.0 public Python API. Resolve capabilities on first use."""
 
+import typing as _typing
 from importlib import import_module as _import_module
-from typing import TYPE_CHECKING as _TYPE_CHECKING
 
 __version__ = "0.1.0"
 
-if _TYPE_CHECKING:
+if _typing.TYPE_CHECKING:
     from .actor import StandardWorkflowOutcome as StandardWorkflowOutcome
     from .actor import WorkflowElement as WorkflowElement
     from .actor import XStateWorkflowElement as XStateWorkflowElement
@@ -634,14 +634,16 @@ _MODULES = {
 }
 
 
-def __getattr__(name: str) -> object:
-    """Only statically declared exports are eligible for resolution."""
-    module = _MODULES.get(name)
-    if module is None:
-        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-    value = getattr(_import_module(f".{module}", __name__), name)
-    globals()[name] = value
-    return value
+if not _typing.TYPE_CHECKING:
+
+    def __getattr__(name: str) -> object:
+        """Only statically declared exports are eligible for resolution."""
+        module = _MODULES.get(name)
+        if module is None:
+            raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+        value = getattr(_import_module(f".{module}", __name__), name)
+        globals()[name] = value
+        return value
 
 
 def __dir__() -> list[str]:
