@@ -1,11 +1,12 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
 name = "domain-harness"
 version = "0.1.0"
 description = "DomainHarness Python core SDK (v0.1.0)"
+readme = "README.md"
 requires-python = ">=3.12"
 # L2 §1: A02 registers the YAML runtime dependency after locking the compatible version and
 # platform artifacts; B02 configures the restricted loader on top of it (scalar parsing,
@@ -24,3 +25,6 @@ packages = ["src/domain_harness"]
 
 [tool.pytest.ini_options]
 addopts = ["-p", "no:cacheprovider"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/domain_harness", "/examples", "/README.md", "/pyproject.toml"]
