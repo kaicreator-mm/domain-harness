@@ -1,4 +1,4 @@
-"""D02 全部 56 条 TS 参照记录驱动 Python 候选，逐字段断言观察零差异（含失败码、错误文案、效果计数）。
+"""D02 全部 59 条 TS 参照记录驱动 Python 候选，逐字段断言观察零差异（含失败码、错误文案、效果计数）。
 """
 from __future__ import annotations
 
@@ -17,10 +17,10 @@ REFERENCE_PATH = OPERATION_TESTS_DIR / "reference" / "ts-record-a.jsonl"
 REFERENCE_B_PATH = OPERATION_TESTS_DIR / "reference" / "ts-record-b.jsonl"
 DOUBLES_PATH = OPERATION_TESTS_DIR / "ts" / "doubles.json"
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
-EXPECTED_CASES = 56
+EXPECTED_CASES = 59
 EXPECTED_FAMILIES = {
     "operation-intent": 26,
-    "operation-classify": 17,
+    "operation-classify": 20,
     "operation-route": 11,
     "operation-recovery": 2,
 }
@@ -103,7 +103,8 @@ def test_semantic_checklist_is_represented_in_reference() -> None:
                  "adapter-rejected-passthrough", "adapter-throw-unknown",
                  "output-encode-throws-codec-invalid", "output-decode-mismatch-codec-invalid",
                  "bogus-kind-passes-through", "complete-undefined-value-output-invalid",
-                 "adapter-kind-unknown"):
+                 "adapter-kind-unknown", "adapter-tamper-status-unknown-outcome",
+                 "adapter-tamper-delete-value", "adapter-tamper-reflect-delete-value"):
         assert has(f"operation-classify/{case}")
     # 路由：无 runner → UNKNOWN；六态透传；重复登记抛错；取消挂钩后回到 UNKNOWN；runner 异常；
     # 假值 runner 与未登记一样解析为 UNKNOWN（:55 真值判断）。

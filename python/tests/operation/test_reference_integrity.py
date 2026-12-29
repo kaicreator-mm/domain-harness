@@ -18,12 +18,12 @@ MANUAL_PATH = OPERATION_TESTS_DIR / "manual" / "expectations.json"
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
 EXPECTED_FAMILIES = {
     "operation-intent": 26,
-    "operation-classify": 17,
+    "operation-classify": 20,
     "operation-route": 11,
     "operation-recovery": 2,
 }
 EXPECTED_CASES = sum(EXPECTED_FAMILIES.values())
-EXPECTED_MANUAL_TOTAL = 56
+EXPECTED_MANUAL_TOTAL = 59
 
 
 def _whitelist() -> dict[str, set[str]]:
