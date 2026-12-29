@@ -77,7 +77,7 @@ from domain_harness.http._host import (
 )
 from domain_harness.session._runtime import json_stringify
 
-from ._contract import ModelTurn
+from ._contract import ModelTurn, _freeze_json
 
 MAX_SAFE_INTEGER = 2**53 - 1
 _TOOL_NAME_PATTERN = re.compile(r"[a-zA-Z0-9_-]+")
@@ -821,6 +821,6 @@ def decode(p: Any, data: Any, prepared: dict[str, Any], request_id: str, attempt
         text=content,
         calls=tuple(calls),
         usage=observed,
-        **({} if is_undefined(value) else {"json": value}),
+        **({} if is_undefined(value) else {"json": _freeze_json(value)}),
     )
     return {"turn": turn, "wire": snapshot_json(wire, p["limits"]["responseBytes"])}

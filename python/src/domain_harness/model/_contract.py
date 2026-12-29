@@ -8,16 +8,15 @@
 - ``ModelProfile`` / ``ModelRequest`` / ``ModelToolDescription`` / ``ModelToolCall`` /
   ``ModelToolResult`` 为 ``TypedDict``（调用方按对象字面量构造，字段名保持 TS 原名）。
 - ``ModelTurn`` 是运行中被 ``turns`` 登记表以**对象身份**持有与续接的值（TS ``WeakMap`` 键），
-  因此映射为 ``weakref_slot`` 冻结 dataclass 而非 dict：dict 不可弱引用、按值相等会混淆
-  两个不同的轮次对象（已解释差异，见包 docstring 与 README）。
+  因此使用可弱引用、按身份比较的冻结 dict 子类；映射投影仍遵守 TS 普通对象的 JSON 形状。
 
 字段名保持 TS 原名（``requestId``、``maxOutputTokens``、``inputSchema``、``callId``、
 ``prompt_tokens`` 等）；只做结构匹配，不做运行时类型拒绝——类型拒绝按 L2 §1 只发生在
 显式列出的边界上。
 """
-from dataclasses import dataclass, field
-from typing import Any, Mapping, NotRequired, TypedDict
-
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import Any, NotRequired, TypedDict
 
 
 class ModelFeatureFlags(TypedDict):
@@ -112,19 +111,79 @@ class ModelRequest(TypedDict):
     reason: str
 
 
-@dataclass(frozen=True, slots=True, weakref_slot=True)
-class ModelTurn:
-    """SDK 已接纳的一轮模型结果，不等价于业务授权（model-contract.ts:35-38）。
+def _immutable(*args: Any, **kwargs: Any) -> Any:
+    raise TypeError("frozen model value")
 
-    冻结 dataclass（``weakref_slot``）：``prepare`` 的续接校验与 ``ModelElement`` 的接纳登记
-    都以**对象身份**判定（TS ``WeakMap`` 键），因此必须是可弱引用、不可变的具名对象；
-    两个字段完全相等的轮次是两个不同的轮次。``json`` 在 TS 里是可选属性（未解析时无键），
-    这里以 ``None`` 表示同一状态（已解释差异）。
+
+class _FrozenObject(dict):
+    """只读 JSON 对象；保留 dict 原生读路径供 A02 快照严格检查。"""
+
+    __slots__ = ()
+    __dh_frozen_mapping__ = True
+    __setitem__ = __delitem__ = __ior__ = _immutable
+    clear = pop = popitem = setdefault = update = _immutable
+
+
+class _FrozenArray(list):
+    """JSON 数组必须以 list 表达，不能用 tuple 传给 snapshot_json。"""
+
+    __slots__ = ()
+    __setitem__ = __delitem__ = __iadd__ = __imul__ = _immutable
+    append = clear = extend = insert = pop = remove = reverse = sort = _immutable
+
+
+def _freeze_json(value: Any) -> Any:
+    """对已经通过协议检查的本地 JSON 值递归冻结，不改写来源对象。"""
+    if isinstance(value, dict):
+        return _FrozenObject((key, _freeze_json(item)) for key, item in value.items())
+    if isinstance(value, list):
+        return _FrozenArray(_freeze_json(item) for item in value)
+    return value
+
+
+_ABSENT = object()
+
+
+@dataclass(frozen=True, slots=True, weakref_slot=True, eq=False, init=False)
+class ModelTurn(_FrozenObject):
+    """已接纳轮次。映射保留可选键及数组形态，属性保留 M01 的 tuple 调用视图。
+
+    身份而非值决定续接资格。仅 ModelElement 可在工作流接纳后登记该身份。
     """
 
+    __dh_frozen_mapping__ = True
     requestId: str
     attempt: int
     text: str
-    calls: tuple = ()
-    usage: Mapping = field(default_factory=lambda: {"input": None, "output": None, "total": None, "kind": "unavailable"})
-    json: Any = None
+    calls: tuple
+    usage: Mapping
+    json: Any
+
+    def __init__(self, requestId: str, attempt: int, text: str, calls: tuple = (),
+                 usage: Mapping | None = None, json: Any = _ABSENT) -> None:
+        if self:
+            _immutable()
+        if usage is None:
+            usage = {"input": None, "output": None, "total": None, "kind": "unavailable"}
+        frozen_calls = _freeze_json(list(calls))
+        frozen_usage = _freeze_json(dict(usage))
+        dict.__init__(self, requestId=requestId, attempt=attempt, text=text,
+                      calls=frozen_calls, usage=frozen_usage)
+        if json is not _ABSENT:
+            # decode 已冻结模型回包。显式传入的提案保留对象身份，供 W03 单次消费。
+            dict.__setitem__(self, "json", json)
+        object.__setattr__(self, "requestId", requestId)
+        object.__setattr__(self, "attempt", attempt)
+        object.__setattr__(self, "text", text)
+        object.__setattr__(self, "calls", tuple(frozen_calls))
+        object.__setattr__(self, "usage", frozen_usage)
+        object.__setattr__(self, "json", None if json is _ABSENT else json)
+
+    def __eq__(self, other: object) -> bool:
+        return self is other
+
+    def __ne__(self, other: object) -> bool:
+        return self is not other
+
+    def __hash__(self) -> int:  # type: ignore[override]  # 冻结值按身份散列，不能继承 dict 的 None。
+        return object.__hash__(self)

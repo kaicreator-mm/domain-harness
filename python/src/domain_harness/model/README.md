@@ -15,7 +15,7 @@
 | `ModelToolDescription` | `ModelToolDescription` | `TypedDict` |
 | `ModelToolCall` | `ModelToolCall` | `TypedDict` |
 | `ModelToolResult` | `ModelToolResult` | `TypedDict` |
-| `ModelTurn` | `ModelTurn` | 冻结 dataclass（`weakref_slot`），见已解释差异 1 |
+| `ModelTurn` | `ModelTurn` | 冻结映射（可弱引用），见已解释差异 1 |
 
 内部非根导出（W03 消费模型提案来源校验、D04 读取编解码合同；语义逐条对应 TS 行号）：
 `capture_profile`（model-wire.ts:40-56）、`prepare`（:61-124）、`usage`（:126-139）、
@@ -66,9 +66,10 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
 
 ## 已解释差异
 
-1. **`ModelTurn` 用冻结 dataclass 而非 dict**：它是 `turns`/提案登记的 TS `WeakMap` 键，
-   必须对象身份 + 可弱引用；dict 不可弱引用、按值相等会混淆两个不同轮次。`json`
-   在 TS 是可选属性（无键），这里以 `None` 表示同一状态。
+1. **`ModelTurn` 是冻结映射**。dataclass 保存属性访问及弱引用，dict 子类以身份比较和散列。
+   映射的 `calls` 是只读 list，属性 `.calls` 保留 tuple 视图。未解析时映射省略 `json`，
+   显式 null 具有 `json` 键，两种情况读取属性均为 None。真实协议回包的嵌套 JSON 在
+   decode 时冻结；显式构造的测试轮保留注入提案身份。只有已登记的同域轮可续接。
 2. **WeakMap 登记表以 `id()` 为键**：`turns`/`planning`/`proposals` 三表以 `id()` 为键，
    可弱引用对象经 `weakref.finalize` 自动弹出（与 TS WeakMap 键亡条目亡一致）；
    不可弱引用对象（如测试里的普通 dict）持强引用 + 进程级存活。
