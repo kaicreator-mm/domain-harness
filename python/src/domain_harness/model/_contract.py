@@ -120,6 +120,7 @@ class _FrozenObject(dict):
 
     __slots__ = ()
     __dh_frozen_mapping__ = True
+    __init__ = _immutable
     __setitem__ = __delitem__ = __ior__ = _immutable
     clear = pop = popitem = setdefault = update = _immutable
 
@@ -128,6 +129,7 @@ class _FrozenArray(list):
     """JSON 数组必须以 list 表达，不能用 tuple 传给 snapshot_json。"""
 
     __slots__ = ()
+    __init__ = _immutable
     __setitem__ = __delitem__ = __iadd__ = __imul__ = _immutable
     append = clear = extend = insert = pop = remove = reverse = sort = _immutable
 
@@ -135,9 +137,13 @@ class _FrozenArray(list):
 def _freeze_json(value: Any) -> Any:
     """对已经通过协议检查的本地 JSON 值递归冻结，不改写来源对象。"""
     if isinstance(value, dict):
-        return _FrozenObject((key, _freeze_json(item)) for key, item in value.items())
+        obj = dict.__new__(_FrozenObject)
+        dict.__init__(obj, ((key, _freeze_json(item)) for key, item in value.items()))
+        return obj
     if isinstance(value, list):
-        return _FrozenArray(_freeze_json(item) for item in value)
+        items = list.__new__(_FrozenArray)
+        list.__init__(items, (_freeze_json(item) for item in value))
+        return items
     return value
 
 

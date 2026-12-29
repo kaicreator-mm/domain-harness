@@ -32,6 +32,10 @@ def test_turn_two_views_and_optional_json() -> None:
     with pytest.raises(TypeError):
         one["calls"].append({})
     with pytest.raises(TypeError):
+        one["calls"].__init__([])
+    with pytest.raises(TypeError):
+        one.usage.__init__({"input": 5})
+    with pytest.raises(TypeError):
         one["usage"].update({"kind": "observed"})
 
 
@@ -134,5 +138,23 @@ def test_decode_preserves_identity_of_frozen_json_proposal() -> None:
     binding = object()
     model.register_model_json(turn, "r", "s", binding)
     assert not model.consume_model_json(dict(turn.json), "r", "s", binding)
+    assert model.consume_model_json(turn.json, "r", "s", binding)
+    assert not model.consume_model_json(turn.json, "r", "s", binding)
+
+
+def test_model_proposal_reaches_region_with_original_identity() -> None:
+    from domain_harness.region._proposal import proposal
+
+    profile = model.capture_profile(OPENAI_PROFILE)
+    request = {**_user_request(), "output": {"kind": "json", "strict": False}}
+    wire = model.prepare(profile, request, "r", "s", "initial")
+    data = dict(runId="r", regionId="s", planRevision=1, factRevision=1, edits=[], action="finish")
+    response = {"choices": [{"finish_reason": "stop", "message": {
+        "role": "assistant", "content": json.dumps(data)}}]}
+    turn = model.decode(profile, response, wire, "r1", 1, model.unavailable)["turn"]
+    limits = dict(maxCandidateBytes=1000, maxJsonItems=100, maxJsonDepth=5, maxEdits=10)
+    binding = object()
+    model.register_model_json(turn, "r", "s", binding)
+    assert proposal(turn.json, limits) == proposal(data, limits)
     assert model.consume_model_json(turn.json, "r", "s", binding)
     assert not model.consume_model_json(turn.json, "r", "s", binding)
