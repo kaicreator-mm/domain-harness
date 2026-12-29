@@ -3682,5 +3682,310 @@
         ]
       ]
     }
+  },
+  "operation-classify/adapter-tamper-status-unknown-outcome": {
+    "note": "RV-D02-1；workflow-managed-runtime.ts:48-52 snapshotOutcome 对 UNKNOWN 外壳与 reason 做 Object.freeze；adapter.classify 先写 observed.status='COMPLETE' 再写 value，严格模式第一条赋值即抛 TypeError，被 durable-operation.ts:42 整体 catch => {kind:'unknown',code:'PROVIDER_UNKNOWN'}；seen 中快照保持 UNKNOWN/COMMIT_UNKNOWN。若快照可写，两次赋值会成功且其余分类守卫干净，UNKNOWN 将被错误提升为 accepted committed（Node v22.23.3 直调 dist 实测）",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "unknown"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "PROVIDER_UNKNOWN"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "UNKNOWN"
+                              }
+                            ],
+                            [
+                              "reason",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "code",
+                                    {
+                                      "t": "str",
+                                      "v": "COMMIT_UNKNOWN"
+                                    }
+                                  ],
+                                  [
+                                    "message",
+                                    {
+                                      "t": "str",
+                                      "v": "lost"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/adapter-tamper-delete-value": {
+    "note": "RV-D02-1；workflow-managed-runtime.ts:50 对 COMPLETE 快照外壳 Object.freeze；adapter.classify 在严格模式 delete observed.value 时对 non-configurable 冻结属性抛 TypeError，被 durable-operation.ts:42 整体 catch => {kind:'unknown',code:'PROVIDER_UNKNOWN'}；seen 中 status/value 保持原样（Node v22.23.3 直调 dist 实测）",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "unknown"
+                }
+              ],
+              [
+                "code",
+                {
+                  "t": "str",
+                  "v": "PROVIDER_UNKNOWN"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "operation-classify/adapter-tamper-reflect-delete-value": {
+    "note": "workflow-managed-runtime.ts:50 的冻结外壳上 Reflect.deleteProperty(observed,'value') 不抛错，返回 false 且不删除属性；adapter.classify 随后返回 operationId 相等、receiptRef 合法、kind committed 的分类，observed.status 仍 COMPLETE，输出 identity codec 编码为 '{\"remaining\":17}' 并解码复核 => accepted committed；这是严格 delete 抛错路径的对照（Node v22.23.3 直调 dist 实测）",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "reply",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "kind",
+                {
+                  "t": "str",
+                  "v": "accepted"
+                }
+              ],
+              [
+                "value",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "kind",
+                      {
+                        "t": "str",
+                        "v": "committed"
+                      }
+                    ],
+                    [
+                      "receipt",
+                      {
+                        "t": "str",
+                        "v": "receipt-1"
+                      }
+                    ],
+                    [
+                      "output",
+                      {
+                        "t": "str",
+                        "v": "{\"remaining\":17}"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "remaining",
+                            {
+                              "t": "num",
+                              "v": "4031000000000000"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          "seen",
+          {
+            "t": "arr",
+            "v": {
+              "n": 1,
+              "items": [
+                [
+                  0,
+                  {
+                    "t": "obj",
+                    "v": [
+                      [
+                        "operationId",
+                        {
+                          "t": "str",
+                          "v": "op-1"
+                        }
+                      ],
+                      [
+                        "observed",
+                        {
+                          "t": "obj",
+                          "v": [
+                            [
+                              "status",
+                              {
+                                "t": "str",
+                                "v": "COMPLETE"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "t": "obj",
+                                "v": [
+                                  [
+                                    "remaining",
+                                    {
+                                      "t": "num",
+                                      "v": "4031000000000000"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      ]
+    }
   }
 }

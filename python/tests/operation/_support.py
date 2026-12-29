@@ -6,7 +6,7 @@
 materialize，与 TS 侧 ``buildAdapter``/runner 闭包逐字对应）。适配器是普通 dict（自有可枚举
 数据属性），因为 ``DurableRebindManifest.declare`` 对它做快照；登记按对象身份
 （``registered_operation_adapter`` 检查 ``e.original is adapter``）。根对象是每用例新建的
-普通可弱引用对象（``WeakKeyDictionary`` 键）。
+普通可弱引用对象（生产侧用 ``id(root) → weakref`` 的身份键弱表）。
 
 导入本模块不会导入 ``domain_harness.operation``（候选在测试函数内按需导入）。
 """
@@ -28,7 +28,7 @@ class _JsError(Exception):
 
 
 class _Root:
-    """每用例新建的普通可弱引用根对象（TS ``{role: '…'}`` 的镜像；``WeakKeyDictionary`` 键）。"""
+    """每用例新建的普通可弱引用根对象（TS ``{role: '…'}`` 的镜像；身份键弱表的键）。"""
 
     def __init__(self, role: str) -> None:
         self.role = role
@@ -39,6 +39,9 @@ _CLASSIFY_KINDS = {
     "no-effect": "authoritative-no-effect",
     "never-committed": "definitively-never-committed",
     "bogus-kind": "fulfilled",
+    "tamper-status": "committed",
+    "tamper-delete-value": "committed",
+    "tamper-reflect-delete": "committed",
 }
 
 
@@ -88,7 +91,8 @@ def constant_getter(value: Any, message: str) -> Callable[..., Any]:
 
 def build_classify(spec: dict[str, Any]) -> Callable[[dict[str, Any], dict[str, Any]], dict[str, Any]]:
     """TS ``buildClassify``：mode ∈ committed | no-effect | never-committed | unknown |
-    unknown-kind | wrong-id | rejected | throw | bogus-kind；receipt 缺席默认 ``receipt-1``。"""
+    unknown-kind | wrong-id | rejected | throw | bogus-kind | tamper-status |
+    tamper-delete-value | tamper-reflect-delete；receipt 缺席默认 ``receipt-1``。"""
     mode = spec.get("mode")
     if is_undefined(mode) or mode is None:
         mode = "committed"
@@ -96,7 +100,7 @@ def build_classify(spec: dict[str, Any]) -> Callable[[dict[str, Any], dict[str, 
     if is_undefined(receipt) or receipt is None:
         receipt = "receipt-1"
 
-    def classify(original: dict[str, Any], _observed: dict[str, Any]) -> dict[str, Any]:
+    def classify(original: dict[str, Any], observed: dict[str, Any]) -> dict[str, Any]:
         if mode == "throw":
             raise _JsError("PRIVATE")
         if mode == "rejected":
@@ -116,6 +120,17 @@ def build_classify(spec: dict[str, Any]) -> Callable[[dict[str, Any], dict[str, 
                              "receiptRef": receipt})
         if mode == "wrong-id":
             return accepted({"kind": "committed", "operationId": "other-op-id", "receiptRef": receipt})
+        if mode == "tamper-status":
+            # TS 严格模式在冻结外壳的第一条赋值处抛 TypeError；未冻结实现会两条都写入，
+            # 把 UNKNOWN 错提升为 accepted committed。
+            observed["status"] = "COMPLETE"
+            observed["value"] = {"remaining": 17}
+        if mode == "tamper-delete-value":
+            # 严格模式 delete 的对应物：冻结属性抛 TypeError。
+            del observed["value"]
+        if mode == "tamper-reflect-delete":
+            # Reflect.deleteProperty 的对应物：不抛错、不改动（_FrozenOutcome.pop）。
+            observed.pop("value", None)
         return accepted({"kind": _CLASSIFY_KINDS[mode],
                          "operationId": original["original"]["operationId"],
                          "receiptRef": receipt})

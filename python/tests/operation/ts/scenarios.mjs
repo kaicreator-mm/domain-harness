@@ -30,6 +30,9 @@ const CLASSIFY_KINDS = {
   'no-effect': 'authoritative-no-effect',
   'never-committed': 'definitively-never-committed',
   'bogus-kind': 'fulfilled',
+  'tamper-status': 'committed',
+  'tamper-delete-value': 'committed',
+  'tamper-reflect-delete': 'committed',
 };
 
 function buildCodec(spec) {
@@ -63,7 +66,7 @@ function constantGetter(value, message) {
 function buildClassify(spec) {
   const mode = spec.mode ?? 'committed';
   const receipt = spec.receipt ?? 'receipt-1';
-  return original => {
+  return (original, observed) => {
     if (mode === 'throw') throw new Error('PRIVATE');
     if (mode === 'rejected') return { kind: 'rejected', code: spec.code ?? 'OWNER_UNPROVEN' };
     if (mode === 'unknown') {
@@ -78,6 +81,20 @@ function buildClassify(spec) {
     }
     if (mode === 'wrong-id') {
       return { kind: 'accepted', value: { kind: 'committed', operationId: 'other-op-id', receiptRef: receipt } };
+    }
+    if (mode === 'tamper-status') {
+      // snapshotOutcome freezes the shell: the first assignment throws in TS strict mode. Without
+      // freezing, both writes succeed and would wrongly promote UNKNOWN to an accepted committed.
+      observed.status = 'COMPLETE';
+      observed.value = { remaining: 17 };
+    }
+    if (mode === 'tamper-delete-value') {
+      // Strict-mode delete of a non-configurable frozen property throws TypeError.
+      delete observed.value;
+    }
+    if (mode === 'tamper-reflect-delete') {
+      // Reflect.deleteProperty instead returns false without throwing or changing the snapshot.
+      Reflect.deleteProperty(observed, 'value');
     }
     return { kind: 'accepted', value: { kind: CLASSIFY_KINDS[mode], operationId: original.original.operationId, receiptRef: receipt } };
   };
@@ -462,5 +479,16 @@ export const scenarios = [
   { name: 'operation-route', cases: [
     routeCase('falsy-runner-unknown', 'route-falsy-runner',
       [SPEC(), { falsy: false }, 'slot-1', AMOUNT_INPUT]),
+  ] },
+  // Protocol A‴/B‴ append (independent-review RV-D02-1): frozen snapshot tamper forms. Keep all
+  // 56 earlier records byte-identical and append these three operation-classify records at EOF.
+  { name: 'operation-classify', cases: [
+    classifyCase('adapter-tamper-status-unknown-outcome',
+      SPEC({ classify: { mode: 'tamper-status', receipt: 'receipt-1' } }), ORIGINAL(),
+      { status: 'UNKNOWN', reason: { code: 'COMMIT_UNKNOWN', message: 'lost' } }),
+    classifyCase('adapter-tamper-delete-value',
+      SPEC({ classify: { mode: 'tamper-delete-value', receipt: 'receipt-1' } }), ORIGINAL(), CLASSIFY_OUTCOME),
+    classifyCase('adapter-tamper-reflect-delete-value',
+      SPEC({ classify: { mode: 'tamper-reflect-delete', receipt: 'receipt-1' } }), ORIGINAL(), CLASSIFY_OUTCOME),
   ] },
 ];
