@@ -204,6 +204,8 @@ class OccurrenceMixin:
                 b.current()
                 and store._allow("dispatch", run)
                 and store._allow("dispatch", ident)
+                and store._allow("advance", ident)
+                and store._allow("read", ident)
                 and store._allow("advance", run)
             )
 
@@ -249,6 +251,14 @@ class OccurrenceMixin:
             }
             if ident in nodes:
                 old = nodes[ident]
+                if old["status"] == "pending":
+                    need(
+                        r.get("_reenter") == ident
+                        and all(old[k] == v for k, v in request.items())
+                    )
+                    need(store._allow("settle", ident))
+                    r.pop("_reenter")
+                    return deepcopy(old)
                 need(
                     old["status"] == "accepted"
                     and all(old[k] == v for k, v in request.items())
@@ -264,6 +274,9 @@ class OccurrenceMixin:
                 len(nodes) + 1 < p["maxOccurrencesPerRun"]
                 and root.depth < p["maxDepth"]
             )
+            need(not r.get("_reenter"))
+            if kind == "child":
+                need(store._allow("create", ident) and store._allow("read", ident))
             nodes[ident] = {**request, "status": "pending"}
             return nodes[ident]
 
@@ -331,7 +344,7 @@ class OccurrenceMixin:
         need("output" in candidate and valid())
 
         def publish(nodes):
-            need(nodes[ident] == node)
+            need(nodes[ident] == node and store._allow("settle", ident) and valid())
             output = candidate["output"]
             need(_encode(decl["output"], result["value"], p) == output)
             nodes[ident].update(
@@ -339,7 +352,9 @@ class OccurrenceMixin:
             )
             if kind == "region":
                 nodes[ident]["projection"] = candidate["projection"]
-            return _decode(decl["output"], output, p)
+            result_value = _decode(decl["output"], output, p)
+            need(store._allow("settle", ident) and valid())
+            return result_value
 
         return {"status": "COMPLETE", "value": transaction(publish, valid)}
 
@@ -446,3 +461,36 @@ class _Child(OccurrenceMixin):
         return rejected("CONTROL_STOPPED")
 
     acceptedWait = accepted_wait
+
+
+def interrupted(tx, store, r):
+    """Only one interrupted native leaf may re-enter, with no unsealed effects."""
+    nodes = r.get("occurrences", {})
+    pending = [k for k, v in nodes.items() if v["status"] == "pending"]
+    need(
+        not r.get("closedAttempt") and not r.get("stop") and not r.get("unsafeEffect"),
+        "CONTROL_STOPPED",
+    )
+    need(
+        len(pending) == 1
+        and pending[0] == r.get("tail")
+        and r.get("entered") == pending[0],
+        "CONTROL_STOPPED",
+    )
+    ident = pending[0]
+    need(nodes[ident]["parentId"] == r["id"], "CONTROL_STOPPED")
+    need(
+        tx.get("SELECT 1 AS n FROM dh_ops WHERE run_id=? LIMIT 1", [r["id"]])
+        is UNDEFINED,
+        "CONTROL_STOPPED",
+    )
+    need(
+        tx.get(
+            "SELECT 1 AS n FROM dh_memory WHERE run_id IN (?,?) LIMIT 1",
+            [r["id"], ident],
+        )
+        is UNDEFINED,
+        "CONTROL_STOPPED",
+    )
+    need(all(store._allow(a, ident) for a in ("read", "advance", "dispatch", "settle")))
+    return ident

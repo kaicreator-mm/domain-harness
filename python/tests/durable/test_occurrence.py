@@ -65,10 +65,14 @@ def region_definition(control, calls):
     }
 
 
-def scenario(kind, *, fail=False, epoch=None):
+def scenario(kind, *, fail=False, epoch=None, crash=False):
     calls, outcomes = [], []
 
     async def child_step(ctx, n):
+        if crash:
+            import os
+
+            os._exit(24)
         calls.append(ctx.root.scope_id)
         assert ctx.root.scope_id == ctx.run["id"] != ctx.root.run_id
         return {"kind": "complete", "outcome": complete(n)}
@@ -275,3 +279,70 @@ def test_stale_region_does_not_replay_or_reuse(tmp_path):
             store.close()
 
     asyncio.run(run())
+
+
+@pytest.mark.parametrize("deny", ["read", "advance", "create", "settle", "dispatch"])
+def test_child_authority(tmp_path, deny):
+    manifest, d, calls, outcomes = scenario("child")
+    opts = options(tmp_path / "auth.db", manifest)
+    root = []
+
+    def authorize(q):
+        if q.get("runId") and q["runId"] not in root and q["action"] == deny:
+            return {"kind": "rejected", "code": "SCOPE_DENIED"}
+        return accepted(True)
+
+    opts["policy"].authorize = authorize
+    s = ok(ClientWorkflowStoreElement.open(opts, "create-new"))
+    f = ok(s.bind(d))
+    root.append(ok(asyncio.run(f.start("order", 12)))["id"])
+    asyncio.run(f.resume(root[0], 0))
+    assert outcomes[0]["status"] != "COMPLETE"
+    if deny != "settle":
+        assert not calls
+    assert "outcome" not in ok(f.read_result(root[0]))
+    ok(s.close())
+
+
+def _interrupt_child(path, ident):
+    import os
+
+    manifest, d, _, _ = scenario("child", crash=True)
+    opts = options(path, manifest)
+    s = ok(ClientWorkflowStoreElement.open(opts, "open-known"))
+    f = ok(s.bind(d))
+    asyncio.run(f.resume(ident, 0))
+    os._exit(1)
+
+
+def test_proven_interrupted_child_reentry(tmp_path):
+    import multiprocessing
+
+    path = tmp_path / "crash.db"
+    manifest, d, calls, _ = scenario("child")
+    opts = options(path, manifest)
+    s = ok(ClientWorkflowStoreElement.open(opts, "create-new"))
+    f = ok(s.bind(d))
+    ident = ok(asyncio.run(f.start("order", 42)))["id"]
+    ok(s.close())
+    child = multiprocessing.get_context("spawn").Process(
+        target=_interrupt_child, args=(path, ident)
+    )
+    child.start()
+    child.join(20)
+    if child.is_alive():
+        child.kill()
+        child.join()
+    assert child.exitcode == 24
+    policy = opts["policy"]
+    policy.clock += 1000
+    s = ok(ClientWorkflowStoreElement.open(opts, "open-known"))
+    f = ok(s.bind(d))
+    rev = ok(s.inspect(ident))["revision"]
+    assert asyncio.run(f.resume(ident, rev))["code"] == "OWNER_UNPROVEN"
+    policy.stopped = True
+    progress = ok(asyncio.run(f.resume(ident, rev)))
+    assert progress["phase"] == "RECOVERING" and progress["epoch"] == 2
+    result = ok(asyncio.run(f.resume(ident, progress["revision"])))
+    assert result["phase"] == "SUCCEEDED" and len(calls) == 1
+    ok(s.close())

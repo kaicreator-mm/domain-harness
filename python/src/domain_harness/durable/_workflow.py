@@ -343,6 +343,16 @@ class DurableWorkflowElement(_wait.WaitMixin):
                         executing=False,
                         revision=r["revision"] + 1,
                     )
+                elif _occurrence.unsettled(r):
+                    need(not _clock(store, r), "DEADLINE_EXPIRED")
+                    _occurrence.interrupted(tx, store, r)
+                    r.update(
+                        phase="RECOVERING",
+                        owner=owner,
+                        epoch=r["epoch"] + 1,
+                        executing=True,
+                        revision=r["revision"] + 1,
+                    )
                 else:
                     r.update(
                         phase="UNKNOWN", executing=False, revision=r["revision"] + 1
@@ -363,6 +373,8 @@ class DurableWorkflowElement(_wait.WaitMixin):
                     revision=r["revision"] + 1,
                 )
             save(tx, r)
+            if r.get("executing") and _occurrence.unsettled(r):
+                r["_reenter"] = r["tail"]
             return accepted(r)
 
         reply = store._tx(claim)
@@ -406,6 +418,13 @@ class DurableWorkflowElement(_wait.WaitMixin):
                     if name != "activeScopes":
                         cur["budget"][name] -= charge[name]
                         need(cur["budget"][name] >= 0, "BUDGET_EXHAUSTED")
+                cur["tail"] = (
+                    args[2] if len(args) > 2 and isinstance(args[2], str) else None
+                )
+                if kind in ("actor", "region", "child-entry"):
+                    cur["entered"] = cur["tail"]
+                if charge.get("modelCalls"):
+                    cur["unsafeEffect"] = True
                 cur["revision"] += 1
                 r["revision"] = cur["revision"]
                 save(tx, cur)
