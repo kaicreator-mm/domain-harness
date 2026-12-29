@@ -11,12 +11,12 @@ TS 基线 ``7775242a``）。
 晚绑定），M01 不导入 ``domain_harness.memory``（L2 §5 依赖方向）。
 
 ``generate_memory_model`` 的完整成功路径需要真实工作流运行时的预算接纳，替身无法等价
-构造（成功路径由 M01 的参照覆盖）；D04 的断言面是「prepared 读不到 →
+构造（成功及异步撤权由 test_issuance 的真实会话验证）；D04 还覆盖「prepared 读不到 →
 ``failed('MODEL_CONTEXT_STALE')``」。
 """
 from typing import Any
 
-from domain_harness.model import set_prepared_request_reader
+from domain_harness.model import ModelElement, set_prepared_request_reader
 from domain_harness.model._element import failed_outcome
 from domain_harness.session import NativeWorkflowContext
 
@@ -32,7 +32,10 @@ async def generate_memory_model(root: NativeWorkflowContext, model: Any,
     request = read_prepared_memory_request(root, prepared)
     if request is None:
         return failed_outcome("MODEL_CONTEXT_STALE")
-    return await model._generate(root, request.request, request.projection)
+    # TS 私有方法固定分派，禁止外部对象或子类覆盖截取签发的请求。
+    if not issubclass(type(model), ModelElement):
+        raise TypeError("Receiver must be an instance of class ModelElement")
+    return await ModelElement._generate(model, root, request.request, request.projection)
 
 
 # 晚绑定登记（model.ts:25-30 static 块的 Python 侧对应）：M01 的内部生成经这里拿到

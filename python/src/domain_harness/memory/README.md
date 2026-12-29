@@ -69,9 +69,7 @@ API.tsv D04 的 8 项声明（`__all__` 恰为其集合）：
   注入路径执行——读 prepared 请求 → `ModelElement._generate(root, request, projection)`
   （复用现有单轮传输与预算接纳，「未封印的结果不会被自动重放」由传输层保证）；读不到 →
   `failed('MODEL_CONTEXT_STALE')`，`reason.message` 固定
-  `Model request did not complete`（model.ts:12）。**完整成功路径未录制**：需要真实
-  工作流运行时的预算接纳，替身无法等价构造；成功路径由 M01 的参照覆盖。D04 的断言面是
-  「prepared 读不到 → `failed('MODEL_CONTEXT_STALE')`」。
+  `Model request did not complete`（model.ts:12）。补充验证见 test_issuance.py，使用真实会话、预算与隔离传输，核对成功、途中撤权和私有分派。签发时记录容器内容及引用身份，改动投影不得恢复失效权限。
 - 导入本包即把 `read_prepared_memory_request` + `current_memory_context` 登记到 M01 的
   `set_prepared_request_reader` 注入点（等价 TS `let generatePrepared + static {}` 的
   晚绑定，model.ts:14,25-30）；M01 不反向导入本包。

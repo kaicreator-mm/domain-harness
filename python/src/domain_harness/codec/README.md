@@ -57,6 +57,13 @@ SQLite 接线属 D03 机制，其 Python 等价物已由 B05 放在 `domain_harn
   `.sort()` 即 **UTF-16 码元序** 升序输出（astral 代理对排在 U+E000..U+FFFF 之前——
   `utf16_sort_key` 用码元元组排序，Python 码点排序会把 astral 放到最后）；输出无空白；
   `max_bytes` 预算按 UTF-8 字节记账（`append` 逐段记账，先查剩余额再入账）。
+  **bounds 实参门**（A2 / RV-D01-8，对齐 TS `durable-codec.ts:19` 的属性读取）：
+  先判 `maxBytes`，再读 bounds——null / undefined → 裸 `TypeError`（V8 文案按 Node
+  22.23.3 实测：`Cannot read properties of null (reading 'maxDepth')` / undefined 版）；
+  其它非对象（str / num / bool / 函数 / Map 等价物）或缺键 → 属性 undefined →
+  BOUND_EXCEEDED；带三键的对象 / 数组（属性形态，TS `Object.assign([], {…})` 镜像）→
+  accepted。encode / decode 路径：null bounds 的 TypeError 被捕获 → CODEC_INVALID；
+  非 null 非对象的 BOUND_EXCEEDED 原样返回（两端实测一致）。
 - **maxBytes 上界**：TS 读 `buffer.constants.MAX_LENGTH`（本 Node v22.23.3 构建为
   2^53-1）；Python 把 `MAX_LENGTH = 2**53 - 1` 作为冻结合同常量（`_js.py`），超过即
   BOUND_EXCEEDED。`buffer.constants.MAX_STRING_LENGTH`（Node v22.23.3 实测
@@ -124,9 +131,18 @@ TS 的 `!== undefined`、`=== undefined` 与可选字段「键缺失」在 Pytho
 ## 已解释差异（Python 侧与 TS 的可观察差异，含两端行号）
 
 1. **普通对象判定**（TS 大量 `Reflect.ownKeys` + 属性描述符拒绝访问器/非枚举/Proxy/非普通
-   原型，`durable-codec.ts:123-135`、`durable-contract.ts:153-155`）：Python 只接受精确
-   `dict`、`MappingProxyType` 与 `domain_harness.*` 内部模块定义的冻结记录类（region
-   `_Frozen` 先例——TS `Object.freeze` 后普通对象在仓库里的既有表达）；调用方自定义 dict
+   原型，`durable-codec.ts:123-135`、`durable-contract.ts:153-155`）：Python 只接受**精确**
+   `dict` 与**精确** `types.MappingProxyType`（按类型同一性判定），以及**自有类属性**
+   （`cls.__dict__`，不沿 MRO 继承）标记 `__dh_frozen_mapping__ = True` 的 dict 子类
+   （SDK 内部四个冻结记录类：本模块 `_Frozen`、`database._durable._FrozenOptions`、
+   `region._common._Frozen`、`region._capabilities._HybridBinding`——TS `Object.freeze`
+   后普通对象在仓库里的既有表达；HYG5 起为显式标记，不再是 `__module__` 前缀约定）。
+   该标记是**开放显式 opt-in**：任何在自有类体里声明 `__dh_frozen_mapping__ = True` 的
+   dict 子类都会被接纳（不限于 SDK 四类）；「相对基线只收紧不放宽」指的是**未声明该
+   新标记的既有类型**——对它们，候选接受集是基线的真子集（伪造 `__module__` 前缀、
+   四类的用户子类、opt-out 子类、冒名 `mappingproxy` 全部收紧）。
+   这四类的任何用户子类（继承标记或 opt-out `= False`）、伪造 `__module__` 前缀的、
+   按 `__name__` 冒名 `mappingproxy` 的调用方 dict 子类一律拒绝；调用方自定义 dict
    子类、`tuple`、`dataclass`、`Mapping`/`Sequence` 协议实例一律按对应的
    INVALID_DEFINITION / CODEC_INVALID 处理。TS 场景里的 Proxy、getter 对象、类实例、Symbol
    在 Python 用「非普通对象」等价物镜像（`codec_test_support._NotPlain`），同一失败码、同一
@@ -168,9 +184,11 @@ TS 的 `!== undefined`、`=== undefined` 与可选字段「键缺失」在 Pytho
 `intersect_durable_limits` 逐键取较小值走 JS `Math.min` 语义，`_js.js_min` 恒返回**数字**
 （第一轮曾返回原值导致字符串 `"50"` 被放回 result 而被误拒——已修）；任一侧转出 NaN 即
 NaN，`+0`/`-0` 平局取 `-0`。`_js.to_number` 按 ECMAScript `ToNumber`：`undefined`/缺失 →
-NaN、`null` → 0、布尔 → 0/1、数字原样、`JsBigInt` → 抛 `TypeError("Cannot mix BigInt and
-other types, use explicit conversions")`（`Math.min` 混 BigInt 的同步 TypeError，穿出
-`intersect_durable_limits`，与 TS 一致）、字符串按 `StringNumericLiteral` 文法（首尾
+NaN、`null` → 0、布尔 → 0/1、数字原样、`JsBigInt` → 抛 `TypeError("Cannot convert a BigInt
+value to a number")`（ToNumber 对 BigInt 的同步 TypeError，Node 22.23.3 实测
+`Math.min(5n)` 原始输出 `TypeError: Cannot convert a BigInt value to a number`——
+`Cannot mix BigInt and other types, use explicit conversions` 是 `5n + 1` 这类算术混用
+的文案，不是 ToNumber 的；穿出 `intersect_durable_limits`，与 TS 一致）、字符串按 `StringNumericLiteral` 文法（首尾
 `JS_TRIM_CHARS` 全集裁剪、十进制含符号/指数**只认 ASCII 数字**——`re` 的 `\d` 与
 `float()` 会接受 Unicode 数字而 TS 不接受，r3 修正并钉住阿拉伯-印度数字 U+0663 与全角
 U+FF11 U+FF10、`0x`/`0o`/`0b` 无符号整数字面量、`Infinity` 带符号、空串 → 0；
@@ -192,8 +210,8 @@ r4b toString 成员形态 5 项两端一致（见验证节）。不可表示的�
 
 - 场景 321 条、9 族（codec-contract 27 / codec-canonical 63 / codec-digest 21 / codec-pin 27 /
   codec-limits 55 / codec-value 25 / codec-rebind 46 / codec-definition 34 / codec-artifact
-  23）；双录 a/b 逐字节相同，sha256
-  `63a51ad3e90308b7f662b1872c9ebec70d939d6e3805093406701c8f3bcc458d`（Node v22.23.3 win32 x64）。
+  23）；双录 a/b 逐字节相同，现行 sha256（HYG5 F 组重录后）
+  `c90c4f9e0459149efc14a5975634e413dc09b79f091bcaf003a8347f76997fb7`（Node v22.23.3 win32 x64）。
 - 手工期望 321 条（每条 `note` 带源码行号依据），**先于首次录制提交**（提交
   `1ac134018635d4a8946285be7105cd777a2bf4f6`）。首录（提交
   `adcbaee5aa1eb740fbfec8b74cb2b4c778e74496`）原样保留 49 条与 TS 观察不符的期望，
@@ -203,6 +221,19 @@ r4b toString 成员形态 5 项两端一致（见验证节）。不可表示的�
   重录（提交 `01cb950784e01a9cc250d15449cd2629b0da6e36`）后 `manual_mismatch: 0`。
   首录与重录的 321 条 `expected` 逐条完全相同，只有被修正条目的 `manual` / `digest` 不同
   （提交外比对脚本证明，输出存于任务临时区记录）。
+- **HYG5 F 组（RV-D01-5）**：两条 digest 场景（`codec-digest/policy-digest-override` /
+  `codec-digest/decode-value-full`）的输入 `maxReturnItems: 10 → 100`（10 在 store 级交叉
+  约束 `durable-contract.ts:176` 先被判 BOUND_EXCEEDED，用例名与覆盖不符；100 使其真正
+  走到摘要 / decode）。协议留痕：A′ `6abc8742`（场景 + 手工期望）→ B′（两个独立 Node
+  进程重录 a/b sha `87be813c…`，含 1 条不符；**B′ 未单独提交**，此处如实补记，不改写
+  历史）→ C′ `a2564c78`（只改 `manual/expectations.json`）→ CORRECTION 2 `477844a9`
+  （TV num 载荷是 binary64 位串，`1000` 应为 `408f400000000000`）→ D′ `9377ecb5`（a/b
+  逐字节相同，`manual_mismatch: []`）。旧 321 条中恰这 2 条变化，其余 319 条逐字节不变、
+  顺序不变。**勘误（RV-HYG5-3）**：C′ 注里写 `durable-contract.ts:221 'return resolved'`
+  的实际行号是 `:217`；且 `reply()`（`ts/scenarios.mjs:47`）是信封保持投影，不是「再包
+  一层」——A′ 的真错误是把 29 键 limits 直接放在顶层 `value`、漏了 DurableReply 外层
+  信封。参照记录与注记不为此重动（独立 Review 已用两个全新 Node 进程现录验证逐字节
+  相同），在此勘误。
 - **草稿区的修正提交混入了场景修复；正式工位按协议顺序重新走了一遍四步提交**（A 场景 +
   初版值手工期望 → B 首录（不符保留）→ C 只改手工期望 → D 重录），首录使用初版值的手工
   期望与最终版场景。与草稿克隆最终参照逐字节相同（`cmp` 等价：同一 sha256）。
@@ -215,10 +246,10 @@ r4b toString 成员形态 5 项两端一致（见验证节）。不可表示的�
 
 ## 验证入口与实测数字
 
-- 任务入口：`python -m pytest -q python/tests/codec/` → **444 passed，0 警告**
+- 任务入口：`python -m pytest -q python/tests/codec/` → **449 passed，0 警告**
   （test_reference 324 = 321 条参数化逐条 + 双录抽查/族计数/清单覆盖 3；
   test_reference_integrity 10；test_surface 56 = 49 项声明参数化 + 7；
-  test_semantics 49；test_typing 5）。
+  test_semantics 54；test_typing 5）。
 - oracle 入口：`python -m pytest -q python/validation/oracle/` → **238 passed**。
 - 整树：`python -m pytest -q python` → 全绿 0 警告（数字见提交记录里的合并后实测）。
 - **F1 / F2 退回修复的两端实测（Node v22.23.3 ↔ 候选，Controller `sv2` 探针）**：

@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import math
 import re
+from types import MappingProxyType
 from typing import Any
 
 from domain_harness.base import Undefined, is_safe_integer, utf8_byte_length
@@ -62,6 +63,8 @@ class _Frozen(dict):
     ``__hash__`` 按对象身份；支持 ``weakref``（清单以身份登记进 ``WeakKeyDictionary``）。
     """
 
+    __dh_frozen_mapping__ = True  # HYG5 B：显式 opt-in 标记（is_plain_mapping）
+
     @staticmethod
     def _immutable(*_args: Any, **_kwargs: Any) -> Any:
         raise TypeError("frozen codec record")
@@ -100,16 +103,17 @@ def is_frozen(value: Any) -> bool:
 
 def is_plain_mapping(value: Any) -> bool:
     """TS 普通对象（原型 ``Object.prototype``/``null``，非 Proxy、非数组）的 Python 等价：
-    精确 ``dict``、``MappingProxyType``，以及 SDK 内部模块定义的冻结记录类
-    （``domain_harness.*`` 的 dict 子类是 TS ``Object.freeze`` 后普通对象的仓库先例表达，
-    见 region ``_Frozen``；调用方自定义 dict 子类仍拒绝，见 README 已解释差异）。"""
-    if isinstance(value, _Frozen):
+    **精确** ``dict``、**精确** ``types.MappingProxyType``（按类型同一性判定，不按
+    ``__name__``），以及**自有类属性**（不沿 MRO 继承）标记
+    ``__dh_frozen_mapping__ is True`` 的 dict 子类（SDK 内部四个冻结记录类：本模块
+    ``_Frozen``、``database._durable._FrozenOptions``、``region._common._Frozen``、
+    ``region._capabilities._HybridBinding``——TS ``Object.freeze`` 后普通对象的仓库表达）。
+    这四类的任何用户子类（继承标记或 opt-out ``= False``）、伪造 ``__module__`` 前缀的、
+    以 ``mappingproxy`` 命名冒名的调用方 dict 子类一律拒绝，见 README 已解释差异。"""
+    cls = type(value)
+    if cls is dict or cls is MappingProxyType:
         return True
-    if type(value) is dict:
-        return True
-    if type(value).__name__ == "mappingproxy":
-        return True
-    return isinstance(value, dict) and getattr(type(value), "__module__", "").startswith("domain_harness.")
+    return cls.__dict__.get("__dh_frozen_mapping__") is True
 
 
 def is_plain_array(value: Any) -> bool:
@@ -288,7 +292,7 @@ def _to_number_primitive(primitive: Any) -> Any:
     if is_js_number(primitive):
         return primitive
     if is_js_bigint(primitive):
-        raise TypeError("Cannot mix BigInt and other types, use explicit conversions")
+        raise TypeError("Cannot convert a BigInt value to a number")
     if is_type_instance(primitive, str):
         return _number_of(primitive)
     return math.nan

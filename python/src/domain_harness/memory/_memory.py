@@ -415,6 +415,39 @@ def attach_memory_context(root: NativeWorkflowContext, memory: Any, read: Callab
     return detach
 
 
+def _projection_stamp(p: ContextProjection) -> tuple:
+    """保留引用身份及内容。只比较 Python 容器相等会混淆 bool/int 和同值替换。"""
+    def stamp(value: Any) -> Any:
+        if isinstance(value, dict):
+            return (dict, tuple((k, stamp(v)) for k, v in value.items()))
+        if isinstance(value, (tuple, list)):
+            return (type(value), tuple(stamp(v) for v in value))
+        if value is None or type(value) in (str, bool, float, int):
+            return (type(value), value)
+        return (type(value), id(value))
+
+    return (tuple(map(id, p.memory)), tuple(map(id, p.required)),
+            stamp((p.memory, p.required, p.current, p.text, p.complete,
+                   p.projectionRevision, p.sharedRevision)))
+
+
+def _issue_projection(p: ContextProjection, token: object) -> None:
+    if not is_type_instance(p, ContextProjection):
+        _issued_projections.set(p, None)  # 原始键沿用 WeakMap 拒绝通道，其他对象不授予权限。
+        return
+    _issued_projections.set(p, (token, _projection_stamp(p)))
+
+
+def _intact(p: Any, token: object) -> bool:
+    record = _issued_projections.get(p)
+    if record is None or record[0] is not token:
+        return False
+    try:
+        return record[1] == _projection_stamp(p)
+    except (TypeError, ValueError, RecursionError, RuntimeError):
+        return False
+
+
 def select_memory_context(root: NativeWorkflowContext, memory: Any, max_items: Any,
                           max_bytes: Any, selection: Any) -> dict:
     """``workflow-memory-context.ts:140-147`` ``selectMemoryContext``：显式必需引用及候选
@@ -425,7 +458,7 @@ def select_memory_context(root: NativeWorkflowContext, memory: Any, max_items: A
         return rejected("SCOPE_DENIED")
     result = binding.read(selection, max_items, max_bytes)
     if _reply_kind(result) == "accepted":
-        _issued_projections.set(result["value"], binding.token)
+        _issue_projection(result["value"], binding.token)
     return result
 
 
@@ -437,7 +470,7 @@ def compact_memory_context(root: NativeWorkflowContext, memory: Any, projection:
     原投影不完整则结果强制 ``complete = False``；重建结果重新签发。"""
     binding = _context_readers.get(root)
     if (binding is None or binding.memory is not memory
-            or _issued_projections.get(projection) is not binding.token):
+            or not _intact(projection, binding.token)):
         return rejected("SCOPE_DENIED")
     required_ids = {id(item) for item in projection.required}
     optional_refs = [item for item in projection.memory if id(item) not in required_ids]
@@ -446,7 +479,7 @@ def compact_memory_context(root: NativeWorkflowContext, memory: Any, projection:
     if _reply_kind(result) != "accepted":
         return result
     rebuilt = result["value"] if projection.complete else replace(result["value"], complete=False)
-    _issued_projections.set(rebuilt, binding.token)
+    _issue_projection(rebuilt, binding.token)
     return accepted(rebuilt)
 
 
@@ -457,7 +490,7 @@ def current_memory_context(root: NativeWorkflowContext, projection: Any) -> bool
     ``sharedRevision`` 相同，且当前视图的
     ``runId/scopeId/stage/goal/factRevision/planRevision/feedbackRevision`` 全部相同。"""
     binding = _context_readers.get(root)
-    if binding is None or _issued_projections.get(projection) is not binding.token:
+    if binding is None or not _intact(projection, binding.token):
         return False
     now = binding.read({"required": list(projection.memory), "optional": []},
                        max(1, len(projection.memory)), utf8_byte_length(projection.text))

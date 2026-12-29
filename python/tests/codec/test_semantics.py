@@ -513,7 +513,7 @@ def test_to_number_null_undefined_bool_bigint() -> None:
     assert to_number(True) == 1
     assert to_number(False) == 0
     assert to_number(50) == 50 and to_number(50.0) == 50.0
-    with pytest.raises(TypeError, match=r"^Cannot mix BigInt and other types, use explicit conversions$"):
+    with pytest.raises(TypeError, match=r"^Cannot convert a BigInt value to a number$"):
         to_number(_js_bigint(50))
 
 
@@ -569,14 +569,13 @@ def test_js_min_returns_converted_numbers() -> None:
     assert js_min([50], 64) == 50
     assert js_min(UNDEFINED, 64) != js_min(UNDEFINED, 64)  # NaN
     assert js_min(None, 64) == 0
-    with pytest.raises(TypeError, match="Cannot mix BigInt"):
+    with pytest.raises(TypeError, match="Cannot convert a BigInt value to a number"):
         js_min(_js_bigint(50), 64)
     neg_zero = js_min(-0.0, 0)
     assert neg_zero == 0 and math.copysign(1.0, neg_zero) < 0  # Math.min(-0, +0) = -0
 
 
-#: Controller 22 形态矩阵（Node v22.23.3 实测 `intersectDurableLimits`，见
-#: `D:\xDev\_tmp\dh-py010-controller\probes\d01\intersect_node.mjs`；TS 基线 7775242a）。
+#: Controller 22 形态矩阵（Node v22.23.3 直调 dist 实测 `intersectDurableLimits`，TS 基线 7775242a）。
 #: 形态：`defaultDurableStoreLimits()` 副本把 `maxDepth` 换成该值后调 intersect。
 _TS_INTERSECT_MATRIX = [
     ("str50", "50", "accepted 50"),
@@ -618,7 +617,7 @@ def test_intersect_to_number_matrix_matches_node_probe() -> None:
         original = dict(limits)
         if name == "big":
             original["maxDepth"] = _js_bigint(50)
-            with pytest.raises(TypeError, match="Cannot mix BigInt"):
+            with pytest.raises(TypeError, match="Cannot convert a BigInt value to a number"):
                 intersect_durable_limits(original, limits)
             continue
         original["maxDepth"] = value
@@ -640,7 +639,7 @@ def test_intersect_bigint_throws_v8_typeerror() -> None:
     with pytest.raises(TypeError) as excinfo:
         intersect_durable_limits(original, limits)
     assert str(excinfo.value) == \
-        "Cannot mix BigInt and other types, use explicit conversions"
+        "Cannot convert a BigInt value to a number"
 
 
 def test_canonical_checks_max_bytes_before_bounds() -> None:
@@ -885,3 +884,165 @@ def test_tostring_member_control_rows() -> None:
 
     assert _in_base_gt(32768, ValueOfObj()) is True
     assert to_number(ValueOfObj()) == 50
+
+
+def test_frozen_mapping_classes_accepted_at_codec_gate() -> None:
+    """B/C（RV-D01-4）：SDK 内部四个冻结记录类带显式 opt-in 类属性标记
+    ``__dh_frozen_mapping__ = True``，进入 codec 的普通对象门被接受（外部三个类实例
+    直接过 ``snapshot_definition_pin`` 门；``mappingproxy`` 行为不变）。"""
+
+    class _Prep:
+        maxBindings = 2
+        child = None
+        current = None
+        input = None
+        encode = None
+        knownProofWork = None
+        predecessorFence = None
+        occurrence = None
+
+    from domain_harness.codec._js import is_plain_mapping
+    from domain_harness.database._durable import _FrozenOptions
+    from domain_harness.region._capabilities import _HybridBinding
+    from domain_harness.region._common import _Frozen as RegionFrozen
+
+    pin = {"definitionId": "d", "version": "1", "packageId": "p",
+           "packageDigest": "a" * 64, "schemaVersion": 1, "codecId": "c",
+           "codecVersion": 1, "codecManifestDigest": "b" * 64}
+    for maker in (_FrozenOptions, RegionFrozen):
+        instance = maker(dict(pin))
+        assert is_plain_mapping(instance) is True, maker
+        assert snapshot_definition_pin(instance, 256)["kind"] == "accepted", maker
+    hybrid = _HybridBinding(_Prep())
+    assert is_plain_mapping(hybrid) is True
+    for cls in (_FrozenOptions, RegionFrozen, _HybridBinding):
+        assert getattr(cls, "__dh_frozen_mapping__", False) is True, cls
+
+    import types
+
+    proxy = types.MappingProxyType(dict(pin))
+    assert is_plain_mapping(proxy) is True
+    assert snapshot_definition_pin(proxy, 256)["kind"] == "accepted"
+
+
+def test_frozen_mapping_marker_defeats_module_prefix_forgery() -> None:
+    """B（RV-D01-4）红→绿负例：调用方 dict 子类把 ``__module__`` 伪造成
+    ``domain_harness.x``，在旧的前缀规则下会被接受（fail-open），显式标记规则下必须
+    拒绝。无标记的调用方子类仍拒绝（既有用例）。"""
+
+    class ForgedPrefix(dict):
+        """调用方子类，伪造 ``__module__`` 前缀（旧规则的绕过路径）。"""
+
+    ForgedPrefix.__module__ = "domain_harness.x"
+    from domain_harness.codec._js import is_plain_mapping
+
+    assert is_plain_mapping(ForgedPrefix({"a": 1})) is False, "伪造前缀必须被拒"
+
+    class Unmarked(dict):
+        """无标记的调用方子类。"""
+
+    assert is_plain_mapping(Unmarked({"a": 1})) is False
+
+
+def test_plain_mapping_marker_is_own_class_attribute_and_types_are_exact() -> None:
+    """收紧（HYG5 复核）：标记只认**自有类属性**（`cls.__dict__`，不沿 MRO 继承）——
+    继承标记的用户子类与 opt-out `= False` 的用户子类一律 False；dict / mappingproxy
+    按**类型同一性**判定——用户类取名 `mappingproxy` 不能冒名。四个 SDK 冻结类本身
+    （走自有标记）仍 True。"""
+    from types import MappingProxyType
+
+    from domain_harness.codec._js import _Frozen as CodecFrozen
+    from domain_harness.codec._js import is_plain_mapping
+    from domain_harness.database._durable import _FrozenOptions
+    from domain_harness.region._capabilities import _HybridBinding
+    from domain_harness.region._common import _Frozen as RegionFrozen
+
+    def bare(cls: type) -> Any:
+        return cls.__new__(cls)
+
+    for cls in (CodecFrozen, _FrozenOptions, RegionFrozen, _HybridBinding):
+        assert is_plain_mapping(bare(cls)) is True, cls
+
+    class EvilCodec(CodecFrozen):
+        """继承标记的用户子类。"""
+
+    class EvilRegion(RegionFrozen):
+        """继承标记的用户子类。"""
+
+    class EvilOptions(_FrozenOptions):
+        """继承标记的用户子类。"""
+
+    class EvilHybrid(_HybridBinding):
+        """继承标记的用户子类。"""
+
+    for cls in (EvilCodec, EvilRegion, EvilOptions, EvilHybrid):
+        assert is_plain_mapping(bare(cls)) is False, cls
+
+    class OptOut(CodecFrozen):
+        """显式 opt-out：标记 = False 的用户子类。"""
+
+        __dh_frozen_mapping__ = False
+
+    assert is_plain_mapping(bare(OptOut)) is False, "opt-out 子类必须拒绝"
+
+    class mappingproxy(dict):  # noqa: A001 - 故意与类型同名（冒名形态）
+        """按名字冒充 mappingproxy 的用户 dict 子类。"""
+
+    assert is_plain_mapping(bare(mappingproxy)) is False, "按 __name__ 冒名必须拒绝"
+    assert is_plain_mapping(MappingProxyType({"a": 1})) is True
+    assert is_plain_mapping({"a": 1}) is True
+
+
+def test_bigint_to_number_message_is_to_number_not_arithmetic() -> None:
+    """A1（RV-D01-9）：ToNumber 对 BigInt 的 TypeError 文案是 "Cannot convert a BigInt
+    value to a number"（Node 22.23.3 实测 Math.min(5n) / +5n 原始输出）；
+    "Cannot mix BigInt and other types, use explicit conversions" 是 5n + 1 这类算术混用
+    文案，不是 ToNumber 的。"""
+    from domain_harness.codec._js import to_number
+
+    with pytest.raises(TypeError) as excinfo:
+        to_number(_js_bigint(5))
+    assert str(excinfo.value) == "Cannot convert a BigInt value to a number"
+    assert "Cannot mix BigInt" not in str(excinfo.value)
+
+
+def test_canonical_bounds_argument_gate() -> None:
+    """A2（RV-D01-8）：TS durable-codec.ts:19 只做属性读取——bounds 为 null / undefined
+    → 裸 TypeError（V8 文案按 Node 22.23.3 实测）；其余非对象或缺键 → 属性 undefined →
+    BOUND_EXCEEDED；带三键的对象 / 数组（属性形态）→ accepted；encode / decode 路径的
+    误差码与 TS 一致（null bounds 的 TypeError 被 encode/decode 捕获 → CODEC_INVALID；
+    非 null 非对象的 BOUND_EXCEEDED 原样返回）。"""
+    from domain_harness.codec import decode_durable_value, encode_durable_value
+    from domain_harness.codec._js import freeze
+
+    with pytest.raises(TypeError, match=r"^Cannot read properties of null \(reading 'maxDepth'\)$"):
+        canonical_durable_json(1, None, 1000)
+    with pytest.raises(TypeError, match=r"^Cannot read properties of undefined \(reading 'maxDepth'\)$"):
+        canonical_durable_json(1, UNDEFINED, 1000)
+    for bounds in ("x", 5, True, {}, [], [1]):
+        assert canonical_durable_json(1, bounds, 1000) == \
+            {"kind": "rejected", "code": "BOUND_EXCEEDED"}, bounds
+    assert canonical_durable_json(
+        1, {"maxDepth": 64, "maxJsonItems": 16384, "maxKeyBytes": 256}, 1000
+    ) == {"kind": "accepted", "value": "1"}
+    assert canonical_durable_json(
+        1, freeze({"maxDepth": 64, "maxJsonItems": 16384, "maxKeyBytes": 256}), 1000
+    ) == {"kind": "accepted", "value": "1"}
+
+    class ArrayBounds(list):
+        """TS Object.assign([], {...}) 的 Python 镜像：带属性的 list 子类。"""
+
+    array_bounds = ArrayBounds([1])
+    array_bounds.maxDepth = 64
+    array_bounds.maxJsonItems = 16384
+    array_bounds.maxKeyBytes = 256
+    assert canonical_durable_json(1, array_bounds, 1000) == {"kind": "accepted", "value": "1"}
+
+    codec = {"id": "c", "version": 1, "encode": lambda v: v,
+             "decode": lambda v: {"kind": "accepted", "value": v}}
+    assert encode_durable_value(codec, "x", None, 1000) == \
+        {"kind": "rejected", "code": "CODEC_INVALID"}
+    assert decode_durable_value(codec, '"x"', None, 1000) == \
+        {"kind": "rejected", "code": "CODEC_INVALID"}
+    assert encode_durable_value(codec, "x", "x", 1000) == \
+        {"kind": "rejected", "code": "BOUND_EXCEEDED"}
