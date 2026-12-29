@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Mapping
 from copy import deepcopy
 from inspect import isawaitable
 
-from domain_harness.base import UNDEFINED
-from domain_harness.codec import accepted, rejected
+from domain_harness.base import UNDEFINED, Undefined
+from domain_harness.codec import DurableResultView, RunView, accepted, rejected
 from domain_harness.codec._codec import decode_durable_value, encode_durable_value
 from domain_harness.codec._contract import (
     intersect_durable_limits,
@@ -26,7 +27,7 @@ from domain_harness.session._runtime import (
     valid_managed_control,
 )
 
-from . import _memory, _occurrence, _wait
+from . import _memory, _occurrence, _store, _wait
 from ._common import (
     SEAL,
     TERMINAL,
@@ -41,7 +42,7 @@ from ._common import (
     value,
     view,
 )
-from ._store import _failure, _trust
+from ._replies import Reply
 
 
 def _decode(codec, text, p):
@@ -164,7 +165,12 @@ class DurableWorkflowElement(_wait.WaitMixin):
         )
         return r
 
-    async def start(self, request_key, input, limits=UNDEFINED):
+    async def start(
+        self,
+        request_key: str,
+        input: object,
+        limits: Mapping[str, int] | Undefined = UNDEFINED,
+    ) -> Reply[RunView]:
         store, b = self._store, self._b
         try:
             self._check()
@@ -241,9 +247,9 @@ class DurableWorkflowElement(_wait.WaitMixin):
 
             return store._tx(insert)
         except Exception as exc:  # noqa: BLE001 - untrusted host failures must stay on the reply channel
-            return _failure(exc)
+            return _store._failure(exc)
 
-    def read_result(self, run_id):
+    def read_result(self, run_id: str) -> Reply[DurableResultView]:
         def read(tx):
             r = self._record(tx, run_id)
             result = {"run": view(r)}
@@ -263,7 +269,7 @@ class DurableWorkflowElement(_wait.WaitMixin):
 
         return self._store._tx(read)
 
-    def acknowledge_result(self, run_id, result_revision):
+    def acknowledge_result(self, run_id: str, result_revision: int) -> Reply[RunView]:
         def ack(tx):
             from ._operations import release, verify_all
 
@@ -290,7 +296,7 @@ class DurableWorkflowElement(_wait.WaitMixin):
 
         return self._store._tx(ack)
 
-    async def resume(self, run_id, expected_revision):
+    async def resume(self, run_id: str, expected_revision: int) -> Reply[RunView]:
         store = self._store
 
         def claim(tx):
@@ -306,7 +312,7 @@ class DurableWorkflowElement(_wait.WaitMixin):
             owner = store._owner()
             if r.get("owner", owner) != owner and (
                 r["owner"]["hostId"] != owner["hostId"]
-                or not _trust(store._policy, "confirmFormerStopped", r["owner"])
+                or not _store._trust(store._policy, "confirmFormerStopped", r["owner"])
             ):
                 unknown("OWNER_UNPROVEN")
             if owner != store._owner():
@@ -576,7 +582,7 @@ class DurableWorkflowElement(_wait.WaitMixin):
             finally:
                 store._active.pop(ident, None)
         except Exception as exc:  # noqa: BLE001 - untrusted host failures must stay on the reply channel
-            failure.append(_failure(exc))
+            failure.append(_store._failure(exc))
             outcome = {}
 
         if prepared.get("unchanged"):
