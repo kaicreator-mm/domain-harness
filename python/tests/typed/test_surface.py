@@ -14,6 +14,7 @@ from typing import get_args, get_origin, get_type_hints
 
 import pytest
 from dh_oracle import inventory as oracle_inventory
+from testkit import assert_task_exports, task_export_probe
 
 WORKTREE_ROOT = Path(__file__).resolve().parents[3]
 API_TSV_ARG = "docs/implementation/python/0.1.0/API.tsv"
@@ -63,10 +64,7 @@ def test_api_tsv_m02_rows_shape_and_all_5_names_importable() -> None:
 
 
 def test_root_package_does_not_reexport_m02_names() -> None:
-    import domain_harness
-
-    for name in EXPECTED_ALL:
-        assert not hasattr(domain_harness, name), f"{name} must not be re-exported from domain_harness root before G01"
+    assert_task_exports("M02", "typed")
 
 
 def test_importing_submodule_only_binds_same_name_attribute() -> None:
@@ -87,7 +85,7 @@ def test_importing_submodule_only_binds_same_name_attribute() -> None:
         "print('typed_in=' + str('typed' in bound))\n"
         "print('leftover=' + ','.join(sorted(leftover)))\n"
     )
-    result = subprocess.run([sys.executable, "-B", "-c", script], capture_output=True, text=True, check=True)
+    result = subprocess.run([sys.executable, "-B", "-c", script + task_export_probe("M02", "typed")], capture_output=True, text=True, check=True)
     lines = dict(line.split("=", 1) for line in result.stdout.strip().splitlines())
     assert lines["typed_in"] == "True"
     assert lines["leftover"] == ""

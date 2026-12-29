@@ -23,6 +23,7 @@ import domain_harness.cli as cli_module
 from domain_harness.cli import CliAbortSignal, CliElement, CliRunOptions
 
 from .helpers import API_TSV_PATH, ORACLE_INVENTORY_PATH, PYTHON_DIR
+from testkit import assert_task_exports, task_export_probe
 
 B06_TS_NAMES = {"CliElement", "CliRunOptions"}
 
@@ -191,18 +192,8 @@ def test_abort_signal_protocol_and_documented_interface() -> None:
 
 
 def test_importing_cli_submodule_does_not_touch_root_public_surface(tmp_path: Path) -> None:
-    """导入 ``domain_harness.cli`` 只在根包绑定 ``cli`` 属性，不重导出任何 B06 公开名字。
-
-    断言不依赖「当前有哪些兄弟模块」：同一 pytest 进程里，其它测试导入的兄弟子模块会把
-    各自属性挂到根包对象上，写死根包公开面名单会随集成进度失效；因此重导出检查只针对
-    B06 自己的公开名字，「只绑定子模块属性」改用干净子解释器做导入前后快照——pytest
-    进程里 ``domain_harness.cli`` 早已被导入，进程内再导入不会重新绑定任何属性，断言会空转。
-    """
-    import domain_harness
-
-    public = [n for n in dir(domain_harness) if not n.startswith("_")]
-    for name in ("CliElement", "CliRunOptions", "CliError", "CliAbortSignal"):
-        assert name not in public, f"root package must not re-export {name}"
+    """子包导入前后，根包的 B06 导出集合应保持不变。"""
+    expected = assert_task_exports("B06", "cli")
 
     src_dir = PYTHON_DIR / "src"
     probe = (
@@ -223,7 +214,7 @@ def test_importing_cli_submodule_does_not_touch_root_public_surface(tmp_path: Pa
     env["PYTHONPATH"] = str(src_dir)
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     proc = subprocess.run(
-        [sys.executable, "-B", "-c", probe],
+        [sys.executable, "-B", "-c", probe + task_export_probe("B06", "cli")],
         cwd=str(tmp_path), env=env, capture_output=True, text=True, timeout=60,
     )
     assert proc.returncode == 0, proc.stderr
@@ -231,5 +222,5 @@ def test_importing_cli_submodule_does_not_touch_root_public_surface(tmp_path: Pa
     # 干净解释器里兄弟能力模块从未被导入；导入 cli 新增的根包属性只能是 cli 本身及其
     # 树内依赖 base（cli/__init__ 导入 domain_harness.base），任何其它属性都属越界。
     assert set(payload["new"]) <= {"base", "cli"}, f"unexpected root attributes: {payload['new']!r}"
-    assert payload["b06_before"] == [] and payload["b06_after"] == []
+    assert payload["b06_before"] == payload["b06_after"] == sorted(expected)
     assert payload["all_before"] == payload["all_after"]

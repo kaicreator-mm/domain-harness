@@ -14,6 +14,7 @@ import pytest
 from dh_oracle import inventory as oracle_inventory
 
 import domain_harness.memory as memory_mod
+from testkit import assert_task_exports, task_export_probe
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 API_TSV_PATH = REPO_ROOT / "docs" / "implementation" / "python" / "0.1.0" / "API.tsv"
@@ -127,15 +128,17 @@ def test_projection_is_weakref_able_frozen_dataclass() -> None:
 
 
 def test_root_public_surface_is_not_touched_by_this_module() -> None:
-    """根包不重导出本模块公开名；子解释器导入前后根属性快照不新增本模块的 API 名。"""
+    """子解释器导入前后根属性快照不新增本模块的 API 名。"""
     import subprocess
 
-    root_source = (REPO_ROOT / "python" / "src" / "domain_harness" / "__init__.py").read_text(encoding="utf-8")
-    for name in ("ContextProjection", "MemorySelection", "PreparedMemoryModelRequest"):
-        assert re.search(rf"\b{name}\b", root_source) is None, f"root package re-exports {name}"
-    for name in memory_mod.__all__:
-        if name[0].islower():
+    expected = assert_task_exports("D04", "memory")
+    if not expected:
+        root_source = (REPO_ROOT / "python" / "src" / "domain_harness" / "__init__.py").read_text(encoding="utf-8")
+        for name in ("ContextProjection", "MemorySelection", "PreparedMemoryModelRequest"):
             assert re.search(rf"\b{name}\b", root_source) is None, f"root package re-exports {name}"
+        for name in memory_mod.__all__:
+            if name[0].islower():
+                assert re.search(rf"\b{name}\b", root_source) is None, f"root package re-exports {name}"
 
     script = (
         "import json\n"
@@ -150,7 +153,7 @@ def test_root_public_surface_is_not_touched_by_this_module() -> None:
         " 'leaked': sorted(n for n in names if hasattr(domain_harness, n))}))\n"
     )
     completed = subprocess.run(
-        [PYTHON_EXE, "-B", "-c", script],
+        [PYTHON_EXE, "-B", "-c", script + task_export_probe("D04", "memory")],
         capture_output=True,
         text=True,
         env={**os.environ, "PYTHONPATH": str(REPO_ROOT / "python" / "src")},
@@ -158,8 +161,7 @@ def test_root_public_surface_is_not_touched_by_this_module() -> None:
     )
     assert completed.returncode == 0, completed.stderr
     payload = json.loads(completed.stdout.strip().splitlines()[-1])
-    # 8 个 API 名字不得泄漏到根包公开面（子模块机制绑定的属性名不算泄漏）。
-    assert payload["leaked"] == []
+    assert set(payload["leaked"]) == expected
     assert not (set(payload["added"]) & set(memory_mod.__all__)), payload["added"]
 
 

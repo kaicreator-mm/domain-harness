@@ -48,3 +48,65 @@ def run_reference(record: Any, run: Callable[[Context, list[Any]], Any]) -> Any:
     diffs = diff_observation(record.expected, observation, "/actual")
     assert diffs == [], f"{record.case}: observation diffs = {diffs!r}"
     return observation
+
+
+def _root_contract(task: str) -> tuple[set[str], set[str]]:
+    """冻结清单是根导出的依据，子包 __all__ 也可包含供兄弟模块使用的名字。"""
+    import csv
+
+    api = PYTHON_DIR.parent / "docs" / "implementation" / "python" / "0.1.0" / "API.tsv"
+    with api.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    public = {row["python"] for row in rows}
+    owned = {row["python"] for row in rows if row["task"] == task}
+    assert owned and len(public) == len(rows) == 206
+    return public, owned
+
+
+def assert_task_exports(task: str, submodule: str) -> set[str]:
+    """G01 前根包无任务导出；集成后逐项核对 __all__、dir 和实际对象身份。"""
+    import importlib
+    from types import ModuleType
+
+    import domain_harness as root
+
+    public, owned = _root_contract(task)
+    source = importlib.import_module(f"domain_harness.{submodule}")
+    integrated = "__all__" in vars(root)
+    expected = owned if integrated else set()
+    if integrated:
+        assert set(root.__all__) == public and len(root.__all__) == len(public)
+        assert public <= set(dir(root))
+        for name in owned:
+            assert getattr(root, name) is getattr(source, name), (submodule, name)
+        extras = {n for n in dir(root) if not n.startswith("_")} - public
+        for name in extras:
+            obj = getattr(root, name)
+            assert isinstance(obj, ModuleType) and obj.__name__ == f"domain_harness.{name}", name
+    else:
+        for name in owned:
+            assert not hasattr(root, name), name
+    assert set(dir(root)) & owned == expected
+    for name in set(vars(source)) - public:
+        if not name.startswith("_") and not isinstance(getattr(source, name), ModuleType):
+            assert not hasattr(root, name) and name not in dir(root), name
+    return expected
+
+
+def task_export_probe(task: str, submodule: str) -> str:
+    """在隔离解释器完成导入快照后执行；只引用已加载的包，无需导入测试依赖。"""
+    public, owned = _root_contract(task)
+    return (
+        "\nimport domain_harness as root\n"
+        f"source = root.{submodule}\n"
+        f"public, owned = set({sorted(public)!r}), set({sorted(owned)!r})\n"
+        "if '__all__' in vars(root):\n"
+        "    assert set(root.__all__) == public and len(root.__all__) == len(public)\n"
+        "    assert public <= set(dir(root))\n"
+        "    assert all(getattr(root, n) is getattr(source, n) for n in owned)\n"
+        "else:\n"
+        "    assert all(not hasattr(root, n) and n not in dir(root) for n in owned)\n"
+        "for n in set(vars(source)) - public:\n"
+        "    if not n.startswith('_') and not isinstance(getattr(source, n), type(root)):\n"
+        "        assert not hasattr(root, n) and n not in dir(root), n\n"
+    )

@@ -12,6 +12,7 @@ from typing import Literal, get_args, get_origin, get_type_hints
 
 import pytest
 from dh_oracle import inventory as oracle_inventory
+from testkit import assert_task_exports
 
 WORKTREE_ROOT = Path(__file__).resolve().parents[3]
 API_TSV_ARG = "docs/implementation/python/0.1.0/API.tsv"
@@ -60,11 +61,7 @@ def test_api_tsv_b03_row_shape_and_all_15_names_exported() -> None:
         assert hasattr(query_mod, row["python"]), f"domain_harness.query missing {row['python']}"
         assert row["python"] in query_mod.__all__
 
-    # 根包导出入口属于 G01，本任务不在根包重导出 15 个名字。
-    import domain_harness
-
-    for name in EXPECTED_PYTHON_NAMES:
-        assert not hasattr(domain_harness, name), f"{name} must not be re-exported from domain_harness root before G01"
+    assert_task_exports("B03", "query")
 
 
 @pytest.mark.parametrize("row", ROWS, ids=lambda r: r["python"])

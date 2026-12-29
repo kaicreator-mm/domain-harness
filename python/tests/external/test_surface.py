@@ -24,6 +24,7 @@ from domain_harness.external import (
 )
 
 from .helpers import API_TSV_PATH, INVENTORY_PATH
+from testkit import assert_task_exports, task_export_probe
 
 EXPECTED_ROWS = {
     "ExternalWorkflowElement": "ExternalWorkflowElement",
@@ -80,11 +81,7 @@ def test_module_all_is_exactly_the_eight_declarations() -> None:
 
 
 def test_root_package_does_not_reexport_n01_names() -> None:
-    """本模块的公开名字没有被根包重导出（不写死兄弟模块集合）。"""
-    import domain_harness
-
-    for name in EXPECTED_ROWS.values():
-        assert not hasattr(domain_harness, name), f"root package unexpectedly re-exports {name}"
+    assert_task_exports("N01", "external")
 
 
 def test_importing_module_only_binds_declared_names(tmp_path: Path) -> None:
@@ -98,14 +95,9 @@ def test_importing_module_only_binds_declared_names(tmp_path: Path) -> None:
         "after = set(sys.modules);"
         "new = sorted(n for n in after - before if n.startswith('domain_harness'));"
         "print(json.dumps(new));"
-        "import domain_harness as root;"
-        "names = ['ExternalWorkflowElement', 'WorkflowCall', 'WorkflowEndpointElement',"
-        " 'WorkflowEndpointOptions', 'WorkflowIdentity', 'WorkflowReply', 'WorkflowTransport',"
-        " 'http_workflow_transport'];"
-        "assert all(not hasattr(root, n) for n in names);"
         "assert len(m.__all__) == 8"
     )
-    full_code = f"import sys; sys.path.insert(0, {str(src_dir)!r}); " + code_body
+    full_code = f"import sys; sys.path.insert(0, {str(src_dir)!r}); " + code_body + task_export_probe("N01", "external")
     env = dict(__import__("os").environ)
     env.pop("PYTHONPATH", None)
     proc = subprocess.run(
