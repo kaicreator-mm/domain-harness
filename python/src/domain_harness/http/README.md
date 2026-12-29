@@ -130,11 +130,13 @@ B07 录制了 150 条 TS 参照（`python/tests/http/reference/ts-record-a.jsonl
   undici `TypeError: terminated`」只适用于**响应头已收到后**的断开（声明
   `Content-Length: 100`、实发 10 字节后硬断开）。**响应头未到达即断开**（accept 后
   立即 `destroy`，无任何响应字节）时行为不同：TS 直接接缝的 `fetch` 不抛错、请求保持
-  pending（8s 探针守卫内无任何 rejection），公开面仍由 `HttpElement.request` 自身的
-  `timeoutMs` 路径收敛为 `HTTP_TRANSPORT_FAILED`；Python 直接接缝立即收敛为
+  pending（8s 探针守卫内无任何 rejection），公开面由 `requestHttp` 的 fetch catch +
+  `publicHttpError` 的非 `HTTP_*` 映射收敛为 `HTTP_TRANSPORT_FAILED`（实测 9ms 返回，
+  并非 `timeoutMs` 计时器路径——计时器路径会返回 `HTTP_TIMEOUT`）；Python 直接接缝立即收敛为
   `_HttpError("HTTP_TRANSPORT_FAILED")`（与公开面同码），公开面同为
   `HTTP_TRANSPORT_FAILED`。即：头阶段断开公开面两端一致（fail-closed），体阶段断开
-  才有第 5 条的直接接缝差异。为什么不修：该差异只在**直接调用模块级函数**时可观察——`request_http` 不进根包、不在 API.tsv（M01 内部接缝），公开面 `HttpElement.request` 已完全收敛；改成裸穿反而让接缝调用者暴露在实现耦合的底层 socket 文本之下。
+  才有第 5 条的直接接缝差异。另：**请求已收但响应头未写即断**（`head_destroy`）时 TS
+  直接接缝抛 `Error('HTTP_TRANSPORT_FAILED')` 而非 pending，公开面同样两端一致。为什么不修：该差异只在**直接调用模块级函数**时可观察——`request_http` 不进根包、不在 API.tsv（M01 内部接缝），公开面 `HttpElement.request` 已完全收敛；改成裸穿反而让接缝调用者暴露在实现耦合的底层 socket 文本之下。
 
 以上均为已解释的 TS/平台行为对齐项，未发现 TS `standard-http.ts` 源码自相矛盾之处；上述第 1 点属于任务书 §9 文字描述与 TS 实际 `fetch` 栈行为的差异，证据保留在参照记录 `http/response/cl-*-raw`、`te-and-cl-raw`、`cl-trailing-space`、`cl-big-uint64-digits` 等条目中。
 

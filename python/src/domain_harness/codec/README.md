@@ -137,6 +137,10 @@ TS 的 `!== undefined`、`=== undefined` 与可选字段「键缺失」在 Pytho
    （SDK 内部四个冻结记录类：本模块 `_Frozen`、`database._durable._FrozenOptions`、
    `region._common._Frozen`、`region._capabilities._HybridBinding`——TS `Object.freeze`
    后普通对象在仓库里的既有表达；HYG5 起为显式标记，不再是 `__module__` 前缀约定）。
+   该标记是**开放显式 opt-in**：任何在自有类体里声明 `__dh_frozen_mapping__ = True` 的
+   dict 子类都会被接纳（不限于 SDK 四类）；「相对基线只收紧不放宽」指的是**未声明该
+   新标记的既有类型**——对它们，候选接受集是基线的真子集（伪造 `__module__` 前缀、
+   四类的用户子类、opt-out 子类、冒名 `mappingproxy` 全部收紧）。
    这四类的任何用户子类（继承标记或 opt-out `= False`）、伪造 `__module__` 前缀的、
    按 `__name__` 冒名 `mappingproxy` 的调用方 dict 子类一律拒绝；调用方自定义 dict
    子类、`tuple`、`dataclass`、`Mapping`/`Sequence` 协议实例一律按对应的
@@ -206,8 +210,8 @@ r4b toString 成员形态 5 项两端一致（见验证节）。不可表示的�
 
 - 场景 321 条、9 族（codec-contract 27 / codec-canonical 63 / codec-digest 21 / codec-pin 27 /
   codec-limits 55 / codec-value 25 / codec-rebind 46 / codec-definition 34 / codec-artifact
-  23）；双录 a/b 逐字节相同，sha256
-  `63a51ad3e90308b7f662b1872c9ebec70d939d6e3805093406701c8f3bcc458d`（Node v22.23.3 win32 x64）。
+  23）；双录 a/b 逐字节相同，现行 sha256（HYG5 F 组重录后）
+  `c90c4f9e0459149efc14a5975634e413dc09b79f091bcaf003a8347f76997fb7`（Node v22.23.3 win32 x64）。
 - 手工期望 321 条（每条 `note` 带源码行号依据），**先于首次录制提交**（提交
   `1ac134018635d4a8946285be7105cd777a2bf4f6`）。首录（提交
   `adcbaee5aa1eb740fbfec8b74cb2b4c778e74496`）原样保留 49 条与 TS 观察不符的期望，
@@ -217,6 +221,19 @@ r4b toString 成员形态 5 项两端一致（见验证节）。不可表示的�
   重录（提交 `01cb950784e01a9cc250d15449cd2629b0da6e36`）后 `manual_mismatch: 0`。
   首录与重录的 321 条 `expected` 逐条完全相同，只有被修正条目的 `manual` / `digest` 不同
   （提交外比对脚本证明，输出存于任务临时区记录）。
+- **HYG5 F 组（RV-D01-5）**：两条 digest 场景（`codec-digest/policy-digest-override` /
+  `codec-digest/decode-value-full`）的输入 `maxReturnItems: 10 → 100`（10 在 store 级交叉
+  约束 `durable-contract.ts:176` 先被判 BOUND_EXCEEDED，用例名与覆盖不符；100 使其真正
+  走到摘要 / decode）。协议留痕：A′ `6abc8742`（场景 + 手工期望）→ B′（两个独立 Node
+  进程重录 a/b sha `87be813c…`，含 1 条不符；**B′ 未单独提交**，此处如实补记，不改写
+  历史）→ C′ `a2564c78`（只改 `manual/expectations.json`）→ CORRECTION 2 `477844a9`
+  （TV num 载荷是 binary64 位串，`1000` 应为 `408f400000000000`）→ D′ `9377ecb5`（a/b
+  逐字节相同，`manual_mismatch: []`）。旧 321 条中恰这 2 条变化，其余 319 条逐字节不变、
+  顺序不变。**勘误（RV-HYG5-3）**：C′ 注里写 `durable-contract.ts:221 'return resolved'`
+  的实际行号是 `:217`；且 `reply()`（`ts/scenarios.mjs:47`）是信封保持投影，不是「再包
+  一层」——A′ 的真错误是把 29 键 limits 直接放在顶层 `value`、漏了 DurableReply 外层
+  信封。参照记录与注记不为此重动（独立 Review 已用两个全新 Node 进程现录验证逐字节
+  相同），在此勘误。
 - **草稿区的修正提交混入了场景修复；正式工位按协议顺序重新走了一遍四步提交**（A 场景 +
   初版值手工期望 → B 首录（不符保留）→ C 只改手工期望 → D 重录），首录使用初版值的手工
   期望与最终版场景。与草稿克隆最终参照逐字节相同（`cmp` 等价：同一 sha256）。

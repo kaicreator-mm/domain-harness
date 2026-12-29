@@ -575,8 +575,7 @@ def test_js_min_returns_converted_numbers() -> None:
     assert neg_zero == 0 and math.copysign(1.0, neg_zero) < 0  # Math.min(-0, +0) = -0
 
 
-#: Controller 22 形态矩阵（Node v22.23.3 实测 `intersectDurableLimits`，见
-#: `D:\xDev\_tmp\dh-py010-controller\probes\d01\intersect_node.mjs`；TS 基线 7775242a）。
+#: Controller 22 形态矩阵（Node v22.23.3 直调 dist 实测 `intersectDurableLimits`，TS 基线 7775242a）。
 #: 形态：`defaultDurableStoreLimits()` 副本把 `maxDepth` 换成该值后调 intersect。
 _TS_INTERSECT_MATRIX = [
     ("str50", "50", "accepted 50"),
