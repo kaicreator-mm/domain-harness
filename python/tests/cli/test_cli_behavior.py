@@ -688,3 +688,31 @@ def test_concurrent_independent_calls_do_not_cross_contaminate(recwarn: pytest.W
 
     run_async(scenario())
     assert_no_warnings(recwarn)
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="Linux 进程组合同")
+def test_nonzero_leader_does_not_wait_for_inherited_stderr(tmp_path: Path, recwarn: pytest.WarningsChecker) -> None:
+    """非零前台退出也要先清组，继承 stderr 的后代不能凭管道存活。"""
+    ready = tmp_path / "grandchild-ready"
+    late = tmp_path / "grandchild-survived"
+    grand = (
+        "import pathlib,sys,time;"
+        "pathlib.Path(sys.argv[1]).write_text('ready');"
+        "time.sleep(1.2);pathlib.Path(sys.argv[2]).write_text('survived')"
+    )
+    code = (
+        "import pathlib,subprocess,sys,time;"
+        "ready=pathlib.Path(sys.argv[1]);"
+        "subprocess.Popen([sys.executable,'-B','-c',sys.argv[3],*sys.argv[1:3]],"
+        "stdout=subprocess.DEVNULL);"
+        "deadline=time.monotonic()+5\n"
+        "while not ready.exists() and time.monotonic()<deadline: time.sleep(0.01)\n"
+        "sys.exit(7)"
+    )
+    with pytest.raises(CliError) as caught:
+        run_async(CliElement(8000).run(python_exe(), ["-B", "-c", code, str(ready), str(late), grand]))
+    assert_plain_cli_error(caught.value, "CLI_EXIT_7")
+    assert ready.read_text(encoding="utf-8") == "ready"
+    run_async(asyncio.sleep(1.5))
+    assert not late.exists()
+    assert_no_warnings(recwarn)

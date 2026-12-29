@@ -199,7 +199,15 @@ class _Execution:
 
     async def _watch_exit(self) -> None:
         assert self.proc is not None
-        code = await self.proc.wait()
+        if self.group:
+            # asyncio 的 wait() 在退出前挂起时，会等所有管道 EOF 才唤醒。
+            # 同组后代若继承 stdout/stderr，就会与退出后清组互相等待。
+            # returncode 由 asyncio 自己的子进程监视器在直接子进程退出时更新，
+            # 仅读取缓存，不竞争 waitpid，也不延迟到管道关闭才向组发信号。
+            while (code := self.proc.returncode) is None:
+                await asyncio.sleep(0.005)
+        else:
+            code = await self.proc.wait()
         self.exited = True
         self.exit_code = code
         if self.settled:
@@ -224,10 +232,8 @@ class _Execution:
     def _maybe_finish_close(self) -> None:
         if self.settled or self.stopping is not None or not self.exited:
             return
-        # exit_code != 0 分支不可达（VAL-B06-2）：exited 只在 _watch_exit（:203，随后同步分流——
-        # 非零退出经 :210-212 stop(label)、stopping 路径经 :208 finish）与 _on_grace_timeout
-        # （:322，置位后立即 finish(stopping)）置位；二者都已结算，被上面的守卫拦截——
-        # 能到这里 exit_code 必为 0。
+        # _watch_exit 的非零退出、stopping 及 _on_grace_timeout 已经结算，
+        # 此处只处理正常退出并排空两条管道后的成功结果。
         if self.stdout_done and self.stderr_done:
             self.finish(None if self.exit_code == 0 else f"CLI_EXIT_{self.exit_code}")
 
@@ -349,7 +355,8 @@ class _Execution:
         if proc is not None:
             self._close_streams()
             try:
-                if proc.returncode is None:
+                # 外层任务取消可能发生在直接子进程退出与观察任务收敛之间。
+                if self.group or proc.returncode is None:
                     self.terminate()
             except Exception:
                 pass

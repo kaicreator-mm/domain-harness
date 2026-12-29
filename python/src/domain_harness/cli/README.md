@@ -52,7 +52,7 @@
 
 ## 平台与进程回收边界（与 TS 合同一致）
 
-- **Linux**：`start_new_session=True` 启动新进程组（pgid = 子进程 pid）；终止用 `os.killpg(pid, SIGKILL)`，仅 `errno.ESRCH` 视为组已消失的成功，其他错误（如 `EPERM`）算清理失败；退出码 0 时也立即终止同组后代（不延迟向已回收 PID 发信号），避免残留孙进程持有管道。
+- **Linux**：`start_new_session=True` 启动新进程组（pgid = 子进程 pid）；终止用 `os.killpg(pid, SIGKILL)`，仅 `errno.ESRCH` 视为组已消失的成功，其他错误（如 `EPERM`）算清理失败；直接子进程退出后立即按状态清组，成功时继续排空两条管道。Linux 每 5 ms 检查 asyncio 子进程监视器写入的 returncode 缓存，不调用 waitpid，也不等待后代继承的管道 EOF；实际调度延迟取决于事件循环。外层取消仍由幂等清组兜底。
 - **非 Linux（含 Windows、macOS）**：只负责直接子进程（`proc.kill()`），退出码 0 时不额外杀同组后代；合同明确「不保证清理逃离进程组的后代」。Windows 附加 `creationflags=subprocess.CREATE_NO_WINDOW`（对应 TS `windowsHide: true`）。
 - 正常返回、错误抛出或外层 `asyncio` 任务被取消（`CancelledError`）时，`run` 的 `finally` 都会取消定时器与取消信号订阅、关闭 stdin/stdout/stderr 管道、回收全部子任务并在退出前确认子进程已终止回收（`finally` 有界等待兜底 + subprocess transport 关闭），因此不会在返回后遗留孤儿直接子进程或 `ResourceWarning`。
 
