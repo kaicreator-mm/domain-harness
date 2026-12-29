@@ -58,7 +58,7 @@ from domain_harness.session._runtime import snapshot_outcome
 
 
 class OperationIntent(TypedDict):
-    """``durable-operation.ts:7-9`` ``OperationIntent<I,D>``：意图记录合同（键名保持 TS 原样，
+    """``durable-operation.ts:9-11`` ``OperationIntent<I,D>``：意图记录合同（键名保持 TS 原样，
     全部必填）。``ref`` 是冻结的身份引用、``input`` 解码后输入、``descriptor`` 解码后
     readback、``descriptorJson``/``descriptorDigest``/``descriptorCodec`` 是描述符的
     规范文本、摘要与 codec 身份文本。"""
@@ -115,6 +115,26 @@ def _freeze(data: Any) -> Any:
     if isinstance(data, dict) and not isinstance(data, _Frozen):
         return _Frozen(data)
     return data
+
+
+class _FrozenOutcome(_Frozen):
+    """``snapshotOutcome`` 的冻结外壳/``reason``（workflow-managed-runtime.ts:50-51）。
+
+    严格模式写入、``Object.assign`` 与 ``delete`` 的 Python 对应物都抛 ``TypeError``；
+    ``Reflect.deleteProperty`` 对冻结属性返回 ``false``、不抛错也不改动，映射为 ``pop`` 的
+    无操作缺省返回（布尔返回值本身没有 dict API 对应物）。业务 ``value`` 不在此递归冻结。
+    """
+
+    def pop(self, _key: Any, default: Any = None) -> Any:
+        return default
+
+
+def _freeze_observed_outcome(snapshot: dict[str, Any]) -> _FrozenOutcome:
+    """按 TS ``snapshotOutcome`` 冻结快照外壳与 ``reason``；保持 ``value`` 的对象身份。"""
+    reason = snapshot.get("reason")
+    if isinstance(reason, dict) and not isinstance(reason, _FrozenOutcome):
+        snapshot["reason"] = _FrozenOutcome(reason)
+    return _FrozenOutcome(snapshot)
 
 
 def _member(value: Any, name: str) -> Any:
@@ -290,7 +310,8 @@ def classify_operation(adapter: OperationAdapter, original: OperationReadback,
                        outcome: dict[str, Any], p: DurableStoreLimits) -> dict[str, Any]:
     """``durable-operation.ts:33-43`` ``classifyOperation``：仅真实权威读回可形成类型化结果。
 
-    先 ``snapshot_outcome``（适配器看到的是快照，不是原 outcome），再问适配器分类；非 accepted
+    先 ``snapshot_outcome`` 并冻结其外壳与 ``reason``（适配器看到的是快照，不是原 outcome；
+    篡改不能提升 UNKNOWN/FAILED 为权威结论），再问适配器分类；非 accepted
     的分类原样返回；守卫：分类 ``operationId`` 与 ``original.original.operationId`` 严格相等
     （JS ``!==``，按 `_strict_not_equal`——对象按身份、bool/BigInt/number 跨类型恒不等）、
     ``kind`` 不得是 ``unknown``、``receiptRef`` 是合法键（``key`` 的关系比较见 `_le_bytes`）、
@@ -300,7 +321,7 @@ def classify_operation(adapter: OperationAdapter, original: OperationReadback,
     类型联合在运行时未强制，Python 不做 TS 没有的运行时拒绝。
     """
     try:
-        observed = snapshot_outcome(outcome)
+        observed = _freeze_observed_outcome(snapshot_outcome(outcome))
         classification = _call(_member(adapter, "classify"), original, observed)
         if _member(classification, "kind") != "accepted":
             return classification

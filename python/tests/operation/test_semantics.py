@@ -386,6 +386,117 @@ def test_classify_sees_snapshot_not_raw_outcome() -> None:
     assert seen[0] == {"status": "COMPLETE", "value": {"remaining": 17}}
 
 
+def _classify_with_observed_tamper(outcome: dict[str, Any], tamper: Any) -> tuple[Any, Any]:
+    """让适配器先观察、再篡改快照，最后给出其它守卫全部干净的 committed 分类。"""
+    import domain_harness.operation as op
+
+    seen: list[Any] = []
+    adapter = build_adapter(_spec())
+
+    def classify(original: Any, observed: Any) -> dict[str, Any]:
+        seen.append(observed)
+        tamper(observed)
+        return {"kind": "accepted", "value": {"kind": "committed",
+                                              "operationId": original["original"]["operationId"],
+                                              "receiptRef": "receipt-1"}}
+
+    adapter["classify"] = classify
+    original = {"original": {"operationId": "op-1"}, "descriptor": {}}
+    reply = op.classify_operation(adapter, original, outcome, default_durable_store_limits())
+    assert len(seen) == 1
+    return reply, seen[0]
+
+
+def _promote_observed_to_complete(observed: dict[str, Any]) -> None:
+    observed["status"] = "COMPLETE"
+    observed["value"] = {"remaining": 17}
+
+
+def _delete_observed_value(observed: dict[str, Any]) -> None:
+    del observed["value"]
+
+
+def test_classify_snapshot_tampering_cannot_promote_unknown_or_failed() -> None:
+    """RV-D02-1：TS 在冻结快照上写入即抛 TypeError → PROVIDER_UNKNOWN；可写快照会把
+    UNKNOWN/FAILED 提升为 committed。赋值与 Object.assign 对应物都必须封死该通路。"""
+    guard = {"kind": "unknown", "code": "PROVIDER_UNKNOWN"}
+    outcomes = ({"status": "UNKNOWN", "reason": {"code": "COMMIT_UNKNOWN", "message": "lost"}},
+                {"status": "FAILED", "reason": {"code": "PROVIDER_DOWN", "message": "down"}})
+    tampers = (_promote_observed_to_complete,
+               lambda observed: observed.update({"status": "COMPLETE", "value": {"remaining": 17}}))
+    for outcome in outcomes:
+        expected_observed = {"status": outcome["status"], "reason": dict(outcome["reason"])}
+        for tamper in tampers:
+            reply, observed = _classify_with_observed_tamper(outcome, tamper)
+            assert reply == guard
+            assert observed == expected_observed
+
+
+def test_classify_complete_snapshot_rejects_writes_and_strict_delete() -> None:
+    """COMPLETE 外壳同样冻结：即使写入相同的 status 也抛错（严格模式赋值语义），覆盖
+    assignment / update / 严格 delete；未篡改对照组保持 accepted。"""
+    guard = {"kind": "unknown", "code": "PROVIDER_UNKNOWN"}
+    raw = {"status": "COMPLETE", "value": {"remaining": 17}}
+    tampers = (lambda observed: observed.__setitem__("status", "COMPLETE"),
+               lambda observed: observed.__setitem__("value", {"remaining": 99}),
+               lambda observed: observed.update({"status": "UNKNOWN"}),
+               _delete_observed_value)
+    for tamper in tampers:
+        reply, observed = _classify_with_observed_tamper(raw, tamper)
+        assert reply == guard
+        assert observed == raw
+    reply, observed = _classify_with_observed_tamper(raw, lambda _observed: None)
+    assert reply["kind"] == "accepted"
+    assert reply["value"]["value"] == {"remaining": 17}
+    assert observed == raw
+
+
+def test_classify_reflect_delete_property_is_nonthrowing_noop() -> None:
+    """``Reflect.deleteProperty(frozen, 'value')`` 返回 false、不抛错且快照不变（Node 22
+    实测后续 accepted）；Python 对应物 ``pop`` 同样不改动，不能与严格 ``delete`` 混淆。"""
+    removed: list[Any] = []
+
+    def reflect_delete(observed: dict[str, Any]) -> None:
+        removed.append(observed.pop("value", None))
+
+    raw = {"status": "COMPLETE", "value": {"remaining": 17}}
+    reply, observed = _classify_with_observed_tamper(raw, reflect_delete)
+    assert removed == [None]
+    assert observed == raw
+    assert reply["kind"] == "accepted"
+    assert reply["value"]["output"] == '{"remaining":17}'
+    assert reply["value"]["value"] == {"remaining": 17}
+
+
+def test_classify_snapshot_reason_is_frozen_independently() -> None:
+    """非 COMPLETE 快照的 ``reason`` 也被单独 Object.freeze（:51）：改写 code 抛错且
+    适配器已保存的观察仍保持原 code，不能借篡改原因文本影响权威结论。"""
+    guard = {"kind": "unknown", "code": "PROVIDER_UNKNOWN"}
+    for raw in ({"status": "UNKNOWN", "reason": {"code": "COMMIT_UNKNOWN", "message": "lost"}},
+                {"status": "FAILED", "reason": {"code": "PROVIDER_DOWN", "message": "down"}}):
+        reply, observed = _classify_with_observed_tamper(
+            raw, lambda value: value["reason"].__setitem__("code", "MUTATED"))
+        assert reply == guard
+        assert observed == raw
+        assert observed["reason"] is not raw["reason"]
+
+
+def test_classify_snapshot_does_not_copy_or_freeze_business_value() -> None:
+    """TS 注释明确不递归复制原生业务值：外壳冻结不冻结 ``value``，其对象身份保持不变；
+    可信适配器对嵌套业务对象的修改会进入后续输出编码。"""
+    raw = {"status": "COMPLETE", "value": {"remaining": 17}}
+
+    def mutate_business_value(observed: dict[str, Any]) -> None:
+        observed["value"]["remaining"] = 99
+
+    reply, observed = _classify_with_observed_tamper(raw, mutate_business_value)
+    assert observed["value"] is raw["value"]
+    assert observed["value"] == {"remaining": 99}
+    assert reply["kind"] == "accepted"
+    assert reply["value"]["output"] == '{"remaining":99}'
+    assert reply["value"]["value"] == {"remaining": 99}
+
+
 def test_ts_obs_4_only_unknown_kind_is_rejected_at_runtime() -> None:
     """TS-OBS-4（Controller 裁定）：运行时只拒绝 ``kind === 'unknown'``，其它非法 kind 原样
     透传为 accepted——TS 类型联合在运行时未强制，Python 不做 TS 没有的运行时拒绝。"""
