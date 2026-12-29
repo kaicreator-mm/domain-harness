@@ -1,0 +1,386 @@
+{
+  "cases": {
+    "R01": {
+      "domain": {
+        "authorized": false,
+        "drafts": [
+          "A-B"
+        ]
+      },
+      "effects": {
+        "executions": 0
+      },
+      "sdk": {
+        "evidence": "missing",
+        "status": "COMPLETE",
+        "submissions": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false,
+            "code": "ALREADY_SETTLED"
+          }
+        ]
+      }
+    },
+    "R02": {
+      "domain": {
+        "hidden": true,
+        "plans": [
+          "998fe448d80827107bcd71abab4e8db23bd289cb4c51f8f7b2eecca91bdf39be",
+          "998fe448d80827107bcd71abab4e8db23bd289cb4c51f8f7b2eecca91bdf39be",
+          "c4f3db27f84a6a4194c9cde1a54fae90780ec9b2f4f37190b34edaaf011f37e0"
+        ],
+        "revision": 8,
+        "seed": 0
+      },
+      "effects": {
+        "writes": 1
+      },
+      "sdk": {
+        "cas": [
+          1,
+          0
+        ]
+      }
+    },
+    "R03": {
+      "domain": [
+        {
+          "ab": 799,
+          "ba": 1600,
+          "degraded": false,
+          "eligible": []
+        },
+        {
+          "ab": 800,
+          "ba": 1600,
+          "degraded": false,
+          "eligible": [
+            "C0",
+            "C25"
+          ]
+        },
+        {
+          "ab": 1599,
+          "ba": 1600,
+          "degraded": false,
+          "eligible": [
+            "C0",
+            "C25"
+          ]
+        },
+        {
+          "ab": 1600,
+          "ba": 1600,
+          "degraded": true,
+          "eligible": [
+            "C0",
+            "C25"
+          ]
+        },
+        {
+          "ab": 1600,
+          "ba": 1600,
+          "degraded": false,
+          "eligible": [
+            "C0",
+            "C25",
+            "C50"
+          ]
+        }
+      ],
+      "effects": {
+        "training": 0
+      },
+      "sdk": [
+        [
+          "resolved",
+          "resolved",
+          "COMPLETE"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "COMPLETE"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "COMPLETE"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "COMPLETE"
+        ],
+        [
+          "resolved",
+          "resolved",
+          "COMPLETE"
+        ]
+      ]
+    },
+    "R04": {
+      "domain": [
+        {
+          "C_select": true,
+          "E1": true,
+          "case": "success"
+        },
+        {
+          "C_select": true,
+          "E1": false,
+          "case": "policy-skip"
+        },
+        {
+          "C_select": false,
+          "E1": false,
+          "case": "wait"
+        },
+        {
+          "C_select": false,
+          "E1": false,
+          "case": "cancel"
+        },
+        {
+          "C_select": false,
+          "E1": false,
+          "case": "failure"
+        },
+        {
+          "C_select": false,
+          "E1": false,
+          "case": "resource"
+        },
+        {
+          "C_select": false,
+          "E1": false,
+          "case": "no-reason"
+        }
+      ],
+      "effects": {
+        "skipReceipts": [
+          {
+            "reason": "retain-J",
+            "receipt": "k1-D1",
+            "stage": "D1"
+          },
+          {
+            "reason": "retain-J",
+            "receipt": "k1-D2",
+            "stage": "D2"
+          }
+        ]
+      },
+      "sdk": [
+        "COMPLETE",
+        "COMPLETE",
+        "COMPLETE",
+        "COMPLETE",
+        "COMPLETE",
+        "COMPLETE",
+        "COMPLETE"
+      ]
+    },
+    "R05": {
+      "domain": [
+        {
+          "attempts": 2,
+          "priorVisible": true,
+          "receipt": "receipt:k1",
+          "status": "COMPLETE"
+        },
+        {
+          "attempts": 2,
+          "priorVisible": true,
+          "receipt": null,
+          "status": "UNKNOWN"
+        }
+      ],
+      "effects": [
+        {
+          "dispatches": 1,
+          "reads": 3
+        },
+        {
+          "dispatches": 1,
+          "reads": 2
+        }
+      ],
+      "sdk": [
+        {
+          "initial": "UNKNOWN",
+          "observation": "committed",
+          "published": true,
+          "retry": "CREATED",
+          "sameRun": true
+        },
+        {
+          "initial": "UNKNOWN",
+          "observation": "PROVIDER_UNKNOWN",
+          "published": false,
+          "retry": "CREATED",
+          "sameRun": true
+        }
+      ]
+    },
+    "R06": {
+      "domain": [
+        "WARM_START",
+        "EXACT_RESUME"
+      ],
+      "effects": [
+        {
+          "resumed": 1,
+          "verified": 1
+        },
+        {
+          "resumed": 1,
+          "verified": 1
+        }
+      ],
+      "sdk": [
+        {
+          "consumedOnce": true,
+          "due": 1,
+          "race": [
+            "REVISION_CONFLICT",
+            "SUCCEEDED"
+          ],
+          "readOnly": true
+        },
+        {
+          "consumedOnce": true,
+          "due": 1,
+          "race": [
+            "REVISION_CONFLICT",
+            "SUCCEEDED"
+          ],
+          "readOnly": true
+        }
+      ]
+    },
+    "R07": {
+      "domain": [
+        {
+          "case": "valid",
+          "eligible": true
+        },
+        {
+          "case": "expired",
+          "eligible": false
+        },
+        {
+          "case": "lease",
+          "eligible": false
+        },
+        {
+          "case": "invalid",
+          "eligible": false
+        },
+        {
+          "case": "late",
+          "eligible": false
+        }
+      ],
+      "effects": {
+        "dispatch": [
+          "valid"
+        ],
+        "inferences": [
+          "valid",
+          "invalid",
+          "late"
+        ]
+      },
+      "sdk": [
+        {
+          "decision": [
+            "COMPLETE"
+          ],
+          "phase": "SUCCEEDED",
+          "resume": "accepted"
+        },
+        {
+          "decision": [],
+          "phase": "TIMED_OUT",
+          "resume": "accepted"
+        },
+        {
+          "decision": [
+            "UNKNOWN"
+          ],
+          "phase": "REJECTED",
+          "resume": "accepted"
+        },
+        {
+          "decision": [
+            "UNKNOWN"
+          ],
+          "phase": "REJECTED",
+          "resume": "accepted"
+        },
+        {
+          "decision": [
+            "FAILED"
+          ],
+          "phase": "CANCELLED",
+          "resume": "accepted"
+        }
+      ]
+    },
+    "R08": {
+      "domain": [
+        {
+          "case": "missing",
+          "choice": "J",
+          "comparable": false
+        },
+        {
+          "case": "denominator",
+          "choice": "J",
+          "comparable": false
+        },
+        {
+          "case": "flat",
+          "choice": "J",
+          "comparable": true
+        },
+        {
+          "case": "negative",
+          "choice": "J",
+          "comparable": true
+        },
+        {
+          "case": "positive",
+          "choice": "candidate",
+          "comparable": true
+        }
+      ],
+      "effects": {
+        "automatic": 0,
+        "facts": [
+          "missing",
+          "denominator",
+          "flat",
+          "negative",
+          "positive"
+        ],
+        "suggestions": [
+          "positive"
+        ]
+      },
+      "sdk": {
+        "phase": "SUCCEEDED",
+        "projections": [
+          "accepted",
+          "SCOPE_DENIED"
+        ]
+      }
+    }
+  },
+  "index_sha256": "2cef5467f734349a7f7d7a8f3cf12793fd25458efa8705bdedbb43c4a091299e",
+  "ts": "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
+}
