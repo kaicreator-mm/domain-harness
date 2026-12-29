@@ -8,12 +8,12 @@ from typing import Any
 
 import pytest
 
-import domain_harness
 import domain_harness.session as session_mod
 from domain_harness.session import WorkflowTerminalContext
 import dh_oracle
 import dh_oracle.inventory
 from dh_oracle import inventory as oracle_inventory
+from testkit import assert_task_exports
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 API_TSV_PATH = REPO_ROOT / "docs" / "implementation" / "python" / "0.1.0" / "API.tsv"
@@ -119,20 +119,14 @@ def test_w02_exports_are_exactly_the_declared_22() -> None:
 
 
 def test_importing_session_submodules_does_not_touch_root_public_surface() -> None:
-    """导入 session 子模块不触碰根包公开面：W02 名字不渗透进根包命名空间。"""
-    session_names = {
-        "NativeWorkflowContext", "StandardWorkflowSession", "route_workflow_outcome",
-        "run_recognition_handling", "WorkflowLimits", "WorkflowRoutes",
-    }
-    leaked = [name for name in session_names if hasattr(domain_harness, name)]
-    assert leaked == [], f"session names leaked into the root package: {sorted(leaked)}"
+    expected = assert_task_exports("W02", "session")
     import importlib
 
     importlib.import_module("domain_harness.session._resource")
     importlib.import_module("domain_harness.session._runtime")
     importlib.import_module("domain_harness.session._node")
     importlib.import_module("domain_harness.session._composition")
-    assert [name for name in session_names if hasattr(domain_harness, name)] == []
+    assert assert_task_exports("W02", "session") == expected
 
 
 def test_private_plumbing_is_not_reexported_from_session() -> None:

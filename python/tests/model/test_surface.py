@@ -19,6 +19,7 @@ from domain_harness.model import (
     ModelToolResult,
     ModelTurn,
 )
+from testkit import assert_task_exports, task_export_probe
 
 EXPECTED_ROWS = 7
 TS_SHA = "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5"
@@ -159,14 +160,16 @@ def test_model_turn_value_shape_is_frozen_and_identity_keyed() -> None:
 
 
 def test_importing_model_subpackage_does_not_touch_root_public_surface() -> None:
-    """导入本模块子包不触碰根公开面：根包不重导出 M01 名字；子解释器前后快照零新增。"""
+    """导入本模块子包不触碰根公开面，子解释器前后快照零新增。"""
     import os
     import re
     import subprocess
 
-    root_source = (_repo_root() / "python" / "src" / "domain_harness" / "__init__.py").read_text(encoding="utf-8")
-    for name in ("ModelElement", "ModelProfile", "ModelRequest", "ModelTurn"):
-        assert re.search(rf"\b{name}\b", root_source) is None, f"root package re-exports {name}"
+    expected = assert_task_exports("M01", "model")
+    if not expected:
+        root_source = (_repo_root() / "python" / "src" / "domain_harness" / "__init__.py").read_text(encoding="utf-8")
+        for name in ("ModelElement", "ModelProfile", "ModelRequest", "ModelTurn"):
+            assert re.search(rf"\b{name}\b", root_source) is None, f"root package re-exports {name}"
 
     script = (
         "import json\n"
@@ -180,7 +183,7 @@ def test_importing_model_subpackage_does_not_touch_root_public_surface() -> None
         " 'leaked': sorted(n for n in names if hasattr(domain_harness, n))}))\n"
     )
     completed = subprocess.run(
-        [sys.executable, "-B", "-c", script],
+        [sys.executable, "-B", "-c", script + task_export_probe("M01", "model")],
         capture_output=True,
         text=True,
         env={**os.environ, "PYTHONPATH": str(_repo_root() / "python" / "src")},
@@ -189,8 +192,7 @@ def test_importing_model_subpackage_does_not_touch_root_public_surface() -> None
     assert completed.returncode == 0, completed.stderr
     payload = json.loads(completed.stdout.strip().splitlines()[-1])
     api_names = {"ModelElement", "ModelProfile", "ModelRequest", "ModelToolCall", "ModelToolDescription", "ModelToolResult", "ModelTurn"}
-    # 7 个 API 名字不得泄漏到根包公开面（子模块机制绑定的属性名不算泄漏）。
-    assert payload["leaked"] == []
+    assert set(payload["leaked"]) == expected
     assert not (set(payload["added"]) & api_names), payload["added"]
 
 

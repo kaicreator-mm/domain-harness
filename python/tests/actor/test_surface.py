@@ -13,6 +13,7 @@ import domain_harness.actor as actor_mod
 import dh_oracle
 import dh_oracle.inventory
 from dh_oracle import inventory as oracle_inventory
+from testkit import assert_task_exports
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 API_TSV_PATH = REPO_ROOT / "docs" / "implementation" / "python" / "0.1.0" / "API.tsv"
@@ -219,5 +220,6 @@ def test_trusted_protocols_not_directly_constructible_and_factories_issue_instan
 
 
 def test_root_package_does_not_export_actor_symbols_prematurely() -> None:
-    for name in ("StandardWorkflowOutcome", "WorkflowElement", "XStateWorkflowElement", "create_machine", "create_actor"):
-        assert not hasattr(domain_harness, name), f"root package must not pre-export {name}"
+    assert_task_exports("W01", "actor")
+    for name in ("create_machine", "create_actor"):
+        assert not hasattr(domain_harness, name)

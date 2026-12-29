@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import get_type_hints
 
 from dh_oracle import inventory as oracle_inventory
+from testkit import assert_task_exports, task_export_probe
 
 WORKTREE_ROOT = Path(__file__).resolve().parents[3]
 API_TSV_ARG = "docs/implementation/python/0.1.0/API.tsv"
@@ -61,13 +62,7 @@ def test_api_tsv_d02_rows_shape_and_all_1_name_importable() -> None:
         assert row["python"] in operation_mod.__all__
         assert callable(obj) and not isinstance(obj, type)
 
-    # 根包导出入口属于 G01，本任务不在根包重导出。
-    import domain_harness
-
-    for name in EXPECTED_ALL | set(SEAM_NAMES):
-        assert not hasattr(domain_harness, name), (
-            f"{name} must not be re-exported from domain_harness root before G01"
-        )
+    assert_task_exports("D02", "operation")
 
 
 def test_internal_seam_helpers_available_but_not_in_all() -> None:
@@ -139,7 +134,7 @@ def test_importing_submodule_only_binds_same_name_attribute() -> None:
         "print('operation_in=' + str('operation' in bound))\n"
         "print('leftover=' + ','.join(sorted(leftover)))\n"
     )
-    result = subprocess.run([sys.executable, "-B", "-c", script], capture_output=True, text=True, check=True)
+    result = subprocess.run([sys.executable, "-B", "-c", script + task_export_probe("D02", "operation")], capture_output=True, text=True, check=True)
     lines = dict(line.split("=", 1) for line in result.stdout.strip().splitlines())
     assert lines["operation_in"] == "True"
     assert lines["leftover"] == ""

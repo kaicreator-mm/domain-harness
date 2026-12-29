@@ -13,6 +13,7 @@ from typing import get_args, get_origin, get_type_hints
 
 import pytest
 from dh_oracle import inventory as oracle_inventory
+from testkit import assert_task_exports, task_export_probe
 
 WORKTREE_ROOT = Path(__file__).resolve().parents[3]
 API_TSV_ARG = "docs/implementation/python/0.1.0/API.tsv"
@@ -76,11 +77,7 @@ def test_api_tsv_i02_rows_shape_and_all_14_names_importable() -> None:
         if row["kind"] == "function":
             assert callable(obj) and not isinstance(obj, type)
 
-    # 根包导出入口属于 G01，本任务不在根包重导出 14 个名字。
-    import domain_harness
-
-    for name in EXPECTED_ALL:
-        assert not hasattr(domain_harness, name), f"{name} must not be re-exported from domain_harness root before G01"
+    assert_task_exports("I02", "interaction")
 
 
 def test_internal_seam_helpers_available_but_not_in_all() -> None:
@@ -201,7 +198,7 @@ def test_importing_interaction_binds_only_the_subpackage_attribute() -> None:
         "print('I02_IMPORT_BINDS_ONLY_INTERACTION')\n"
     )
     proc = subprocess.run(
-        [sys.executable, "-I", "-B", "-c", snippet, str(SRC_DIR)],
+        [sys.executable, "-I", "-B", "-c", snippet + task_export_probe("I02", "interaction"), str(SRC_DIR)],
         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
     )
     assert proc.returncode == 0, f"stdout={proc.stdout}\nstderr={proc.stderr}"

@@ -13,8 +13,8 @@ from typing import Any
 import pytest
 from dh_oracle import inventory as oracle_inventory
 
-import domain_harness
 import domain_harness.codec as codec_mod
+from testkit import assert_task_exports, task_export_probe
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 API_TSV_PATH = REPO_ROOT / "docs" / "implementation" / "python" / "0.1.0" / "API.tsv"
@@ -166,16 +166,12 @@ def test_typeddict_optional_fields_match_inventory() -> None:
 
 
 def test_importing_submodule_does_not_touch_root_public_surface() -> None:
-    """根公开面只断言：本模块的公开名字没有被根包重导出（G01 才做根汇总）。"""
-    for name in codec_mod.__all__:
-        assert not hasattr(domain_harness, name), (
-            f"domain_harness.{name} must not be re-exported by the root package (D01 不是根导出)"
-        )
+    assert_task_exports("D01", "codec")
 
 
 def test_import_codec_in_fresh_interpreter_binds_only_expected_attributes() -> None:
     """子解释器前后快照：导入 domain_harness.codec 在根包上只绑定**子模块对象**属性
-    （不写死「当前有哪些兄弟模块」名单），且 D01 的 49 个公开名字绝不出现。"""
+    （不写死「当前有哪些兄弟模块」名单），根包契约在导入前后保持一致。"""
     public_list = json.dumps(sorted(codec_mod.__all__))
     probe = (
         "import json, sys\n"
@@ -193,12 +189,12 @@ def test_import_codec_in_fresh_interpreter_binds_only_expected_attributes() -> N
     env["PYTHONPATH"] = str(REPO_ROOT / "python" / "src")
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     result = subprocess.run(
-        [PYTHON_EXE, "-B", "-c", probe],
+        [PYTHON_EXE, "-B", "-c", probe + task_export_probe("D01", "codec")],
         capture_output=True, text=True, cwd=str(REPO_ROOT / "python" / "src"),
         env=env, check=True, timeout=60,
     )
     payload = json.loads(result.stdout.strip().splitlines()[-1])
-    assert payload["public_on_root"] == [], "D01 public names must stay off the root package"
+    assert set(payload["public_on_root"]) == assert_task_exports("D01", "codec")
     assert "codec" in payload["new"]
     for name, kind in payload["module_bound"].items():
         assert kind == "module", f"root attribute {name} bound a {kind}, not a submodule object"

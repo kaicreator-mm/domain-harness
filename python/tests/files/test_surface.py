@@ -8,10 +8,10 @@ from pathlib import Path
 import dh_oracle
 from dh_oracle import inventory as oracle_inventory
 
-import domain_harness
 import domain_harness.files as files_pkg
 
 from . import helpers
+from testkit import assert_task_exports
 
 
 def _load_b02_rows() -> list[dict[str, str]]:
@@ -42,8 +42,7 @@ def test_api_tsv_b02_exact_table_and_root_cleanliness() -> None:
     assert len(got) == 8
     for r in B02_ROWS:
         assert r["family"] == "structured-data"
-        # G01 统一汇合根包导出；B02 不污染根包公共属性
-        assert not hasattr(domain_harness, r["python"])
+    assert_task_exports("B02", "files")
     # 非私有导出名恰好为 8 个合同名（无意外公共泄漏）
     public_names = sorted(n for n in dir(files_pkg) if not n.startswith("_"))
     assert public_names == sorted(r["python"] for r in B02_ROWS)

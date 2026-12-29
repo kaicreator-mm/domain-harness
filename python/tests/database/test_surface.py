@@ -19,8 +19,8 @@ import dh_oracle
 import pytest
 from dh_oracle import inventory as oracle_inventory
 
-import domain_harness
 import domain_harness.database as db_mod
+from testkit import assert_task_exports, task_export_probe
 
 DB_TESTS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = DB_TESTS_DIR.parents[2]
@@ -205,8 +205,7 @@ def test_trusted_provenance_only_via_factory_and_no_root_pollution() -> None:
     pub2 = db_mod.SQLiteDatabaseError("BUSY", "write")
     assert _failure_origin(pub2) == "BUSINESS"
 
-    root_public = [n for n in dir(domain_harness) if not n.startswith("_")]
-    assert "SQLiteDatabaseElement" not in root_public and "SQLiteDatabaseError" not in root_public
+    assert_task_exports("B05", "database")
     assert len(db_mod.__all__) == 9 and all(n.startswith("SQLite") for n in db_mod.__all__)
 
 
@@ -221,11 +220,9 @@ def test_submodule_imports_cleanly_without_dh_oracle(tmp_path: Path) -> None:
         "db = d.SQLiteDatabaseElement(':memory:'); "
         "assert db.select('SELECT 42 AS v', [], 1) == [{'v': 42}]; "
         "db.close(); "
-        "import domain_harness; "
-        "assert not hasattr(domain_harness, 'SQLiteDatabaseElement'); "
         "print('STANDALONE_OK')"
     )
-    full_code = f"import sys; sys.path.insert(0, {str(src_dir)!r}); " + code_body
+    full_code = f"import sys; sys.path.insert(0, {str(src_dir)!r}); " + code_body + task_export_probe("B05", "database")
     env = dict(os.environ)
     env.pop("PYTHONPATH", None)
     proc = subprocess.run(
