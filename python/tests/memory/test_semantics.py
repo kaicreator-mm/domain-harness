@@ -585,6 +585,9 @@ def test_current_attribute_style_views_read_properties() -> None:
     assert memory_mod.current_memory_context(root, projection) is True
     fixture.attr_goal = "goal-2"
     assert memory_mod.current_memory_context(root, projection) is False
+    projection.current.goal = fixture.attr_goal
+    assert memory_mod.current_memory_context(root, projection) is False
+    projection.current.goal = "goal-1"
     fixture.attr_goal = "goal-1"
     assert memory_mod.current_memory_context(root, projection) is True
 

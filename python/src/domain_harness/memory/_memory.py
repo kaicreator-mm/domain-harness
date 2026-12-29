@@ -426,7 +426,9 @@ def _projection_stamp(p: ContextProjection) -> tuple:
             return (type(value), value)
         return (type(value), id(value))
 
-    return (tuple(map(id, p.memory)), tuple(map(id, p.required)),
+    keys = ("runId", "scopeId", "stage", "goal", "factRevision", "planRevision", "feedbackRevision")
+    view = tuple(stamp(_optional_property(p.current, k)) for k in keys)
+    return (view, tuple(map(id, p.memory)), tuple(map(id, p.required)),
             stamp((p.memory, p.required, p.current, p.text, p.complete,
                    p.projectionRevision, p.sharedRevision)))
 
