@@ -184,6 +184,9 @@ I01（`decision` 的 `resolve_evidence` / `invalidate_evidence` / `opaque_id` / 
     `list` 转成 tuple；`slotEvidence` 不是文本解析产物），纯 JSON 输入只会产生
     `list`。
 
+14. **`_read_js_prop` 与 typed `limit_value` 的属性读取口径不同（RV-HYG4-1，方向 fail-closed）**：本模块 `_read_js_prop` 对非 dict 对象一律返回 `UNDEFINED`（随后按缺键处理），而 typed（`typed/_element.py` 的 `limit_value`）对其它对象用`getattr(obj, name, UNDEFINED)`——两处口径不同是有意的：region 的知识条目来自 JSON 面（dict），非 dict 条目按缺键走 fail-closed；typed 的对象面更宽。两种口径各自与其模块的参照一致。
+15. **`_js_spread_items` 的可迭代面宽于 README 枚举（RV-HYG4-2）**：除数组/字符串外，实现实际接纳任何带 `__iter__` 的对象（`bytes`、`dict.keys()`、`range`、自定义迭代器）——TS 的展开语义（`[...x]`）同样接纳一切可迭代对象，该实现宽于早先 README 的枚举列举，行为无 TS 对应物的差异；此处补记以文档为准。**例外**：`dict` 虽有 `__iter__`，实现按 JS 普通对象不可迭代显式排除（`_capabilities.py:128-129`）。
+
 ## 参照与手工期望交叉核对
 
 参照由 `python/tests/region/ts/record.mjs`（`--sdk` 必填或环境变量 `DH_TS_SDK`，

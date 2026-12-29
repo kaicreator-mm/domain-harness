@@ -329,7 +329,7 @@ const digestFamily = {
     { case: 'codec-digest/policy-digest-defaults', input: [], run: api => ({ digest: api.policyDigest(api.defaultDurableStoreLimits()) }) },
     {
       case: 'codec-digest/policy-digest-override',
-      input: [E({ maxRecordBytes: 32768, maxReturnItems: 10 })],
+      input: [E({ maxRecordBytes: 32768, maxReturnItems: 100 })],
       run: (api, a) => {
         const resolved = api.resolveDurableLimits(a[0], api.defaultDurableStoreLimits(), 'store');
         return resolved.kind === 'accepted' ? { digest: api.policyDigest(resolved.value) } : reply(resolved);
@@ -338,7 +338,7 @@ const digestFamily = {
     { case: 'codec-digest/decode-defaults-ok', input: [], run: api => { const p = api.defaultDurableStoreLimits(); return reply(api.decodePolicy(api.canonicalPolicy(p), api.policyDigest(p))); } },
     {
       case: 'codec-digest/decode-value-full',
-      input: [E({ maxRecordBytes: 32768, maxReturnItems: 10 })],
+      input: [E({ maxRecordBytes: 32768, maxReturnItems: 100 })],
       run: (api, a) => {
         const p = api.defaultDurableStoreLimits();
         const resolved = api.resolveDurableLimits(a[0], p, 'store');

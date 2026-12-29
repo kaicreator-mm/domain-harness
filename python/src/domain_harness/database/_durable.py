@@ -54,6 +54,8 @@ DURABLE_APPLICATION_ID = 0x44484c31
 class _FrozenOptions(dict):
     """Small dict subclass that refuses mutation (supports ``weakref`` and identity semantics)."""
 
+    __dh_frozen_mapping__ = True  # HYG5 C (with B): explicit opt-in marker
+
     def __init__(self, data: dict[str, Any]) -> None:
         dict.__init__(self, data)
 

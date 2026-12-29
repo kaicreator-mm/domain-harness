@@ -125,7 +125,18 @@ B07 录制了 150 条 TS 参照（`python/tests/http/reference/ts-record-a.jsonl
 2. **WHATWG 空值用户信息与空 fragment 语义**：`url.username`、`url.password`、`url.hash` 为空串时是 JS 假值，源码第 35 行用 `||` 真值判断，因此空用户信息和空 `#` 不会被拒绝——Python 按同样真值规则实现。
 3. **2xx 内特殊无 body 状态**：`204`、`205`、`304` 在 undici 中 `response.body` 为 `null`，但 `content-length` 响应头仍可见并参与第 56 行预检；`200` 带 `Content-Length: 0` 的 `response.body` 非 `null`（走空流读取并检查第 74 行取消信号）。两者 Python 均一致复现。
 4. **Windows 回环「连接已关闭端口」的时序与超时优先级**：连接失败在本机何时浮出（毫秒级到秒级）取决于宿主 TCP 栈与当时的系统负载，**不承诺任何具体延迟**；唯一确定的事实是：`timeoutMs` 先于连接失败到期时按优先级返回 `HTTP_TIMEOUT`（这是预期行为而非错误映射），超时上限足够大时正常返回 `HTTP_TRANSPORT_FAILED`。
-5. **响应体中途断开的异常接缝**（HYG4 C1，RV-B07-3；Node v22.23.3 / Python 3.13 回环实测，服务端声明 `Content-Length: 100`、实发 10 字节后硬断开）：`requestHttp` 的读流循环（standard-http.ts:63-76，`try`/`finally` **无 catch**）让底层原始异常裸穿——直接调 dist `standard-http.js` 的模块级导出 `requestHttp`（不经 index 根包再导出，与 Python `request_http` 同为 M01 接缝）抛裸 undici 异常 `TypeError: terminated`；Python 对应读流循环（`http/_client.py:599-625`）把非 `HTTP_*` 的流失败收敛为私有 `_BodyStreamFailure`（`_client.py:55-59` 静态文案，`:625` 抛出），直接调 `request_http` 抛 `_BodyStreamFailure`（message `"http body stream failure"`）。方向：TS 直接接缝漏原始底层异常，Python 抛稳定私有异常。**公开面两端同为 `HTTP_TRANSPORT_FAILED`**（同场景实测：TS `publicHttpError` standard-http.ts:79-83,96-104 把非 `HTTP_*` 文案映射为 `Error('HTTP_TRANSPORT_FAILED')`；Python `HttpElement.request` 同映射 `HTTP_TRANSPORT_FAILED`）。为什么不修：该差异只在**直接调用模块级函数**时可观察——`request_http` 不进根包、不在 API.tsv（M01 内部接缝），公开面 `HttpElement.request` 已完全收敛；改成裸穿反而让接缝调用者暴露在实现耦合的底层 socket 文本之下。
+5. **响应体中途断开的异常接缝**（HYG4 C1，RV-B07-3；Node v22.23.3 / Python 3.13 回环实测，服务端声明 `Content-Length: 100`、实发 10 字节后硬断开）：`requestHttp` 的读流循环（standard-http.ts:63-76，`try`/`finally` **无 catch**）让底层原始异常裸穿——直接调 dist `standard-http.js` 的模块级导出 `requestHttp`（不经 index 根包再导出，与 Python `request_http` 同为 M01 接缝）抛裸 undici 异常 `TypeError: terminated`；Python 对应读流循环（`http/_client.py:599-625`）把非 `HTTP_*` 的流失败收敛为私有 `_BodyStreamFailure`（`_client.py:55-59` 静态文案，`:625` 抛出），直接调 `request_http` 抛 `_BodyStreamFailure`（message `"http body stream failure"`）。方向：TS 直接接缝漏原始底层异常，Python 抛稳定私有异常。**公开面两端同为 `HTTP_TRANSPORT_FAILED`**（同场景实测：TS `publicHttpError` standard-http.ts:79-83,96-104 把非 `HTTP_*` 文案映射为 `Error('HTTP_TRANSPORT_FAILED')`；Python `HttpElement.request` 同映射 `HTTP_TRANSPORT_FAILED`）。
+  **时序限定（HYG5 E / RV-HYG4-3，两种断开时序两端实测）**：上述「直接接缝抛裸
+  undici `TypeError: terminated`」只适用于**响应头已收到后**的断开（声明
+  `Content-Length: 100`、实发 10 字节后硬断开）。**响应头未到达即断开**（accept 后
+  立即 `destroy`，无任何响应字节）时行为不同：TS 直接接缝的 `fetch` 不抛错、请求保持
+  pending（8s 探针守卫内无任何 rejection），公开面由 `requestHttp` 的 fetch catch +
+  `publicHttpError` 的非 `HTTP_*` 映射收敛为 `HTTP_TRANSPORT_FAILED`（实测 9ms 返回，
+  并非 `timeoutMs` 计时器路径——计时器路径会返回 `HTTP_TIMEOUT`）；Python 直接接缝立即收敛为
+  `_HttpError("HTTP_TRANSPORT_FAILED")`（与公开面同码），公开面同为
+  `HTTP_TRANSPORT_FAILED`。即：头阶段断开公开面两端一致（fail-closed），体阶段断开
+  才有第 5 条的直接接缝差异。另：**请求已收但响应头未写即断**（`head_destroy`）时 TS
+  直接接缝抛 `Error('HTTP_TRANSPORT_FAILED')` 而非 pending，公开面同样两端一致。为什么不修：该差异只在**直接调用模块级函数**时可观察——`request_http` 不进根包、不在 API.tsv（M01 内部接缝），公开面 `HttpElement.request` 已完全收敛；改成裸穿反而让接缝调用者暴露在实现耦合的底层 socket 文本之下。
 
 以上均为已解释的 TS/平台行为对齐项，未发现 TS `standard-http.ts` 源码自相矛盾之处；上述第 1 点属于任务书 §9 文字描述与 TS 实际 `fetch` 栈行为的差异，证据保留在参照记录 `http/response/cl-*-raw`、`te-and-cl-raw`、`cl-trailing-space`、`cl-big-uint64-digits` 等条目中。
 
