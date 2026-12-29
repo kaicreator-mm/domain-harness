@@ -85,6 +85,9 @@ def is_plain_object(value: Any) -> bool:
     """
     if isinstance(value, _Frozen):
         return True
+    from domain_harness.model._contract import _FrozenObject
+    if type(value) is _FrozenObject:
+        return True
     if type(value) is dict:
         return True
     return type(value).__name__ == "mappingproxy"

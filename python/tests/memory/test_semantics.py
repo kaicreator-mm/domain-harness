@@ -17,7 +17,7 @@ import pytest
 import domain_harness.memory as memory_mod
 from domain_harness.base import UNDEFINED
 from domain_harness.codec import accepted, attach_durable_artifacts, canonical_durable_json, rejected
-from domain_harness.model import ModelElement, ModelTurn, turns
+from domain_harness.model import ModelElement, turns
 
 SCOPE = {"kind": "user", "id": "buyer"}
 VIEW = {"runId": "run-1", "scopeId": "scope-1", "goal": "goal-1", "stage": "stage-1",
@@ -760,10 +760,10 @@ def test_assemble_snapshot_boundary_per_turn_shape() -> None:
     """快照边界按**值的形态**裁决，与 TS dist 逐形态一致（README 已解释差异 5）：
 
     - 普通 dict 轮（TS decode 的运行时形态即普通冻结对象）：接纳；
-    - 类实例轮（M01 ``ModelTurn`` dataclass——Python 侧同一逻辑值的运行时表示）：
+    - 非普通对象轮（SimpleNamespace）：
       ``snapshot_json`` 拒绝类实例 → ``INVALID_DEFINITION``（TS 侧对类实例同样拒绝）；
     - 未登记轮：拒绝。
-    表示选择的后果（真实 M01 轮次无法经组装）按已解释差异上报裁定，不由本模块改写。
+    真实 M01 轮见 test_model_turn.py。
     """
     fixture, root, memory_obj, projection = _prepare_assembled_fixture()
     dict_turn = {"requestId": "req-d", "attempt": 1, "text": "", "calls": [],
@@ -775,12 +775,12 @@ def test_assemble_snapshot_boundary_per_turn_shape() -> None:
         projection)
     assert accepted_reply["kind"] == "accepted"
 
-    dataclass_turn = ModelTurn(requestId="req-c", attempt=1, text="", calls=(),
+    class_turn = SimpleNamespace(requestId="req-c", attempt=1, text="", calls=[],
                                usage={"input": None, "output": None, "total": None, "kind": "unavailable"})
-    turns.set(dataclass_turn, {"profile": None, "runId": root.run_id, "scopeId": root.scope_id,
-                               "wire": {}, "turn": dataclass_turn, "stamp": "s", "prefix": "p"})
+    turns.set(class_turn, {"profile": None, "runId": root.run_id, "scopeId": root.scope_id,
+                               "wire": {}, "turn": class_turn, "stamp": "s", "prefix": "p"})
     rejected_reply = memory_mod.assemble_memory_model_request(
-        root, memory_obj, {**_user_request(), "input": [{"role": "assistant", "turn": dataclass_turn}]},
+        root, memory_obj, {**_user_request(), "input": [{"role": "assistant", "turn": class_turn}]},
         projection)
     assert rejected_reply == {"kind": "rejected", "code": "INVALID_DEFINITION"}
 

@@ -175,24 +175,10 @@ quantity codec + 绑定 reader + attach），Python 侧 1:1 同一世界。
    `false` → `SCOPE_DENIED`。合同类型 `MemoryFields` 的键是字符串，非字符串键属合同外
    形态；三个形态实测：`{1: x}` 查 `'1'`（TS true / Python false）、`{'1': x}` 查
    `'1'`（两端 true）、`{'1': x}` 查 `'01'`（两端 false）。
-5. **组装快照按轮次值的形态裁决（已裁定）**。TS 的 `ModelTurn` 是
-   interface（model-contract.ts:35），decode 产出的运行时值是**普通冻结对象**
-   （model-wire.ts decode：`Object.freeze({requestId, attempt, …})`）——原型是
-   `Object.prototype`，`snapshotJson` 接纳。Python 侧 M01 把同一逻辑值表示为
-   `ModelTurn` 冻结 dataclass（`weakref_slot`，M01 README 的已解释差异），而
-   `base.snapshot_json` 按 TS 原型检查口径拒绝类实例。按**值的形态**两端逐形态实测
-   一致：普通对象/dict 轮 → 两端 `accepted`（参照 `memory-request/
-   assemble-ok-assistant-turn-carried`）；类实例轮 → 两端 `INVALID_DEFINITION`
-   （TS 对 `class` 实例轮同样拒绝——proto 检查同一语义）；未登记轮 → 两端
-   `INVALID_DEFINITION`。因此 D04 代码本身逐形态与 TS 一致。**裁定（Controller）**：
-   根因在 M01 的表示选择，不在 D04——TS decode 产出普通冻结对象、`snapshotJson` 接纳；
-   M01 的 Python 把同一值做成冻结 dataclass，被同一道原型检查门拒绝。D04 按形态忠实
-   移植，予以接受；M01 的修正另开卫生轮 **HYG6**（`ModelTurn` 改为冻结映射类：dict
-   子类 + 同名关键字构造 + 属性访问 + `calls` 元组 + 身份散列 + 可弱引用 +
-   `__dh_frozen_mapping__` 标记，使 `is_plain_mapping` / `snapshot_json` 像 TS 一样
-   接纳真实轮）。本模块不改、不预转换、不放宽快照边界；`test_semantics.py` 的类实例
-   轮用例钉的是「任意非普通对象类实例 → 两端 INVALID_DEFINITION」的形态口径，HYG6
-   落地后 M01 的 `ModelTurn` 不再是 dataclass，该用例届时由 HYG6 同步。
+5. **轮次身份和快照**。TS decode 产出普通冻结对象，M01 的 ModelTurn 为可弱引用的
+   冻结映射，映射域 calls 用只读 list，能通过相同的 JSON 形状与字节检查。组装保留
+   已登记的同一轮次对象。同值复制品、其他作用域轮次及非普通对象仍被拒绝。见
+   tests/memory/test_model_turn.py 的真实回环模型测试。
 
 其余显式核对过的 JS 语义映射（都有两端用例）：`=== undefined` / `??`（键缺失 vs
 JSON `null`，`validUntil` 三形态、selection `undefined` vs `null` 分属两阶段两码）；
