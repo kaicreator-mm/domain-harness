@@ -763,6 +763,21 @@ def test_required_knowledge_nullish_entry_fails_region_invalid() -> None:
         assert r["reason"]["code"] == "WORKFLOW_REGION_INVALID"
 
 
+@pytest.mark.parametrize("entry", [["x", "y"], None, 5, {}],
+                         ids=["pair-array", "null-entry", "number-5", "missing-key-object"])
+def test_optional_knowledge_entry_forms_with_empty_required(entry: Any) -> None:
+    """RV-HYG4-5（HYG5 D）：``optionalKnowledge`` 条目形态镜像——required 为空使
+    optional 键语义可达（required(2)+optional(1) 超 ``knowledge.maxItems`` 会在定义门
+    先拒，不可达）。Node 22.23.3 / dist @7775242a 实测（requiredKnowledge: []）：
+    ``null`` 条目 → ``WORKFLOW_REGION_INVALID``（``r.key`` 的裸 TypeError 收敛），其余
+    （对数组 / 数值 / 缺键对象）→ ``WORKFLOW_REGION_KNOWLEDGE``，与空 optional 对照组
+    同码；候选两端一致（optional_py 探针 6 行逐项一致，含对照组）。"""
+    r = _run_region_with_required([], [entry])
+    expected_code = "WORKFLOW_REGION_INVALID" if entry is None else "WORKFLOW_REGION_KNOWLEDGE"
+    assert r["status"] == "FAILED"
+    assert r["reason"]["code"] == expected_code
+
+
 def test_required_knowledge_earlier_gates_unchanged() -> None:
     """HYG4 A1 对照组：更早的门不变——条目总数超 ``knowledge.maxItems`` 在定义门
     ``fail()``（``WORKFLOW_REGION_INVALID``）；重复 key 在 :270 判

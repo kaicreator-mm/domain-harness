@@ -313,6 +313,8 @@ class _HybridBinding(dict):
     节点接纳/执行内部读属性（``binding.maxBindings`` 等）。两者都由同一对象满足。
     """
 
+    __dh_frozen_mapping__ = True  # HYG5 C（配合 codec HYG5 B）：显式 opt-in 标记
+
     def __init__(self, prep: Any) -> None:
         super().__init__({
             "maxBindings": prep.maxBindings, "child": prep.child, "current": prep.current,

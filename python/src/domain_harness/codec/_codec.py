@@ -33,6 +33,7 @@ from ._contract import invalid_definition as _invalid_definition
 from ._js import (
     MAX_LENGTH,
     MAX_STRING_LENGTH,
+    _MEMBER_ABSENT,
     freeze,
     is_js_number,
     is_plain_array,
@@ -47,6 +48,7 @@ from ._js import (
     utf16_sort_key,
     utf8_len,
 )
+from ._js import _member_of as _js_member_of
 
 #: ``durable-codec.ts:15`` ``forbidden``。
 _FORBIDDEN = frozenset({"__proto__", "prototype", "constructor"})
@@ -62,6 +64,14 @@ _DECLARATION_KINDS = ("child", "actor", "region", "slot", "wait", "memory", "ope
 
 # ---------------------------------------------------------------- canonical JSON (durable-codec.ts:18-79)
 
+def _read_bound(bounds: Any, name: str) -> Any:
+    """``bounds[name]``（A2 / RV-D01-8）：属性或普通映射键（r4b ``_js._member_of``）；
+    缺席 → ``UNDEFINED``（随后 ``safe_integer`` 判 BOUND_EXCEEDED，与 TS 属性 undefined
+    一致）。原始值（str / int / float / bool / 函数）无该属性 → 同样 UNDEFINED。"""
+    member = _js_member_of(bounds, name)
+    return UNDEFINED if member is _MEMBER_ABSENT else member
+
+
 def canonical_durable_json(value: Any, bounds: Any, max_bytes: Any) -> dict[str, Any]:
     """``durable-codec.ts:18-79`` ``canonicalDurableJson``。
 
@@ -72,12 +82,13 @@ def canonical_durable_json(value: Any, bounds: Any, max_bytes: Any) -> dict[str,
     # TS ``durable-codec.ts:19`` 先判 ``maxBytes > MAX_LENGTH``，再读 ``bounds.maxDepth``。
     if not safe_integer(max_bytes) or max_bytes > MAX_LENGTH:
         return _bound_exceeded()
-    if bounds is None or is_undefined(bounds) or not isinstance(bounds, dict):
-        # TS ``bounds.maxDepth`` 对非对象实参直接抛 TypeError（本函数没有 try/catch）。
-        raise TypeError("Cannot read properties of bounds (reading 'maxDepth')")
-    max_depth = bounds.get("maxDepth", UNDEFINED)
-    max_json_items = bounds.get("maxJsonItems", UNDEFINED)
-    max_key_bytes = bounds.get("maxKeyBytes", UNDEFINED)
+    if bounds is None or is_undefined(bounds):
+        # TS 属性读取对 null / undefined 直接抛 TypeError（V8 文案按 Node 22.23.3 实测）。
+        kind = "null" if bounds is None else "undefined"
+        raise TypeError(f"Cannot read properties of {kind} (reading 'maxDepth')")
+    max_depth = _read_bound(bounds, "maxDepth")
+    max_json_items = _read_bound(bounds, "maxJsonItems")
+    max_key_bytes = _read_bound(bounds, "maxKeyBytes")
     for bound in (max_depth, max_json_items, max_key_bytes):
         if not safe_integer(bound) or bound <= 0:
             return _bound_exceeded()
