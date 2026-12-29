@@ -11,8 +11,18 @@ from hashlib import sha256
 from time import monotonic
 from uuid import uuid4
 
-from domain_harness.base import UNDEFINED
-from domain_harness.codec import accepted, rejected
+from domain_harness.base import UNDEFINED, Undefined
+from domain_harness.codec import (
+    MemoryCandidate,
+    MemoryMetadata,
+    MemoryPage,
+    MemoryQuery,
+    MemoryRecord,
+    MemoryRef,
+    MemoryScope,
+    accepted,
+    rejected,
+)
 from domain_harness.codec._codec import (
     canonical_durable_json,
     decode_durable_value,
@@ -26,6 +36,8 @@ from domain_harness.memory import (
     project_memory_records,
 )
 from domain_harness.session._composition import guard_live_memory
+
+from ._replies import MetadataPage, Reply
 
 _SEAL = object()
 _MAX = (1 << 53) - 1
@@ -995,37 +1007,41 @@ class WorkflowMemoryElement:
             return {"kind": "unknown", "code": "PROVIDER_UNKNOWN"}
         return result if result is not None else rejected("BUDGET_EXHAUSTED")
 
-    def capture(self, key, scope, candidate):
+    def capture(
+        self, key: str, scope: MemoryScope, candidate: MemoryCandidate
+    ) -> Reply[MemoryRef]:
         return self._call(lambda a, _: a.capture(key, scope, candidate), mutation=True)
 
-    def read(self, key, ref):
+    def read(self, key: str, ref: MemoryRef) -> Reply[MemoryRecord]:
         return self._call(lambda a, _: a.record(a.expected(ref, key)))
 
-    def metadata(self, ref):
+    def metadata(self, ref: MemoryRef) -> Reply[MemoryMetadata]:
         return self._call(lambda a, _: a.record(a.expected(ref), True))
 
-    def query(self, key, request):
+    def query(self, key: str, request: MemoryQuery) -> Reply[MemoryPage]:
         return self._call(lambda a, _: a.page(key, request, False), page=True)
 
-    def query_metadata(self, key, request):
+    def query_metadata(self, key: str, request: MemoryQuery) -> Reply[MetadataPage]:
         return self._call(lambda a, _: a.page(key, request, True), page=True)
 
     queryMetadata = query_metadata
 
-    def correct(self, key, ref, candidate):
+    def correct(
+        self, key: str, ref: MemoryRef, candidate: MemoryCandidate
+    ) -> Reply[MemoryRef]:
         return self._call(
             lambda a, _: a.change(ref, key, candidate), management=True, mutation=True
         )
 
-    def revoke(self, ref):
+    def revoke(self, ref: MemoryRef) -> Reply[Undefined]:
         return self._call(
             lambda a, _: a.change(ref, revoke=True), management=True, mutation=True
         )
 
-    def remove(self, ref):
+    def remove(self, ref: MemoryRef) -> Reply[Undefined]:
         return self.revoke(ref)
 
-    def handoff(self, ref, target):
+    def handoff(self, ref: MemoryRef, target: MemoryScope) -> Reply[MemoryRef]:
         return self._call(lambda a, _: a.handoff(ref, target), management=True)
 
 

@@ -7,9 +7,9 @@ import json
 import time
 import uuid
 
-from domain_harness.base import UNDEFINED
+from domain_harness.base import UNDEFINED, Undefined
+from domain_harness.codec import PendingWaitView, RunView, WaitEvent, accepted, rejected
 from domain_harness.codec import _codec as codec
-from domain_harness.codec import accepted, rejected
 
 from ._common import (
     TERMINAL,
@@ -26,6 +26,7 @@ from ._common import (
     value,
     view,
 )
+from ._replies import PendingPage, Reply
 
 _KINDS = ("user", "approval", "child", "external-job", "time", "dependency", "readback")
 _MATCH = ("sourceId", "correlation", "decisionKey")
@@ -222,7 +223,7 @@ def _lookup(r, wait_id, code="SCOPE_DENIED"):
 
 
 class WaitMixin:
-    def pending_wait(self, run_id, wait_id):
+    def pending_wait(self, run_id: str, wait_id: str) -> Reply[PendingWaitView]:
         def read(tx):
             r = self._record(tx, run_id)
             w = _lookup(r, wait_id)
@@ -231,7 +232,9 @@ class WaitMixin:
 
         return self._store._tx(read)
 
-    def list_pending_waits(self, run_id, limit, cursor=None):
+    def list_pending_waits(
+        self, run_id: str, limit: int, cursor: str | None = None
+    ) -> Reply[PendingPage]:
         def read(tx):
             p = self._b.limits
             need(
@@ -250,7 +253,9 @@ class WaitMixin:
 
         return self._store._tx(read)
 
-    def acknowledge_wait_publication(self, run_id, wait_id, expected_revision):
+    def acknowledge_wait_publication(
+        self, run_id: str, wait_id: str, expected_revision: int
+    ) -> Reply[Undefined]:
         def ack(tx):
             need(natural(expected_revision) and self._store._allow("read", run_id))
             r = self._record(tx, run_id, "advance")
@@ -268,7 +273,7 @@ class WaitMixin:
 
         return self._store._tx(ack)
 
-    async def resolve_wait(self, run_id, event):
+    async def resolve_wait(self, run_id: str, event: WaitEvent) -> Reply[RunView]:
         store, b = self._store, self._b
         p = b.limits
         started = time.monotonic()

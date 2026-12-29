@@ -6,13 +6,27 @@ import inspect
 import os
 import time
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from copy import deepcopy
 from pathlib import Path
+from typing import Literal
 
-from domain_harness.base import UNDEFINED
+from domain_harness.base import UNDEFINED, Undefined
+from domain_harness.codec import (
+    ControlAction,
+    DueWaitPage,
+    DurableWorkflowDefinition,
+    EffectiveStorePolicy,
+    KnownStoreIdentity,
+    MemoryDomain,
+    OperationObservation,
+    RunPage,
+    RunView,
+    StoreOptions,
+    accepted,
+    rejected,
+)
 from domain_harness.codec import _codec as codec
-from domain_harness.codec import accepted, rejected
 from domain_harness.codec._contract import (
     canonical_policy,
     decode_policy,
@@ -41,6 +55,8 @@ from ._common import (
     value,
     view,
 )
+from ._replies import Reply
+from ._workflow import DurableWorkflowElement
 
 
 def _trust(policy, name, arg):
@@ -140,7 +156,9 @@ class ClientWorkflowStoreElement:
         self._db = None
 
     @staticmethod
-    def open(options: dict, mode: str) -> dict:
+    def open(
+        options: StoreOptions, mode: Literal["open-known", "create-new"]
+    ) -> Reply[ClientWorkflowStoreElement]:
         db = None
         try:
             need(
@@ -340,7 +358,7 @@ class ClientWorkflowStoreElement:
             else None
         )
 
-    def inspect_identity(self) -> dict:
+    def inspect_identity(self) -> Reply[KnownStoreIdentity]:
         return self._tx(
             lambda tx: (
                 accepted(dict(self._identity))
@@ -349,7 +367,7 @@ class ClientWorkflowStoreElement:
             )
         )
 
-    def inspect_limits(self) -> dict:
+    def inspect_limits(self) -> Reply[EffectiveStorePolicy]:
         return self._tx(
             lambda tx: (
                 accepted(
@@ -364,7 +382,9 @@ class ClientWorkflowStoreElement:
             )
         )
 
-    def configure_limits(self, expected_revision, limits):
+    def configure_limits(
+        self, expected_revision: int, limits: Mapping[str, int]
+    ) -> Reply[EffectiveStorePolicy]:
         def change(tx):
             need(
                 natural(expected_revision)
@@ -426,9 +446,9 @@ class ClientWorkflowStoreElement:
             set_durable_busy_timeout(self._db, self._limits["busyTimeoutMs"])
         return result
 
-    def bind(self, definition):
-        from ._workflow import DurableWorkflowElement
-
+    def bind(
+        self, definition: DurableWorkflowDefinition
+    ) -> Reply[DurableWorkflowElement]:
         def register(tx):
             need(self._allow("read"))
             b = value(
@@ -449,14 +469,14 @@ class ClientWorkflowStoreElement:
         self._bindings[b.key] = b
         return accepted(DurableWorkflowElement(SEAL, self, b))
 
-    def memory(self, domain):
+    def memory(self, domain: MemoryDomain) -> Reply[_memory.WorkflowMemoryElement]:
         def issue(tx):
             value(codec.registered_memory_domain(self._manifest, domain, self._limits))
             return accepted(_memory.issue_memory(self, domain))
 
         return self._tx(issue)
 
-    def inspect(self, run_id):
+    def inspect(self, run_id: str) -> Reply[RunView]:
         if not key(run_id, self._limits["maxKeyBytes"]):
             return rejected("INVALID_DEFINITION")
         return self._tx(
@@ -467,7 +487,9 @@ class ClientWorkflowStoreElement:
             )
         )
 
-    def control(self, run_id, expected_control_revision, action):
+    def control(
+        self, run_id: str, expected_control_revision: int, action: ControlAction
+    ) -> Reply[RunView]:
         def change(tx, action=action):
             need(action in ("pause", "resume", "cancel"), "INVALID_DEFINITION")
             need(self._allow("control", run_id) and self._allow("read", run_id))
@@ -517,7 +539,7 @@ class ClientWorkflowStoreElement:
                 clock.stop("cancelled")
         return reply
 
-    def list(self, limit, cursor=None):
+    def list(self, limit: int, cursor: str | None = None) -> Reply[RunPage]:
         def page(tx):
             need(
                 natural(limit)
@@ -559,17 +581,17 @@ class ClientWorkflowStoreElement:
             )
         return reply
 
-    def list_due(self, limit, cursor=None):
+    def list_due(self, limit: int, cursor: str | None = None) -> Reply[DueWaitPage]:
         from ._wait import list_due
 
         return list_due(self, limit, cursor)
 
-    async def observe_operation(self, operation_id):
+    async def observe_operation(self, operation_id: str) -> Reply[OperationObservation]:
         from ._operations import observe
 
         return await observe(self, operation_id)
 
-    def close(self):
+    def close(self) -> Reply[Undefined]:
         if self._busy:
             return rejected("STORE_BUSY")
         if not self._closed:
