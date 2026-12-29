@@ -122,11 +122,11 @@ class _FrozenOutcome(_Frozen):
 
     严格模式写入、``Object.assign`` 与 ``delete`` 的 Python 对应物都抛 ``TypeError``；
     ``Reflect.deleteProperty`` 对冻结属性返回 ``false``、不抛错也不改动，映射为 ``pop`` 的
-    无操作缺省返回（布尔返回值本身没有 dict API 对应物）。业务 ``value`` 不在此递归冻结。
+    无操作 ``False`` 返回。业务 ``value`` 不在此递归冻结。
     """
 
-    def pop(self, _key: Any, default: Any = None) -> Any:
-        return default
+    def pop(self, _key: Any, _default: Any = None) -> Any:
+        return False
 
 
 def _freeze_observed_outcome(snapshot: dict[str, Any]) -> _FrozenOutcome:

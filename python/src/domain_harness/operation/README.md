@@ -11,7 +11,7 @@
   `Promise<StandardWorkflowOutcome<O>>` → async 函数，awaitable）。
 - 非根导出的内部接缝（包属性可导入、不进 `__all__`，D03 对接面）：
   `operation_intent`（:15）、`classify_operation`（:33）、`attach_durable_operations`（:47）、
-  `operation_unknown`（:13）与类型 `OperationIntent`（:7-9，TS interface → `TypedDict`，
+  `operation_unknown`（:13）与类型 `OperationIntent`（:9-11，TS interface → `TypedDict`，
   六个必填键 `ref` / `input` / `descriptor` / `descriptorJson` / `descriptorDigest` /
   `descriptorCodec`）。D03 的 runner 依次调 `operation_intent` → 持久化 →
   `adapter.dispatch` → `adapter.readback` → `classify_operation`（original 实参是
@@ -71,8 +71,11 @@
   （`!==` 取反：两个 JS number 数值判等——NaN 不等、`+0` == `-0`；其余按 SameValue 形状
   ——对象按身份、bool/BigInt/number 跨类型恒不等。不能用 Python `!=`：dict/list 按值相等、
   `True != 1` 为 False）+ `kind !== 'unknown'` + `receiptRef` 合法键 +
-  快照 `COMPLETE` 四条件，任一失败 → PROVIDER_UNKNOWN；先 `snapshot_outcome`（:35）——
-  适配器看到的是快照（多余字段丢弃、对象身份不同），不是原 outcome。`kind === 'unknown'`
+  快照 `COMPLETE` 四条件，任一失败 → PROVIDER_UNKNOWN；先 `snapshot_outcome`（:35）并
+  按 `snapshotOutcome`（workflow-managed-runtime.ts:50-51）**冻结外壳与 `reason`**——适配器
+  看到的是快照（多余字段丢弃、对象身份不同），不是原 outcome；`value` 业务载荷不递归复制、
+  不冻结。适配器对 `status` / `reason.code` 的赋值、更新、严格删除均抛 TypeError 并落
+  PROVIDER_UNKNOWN，不能把 UNKNOWN/FAILED 提升为权威结论。`kind === 'unknown'`
   守卫有独立落点：其余三条件全部干净时仅它触发（参照 `adapter-kind-unknown`，Node
   v22.23.3 直调 dist 实测同形输入 → `{kind:'unknown', code:'PROVIDER_UNKNOWN'}`）。
 - **undefined ≠ null**（#1986）：`classify` 的 outcome 键**缺失**（`{status:"COMPLETE"}`）→
@@ -106,7 +109,14 @@
    `attach("x")` / `attach(null)` 两端输出逐字一致。
 3. **freeze 表达**：TS `Object.freeze(ref)` 后严格模式写入抛 TypeError；Python `_Frozen`
    dict 写入抛 TypeError（观测等价）；`Object.isFrozen` 类检查没有 TS 场景触及，未移植。
-4. **Promise → awaitable**：`executeDurableOperation` 返回 Promise；Python 为 `async`
+4. **快照冻结的 dict 对应物**（RV-D02-1，20 行 Node ↔ Python 矩阵逐项一致）：`_FrozenOutcome`
+   冻结外壳与 `reason`，不复制/冻结 `value`。赋值、`update`（`Object.assign` 对应物）与
+   `del`（严格 `delete` 对应物）抛 TypeError；`Reflect.deleteProperty` 返回 false、不抛错也
+   不改动，映射为 `pop()` 无操作返回 `False`（不是严格 `delete`，后续仍可 accepted）。
+   `Object.defineProperty` 把 COMPLETE 的 `status` 重定义为同一个值在 TS 不抛错；Python 没有
+   同名 dict API，矩阵按「同值不操作 / 改值走拒绝写入」映射。语义测试另钉住业务 `value`
+   保持身份且仍可被可信适配器修改，防止误做深冻结。
+5. **Promise → awaitable**：`executeDurableOperation` 返回 Promise；Python 为 `async`
    函数，runner 返回 awaitable 或普通值都透传（`inspect.isawaitable` 判定，语义与
    async-return 包装一致，`test_execute_runner_awaitable_and_plain_returns_both_pass_through`
    两形态钉住）。
@@ -134,8 +144,8 @@ Python 3.13.12）：
 
 ## 参照与手工期望（协议）
 
-- 场景 56 条、4 族（operation-intent 26 / operation-classify 17 / operation-route 11 /
-  operation-recovery 2），手工期望 56 条（全部 case 逐条带源码行号 note），由提交
+- 场景 59 条、4 族（operation-intent 26 / operation-classify 20 / operation-route 11 /
+  operation-recovery 2），手工期望 59 条（全部 case 逐条带源码行号 note）；初始 54 条由提交
   `16ef1905`（场景 + 替身白名单 + 录制器 + 手工期望，先于录制）带入；首录提交 `6d0d56bf`
   （两个独立 Node v22.23.3 进程重录 a/b），a/b SHA-256
   `a6a4571e82760e27de08fbfe00e87e5679792b1626d3c486504a5ffb4894347e`（逐字节相同，且与
@@ -156,7 +166,19 @@ Python 3.13.12）：
   `manual_mismatch` 为空）。每一轮原参照都保留逐字节前缀，录制器 `ts/record.mjs` 必填
   `--sdk`（或 `DH_TS_SDK`），无本机默认路径；manifest.json 每轮重录前删除重建（已存在的
   manifest 会把旧 `families` 原样带过，Node 录制器只在新建时计算 families）。
-- `test_reference.py`：56 条逐条 `diff_observation == []`；b 录按族首/中/尾抽查重放
+- 独立 Review RV-D02-1 修复轮（快照冻结）：修复提交 `8284bb6c`；A‴ 提交 `8fc8cb27` 追加
+  `adapter-tamper-status-unknown-outcome` / `adapter-tamper-delete-value` /
+  `adapter-tamper-reflect-delete-value` 三条声明式场景与手工期望（先于录制、不含参照）；
+  B‴ 提交 `a659f928` 由两个独立 Node v22.23.3 进程重录 a/b，SHA-256
+  `fb298da9ac091b9da7b83a128ac4347c296711d70a06a68abb3ab107b27c4703`（逐字节相同，
+  首录即 `manual_mismatch: []`，无 CORRECTION）。旧 56 条前缀逐字节不变、顺序不变，新 3 条
+  追加文件末尾；`manual_total: 59`，族计数 classify 17 → 20。
+- **协议留痕勘误（RV-D02-2，保留历史不改写）**：A″ 的首录未单独提交，CORRECTION
+  `2d11f49b` 的父提交是 A″，B′ / B″ 提交同时包含测试文件，未严格拆成纯参照提交。原因是
+  首轮补录时把场景重放断言与记录收尾放在一起，A″ 又发生手工期望外层 `result` 包装笔误；
+  原始手工期望与修正注记留痕完整，确属笔误而非从候选输出反推。A‴ 已按「实现/语义测试 →
+  场景+手工期望 → 双录+重放断言」分提交纠正流程。
+- `test_reference.py`：59 条逐条 `diff_observation == []`；b 录按族首/中/尾抽查重放
   （含末尾追加行）；关键语义到参照条目的映射断言；恢复场景的幂等身份与计数断言。
 - `test_reference_integrity.py`：双录字节一致、manifest 哈希与重算、活文件
   `manual/expectations.json` ↔ 记录内嵌 `manual` 的精确交叉核对（逐条完全相等、键集合
@@ -172,12 +194,13 @@ Python 3.13.12）：
 收尾提交）上实测：
 
 - 模块入口（3.13.12，工位 venv）：`python -B -m pytest -q -p no:cacheprovider
-  python/tests/operation/` → **119 passed**，0 警告。
-- 模块入口（3.12.13，真实 3.12 venv 同包装）：同上 → **119 passed**。
+  python/tests/operation/` → **127 passed**，0 警告。
+- 模块入口（3.12.13，真实 3.12 venv 同包装）：同上 → **127 passed**。
 - oracle：`python -B -m pytest -q -p no:cacheprovider python/validation/oracle/` →
   **238 passed**。
-- 整树一次收集：`python -B -m pytest -q -p no:cacheprovider python` → **8095 passed**
-  （版本分支开工基线 7936 + 合并 HYG4 +40 + 本任务 119），0 警告（353.92s）。
+- 整树一次收集：`python -B -m pytest -q -p no:cacheprovider python` → **8103 passed**
+  （版本分支开工基线 7936 + 合并 HYG4 +40 + 本任务 127），0 警告（最终隔离导出实测耗时见
+  本段收尾提交与 PR 复核记录）。
 - 变异自证：19 个变异（含送审复核两轮）全部被现有测试杀死，无一存活。第一轮 14 个：
   `_js_trim`→`strip()`、`utf8_byte_length`→`len()`、删 NUL 检查、`<=`→`<`、删重编码逐字节
   比较、删再登记检查、删 COMPLETE 守卫、删 operationId 相等守卫、catch 改 rejected、路由
@@ -185,7 +208,9 @@ Python 3.13.12）：
   outcome。第二轮 5 个：`_le_bytes` 改回简化文法（2 条失败）、operationId 改回 Python
   `!=`（1 条失败）、execute 改回 `is None`（3 条失败，含新参照场景）、弱表改回
   `WeakKeyDictionary`（2 条失败）、删 `kind === 'unknown'` 守卫子句（2 条失败，含新参照
-  场景）——每个都是「改 → 失败 → 还原 → 通过」实测。
+  场景）——每个都是「改 → 失败 → 还原 → 通过」实测。RV-D02-1 修复轮新增「取消快照冻结」
+  变异：4 个语义测试 + 3 个新参照用例失败，还原后全绿；最终 HEAD 另复跑 Controller 14 项
+  回归变异，连同此项 15/15 全部检出。
 - 门禁：`python/` 全树无警告过滤记号；写集无整词停止码记号（两条 grep 零命中）。
 
 ## TS 疑点（保留 TS 行为，不改参照迎合）

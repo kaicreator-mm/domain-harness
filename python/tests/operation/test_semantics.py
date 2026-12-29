@@ -461,7 +461,7 @@ def test_classify_reflect_delete_property_is_nonthrowing_noop() -> None:
 
     raw = {"status": "COMPLETE", "value": {"remaining": 17}}
     reply, observed = _classify_with_observed_tamper(raw, reflect_delete)
-    assert removed == [None]
+    assert removed == [False]
     assert observed == raw
     assert reply["kind"] == "accepted"
     assert reply["value"]["output"] == '{"remaining":17}'

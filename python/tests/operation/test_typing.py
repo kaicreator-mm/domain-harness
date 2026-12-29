@@ -29,7 +29,7 @@ def _operation_module():
 
 
 def test_operation_intent_is_typeddict_with_exact_ts_members() -> None:
-    """``OperationIntent``（durable-operation.ts:7-9）是 TypedDict：六个必填键、键名保持
+    """``OperationIntent``（durable-operation.ts:9-11）是 TypedDict：六个必填键、键名保持
     TS 原样、无可选键。"""
     operation_mod = _operation_module()
     intent = operation_mod.OperationIntent
