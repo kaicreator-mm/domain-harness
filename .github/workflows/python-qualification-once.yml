@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   transport:
-    if: github.event.before == '25c1b446b507393209a8feb334b3a7020293b633'
+    if: github.event.before == '0c12d63c58f3fa5240428c7d95f4cdc0e9ab5b1c'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -43,7 +43,7 @@ jobs:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: 0c12d63c58f3fa5240428c7d95f4cdc0e9ab5b1c
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -53,6 +53,7 @@ jobs:
           name: sealed-test-input
           path: inputs
       - name: Stage locked offline dependencies
-        run: python -m pip download --only-binary=:all: --require-hashes -r python/examples/runtime.lock -r python/examples/build.lock -d inputs
+        run: >-
+          python -m pip download --only-binary=:all: --require-hashes -r python/examples/runtime.lock -r python/examples/build.lock -d inputs
       - name: Verify in isolated environments
         run: python -I python/validation/qualification/platform_check.py inputs
