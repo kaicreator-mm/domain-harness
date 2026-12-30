@@ -14,7 +14,7 @@ from typing import Any, Callable
 
 from domain_harness.base import UNDEFINED, is_safe_integer
 from domain_harness.base._sentinel import is_undefined
-from domain_harness.base._utf import utf8_byte_length
+from domain_harness.base._utf import utf16_length, utf8_byte_length
 from domain_harness.decision import resolve_evidence
 
 from ._resource import EVENT_SCAN_WORK, frame_scan_work, knowledge_scan_work, lease_scan_work, valid as valid_limit
@@ -61,7 +61,7 @@ def safe_detail(value: Any, limit: int) -> Any:
     ``__slots__``/property 的对象、非 ``str`` 键、``float('nan')``/``inf`` 一律
     ``WORKFLOW_PROJECTION_INVALID``（JS 的 Proxy/访问器/包装对象在 Python 无对应物）。
     """
-    items = 0
+    items = charged = 0
     seen: list[int] = []
 
     def reject_invalid() -> None:
@@ -71,31 +71,37 @@ def safe_detail(value: Any, limit: int) -> Any:
         raise RuntimeError("WORKFLOW_PROJECTION_LIMIT")
 
     def copy(v: Any, depth: int) -> Any:
-        nonlocal items
+        nonlocal items, charged
         items += 1
-        if items > 8192 or depth > 32:
+        if items > 8192 or depth > 32 or charged > limit:
             reject_limit()
         if v is None or isinstance(v, bool):
+            charged += 5
             return v
-        if isinstance(v, int):
-            return v
-        if isinstance(v, float):
-            if not math.isfinite(v):
+        if isinstance(v, (float, int)):
+            if isinstance(v, float) and not math.isfinite(v):
                 reject_invalid()
+            charged += 32
             return v
         if isinstance(v, str):
-            if len(v) > limit:
+            if utf16_length(v) > limit:
+                reject_limit()
+            charged += utf8_byte_length(json_stringify(v))
+            if charged > limit:
                 reject_limit()
             return v
         if not isinstance(v, (dict, list)):
             reject_invalid()  # 元组/集合/自定义对象/字节串等非 JSON 容器
         if isinstance(v, list):
+            if id(v) in seen:
+                reject_invalid()
             if len(v) > 8192 - items:
                 reject_limit()
-            out = []
-            for item in v:
-                out.append(copy(item, depth + 1))
-            return out
+            seen.append(id(v))
+            try:
+                return [copy(item, depth + 1) for item in v]
+            finally:
+                seen.pop()
         # dict：键必须为 str；带 __slots__/property 的自定义对象早已被上面的类型检查拒绝
         object_id = id(v)
         if object_id in seen:
@@ -106,9 +112,11 @@ def safe_detail(value: Any, limit: int) -> Any:
             for key, child in v.items():
                 if not isinstance(key, str):
                     reject_invalid()
-                if len(key) > 1024 or items >= 8192:
+                if utf16_length(key) > 1024 or items >= 8192:
                     reject_limit()
-                items += 1
+                charged += utf8_byte_length(json_stringify(key)) + 2
+                if charged > limit:
+                    reject_limit()
                 result[key] = copy(child, depth + 1)
             return result
         finally:
@@ -441,7 +449,7 @@ async def execute_node(
                 raise RuntimeError("WORKFLOW_CONTEXT_INVALID")
             context_bytes = 0
             for item in [*projected["constraints"], *projected["capabilities"]]:
-                context_bytes += _string_bytes(item) + 1
+                context_bytes += _string_bytes(json_stringify(item)) + 1
                 if context_bytes > 65536:
                     raise RuntimeError("WORKFLOW_CONTEXT_LIMIT")
             constraints = list(projected["constraints"])

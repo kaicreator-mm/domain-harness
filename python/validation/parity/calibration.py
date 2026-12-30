@@ -5,15 +5,9 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 
 from dh_oracle.tagged import HOLE, INVALID_DATE, UNDEFINED, JsBigInt, TsError
-from tests.base.test_js_probes_reference import (
-    js_json_stringify,
-    js_number_to_string,
-    js_object_keys,
-    js_string,
-)
 
 
-def probe(operation, x):
+def probe(probes, operation, x):
     name = operation.removeprefix("js/")
     if name == "not":
         return (
@@ -50,7 +44,7 @@ def probe(operation, x):
         if not math.isfinite(x) or x != int(x):
             raise TsError(
                 "RangeError",
-                f"The number {js_number_to_string(x)} cannot be converted to a BigInt because it is not an integer",
+                f"The number {probes.js_number_to_string(x)} cannot be converted to a BigInt because it is not an integer",
                 {},
             )
         return JsBigInt(x)
@@ -68,11 +62,11 @@ def probe(operation, x):
     if name == "array-length":
         return len(x)
     if name == "array-join":
-        return js_string(x)
+        return probes.js_string(x)
     if name in ("array-spread", "array-from"):
         return [UNDEFINED if v is HOLE else v for v in x]
     if name == "object-entries":
-        return [[k, x[k]] for k in js_object_keys(x.keys())]
+        return [[k, x[k]] for k in probes.js_object_keys(x.keys())]
     if name == "object-has-own-a":
         return "a" in x
     if isinstance(x, TsError):
@@ -85,12 +79,12 @@ def probe(operation, x):
         if name in ("string", "error-to-string"):
             return x.name + (": " + x.message if x.message else "")
         if name == "json-stringify":
-            return js_json_stringify(x.fields)
+            return probes.js_json_stringify(x.fields)
     if isinstance(x, bytes):
         if name == "string":
             return ",".join(map(str, x))
         if name == "json-stringify":
-            return js_json_stringify({str(i): v for i, v in enumerate(x)})
+            return probes.js_json_stringify({str(i): v for i, v in enumerate(x)})
     if x is INVALID_DATE or isinstance(x, datetime):
         if name == "date-time":
             return math.nan if x is INVALID_DATE else round(x.timestamp() * 1000)
@@ -105,22 +99,21 @@ def probe(operation, x):
                 return "null"
             raise TsError("RangeError", "Invalid time value", {})
         iso = x.isoformat(timespec="milliseconds").replace("+00:00", "Z")
-        return iso if name == "date-iso" else js_json_stringify(iso)
+        return iso if name == "date-iso" else probes.js_json_stringify(iso)
     raise AssertionError(name)
 
 
-def run(path, submit):
+def run(path, submit, probes):
     from dh_oracle import decode, load_records
     from dh_oracle.doubles import Context
     from dh_oracle.observe import observe
     from oracle.tests.test_doubles_reference import SCRIPTS
-    from tests.base.test_js_probes_reference import _is_selected_probe_record
 
     for r in load_records(path):
         if r.scenario == "doubles":
             callback = SCRIPTS[r.case]
-        elif r.scenario == "value/js-probe" and not _is_selected_probe_record(r):
-            callback = lambda ctx, args: probe(*args)
+        elif r.scenario == "value/js-probe" and not probes._is_selected_probe_record(r):
+            callback = lambda ctx, args: probe(probes, *args)
         else:
             continue
         args = [decode(a) for a in r.input]

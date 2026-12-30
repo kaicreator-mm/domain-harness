@@ -257,7 +257,7 @@ class XStateWorkflowElement(WorkflowElement[Any, OutputT], Generic[LogicT, Outpu
                 done_future.set_result(result)
 
         def observe(snapshot: Any) -> None:
-            if state["settled"] or not isinstance(snapshot, Mapping):
+            if state["settled"] or not isinstance(snapshot, (Mapping, list)):
                 return
             if attached is not None and project is not None:
                 if state["has_snapshot"] and snapshot is state["last_snapshot"]:
@@ -267,6 +267,8 @@ class XStateWorkflowElement(WorkflowElement[Any, OutputT], Generic[LogicT, Outpu
                 if not attached.project(self.definitionId, lambda: project(snapshot)):
                     finish(self._failed(WORKFLOW_EXECUTION_FAILED))
                     return
+            if not isinstance(snapshot, Mapping):
+                return
             status = snapshot.get("status")
             if status == "done":
                 try:

@@ -40,7 +40,6 @@ T = TypeVar("T")
 
 _MAX_SAFE = 2**53 - 1
 _PARAM_START_CHARS = ("?", ":", "@", "$")
-_PARAM_NNN_RE = re.compile(r"\?([0-9]+)")
 
 
 def _placeholder_count_upper_bound(sql: str) -> int:
@@ -51,18 +50,20 @@ def _placeholder_count_upper_bound(sql: str) -> int:
     count is discovered behaviorally (pad one NULL, retry), and this lexical bound keeps
     that cheap and over-supplied bindings fast: every parameter token contains exactly one
     ``?``/``:``/``@``/``$`` (even inside string literals / comments / quoted identifiers,
-    where counting them only over-counts), and the true count is ``max(largest explicit
-    ?NNN index, number of unnamed tokens)``, which is ≤ ``max(max ?NNN, ?-chars +
-    :@$-chars)``. Verified against the real SQLite count on a differential corpus (see
-    ``test_database_behavior.py``).
+    where counting them only over-counts). A numbered placeholder raises the high-water
+    mark, and later anonymous or named placeholders can raise it again. SQLite's own
+    variable limit caps the number of probes.
     """
-    unnamed = sql.count("?") + sum(sql.count(ch) for ch in (":", "@", "$"))
-    max_nnn = 0
-    for match in _PARAM_NNN_RE.finditer(sql):
-        nnn = int(match.group(1))
-        if nnn > max_nnn:
-            max_nnn = nnn
-    return max(max_nnn, unnamed)
+    upper = 0
+    for match in re.finditer(r"\?[0-9]*|[:@$]", sql):
+        token = match.group()
+        if len(token) == 1:
+            upper += 1
+        else:
+            digits = token[1:].lstrip("0")
+            upper = max(upper, int(digits[:10] or "0"))
+    return upper
+
 
 _READ_ACTIONS = frozenset({
     sqlite3.SQLITE_SELECT,

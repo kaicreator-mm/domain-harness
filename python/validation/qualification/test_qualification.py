@@ -22,11 +22,11 @@ from .platform_check import (
     sha,
 )
 
-V01 = "25c1b446b507393209a8feb334b3a7020293b633"
-V02 = "2580264e9b354ef9d366507d490957bdb367190a"
+V01 = "36707c92fc6d5cf804483ccd74d8daca251bac40"
+V02 = "36707c92fc6d5cf804483ccd74d8daca251bac40"
 # Pinned accepted output, not regenerated from a candidate under test.
-PARITY = "fe88f7fb66a35b5911560120d0707b1c53da63316d15e59acdbad753c67eaee7"
-STUDIO = "2d05529004b57556bc21da007dc58789530da7a4417e3075c2778487a7adf010"
+PARITY = "e1646f94bde33b61f2486a84cd0bdded4e82991cc22f4fcfc8e2fcbf594aead7"
+STUDIO = "3bc4e9706b39be36cef64dd5010ecdc273f8ad43367bb1934570ae55b1c07022"
 
 
 def reports(kit):
@@ -77,7 +77,7 @@ def approved(rows):
     actual = {r["key"]: r for r in rows}
     require(
         hashlib.sha256(json.dumps(actual, sort_keys=True).encode()).hexdigest()
-        == "da00a9b4e9d9c9a9096dfc0400a7c7fdff0c593869004d4db29c0b3d521cc9a4",
+        == "63d45ecfac529ccafdad148898a8ca842e010d90f6f215a6cc56a4591fdc9eeb",
         "platform proof changed",
     )
 

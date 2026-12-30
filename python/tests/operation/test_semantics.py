@@ -797,3 +797,27 @@ def test_collected_root_entry_is_removed_by_weakref_callback() -> None:
     gc.collect()
     assert tag() is None, "根应可被回收（表不得强引用根）"
     assert key not in op._runtime._RUNNERS, "回收回调应已删除条目"
+
+
+@pytest.mark.parametrize("factory", [dict, list])
+def test_builtin_roots_have_distinct_bindings_and_idempotent_release(factory):
+    import domain_harness.operation as op
+
+    async def runner(*args):
+        return {"status": "COMPLETE", "value": 1}
+
+    a, b = factory(), factory()
+    release = op.attach_durable_operations(a, runner)
+    try:
+        with pytest.raises(Exception, match="DH_OPERATION_SCOPE"):
+            op.attach_durable_operations(a, runner)
+        assert asyncio.run(op.execute_durable_operation(b, "s", INPUT, None)) == op.operation_unknown()
+    finally:
+        release()
+    release()
+    release_again = op.attach_durable_operations(a, runner)
+    try:
+        assert asyncio.run(op.execute_durable_operation(a, "s", INPUT, None))["value"] == 1
+    finally:
+        release_again()
+    assert asyncio.run(op.execute_durable_operation(a, "s", INPUT, None)) == op.operation_unknown()

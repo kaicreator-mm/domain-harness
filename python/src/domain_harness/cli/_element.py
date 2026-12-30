@@ -19,7 +19,6 @@ from domain_harness.base import (
     Undefined,
     is_safe_integer,
     to_well_formed,
-    utf8_byte_length,
 )
 from domain_harness.base._sentinel import is_undefined
 
@@ -263,7 +262,7 @@ class _Execution:
         try:
             if self.group:
                 os.killpg(self.proc.pid, _SIGKILL)
-            elif not self.exited:
+            elif not self.exited and self.proc.returncode is None:
                 self.proc.kill()
         except OSError as exc:
             # 只有 ESRCH 被视为「组/进程已不存在」的成功（standard-cli.ts:83）。
@@ -312,25 +311,35 @@ class _Execution:
     def _on_grace_timeout(self) -> None:
         if self.settled or self.stopping is None:
             return
-        # 直接核实底层进程退出状态，避免事件循环回调排队把「已退出但 wakeup 尚未调度」误判为未退出。
-        rc = self.proc.returncode if self.proc is not None else None
-        if rc is None and self.proc is not None:
-            transport = getattr(self.proc, "_transport", None)
-            popen = getattr(transport, "_proc", None) or getattr(self.proc, "_proc", None)
-            poll = getattr(popen, "poll", None)
-            if poll is not None:
-                try:
-                    rc = poll()
-                except Exception:
-                    rc = None
-        if rc is not None:
-            if not self.exited:
-                self.exited = True
-            if self.exit_code is None:
-                self.exit_code = rc
+        # 事件循环可能尚未送达退出通知。只确认退出，不替 asyncio 消费退出状态。
+        if self.proc is not None and self._exit_observed(self.proc):
             self.finish(self.stopping)
             return
         self.finish("CLI_REAP_TIMEOUT")
+
+    @staticmethod
+    def _exit_observed(proc: asyncio.subprocess.Process) -> bool:
+        if proc.returncode is not None:
+            return True
+        try:
+            if sys.platform == "win32":
+                # TerminateProcess 可能已写回退出码，但句柄仍未就绪；不用 Popen 缓存。
+                import _winapi
+
+                transport = getattr(proc, "_transport", None)
+                popen = getattr(transport, "_proc", None) or getattr(proc, "_proc", None)
+                return (
+                    popen is not None
+                    and _winapi.WaitForSingleObject(int(popen._handle), 0) == _winapi.WAIT_OBJECT_0
+                )
+            # POSIX Popen.poll 会 waitpid，导致 asyncio 随后误报退出码 255。
+            info = os.waitid(os.P_PID, proc.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+            return info is not None and info.si_pid == proc.pid
+        except ChildProcessError:
+            # 已创建的直接子进程已被 watcher 回收，returncode 回调可能仍在排队。
+            return sys.platform != "win32"
+        except (AttributeError, ImportError, OSError, TypeError, ValueError, NotImplementedError):
+            return False
 
     def _unsubscribe_signal(self) -> None:
         fn = self.unsubscribe
@@ -428,9 +437,17 @@ class CliElement:
         has_input = not is_undefined(input_value)
         if has_input and not isinstance(input_value, str):
             raise CliError("CLI_INVALID_INPUT")
-        if has_input and utf8_byte_length(input_value) > limit:
-            raise CliError("CLI_INPUT_LIMIT")
-        input_bytes = to_well_formed(input_value).encode("utf-8") if has_input else None
+        input_bytes = None
+        if has_input:
+            # 避免对大块输入重复完成代理项修复和 UTF-8 编码。
+            if len(input_value) > limit:
+                raise CliError("CLI_INPUT_LIMIT")
+            try:
+                input_bytes = str.encode(input_value, "utf-8")
+            except UnicodeEncodeError:
+                input_bytes = to_well_formed(input_value).encode("utf-8")
+            if len(input_bytes) > limit:
+                raise CliError("CLI_INPUT_LIMIT")
 
         group = _is_group_platform()
         try:

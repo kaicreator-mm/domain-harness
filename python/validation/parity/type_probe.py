@@ -219,6 +219,7 @@ def command(python, api, report):
         res = subprocess.run(
             [
                 sys.executable,
+                "-B",
                 "-P",
                 "-m",
                 "mypy",

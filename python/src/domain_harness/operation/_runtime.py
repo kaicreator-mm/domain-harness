@@ -360,9 +360,9 @@ _RUNNERS: "dict[int, tuple[Any, Any]]" = {}
 
 def attach_durable_operations(root: Any, runner: Callable[..., Any]) -> Callable[[], None]:
     """``durable-operation.ts:47-49`` ``attachDurableOperations``：同一根（对象身份）重复登记
-    抛 ``Error('DH_OPERATION_SCOPE')``；返回的取消挂钩删除登记（幂等）。根对象必须可弱引用
+    抛 ``Error('DH_OPERATION_SCOPE')``；返回的取消挂钩删除登记（幂等）。优先使用可弱引用根对象
     （TS ``WeakMap`` 键必须是对象——普通对象即可，``NativeWorkflowContext`` 只是类型约束）；
-    不可弱引用的键按 TS ``WeakMap.set`` 的 ``TypeError`` 抛出，文案取 Node v22.23.3 实测
+    普通 dict/list 以强引用保留至显式 detach。原始值按 TS ``WeakMap.set`` 的 ``TypeError`` 抛出，文案取 Node v22.23.3 实测
     （``Invalid value used as weak map key``））。
     """
     entry = _RUNNERS.get(id(root))
@@ -371,8 +371,15 @@ def attach_durable_operations(root: Any, runner: Callable[..., Any]) -> Callable
     try:
         ref = weakref.ref(root, lambda _ref, key=id(root): _RUNNERS.pop(key, None))
     except TypeError:
-        raise TypeError("Invalid value used as weak map key") from None
-    _RUNNERS[id(root)] = (ref, runner)
+        if type(root) not in (dict, list):
+            raise TypeError("Invalid value used as weak map key") from None
+        # Python 内置容器不支持弱引用。与记忆绑定一样，宿主须在 finally 中释放。
+        def hold() -> Any:
+            return root
+        registration = (hold, runner)
+    else:
+        registration = (ref, runner)
+    _RUNNERS[id(root)] = registration
 
     def detach() -> None:
         """``durable-operation.ts:49`` 取消挂钩：``liveRunners.delete(root)``（幂等）。"""
@@ -384,7 +391,7 @@ def attach_durable_operations(root: Any, runner: Callable[..., Any]) -> Callable
 
 
 def _lookup_runner(root: Any) -> Any:
-    """``liveRunners.get(root)``：身份键查找；非对象/不可弱引用键在 TS 里得 ``undefined``
+    """``liveRunners.get(root)``：身份键查找；非对象键在 TS 里得 ``undefined``
     （``WeakMap.get`` 对非对象键不抛错）——这里 ``id()`` 恒可用，缺席/残条目 → ``None``。"""
     entry = _RUNNERS.get(id(root))
     if entry is not None and entry[0]() is root:

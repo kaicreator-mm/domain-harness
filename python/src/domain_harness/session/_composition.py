@@ -589,6 +589,14 @@ class ModelAttempt:
 _model_attempts: "WeakKeyDictionary[Any, dict[str, ModelAttempt]]" = WeakKeyDictionary()
 
 
+def _frame_stamp(frames: list[Any]) -> str:
+    # 保留修订值，防止键集相同但依据过期时续接旧轮次。
+    return json_stringify([
+        [f["epoch"], f["context"]["scope"], [[k, v] for k, v in sorted(f["context"]["revisions"].items())]]
+        for f in frames
+    ])
+
+
 async def managed_model_call(
     root: Any,
     profile: Any,
@@ -689,7 +697,7 @@ async def managed_model_call(
             return managed_failure("WORKFLOW_CURRENTNESS")
         # 已捕获 frame 的有界身份；先生成不可变请求，再向观察者交付选择记录。
         frames_list = [frame.root, *[x["frame"] for x in frame.locals]]
-        stamp = json_stringify([[f["epoch"], f["context"]["scope"], sorted(f["context"]["revisions"].keys())] for f in frames_list])
+        stamp = _frame_stamp(frames_list)
         prepared = prepare(stamp, output)
         if not emit("retry" if retry else "selected", unavailable, None) or not check():
             return managed_failure("WORKFLOW_CURRENTNESS")

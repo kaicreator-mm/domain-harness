@@ -124,6 +124,10 @@ class Gate:
     def pytest_collection_modifyitems(self, items):
         selected = []
         for item in items:
+            if item.path.name == "test_js_probes_reference.py":
+                self.probes = item.module
+            if item.name == "test_ts_durable_differential":
+                self.durable = item.module
             record = getattr(getattr(item, "callspec", None), "params", {}).get(
                 "record"
             )
@@ -140,9 +144,7 @@ class Gate:
         current = getattr(getattr(item, "callspec", None), "params", {}).get("record")
         if item.name == "test_ts_durable_differential":
             # Non-parameterized approval case is loaded by its own driver.
-            from tests.durable import test_oracle
-
-            current = test_oracle.reference()
+            current = self.durable.reference()
 
     def pytest_runtest_logreport(self, report):
         if report.skipped or report.failed:
@@ -169,9 +171,10 @@ def replay():
         base / "python/tests/base/test_number_to_string_thresholds.py",
         base / "python/tests/durable",
     ]
+    gate = Gate()
     rc = pytest.main(
         ["-q", "--tb=short", "-p", "no:cacheprovider", *map(str, paths)],
-        plugins=[Gate()],
+        plugins=[gate],
     )
     from calibration import run
 
@@ -181,10 +184,13 @@ def replay():
         observe(record.expected, result, "/actual")
         current = None
 
-    run(base / "python/validation/oracle/reference/ts-record-a.jsonl", submit)
+    run(
+        base / "python/validation/oracle/reference/ts-record-a.jsonl",
+        submit,
+        gate.probes,
+    )
 
-    from tests.durable.support import options
-    from tests.durable.test_oracle import ok
+    options, ok = gate.durable.options, gate.durable.ok
 
     with tempfile.TemporaryDirectory() as tmp:
         opts = options(Path(tmp) / "oracle.db")

@@ -1,0 +1,57 @@
+{
+  "sha": "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5",
+  "hole": {
+    "error": "DH_STD_QUERY_VECTOR_VALUE"
+  },
+  "empty": {
+    "error": "EXPRESSION_INVALID"
+  },
+  "zero": {
+    "error": "EXPRESSION_INPUT"
+  },
+  "keys": {
+    "error": "object is not iterable (cannot read property Symbol(Symbol.iterator))"
+  },
+  "sparse": {
+    "value": {
+      "complete": false,
+      "reason": "INVALID_DEPENDENCY"
+    }
+  },
+  "over": {
+    "value": {
+      "complete": false,
+      "reason": "LIMIT"
+    }
+  },
+  "dense": {
+    "error": "object is not iterable (cannot read property Symbol(Symbol.iterator))"
+  },
+  "zeroLength": {
+    "error": "object is not iterable (cannot read property Symbol(Symbol.iterator))"
+  },
+  "limits": {
+    "error": "Cannot destructure property 'maxItems' of 'limits' as it is null."
+  },
+  "mixed": {
+    "value": [
+      {
+        "a": null,
+        "b": null,
+        "c": null
+      }
+    ]
+  },
+  "close": {
+    "error": "DH_STD_SQLITE_IO (close)"
+  },
+  "blocked": {
+    "error": "DH_STD_SQLITE_CLOSED (connection)"
+  },
+  "retry": {
+    "value": null
+  },
+  "again": {
+    "value": null
+  }
+}

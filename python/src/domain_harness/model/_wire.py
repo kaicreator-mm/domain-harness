@@ -257,7 +257,8 @@ def _normalize_url(text: str) -> dict[str, Any] | None:
             href += "?" + _percent_encode_query(parts.query, is_special)
         if has_fragment:
             href += "#" + _percent_encode_fragment(parts.fragment)
-        return {"scheme": scheme, "host_display": host_display, "port": port, "path": path, "href": href}
+        return {"scheme": scheme, "host_display": host_display, "port": port, "path": path, "href": href,
+                "forbidden": bool(parts.username or parts.password or parts.fragment or parts.query)}
     except ValueError:
         return None
 
@@ -290,7 +291,7 @@ def capture_profile(p: Any) -> MappingProxyType:
     scheme = normalized["scheme"]
     host_display = normalized["host_display"]
     # TS:46 用户名/密码/fragment/query（urlsplit 的 username/password 为空串/None 时均不触发）
-    if urlsplit(endpoint_value).username or urlsplit(endpoint_value).password or urlsplit(endpoint_value).fragment or urlsplit(endpoint_value).query:
+    if normalized["forbidden"]:
         invalid("MODEL_INVALID_ENDPOINT")
     if scheme == "https":
         pass
