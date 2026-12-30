@@ -6,8 +6,8 @@ and DH_PARITY_REPORT to a **new** output directory. Run
 `python -m pytest -q python/validation/parity/`. Without an output path, pytest
 owns the temporary evidence. This takes several minutes and starts real processes.
 
-G01 1583bf2ef3a0088dec9f4458b466153752bec2d8, wheel SHA256
-fbb52a694bcc10aeb5e517b883b416370d96118ec83bb6400668f6845a27b910.
+G01 057bcd6b84c085b365be99b3e2a29a0c019eafcd, wheel SHA256
+60d4cac7a2fd1204e60e67f38e01135927c579dcc51d1187d5fba407768cb579.
 The test pins the LF archive of tests, oracle, API.tsv and pyproject.toml by
 sorted relative path, NUL and binary SHA256 per file. A source-free copy
 uses pytest from the controller with the clean wheel installation first on
