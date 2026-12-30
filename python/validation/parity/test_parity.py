@@ -46,7 +46,7 @@ def test_installed(tmp_path):
         shutil.copyfile(ROOT / rel, base / rel)
     assert (
         fingerprint(base)
-        == "06bcf5a7202682f1f6bd5d56d12601a6a13f5d6d5270cfd84999008e06d192f2"
+        == "b3abf4d988c6b7332a38d5cbb349654c5e6157dd9193743f48f8079b856fae22"
     )
     report = Path(os.environ.get("DH_PARITY_REPORT", tmp_path / "reports")).resolve()
     report.mkdir(exist_ok=False)
