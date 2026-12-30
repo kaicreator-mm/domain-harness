@@ -582,12 +582,17 @@ def test_reap_timeout_when_kill_does_not_reap_and_then_real_cleanup(
     assert_no_warnings(recwarn)
 
 
-def test_group_terminate_uses_killpg_on_child_pid_sigkill(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    marker = tmp_path / "group-pid.txt"
-    file, args = py_invocation(
-        "import os,sys,time,pathlib;pathlib.Path(sys.argv[1]).write_text(str(os.getpid()));time.sleep(25)",
-        [str(marker)],
-    )
+def test_group_terminate_uses_killpg_on_child_pid_sigkill(monkeypatch: pytest.MonkeyPatch) -> None:
+    # PID 在创建进程时就已确定，不依赖子解释器在 400 ms 之内完成启动和写文件。
+    file, args = py_invocation("import time;time.sleep(25)", [])
+    spawn = asyncio.create_subprocess_exec
+    children: list[asyncio.subprocess.Process] = []
+
+    async def capture(*argv, **kwargs):
+        child = await spawn(*argv, **kwargs)
+        children.append(child)
+        return child
+
     calls: list[tuple[int, int]] = []
 
     def fake_killpg(pgid: int, sig: int) -> None:
@@ -597,11 +602,13 @@ def test_group_terminate_uses_killpg_on_child_pid_sigkill(tmp_path: Path, monkey
     with monkeypatch.context() as m:
         m.setattr(element_mod, "_is_group_platform", lambda: True)
         m.setattr(os, "killpg", fake_killpg, raising=False)
+        m.setattr(asyncio, "create_subprocess_exec", capture)
         with pytest.raises(CliError) as caught:
             run_async(CliElement(timeout_ms=400).run(file, args))
 
     assert_plain_cli_error(caught.value, "CLI_TIMEOUT")
-    child_pid = int(marker.read_text(encoding="utf-8"))
+    assert len(children) == 1 and children[0].returncode is not None
+    child_pid = children[0].pid
     assert (child_pid, element_mod._SIGKILL) in calls, f"expected killpg({child_pid}, SIGKILL), got {calls!r}"
     assert not process_alive(child_pid)
 
