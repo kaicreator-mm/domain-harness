@@ -43,7 +43,8 @@ jobs:
         with:
           name: sdk
           path: inputs
-      - run: python -m pip download --only-binary=:all: --require-hashes -r python/examples/runtime.lock -r python/examples/build.lock -d inputs
+      - run: |
+          python -m pip download --only-binary=:all: --require-hashes -r python/examples/runtime.lock -r python/examples/build.lock -d inputs
       - run: python -I python/validation/qualification/platform_check.py inputs
       - run: python -m pip install --no-index --find-links=inputs inputs/domain_harness-0.1.0-py3-none-any.whl
       - run: python -I python/examples/cli_batch.py --groups 30 --rounds 6 --limit 30
