@@ -367,6 +367,7 @@ async def race(config):
             children.append(
                 await asyncio.create_subprocess_exec(
                     sys.executable,
+                    "-B",
                     "-I",
                     str(Path(__file__).resolve()),
                     json.dumps(config),
