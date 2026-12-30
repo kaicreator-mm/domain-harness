@@ -5,12 +5,7 @@ from tests.cli.helpers import _run_concurrent
 from domain_harness.cli._element import _Execution as X
 import _winapi
 from tests.cli import helpers
-if "detach" in sys.argv:
- import subprocess
- subprocess.CREATE_NO_WINDOW=subprocess.DETACHED_PROCESS
-if "fast" in sys.argv:
- helpers.PY_SCRIPTS["both"]='import os,sys;os.write(1,sys.argv[1].encode());os.write(2,sys.argv[2].encode());os._exit(int(sys.argv[3]))'
-if "fast" in sys.argv:
+if False:
  orig=helpers.py_argv
  helpers.py_argv=lambda *args: ["-I","-S",*orig(*args)]
 stats=collections.Counter()
@@ -29,6 +24,12 @@ def observe(name):
 for name in ('_setup','stop','terminate','_on_grace_timeout','finish'):observe(name)
 async def main():
  global t,events
+ spawn=X._spawn
+ sem=asyncio.Semaphore(int(sys.argv[3]))
+ async def limited(self):
+  async with sem:
+   await spawn(self)
+ X._spawn=limited
  for i in range(int(sys.argv[1])):
   events=[];t=time.monotonic()
   rs=await asyncio.gather(*(_run_concurrent(dict(timeoutMs=5000,maxOutputBytes=5)) for j in range(int(sys.argv[2]))))
