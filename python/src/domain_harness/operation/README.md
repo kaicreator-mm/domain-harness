@@ -90,20 +90,7 @@
 以下差异都已两端实测（Node v22.23.3 直调 dist@`7775242a` ↔ Python 3.13.12），没有
 「Python 误收」方向的差异：
 
-1. **根对象可弱引用性**（`attach_durable_operations` 唯一真正的表达差异）：TS `WeakMap`
-   接受任意对象键；Python 弱表（`id(root) → (weakref.ref, runner)` 身份键）要求键可弱引用。
-   实测对照（`test_non_object_roots_match_weakmap_semantics` 与
-   `test_runners_table_is_identity_keyed_like_weakmap` 钉住）：
-   - 可弱引用对象（含不可哈希的普通数据类实例）：TS hook returned / Python hook returned
-     （一致；身份键不用哈希，`test_runners_table_is_identity_keyed_like_weakmap` 钉住值相等
-     的不同根各登各的）。
-   - dict / list：TS 的 `{}` 普通对象等价物在仓库表达里从来不是普通 dict（canonical JSON、
-     清单登记都要求可弱引用或纯数据 dict），而 Python dict 实例不可弱引用 → attach 抛
-     `TypeError('Invalid value used as weak map key')`——**TS 接受、Python 拒绝**（保守
-     方向）；生产方传入可弱引用的根对象（测试支撑 `_support._Root` 先例，D03 同）。
-   - 非对象键（`1` / `"x"` / `null`）：两端都抛 `TypeError`，文案逐字一致（见下）。
-   - `execute` 非对象键：两端都返回已解决的 `operation_unknown()`（`WeakMap.get` 非对象键
-     得 undefined，不抛错）。
+1. **根对象生命周期**。可弱引用的上下文用弱引用登记。内置 dict 与 list 和记忆绑定一样按对象身份登记，持有至显式解除。宿主必须在 finally 中调用返回的 detach 并释放回调。重复解除不会删除同一对象后来创建的新绑定。优先使用可弱引用的原生上下文。原始值拒绝登记，未绑定的读取返回 operation_unknown()。
 2. **WeakMap 错误文案**（Node v22.23.3 实测，提交 `f0b0ec7b`）：`WeakMap.set` 非对象键
    Node 22.23.3 实测抛 `TypeError: Invalid value used as weak map key`（不是旧文案
    `Invalid value used in weak map`）；Python 按实测文案对齐。`attach(1)` /

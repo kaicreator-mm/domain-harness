@@ -632,3 +632,18 @@ def test_project_config_has_no_warning_filters() -> None:
     ini_options = data.get("tool", {}).get("pytest", {}).get("ini_options", {})
     offenders = [key for key in ini_options if "filter" in key.lower() and "warnings" in key.lower()]
     assert not offenders, f"warning filter settings found in pytest ini_options: {offenders}"
+
+
+def test_array_snapshot_projects_once_before_completion() -> None:
+    snapshot = []
+    seen = []
+
+    def emit(observer):
+        observer.next(snapshot)
+        observer.next(snapshot)
+        observer.next({"status": "done", "output": 42})
+
+    element = XStateWorkflowElement(ScriptedActor(on_subscribe=emit), lambda out: {"status": "COMPLETE", "value": out})
+    result = run_coro(element.run_actor(1, SimpleAttached(), lambda item: seen.append(item) or {}))
+    assert result == {"status": "COMPLETE", "value": 42}
+    assert seen == [[], {"status": "done", "output": 42}]

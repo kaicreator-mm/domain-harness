@@ -276,3 +276,7 @@ r4b toString 成员形态 5 项两端一致（见验证节）。不可表示的�
     `test_tostring_member_not_callable_raises` 失败。
 - Python 3.12 门禁：同套件在 3.12 真实环境重跑（写集无 3.13 专有标准库 API；
   `typing.is_protocol` / `annotationlib` 等未使用）。
+
+### 参考注释勘误（RV-HYG5-8）
+
+保留既有 321 条手工预期及冻结副本。manual/expectations.json 原第 2676 行的 resolveDurableLimits 对应 durable-contract.ts 146–186 行，第 2919 行末尾的 decodePolicy 对应 209–221 行。BigInt 的 ToNumber 抛 Cannot convert a BigInt value to a number，混合算术使用另一条错误消息。

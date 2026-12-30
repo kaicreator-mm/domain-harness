@@ -19,7 +19,6 @@ from domain_harness.base import (
     Undefined,
     is_safe_integer,
     to_well_formed,
-    utf8_byte_length,
 )
 from domain_harness.base._sentinel import is_undefined
 
@@ -428,9 +427,17 @@ class CliElement:
         has_input = not is_undefined(input_value)
         if has_input and not isinstance(input_value, str):
             raise CliError("CLI_INVALID_INPUT")
-        if has_input and utf8_byte_length(input_value) > limit:
-            raise CliError("CLI_INPUT_LIMIT")
-        input_bytes = to_well_formed(input_value).encode("utf-8") if has_input else None
+        input_bytes = None
+        if has_input:
+            # 避免对大块输入重复完成代理项修复和 UTF-8 编码。
+            if len(input_value) > limit:
+                raise CliError("CLI_INPUT_LIMIT")
+            try:
+                input_bytes = str.encode(input_value, "utf-8")
+            except UnicodeEncodeError:
+                input_bytes = to_well_formed(input_value).encode("utf-8")
+            if len(input_bytes) > limit:
+                raise CliError("CLI_INPUT_LIMIT")
 
         group = _is_group_platform()
         try:

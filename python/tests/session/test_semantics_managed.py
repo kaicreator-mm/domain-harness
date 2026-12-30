@@ -234,6 +234,26 @@ def test_node_context_oversize_rejected_before_any_business_callback() -> None:
     assert entered["n"] == 0
 
 
+def test_node_context_json_escape_limit_rejected_before_any_business_callback() -> None:
+    entered = {"n": 0}
+    node = make_node(
+        context=lambda value: {"constraints": ["\n" * 1024 for _ in range(32)], "capabilities": [], "feedbackRevision": 0},
+        before=lambda value, scope, view: (entered.__setitem__("n", entered["n"] + 1), ok(None))[1],
+        run=lambda value, scope, view: (entered.__setitem__("n", entered["n"] + 1), ok(value))[1],
+    )
+
+    async def action(root: Any) -> Any:
+        result = await root.node(node, 1, NODE_OPTS)
+        assert result == {
+            "status": "FAILED",
+            "reason": {"code": "WORKFLOW_NODE_INVALID", "message": "Managed workflow did not complete"},
+        }
+        return ok(None)
+
+    assert run_managed(action, COMPLETION) == OK
+    assert entered["n"] == 0
+
+
 def test_node_stale_after_fact_epoch_bump_keeps_unknown() -> None:
     epoch = {"n": 0}
 

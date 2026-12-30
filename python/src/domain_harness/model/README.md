@@ -189,7 +189,7 @@ TS `let generatePrepared + static {}`；M01 不导入 `domain_harness.memory`）
      合同层不可达）的残余：**userinfo 形态的 href 两侧不同**——`_normalize_url` 产出的
      href 不含 `user@` 前缀（Node 保留，23 条：`https://user@example.com/` 类），且
      `https://[::1]@evil/x` 两侧一拒一收；这些输入全部被 `capture_profile` 的
-     `urlsplit(endpoint_value).username or .password` 门拒绝（`MODEL_INVALID_ENDPOINT`，
+     规范化后同一份 URL 的用户名、密码检查拒绝（`MODEL_INVALID_ENDPOINT`，
      实测 23/23），href 值在合同上不可观测，登记不修。
    - **改正上版登记的两处错误**：「64 ASCII 字符」实测两端一致保留（原表写 ✗——
      Node 与本实现都原样保留 64 字符纯 ASCII 标签）；`ς` 一行的原因写反——

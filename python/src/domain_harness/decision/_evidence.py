@@ -346,6 +346,9 @@ def invalidate_evidence(
     失效集合 = ``changed`` ∪（``changed`` 非空时所有没有声明的键）∪ 沿依赖向下游传播的全部后代；
     有环、重复、未知键返回 ``INVALID_DEPENDENCY``，限额非法或累计边数超限返回 ``LIMIT``。
     """
+    if limits is None or is_undefined(limits):
+        label = "null" if limits is None else "undefined"
+        raise TypeError(f"Cannot destructure property 'maxItems' of 'limits' as it is {label}.")
     max_items = read_prop(limits, "maxItems")
     max_dependencies = read_prop(limits, "maxDependencies")
     if not valid_limit(max_items, MAX_ITEMS) or not valid_limit(max_dependencies, MAX_DEPENDENCIES):
@@ -359,6 +362,15 @@ def invalidate_evidence(
     if not dense(keys) or not dense(changed) or not dense(declarations):
         return _failure("INVALID_DEPENDENCY")
 
+    # TS new Set(keys) 在限额、密度检查之后才要求可迭代。
+    if isinstance(keys, dict) or not hasattr(keys, "__iter__"):
+        label = "object"
+        if isinstance(keys, bool):
+            label = "boolean " + str(keys).lower()
+        elif isinstance(keys, (int, float)):
+            from domain_harness.base._numbers import js_number_to_string
+            label = "number " + js_number_to_string(keys)
+        raise TypeError(f"{label} is not iterable (cannot read property Symbol(Symbol.iterator))")
     key_set: set[Any] = set()
     size_ok = True
     try:

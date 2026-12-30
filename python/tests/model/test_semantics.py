@@ -237,6 +237,18 @@ def test_prepare_continuation_replay_and_foreign_turn_rejections() -> None:
 
     _register_accepted(turn, wire, profile, checkpoint_prefix)
     request = {**base, "input": [{"role": "user", "text": "Compare offers"}, {"role": "assistant", "turn": turn}]}
+    from domain_harness.session._composition import _frame_stamp
+    frame = {"epoch": 1, "context": {"scope": "scope-1", "revisions": {"item": "v1"}}}
+    stamp = _frame_stamp([frame])
+    assert json.loads(stamp) == [[1, "scope-1", [["item", "v1"]]]]
+    _register_accepted(turn, wire, profile, checkpoint_prefix, stamp)
+    model.prepare(profile, request, "run-1", "scope-1", stamp)
+    frame["context"]["revisions"]["item"] = "v2"
+    with pytest.raises(ModelJsonError) as stale:
+        model.prepare(profile, request, "run-1", "scope-1", _frame_stamp([frame]))
+    assert stale.value.code == "MODEL_FOREIGN_TURN"
+    _register_accepted(turn, wire, profile, checkpoint_prefix)
+
     prepared = model.prepare(profile, request, "run-1", "scope-1", "stamp-1")
     assert '"content":"partial"' in prepared["body"]
 
@@ -881,3 +893,10 @@ def test_decode_call_id_blank_judged_by_ecmascript_trim() -> None:
             prepared, "req-fixed-1", 1, {"input": None, "output": None, "total": None, "kind": "unavailable"},
         )
     assert err.value.code == "MODEL_INVALID_REQUEST"
+
+
+@pytest.mark.parametrize("prefix", ["https:", "https:/", "https:////", "https:\\"])
+def test_normalized_endpoint_must_reject_credentials(prefix):
+    with pytest.raises(ModelJsonError) as err:
+        model.capture_profile({**OPENAI_PROFILE, "endpoint": prefix + "u:p@example.org/v1/chat/completions"})
+    assert err.value.code == "MODEL_INVALID_ENDPOINT"

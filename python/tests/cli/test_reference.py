@@ -106,34 +106,43 @@ def test_live_manual_file_equals_embedded_reference_manual() -> None:
     )
 
 
+def is_reap_grace_race(diffs: list[Diff]) -> bool:
+    # 有界容差的唯一触发形态：``stop(code)`` 是所有终止路径的唯一入口，五个码调用它时
+    # 子进程仍存活并挂同一个 250 ms 回收宽限——CLI_STREAM、CLI_OUTPUT_LIMIT、CLI_STDIN、
+    # CLI_CANCELLED、CLI_TIMEOUT（来源：_element.py 中 stop() 的全部调用点）；宽限到期仍未
+    # 观察到退出即按合同落 CLI_REAP_TIMEOUT。整机高负载下宽限可被超过，进程已终止但退出
+    # 未在宽限内被观察到时，TS 参照与候选一样按合同落回 CLI_REAP_TIMEOUT，属环境竞态而非
+    # 候选缺陷。仅当差异恰只有这一处、实际恰为 CLI_REAP_TIMEOUT、期望为上述五个码之一时
+    # 成立；CLI_EXIT_* 与 CLI_CLEANUP_FAILED 出现时进程已退出、不挂宽限，不在容差范围内；
+    # 其余任何差异同样不在容差范围内。
+    return (
+        len(diffs) == 1
+        and diffs[0].path == "/actual/value/v/message"
+        and diffs[0].kind == "unequal"
+        and diffs[0].actual == repr("CLI_REAP_TIMEOUT")
+        and diffs[0].expected
+        in (
+            repr("CLI_CANCELLED"),
+            repr("CLI_TIMEOUT"),
+            repr("CLI_OUTPUT_LIMIT"),
+            repr("CLI_STDIN"),
+            repr("CLI_STREAM"),
+        )
+    )
+
+
+def test_reap_tolerance_is_exact():
+    allowed = {"CLI_STREAM", "CLI_OUTPUT_LIMIT", "CLI_STDIN", "CLI_CANCELLED", "CLI_TIMEOUT"}
+    for code in allowed | {"CLI_EXIT_1", "CLI_SPAWN", "CLI_CLEANUP_FAILED", "CLI_REAP_TIMEOUT"}:
+        diff = Diff("/actual/value/v/message", "unequal", repr(code), repr("CLI_REAP_TIMEOUT"))
+        assert is_reap_grace_race([diff]) == (code in allowed)
+        assert not is_reap_grace_race([diff, diff])
+
+
 @pytest.mark.parametrize("record", RECORDS, ids=lambda r: r.case)
 def test_candidate_matches_ts_reference_record_by_record(record) -> None:
     whitelist = _whitelist()
     assert all(spec["name"] in whitelist for spec in record.doubles.values())
-
-    def is_reap_grace_race(diffs: list[Diff]) -> bool:
-        # 有界容差的唯一触发形态：``stop(code)`` 是所有终止路径的唯一入口，五个码调用它时
-        # 子进程仍存活并挂同一个 250 ms 回收宽限——CLI_STREAM、CLI_OUTPUT_LIMIT、CLI_STDIN、
-        # CLI_CANCELLED、CLI_TIMEOUT（来源：_element.py 中 stop() 的全部调用点）；宽限到期仍未
-        # 观察到退出即按合同落 CLI_REAP_TIMEOUT。整机高负载下宽限可被超过，进程已终止但退出
-        # 未在宽限内被观察到时，TS 参照与候选一样按合同落回 CLI_REAP_TIMEOUT，属环境竞态而非
-        # 候选缺陷。仅当差异恰只有这一处、实际恰为 CLI_REAP_TIMEOUT、期望为上述五个码之一时
-        # 成立；CLI_EXIT_* 与 CLI_CLEANUP_FAILED 出现时进程已退出、不挂宽限，不在容差范围内；
-        # 其余任何差异同样不在容差范围内。
-        return (
-            len(diffs) == 1
-            and diffs[0].path == "/actual/value/v/message"
-            and diffs[0].kind == "unequal"
-            and diffs[0].actual == repr("CLI_REAP_TIMEOUT")
-            and diffs[0].expected
-            in (
-                repr("CLI_CANCELLED"),
-                repr("CLI_TIMEOUT"),
-                repr("CLI_OUTPUT_LIMIT"),
-                repr("CLI_STDIN"),
-                repr("CLI_STREAM"),
-            )
-        )
 
     def drive():
         observation = None
