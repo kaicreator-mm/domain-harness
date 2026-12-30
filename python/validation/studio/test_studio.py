@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-G01 = "683efa95c36df90d4da753157153dbb5861e3b78"
-WHEEL = "18bcb111ba0c0dff86e7cf597ffbeb331c6505f4cd90e9c53e02a66cba0cf8e5"
+G01 = "057bcd6b84c085b365be99b3e2a29a0c019eafcd"
+WHEEL = "60d4cac7a2fd1204e60e67f38e01135927c579dcc51d1187d5fba407768cb579"
 HERE = Path(__file__).resolve().parent
 REFERENCE = HERE / "reference.json"
 

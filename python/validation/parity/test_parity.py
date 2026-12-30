@@ -14,8 +14,8 @@ import pytest
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-G01 = "683efa95c36df90d4da753157153dbb5861e3b78"
-WHEEL = "18bcb111ba0c0dff86e7cf597ffbeb331c6505f4cd90e9c53e02a66cba0cf8e5"
+G01 = "057bcd6b84c085b365be99b3e2a29a0c019eafcd"
+WHEEL = "60d4cac7a2fd1204e60e67f38e01135927c579dcc51d1187d5fba407768cb579"
 API = Path("docs/implementation/python/0.1.0/API.tsv")
 
 
@@ -46,7 +46,7 @@ def test_installed(tmp_path):
         shutil.copyfile(ROOT / rel, base / rel)
     assert (
         fingerprint(base)
-        == "d11bd4eb0e3242baf9b5892f14233e27743445879415a01dd8b9002c7aa8da3d"
+        == "b3abf4d988c6b7332a38d5cbb349654c5e6157dd9193743f48f8079b856fae22"
     )
     report = Path(os.environ.get("DH_PARITY_REPORT", tmp_path / "reports")).resolve()
     report.mkdir(exist_ok=False)
