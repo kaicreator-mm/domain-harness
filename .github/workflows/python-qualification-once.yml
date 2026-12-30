@@ -1,0 +1,29 @@
+name: Check frozen dependencies
+on:
+  push:
+    branches: [ops/python-v010-dag-readback]
+permissions:
+  issues: read
+jobs:
+  verify:
+    if: github.event.before == '2580264e9b354ef9d366507d490957bdb367190a'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read both directions for the 25 registered issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json, os, urllib.request
+          rows=[["A01",1957,[]],["A02",1958,[1957]],["B01",1961,[1958]],["B02",1959,[1958]],["B03",1960,[1958]],["B04",1962,[1958]],["B05",1963,[1958]],["B06",1964,[1958]],["B07",1965,[1958]],["W01",1966,[1958]],["I01",1967,[1960]],["W02",1968,[1959,1967,1966]],["I02",1971,[1968]],["M01",1969,[1968,1965]],["M02",1970,[1968]],["N01",1972,[1965,1968]],["W03",1973,[1969]],["D01",1975,[1963,1973]],["D02",1974,[1975]],["D04",1976,[1975]],["D03",1978,[1974,1976]],["G01",1977,[1961,1962,1964,1978,1971,1970,1972]],["V01",1979,[1977]],["V02",1980,[1977]],["V03",1981,[1979,1980]]]
+          assert len(rows)==25 and sum(len(x[2]) for x in rows)==37
+          for task,n,parents in rows:
+              for rel,expected in [('blocked_by',parents),('blocking',[i for _,i,p in rows if n in p])]:
+                  url='https://api.github.com/repos/kaicreator-mm/domain-harness/issues/%d/dependencies/%s?per_page=100'%(n,rel)
+                  req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+                  with urllib.request.urlopen(req,timeout=20) as res:
+                      actual=[x['number'] for x in json.load(res)]
+                  assert sorted(actual)==sorted(expected),(task,rel,expected,actual)
+              print('verified',task,n,parents)
+          print('NATIVE_DAG_VERIFIED 25 tasks 37 edges')
