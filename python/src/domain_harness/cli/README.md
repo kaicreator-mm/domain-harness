@@ -62,8 +62,8 @@
 2. **错误对象载体**：TS 抛原生 `Error`，Python 以 `CliError`（`name='Error'`、无额外可枚举字段）承载同一错误码，`dh_oracle` TV `err` 编码与 TS 逐字段一致；`CliError` 额外提供 `.code` 便于 Python 调用方判别（不影响 `__dict__` 与 `fields`）。
 3. **取消信号方法名**：Python 按任务书 §9 使用窄协议 `add_callback`/`remove_callback`/`aborted`（并兼容 `asyncio.Event`），对应 TS 的 DOM `addEventListener('abort', cb, {once: true})`/`removeEventListener`/`aborted`。
 4. **POSIX 信号死亡表示**：Node `exit` 回调 `code === null` 对应 Python `returncode < 0`（负数绝对值为信号号），统一映射为 `CLI_EXIT_SIGNAL`。Windows 无 POSIX 信号退出状态，两端均报告数值退出码（具体数值取决于终止方式：Node `SIGTERM` 用退出码 1，CPython `os.kill` 用信号值），均走 `CLI_EXIT_<n>`。
-5. **250 ms 回收宽限检查**：Python 协程唤醒比 Node 原生 `'exit'` 回调多若干事件循环 `call_soon` 排队环节（Proactor 下 `proc.wait()` 还等管道断开）。为避免进程已退出但 wakeup 尚未调度时被误判 `CLI_REAP_TIMEOUT`，宽限到期回调先读 `proc.returncode` 并用底层 `Popen.poll()` 复核；确认未退出才真正报 `CLI_REAP_TIMEOUT`。该差异只消除假阳性，不改变真实未回收进程在 250 ms 后报 `CLI_REAP_TIMEOUT` 的合同（已由故障注入测试验证）。
-6. **asyncio 私有属性依赖**（RV-B06-4）：管道强制关闭与宽限复核读取 asyncio 的私有属性——`_element.py:273-282` 经 `proc._transport.get_pipe_transport(fd)` 关闭 stdout/stderr 管道，`_element.py:307-315` 经 `proc._transport._proc` / `proc._proc` 拿到底层 `Popen` 做 `poll()` 复核。两处均用 `getattr` 探测并以 `try/except Exception` 兜底，属性缺失或抛错时退化为宽松路径（管道只走 `stdin.close()` 与任务取消、复核退回 `proc.returncode`），不影响合同终态码；但 CPython 大版本升级若改动这些私有结构，需回归复核本模块的关闭与宽限路径。
+5. **250 ms 回收宽限**。优先读取 asyncio 确认的退出状态。Windows 的退出码缓存可能先于进程句柄就绪，故以句柄零等待结果复核。POSIX 使用 waitid(WNOWAIT) 查看状态，避免 poll 抢走 asyncio 的 waitpid。直接子进程已回收时不再终止它。Linux 仍需清理同组后代。
+6. **CPython 兼容性**。强制关闭管道经私有 transport 的 get_pipe_transport，Windows 到期复核经 transport 的 Popen 句柄和 _winapi。缺少复核能力且无退出证据时保留 CLI_REAP_TIMEOUT。升级 CPython 时复验两条路径。
 
 ## TS 行为观察与疑点（保留记录，未修改 TS 参照）
 
@@ -80,3 +80,9 @@
 - **TS 参照中无用例的五个错误码（RV-B06-3）**：`CLI_STDIN`、`CLI_STREAM`、`CLI_CLEANUP_FAILED`、`CLI_REAP_TIMEOUT`、`CLI_EXIT_SIGNAL` 在 TS 参照记录里没有用例——win32 录制端无法确定性产生这些故障（stdin 写失败、流读取错误、kill 失败、宽限超时、POSIX 信号死亡），按 PROTOCOL §4 允许不收录；其行为覆盖来自 Python 侧按 TS 源码（`standard-cli.ts` 对应分支）的故障注入测试：`test_stdin_write_failure_maps_to_cli_stdin`、`test_stream_fault_maps_to_cli_stream_and_reaps_child`、`test_non_group_cleanup_failed_when_kill_raises_then_process_exits_in_grace`（连同 `test_group_exit0_cleanup_and_esrch_only_tolerance` 覆盖 `EPERM`/`EIO` 变体）、`test_reap_timeout_when_kill_does_not_reap_and_then_real_cleanup`、`test_signal_exit_code_vs_exit_code_platform_semantics`（均在 `python/tests/cli/test_cli_behavior.py`）。
 - 手工期望：`python/tests/cli/manual/expectations.json` 共 81 条（先于参照提交，逐条 `note` 标注 `standard-cli.ts` 行号或 Node/Unicode 规则）。首录后 2 条因人工 hex/UTF-8 推导笔误不符（`utf8-bom-preserved` 输入 hex 少写一个 nibble 导致只含 BOM；`utf8-split-multibyte` 中 `F0 9F 98 80` 实为 U+1F600 `😀`），初录 `expected` 与 `input` 原样保留在 git 历史 `fd4a61ab` 中，随后在独立修正提交 `42f13bfd` 仅修正人工期望并追加 `CORRECTION:` 说明（TS `expected` 与输入零改动）。最终 `manual_total = 81`、`manual_mismatch = 0`、`equal = true`。活文件并非只被读取一次就冻结：`test_reference.py::test_live_manual_file_equals_embedded_reference_manual` 每次把它与 `ts-record-a.jsonl` 内嵌 `manual` 重新交叉核对（同 `case` 条目结构完全相等、`manual` 为 `null` 的记录在活文件中无对应键、活文件键集合与参照带 `manual` 的 case 集合不多不少、条数等于 `manifest.json` 的 `manual_total`、`dh_oracle.diff_manual` 重算不符清单等于 `manifest.json` 的 `manual_mismatch`），任何一侧的事后改动都会被发现。
 - 参照目录 `.gitattributes` 以 `reference/*.jsonl -text`、`reference/*.json -text` 保证 LF 精确字节不被 `autocrlf` 改写；`ts/doubles.json` 为白名单格式文件（全部场景 `doubles` 为空，不需新替身）。
+
+## 批量并发
+
+宿主可参考源码包 examples/cli_batch.py。多个请求共享一个 asyncio.Semaphore，整组占用一个名额，组内三个命令并发。Windows 在集中启动大量子进程时，操作系统的退出确认可能超过 250 ms。根据机器容量设置组数上限，示例采用 3 组。排队时间计入宿主总耗时。SDK 不自动重试命令，也不对其他调用方设置全局上限。
+
+在安装了 SDK 的环境执行 `python -I examples/cli_batch.py --rounds 6 --groups 30 --limit 3`。将 limit 设为 30 可观察不限制本批并发时的结果。每个未匹配的结果都会打印并导致非零退出。
