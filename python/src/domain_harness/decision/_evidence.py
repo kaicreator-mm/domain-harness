@@ -353,12 +353,26 @@ def invalidate_evidence(
     max_dependencies = read_prop(limits, "maxDependencies")
     if not valid_limit(max_items, MAX_ITEMS) or not valid_limit(max_dependencies, MAX_DEPENDENCIES):
         return _failure("LIMIT")
-    if length_gt(keys, max_items):
+    # 对类数组普通对象，先按 JS length 判限与空洞，再由 Set 构造器拒绝。
+    object_length = 0.0
+    if isinstance(keys, dict):
+        try:
+            object_length = float(keys.get("length", 0))
+        except (TypeError, ValueError):
+            pass  # undefined / NaN 不参与长度循环
+        except OverflowError:
+            return _failure("LIMIT")
+    if object_length > max_items or length_gt(keys, max_items):
         return _failure("LIMIT")
     if length_gt(changed, max_items):
         return _failure("LIMIT")
     if length_gt(declarations, max_items):
         return _failure("LIMIT")
+    index = 0
+    while index < object_length:
+        if not has_own(keys, str(index)):
+            return _failure("INVALID_DEPENDENCY")
+        index += 1
     if not dense(keys) or not dense(changed) or not dense(declarations):
         return _failure("INVALID_DEPENDENCY")
 

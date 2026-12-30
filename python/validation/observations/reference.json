@@ -12,6 +12,24 @@
   "keys": {
     "error": "object is not iterable (cannot read property Symbol(Symbol.iterator))"
   },
+  "sparse": {
+    "value": {
+      "complete": false,
+      "reason": "INVALID_DEPENDENCY"
+    }
+  },
+  "over": {
+    "value": {
+      "complete": false,
+      "reason": "LIMIT"
+    }
+  },
+  "dense": {
+    "error": "object is not iterable (cannot read property Symbol(Symbol.iterator))"
+  },
+  "zeroLength": {
+    "error": "object is not iterable (cannot read property Symbol(Symbol.iterator))"
+  },
   "limits": {
     "error": "Cannot destructure property 'maxItems' of 'limits' as it is null."
   },

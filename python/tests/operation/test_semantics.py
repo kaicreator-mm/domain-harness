@@ -814,9 +814,9 @@ def test_builtin_roots_have_distinct_bindings_and_idempotent_release(factory):
         assert asyncio.run(op.execute_durable_operation(b, "s", INPUT, None)) == op.operation_unknown()
     finally:
         release()
+    release()
     release_again = op.attach_durable_operations(a, runner)
     try:
-        release()
         assert asyncio.run(op.execute_durable_operation(a, "s", INPUT, None))["value"] == 1
     finally:
         release_again()

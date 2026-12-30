@@ -42,6 +42,9 @@ const expression = new sdk.BoundedExpressionElement()
 probe('empty', () => expression.evaluate('', '{}'))
 probe('zero', () => expression.evaluate('{"op":"literal","value":true}', '-0'))
 probe('keys', () => sdk.invalidateEvidence({}, [], [], {maxItems:1,maxDependencies:1}))
+for (const [label, keys] of Object.entries({ sparse: { length: 1 }, over: { length: 2 }, dense: { length: 1, 0: 'a' }, zeroLength: { length: 0 } })) {
+  probe(label, () => sdk.invalidateEvidence(keys, [], [], {maxItems:1,maxDependencies:1}))
+}
 probe('limits', () => sdk.invalidateEvidence([], [], [], null))
 const db = new sdk.SQLiteDatabaseElement(':memory:')
 probe('mixed', () => db.select('SELECT ?3 AS a, ? AS b, :name AS c', [], 1))

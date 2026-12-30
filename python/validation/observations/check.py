@@ -26,6 +26,18 @@ probe(
     "keys",
     lambda: sdk.invalidate_evidence({}, [], [], {"maxItems": 1, "maxDependencies": 1}),
 )
+for label, obj in {
+    "sparse": {"length": 1},
+    "over": {"length": 2},
+    "dense": {"length": 1, "0": "a"},
+    "zeroLength": {"length": 0},
+}.items():
+    probe(
+        label,
+        lambda obj=obj: sdk.invalidate_evidence(
+            obj, [], [], {"maxItems": 1, "maxDependencies": 1}
+        ),
+    )
 probe("limits", lambda: sdk.invalidate_evidence([], [], [], None))
 db = sdk.SQLiteDatabaseElement(":memory:")
 probe("mixed", lambda: db.select("SELECT ?3 AS a, ? AS b, :name AS c", [], 1))
