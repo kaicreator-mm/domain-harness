@@ -24,15 +24,12 @@ def observe(name):
 for name in ('_setup','stop','terminate','_on_grace_timeout','finish'):observe(name)
 async def main():
  global t,events
- spawn=X._spawn
  sem=asyncio.Semaphore(int(sys.argv[3]))
- async def limited(self):
-  async with sem:
-   await spawn(self)
- X._spawn=limited
+ async def bounded(spec):
+  async with sem:return await _run_concurrent(spec)
  for i in range(int(sys.argv[1])):
   events=[];t=time.monotonic()
-  rs=await asyncio.gather(*(_run_concurrent(dict(timeoutMs=5000,maxOutputBytes=5)) for j in range(int(sys.argv[2]))))
+  rs=await asyncio.gather(*(bounded(dict(timeoutMs=5000,maxOutputBytes=5)) for j in range(int(sys.argv[2]))))
   if i==0:print([e for e in events if e[2]=='xyz'][:4])
   for r in rs:
    k=tuple(str(x.get('value',x.get('reason'))) for x in r)
