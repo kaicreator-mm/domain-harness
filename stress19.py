@@ -5,7 +5,12 @@ from tests.cli.helpers import _run_concurrent
 from domain_harness.cli._element import _Execution as X
 import _winapi
 from tests.cli import helpers
-if len(sys.argv)>3:
+if "detach" in sys.argv:
+ import subprocess
+ subprocess.CREATE_NO_WINDOW=subprocess.DETACHED_PROCESS
+if "fast" in sys.argv:
+ helpers.PY_SCRIPTS["both"]='import os,sys;os.write(1,sys.argv[1].encode());os.write(2,sys.argv[2].encode());os._exit(int(sys.argv[3]))'
+if "fast" in sys.argv:
  orig=helpers.py_argv
  helpers.py_argv=lambda *args: ["-I","-S",*orig(*args)]
 stats=collections.Counter()
