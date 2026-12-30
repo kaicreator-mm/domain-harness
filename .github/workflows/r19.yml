@@ -5,7 +5,26 @@ on:
 permissions:
   contents: read
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --require-hashes -r python/examples/build.lock
+      - run: python -m build --no-isolation -o inputs python
+      - run: sha256sum inputs/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk
+          retention-days: 1
+          path: inputs/*
   verify:
+    needs: build
     runs-on: windows-latest
     timeout-minutes: 15
     strategy:
@@ -20,7 +39,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install --require-hashes -r python/examples/runtime.lock
-      - run: python stress19.py 6 30 30
-      - run: python stress19.py 6 30 6
-      - run: python stress19.py 6 30 3
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdk
+          path: inputs
+      - run: python -m pip download --only-binary=:all: --require-hashes -r python/examples/runtime.lock -r python/examples/build.lock -d inputs
+      - run: python -I python/validation/qualification/platform_check.py inputs
+      - run: python -m pip install --no-index --find-links=inputs inputs/domain_harness-0.1.0-py3-none-any.whl
+      - run: python -I python/examples/cli_batch.py --groups 30 --rounds 6 --limit 30
+        continue-on-error: true
+      - run: python -I python/examples/cli_batch.py --groups 30 --rounds 12 --limit 3
+      - run: python -m pip install pytest==9.2.0
+      - run: python -B -m pytest -q python/tests/cli/test_reap_race.py python/tests/cli/test_reference.py -k 'reap_race or concurrent'

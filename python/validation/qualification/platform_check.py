@@ -9,9 +9,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-SOURCE = "057bcd6b84c085b365be99b3e2a29a0c019eafcd"
-WHEEL = "60d4cac7a2fd1204e60e67f38e01135927c579dcc51d1187d5fba407768cb579"
-SDIST = "a1d98c70c3f761c7ff363419357c1fc289c91cdced95d3492a93fd867d310c32"
+SOURCE = "683efa95c36df90d4da753157153dbb5861e3b78"
+WHEEL = "18bcb111ba0c0dff86e7cf597ffbeb331c6505f4cd90e9c53e02a66cba0cf8e5"
+SDIST = "30386905ea283d48e854b661ebd3314d26949e4e3310fa4b5b4c98ba79349565"
 WHL = "domain_harness-0.1.0-py3-none-any.whl"
 SRC = "domain_harness-0.1.0.tar.gz"
 EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
