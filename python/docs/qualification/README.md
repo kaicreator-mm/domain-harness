@@ -4,12 +4,12 @@
 
 ## 工件与证据
 
-本轮重新封存的源码提交为 `057bcd6b84c085b365be99b3e2a29a0c019eafcd`。交付包以两个原始文件的 SHA256 为准。
+本轮重新封存的源码提交为 `683efa95c36df90d4da753157153dbb5861e3b78`。交付包以两个原始文件的 SHA256 为准。
 
 | 文件 | SHA256 |
 |---|---|
-| domain_harness-0.1.0-py3-none-any.whl | `60d4cac7a2fd1204e60e67f38e01135927c579dcc51d1187d5fba407768cb579` |
-| domain_harness-0.1.0.tar.gz | `a1d98c70c3f761c7ff363419357c1fc289c91cdced95d3492a93fd867d310c32` |
+| domain_harness-0.1.0-py3-none-any.whl | `18bcb111ba0c0dff86e7cf597ffbeb331c6505f4cd90e9c53e02a66cba0cf8e5` |
+| domain_harness-0.1.0.tar.gz | `30386905ea283d48e854b661ebd3314d26949e4e3310fa4b5b4c98ba79349565` |
 
 [前置任务表](tasks.tsv) 列出 24 个已合入任务的 PR、受审提交、集成提交和两种独立证据。事件号对应 PR 下的 issuecomment，汇录时两项同号。末项 V03 自身提交、复核和集成结果在上述 Issue 及 [版本记录](https://github.com/kaicreator-mm/domain-harness/issues/1956) 回填。[原生依赖双向复核](https://github.com/kaicreator-mm/domain-harness/actions/runs/52665940231/job/162985432422) 共 25 个节点、37 条边，全部匹配。
 
@@ -19,11 +19,11 @@
 | TS 0.11.11 | database/literal/int-keys-order 和 region-model/model-json-single-consumption 存在普通对象键次序差异，A01 按键集合比较。序列仍要求顺序一致。未解释差异为零。 |
 | V02 复验 | R01 至 R08 的领域结果、SDK 结果与副作用一致。仅验证隔离消费者，不表示 R6 已接入。 |
 | Linux x86_64 | 3.12.16 和 3.13.5 均完成四阶段。源码包重建 wheel 与原件摘要一致。 |
-| [Windows AMD64](https://github.com/kaicreator-mm/domain-harness/actions/runs/52671690170) | 3.12.10 和 3.13.17 均完成四阶段。跨机传输前从本轮源码恢复两份字节一致的输入并核对 SHA256。Windows 独立重建的 wheel 摘要为 1ec8f0a1aa53b6eb8bb4bcd555686ce6714e10fa1954b51b2b9a5d73f796d0a2。未断定二进制差异成因，重建件不用于交付。 |
+| [Windows AMD64](https://github.com/kaicreator-mm/domain-harness/actions/runs/52713164324) | 3.12.10 和 3.13.17 均完成四阶段。跨机传输前从本轮源码恢复两份字节一致的输入并核对 SHA256。Windows 独立重建的 wheel 摘要为 4187227fd0a061f335970c6dbb1034a883dd3e66ba506cfde135eb0fe877291f。未断定二进制差异成因，重建件不用于交付。 |
 
-四份同目录 JSON 保存本轮实测结果。[第 1986 号登记复核](review-1986.md) 将原 29 行归为 25 项，9 项在基线已处理，15 项本次修复或补验，1 项继续观察。同期审核、安装报告和回放结果均针对修订版。历史任务表与原 PR 保留首次交付记录。
+四份同目录 JSON 保存本轮实测结果。[第 1986 号登记复核](review-1986.md) 将原 29 行归为 25 项，9 项在基线已处理，15 项在 R29 修复或补验。剩余 R19 的两项回收竞态已修复，[批量调度实测](cli-r19.md) 说明有界验收通过和无限流过载的区别。同期审核、安装报告和回放结果均针对修订版。历史任务表与原 PR 保留首次交付记录。
 
-[复验脚本](https://github.com/kaicreator-mm/domain-harness/tree/0f933ae1fcee785be2e248efe2e1bfe3d55708cf/python/validation) 使用本轮工件。历史 V01 和 V02 的 TS 参考文件未变。Windows 复验使用 1aa198bd 中相同的平台脚本。修订版本号保持 0.1.0，务必以摘要区分离线包，建议装入全新环境。
+[复验脚本](https://github.com/kaicreator-mm/domain-harness/tree/36707c92fc6d5cf804483ccd74d8daca251bac40/python/validation) 使用本轮工件。历史 V01 和 V02 的 TS 参考文件未变。Windows 复验使用 90928e68 中相同的平台脚本。修订版本号保持 0.1.0，务必以摘要区分离线包，建议装入全新环境。
 
 ## 复验与回退
 
